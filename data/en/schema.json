@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.loomsci.com/formal/data/en/schema.json",
+  "title": "LoomSci Formal English Chapter",
+  "type": "object",
+  "required": [
+    "schema",
+    "language",
+    "chapter_id",
+    "title",
+    "part",
+    "order",
+    "sections",
+    "definitions",
+    "theorems"
+  ],
+  "properties": {
+    "schema": {
+      "const": "loomsci.formal.chapter.v1"
+    },
+    "language": {
+      "const": "en"
+    },
+    "chapter_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "part": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "reading_minutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "translation_status": {
+      "enum": ["source", "draft", "reviewed", "published", "stale"]
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "heading"],
+        "properties": {
+          "id": {"type": "string"},
+          "heading": {"type": "string"},
+          "body_markdown": {"type": "string"}
+        }
+      }
+    },
+    "definitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "body_markdown"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"const": "definition"},
+          "lean_target": {"type": ["string", "null"]},
+          "body_markdown": {"type": "string"}
+        }
+      }
+    },
+    "theorems": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "formal_status",
+          "statement_audit",
+          "assumptions",
+          "statement_markdown"
+        ],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"const": "theorem"},
+          "chapter_id": {"type": "string"},
+          "formal_status": {
+            "enum": ["unstated", "statement_review", "proof_open", "proved"]
+          },
+          "statement_audit": {
+            "enum": ["pending", "passed", "flagged"]
+          },
+          "lean_file": {"type": ["string", "null"]},
+          "lean_target": {"type": ["string", "null"]},
+          "assumptions": {
+            "type": "array",
+            "items": {"type": "string"},
+            "minItems": 1
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "statement_markdown": {"type": "string"}
+        }
+      }
+    },
+    "exercises": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "body_markdown"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"const": "exercise"},
+          "difficulty": {"type": ["string", "null"]},
+          "body_markdown": {"type": "string"}
+        }
+      }
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["for", "body_markdown"],
+        "properties": {
+          "for": {"type": "string"},
+          "body_markdown": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "schema": "loomsci.formal.theorems.v1",
+  "language": "en",
+  "updated_at": "2026-12-09",
+  "theorems": [
+    {
+      "id": "thm-casimir-spin-half",
+      "type": "theorem",
+      "chapter_id": "cm-spin",
+      "chapter_title": "Spin algebra",
+      "formal_status": "unstated",
+      "statement_audit": "pending",
+      "lean_file": null,
+      "lean_target": "LoomSciPhys/Spin.lean",
+      "assumptions": [
+        "The state space is C^2.",
+        "S_i = (1/2) sigma_i.",
+        "S^2 = S_x^2 + S_y^2 + S_z^2."
+      ],
+      "dependencies": [
+        "def-spin-operators",
+        "def-pauli-matrices"
+      ],
+      "source_refs": [
+        "sakurai-2020",
+        "griffiths-2018"
+      ],
+      "statement_markdown": "**Statement.** On the spin-1/2 state space,\n\n`S^2 = (3/4) I_2`.\n\nIn particular, every vector in `C^2` is an eigenvector of `S^2` with\neigenvalue `3/4`."
+    },
+    {
+      "id": "thm-ladder-spin-half",
+      "type": "theorem",
+      "chapter_id": "cm-spin",
+      "chapter_title": "Spin algebra",
+      "formal_status": "unstated",
+      "statement_audit": "pending",
+      "lean_file": null,
+      "lean_target": "LoomSciPhys/Spin.lean",
+      "assumptions": [
+        "S_+ = S_x + i S_y and S_- = S_x - i S_y.",
+        "The basis is |up>, |down>."
+      ],
+      "dependencies": [
+        "def-ladder-operators",
+        "def-spin-half-state-space"
+      ],
+      "source_refs": [
+        "sakurai-2020",
+        "griffiths-2018"
+      ],
+      "statement_markdown": "**Statement.** The ladder operators act as\n\n`S_+ |down> = |up>`, `S_+ |up> = 0`,\n\n`S_- |up> = |down>`, `S_- |down> = 0`."
+    },
+    {
+      "id": "thm-pauli-algebra",
+      "type": "theorem",
+      "chapter_id": "cm-spin",
+      "chapter_title": "Spin algebra",
+      "formal_status": "unstated",
+      "statement_audit": "pending",
+      "lean_file": null,
+      "lean_target": "LoomSciPhys/Spin.lean",
+      "assumptions": [
+        "The Pauli matrices are the standard matrices in def-pauli-matrices.",
+        "Indices i, j, k range over x, y, z.",
+        "The Levi-Civita symbol is normalized by epsilon_xyz = +1."
+      ],
+      "dependencies": [
+        "def-pauli-matrices"
+      ],
+      "source_refs": [
+        "sakurai-2020",
+        "nielsen-chuang-2010"
+      ],
+      "statement_markdown": "**Statement.** The Pauli matrices satisfy\n\n`sigma_i sigma_j = delta_ij I_2 + i epsilon_ijk sigma_k`,\n\nwith summation over the repeated index `k`."
+    },
+    {
+      "id": "thm-spin-commutation",
+      "type": "theorem",
+      "chapter_id": "cm-spin",
+      "chapter_title": "Spin algebra",
+      "formal_status": "unstated",
+      "statement_audit": "pending",
+      "lean_file": null,
+      "lean_target": "LoomSciPhys/Spin.lean",
+      "assumptions": [
+        "hbar = 1.",
+        "S_i = (1/2) sigma_i.",
+        "The Pauli algebra of thm-pauli-algebra holds."
+      ],
+      "dependencies": [
+        "def-spin-operators",
+        "thm-pauli-algebra"
+      ],
+      "source_refs": [
+        "sakurai-2020",
+        "cohen-tannoudji-1977"
+      ],
+      "statement_markdown": "**Statement.** The spin operators satisfy\n\n`[S_i, S_j] = i epsilon_ijk S_k`,\n\nwith summation over `k`."
+    },
+    {
+      "id": "thm-sz-spectrum",
+      "type": "theorem",
+      "chapter_id": "cm-spin",
+      "chapter_title": "Spin algebra",
+      "formal_status": "unstated",
+      "statement_audit": "pending",
+      "lean_file": null,
+      "lean_target": "LoomSciPhys/Spin.lean",
+      "assumptions": [
+        "The basis is |up> = (1, 0)^T and |down> = (0, 1)^T.",
+        "S_z = (1/2) sigma_z."
+      ],
+      "dependencies": [
+        "def-spin-half-state-space",
+        "def-pauli-matrices"
+      ],
+      "source_refs": [
+        "sakurai-2020",
+        "cohen-tannoudji-1977"
+      ],
+      "statement_markdown": "**Statement.** The operator `S_z` has eigenvalues `+1/2` and `-1/2`, with\neigenvectors `|up>` and `|down>` respectively."
+    },
+    {
+      "id": "thm-two-spin-singlet-triplet",
+      "type": "theorem",
+      "chapter_id": "cm-spin",
+      "chapter_title": "Spin algebra",
+      "formal_status": "unstated",
+      "statement_audit": "pending",
+      "lean_file": null,
+      "lean_target": "LoomSciPhys/Spin.lean",
+      "assumptions": [
+        "Two spin-1/2 objects.",
+        "S = S_1 + S_2 and S^2 = S_x^2 + S_y^2 + S_z^2.",
+        "The product basis is |up up>, |up down>, |down up>, |down down>."
+      ],
+      "dependencies": [
+        "def-two-spin-total",
+        "thm-casimir-spin-half"
+      ],
+      "source_refs": [
+        "sakurai-2020",
+        "cohen-tannoudji-1977"
+      ],
+      "statement_markdown": "**Statement.** The two-spin space decomposes into one singlet and three\ntriplet states:\n\n`|1, 1> = |up up>`,\n\n`|1, 0> = (|up down> + |down up>) / sqrt(2)`,\n\n`|1, -1> = |down down>`,\n\n`|0, 0> = (|up down> - |down up>) / sqrt(2)`.\n\nThe triplet states have `S^2 = 2`; the singlet has `S^2 = 0`. The\ncorresponding `S_z` eigenvalues are `+1, 0, -1` for the triplet and `0` for\nthe singlet."
+    }
+  ]
+}

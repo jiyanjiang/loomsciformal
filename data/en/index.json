@@ -1,0 +1,21 @@
+{
+  "schema": "loomsci.formal.index.v1",
+  "language": "en",
+  "title": "Formal Condensed Matter and Magnetism",
+  "updated_at": "2026-12-09",
+  "chapters": [
+    {
+      "chapter_id": "cm-spin",
+      "title": "Spin algebra",
+      "subtitle": "Spin-1/2, Pauli matrices, and the two-spin singlet/triplet",
+      "part": 1,
+      "part_title": "Spin and magnetism",
+      "order": 1,
+      "reading_minutes": 22,
+      "url": "/formal/data/en/condensed-matter/spin.json",
+      "markdown": "/formal/data/en/condensed-matter/spin.md",
+      "theorem_count": 6,
+      "status": "source"
+    }
+  ]
+}

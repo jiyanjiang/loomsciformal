@@ -1,0 +1,38 @@
+{
+  "schema": "loomsci.formal.references.v1",
+  "language": "en",
+  "references": {
+    "sakurai-2020": {
+      "authors": ["J. J. Sakurai", "J. Napolitano"],
+      "title": "Modern Quantum Mechanics",
+      "edition": "3rd",
+      "publisher": "Cambridge University Press",
+      "year": 2020,
+      "locator": "Ch. 3"
+    },
+    "cohen-tannoudji-1977": {
+      "authors": ["C. Cohen-Tannoudji", "B. Diu", "F. Laloë"],
+      "title": "Quantum Mechanics",
+      "volume": "Vol. 1",
+      "publisher": "Wiley",
+      "year": 1977,
+      "locator": "Ch. IV"
+    },
+    "nielsen-chuang-2010": {
+      "authors": ["M. A. Nielsen", "I. L. Chuang"],
+      "title": "Quantum Computation and Quantum Information",
+      "edition": "10th anniversary",
+      "publisher": "Cambridge University Press",
+      "year": 2010,
+      "locator": "Sec. 4.2"
+    },
+    "griffiths-2018": {
+      "authors": ["D. J. Griffiths", "D. F. Schroeter"],
+      "title": "Introduction to Quantum Mechanics",
+      "edition": "3rd",
+      "publisher": "Cambridge University Press",
+      "year": 2018,
+      "locator": "Ch. 4"
+    }
+  }
+}
