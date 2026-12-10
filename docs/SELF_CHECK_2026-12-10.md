@@ -5,14 +5,13 @@ Stage: **Phase 2c — spin algebra + Heisenberg dimer + first composition edge**
 ## Commits
 
 ```text
-45f30f0 phase 2c: add Heisenberg dimer and spin composition edge
-0e1c412 phase 2b: add Mathlib and formalize spin algebra
-f0cae77 phase 2a: add Lean 4.12 LoomSciPhys skeleton
+self-check phase 2c and correct status docs
+phase 2c: add Heisenberg dimer and spin composition edge
+phase 2b: add Mathlib and formalize spin algebra
+phase 2a: add Lean 4.12 LoomSciPhys skeleton
 ```
 
 ## Automated checks
-
-### Python / agent data
 
 ```text
 python3 scripts/build.py
@@ -24,57 +23,19 @@ statement_audit: ['passed']
 
 python3 -m unittest discover -s tests -v
 9 tests OK
-```
 
-### Lean
-
-```text
-cd lean
-lake build
+cd lean && lake build
 Build completed successfully.
+
+python3 scripts/check_lean.py
+lean declarations: 22
+axioms: ['Classical.choice', 'Quot.sound', 'propext']
+statement mapping: ok
 ```
 
-```text
-Lean 4.12.0
-Mathlib v4.12.0
-.lake: 4.8 GB
-Mathlib package: 4.6 GB
-```
+## Lean audit
 
-### Kernel audit
-
-Checked declarations:
-
-```text
-pauli_algebra
-spin_commutation
-casimir_spin_half
-sz_up
-sz_down
-ladder_plus_down
-ladder_plus_up
-ladder_minus_up
-ladder_minus_down
-two_spin_singlet_sq
-two_spin_triplet0_sq
-two_spin_triplet_plus_sq
-two_spin_triplet_minus_sq
-two_spin_singlet_sz
-two_spin_triplet0_sz
-two_spin_triplet_plus_sz
-two_spin_triplet_minus_sz
-LoomSciPhys.twoSpinDot_singlet
-LoomSciPhys.twoSpinDot_triplet0
-LoomSciPhys.twoSpinDot_triplet_plus
-LoomSciPhys.twoSpinDot_triplet_minus
-LoomSciPhys.dimer_singlet_energy
-LoomSciPhys.dimer_triplet0_energy
-LoomSciPhys.dimer_triplet_plus_energy
-LoomSciPhys.dimer_triplet_minus_energy
-LoomSciPhys.dimer_energy_gap
-```
-
-All depend only on:
+All mapped declarations depend only on:
 
 ```text
 propext
@@ -82,7 +43,7 @@ Classical.choice
 Quot.sound
 ```
 
-No `sorry` / `admit` / `native_decide` found in the Lean sources.
+No `sorry` / `admit` / `native_decide` found.
 
 ## Content status
 
@@ -91,6 +52,7 @@ No `sorry` / `admit` / `native_decide` found in the Lean sources.
 | 章节 | 2 |
 | 机制卡 | 2 |
 | 定理 ID | 9 |
+| Lean declarations | 22 |
 | formal_status | 全部 proved |
 | statement_audit | 全部 passed |
 | source_review_status | 两章均 pending |
@@ -106,99 +68,90 @@ cm-spin --typed--> cm-heisenberg-dimer
 
 `typed` 表示 TwoSpinState 与 singlet/triplet 基接口已明确；不是数值验证，也不是实验确认。
 
-## 发现的问题
+## 已修复
 
-### 1. `lean_file` 只到文件，不到声明
+### 1. theorem ID → Lean 声明映射
 
-机制卡里每个定理只有：
-
-```text
-lean_file: LoomSciPhys/Spin.lean
-```
-
-没有记录具体 Lean 声明，例如 `pauli_algebra`、`sz_up`、`sz_down`。  
-一个 theorem ID 可能对应多个 Lean lemma，目前无法从数据直接审计映射。
-
-建议增加：
+每个 law 现在有：
 
 ```json
-"lean_declarations": ["pauli_algebra"]
+"lean_declarations": ["LoomSciPhys.pauli_algebra"]
 ```
 
-### 2. `statement_audit: passed` 没有审计记录
+`scripts/check_lean.py` 会读取这些声明，执行 `#print axioms`，并检查：
 
-数据标成 passed，但仓库里没有记录：
+- 声明存在；
+- 只允许标准三条公理；
+- 不允许 `sorryAx` / `admit` / `native_decide`。
 
-- 谁审的；
-- 审的是哪条陈述；
-- 对照的是哪段英文/来源；
-- 是否有 flagged 项。
+### 2. 命名空间统一
 
-建议增加 `statement_audit` 证据，或在拿到证据前降回 `pending`。
+`Spin.lean` 现在也在 `LoomSciPhys` 命名空间内。  
+`HeisenbergDimer.lean` 保持同一命名空间。
 
-### 3. 命名空间不一致
+### 3. statement audit 记录
 
-`Spin.lean` 的声明在根命名空间：
+新增：
 
 ```text
-pauli_algebra
-sz_up
-two_spin_singlet_sq
+docs/STATEMENT_AUDIT_2026-12-10.md
 ```
 
-`HeisenbergDimer.lean` 在：
+记录每个 theorem ID 对应的 Lean 声明和审计结果。  
+这是**形式陈述映射审计**，不是文献来源审阅；`source_review_status` 仍为 pending。
+
+### 4. 数据/Lean 同步检查
+
+新增：
 
 ```text
-LoomSciPhys.dimer_singlet_energy
+scripts/check_lean.py
 ```
 
-这能编译，但不利于库的长期命名和复用。建议把 Spin 也收进 `LoomSciPhys` 命名空间。
+已通过：22 个 Lean 声明，公理审计干净。
 
-### 4. source review 仍是 pending
+## 仍未完成
 
-`source_review_status: pending` 与 `statement_audit: passed` 并存。  
-形式陈述审计不等于来源审阅；两者应分别补齐。
+1. `source_review_status` 仍为 `pending`；
+2. `statement_audit` 目前是 agent 映射审计，缺人工签字；
+3. 还没有把 `check_lean.py` 接入 CI；
+4. 中文人类版 C1 尚未开始；
+5. 数值检查尚未运行。
 
-### 5. 没有 CI 把 Python 数据和 Lean 绑定
+## 运行注意
 
-当前 `lake build` 能证明 Lean 代码通过，但 Python 测试不知道：
+**不要运行 `lake clean`。**
 
-- 每个 theorem ID 对应哪些 Lean 声明；
-- 声明是否存在；
-- 公理审计是否通过。
+本次自检中 `lake clean` 触发了 Mathlib 缓存失效，随后 `lake build` 重新编译了所需 Mathlib 模块。构建最终成功，但这不符合“不做 Mathlib 源码编译”的初衷。后续只运行：
 
-建议增加一个 `scripts/check_lean.py` 或 CI job，读取 `lean_declarations`，调用 `#print axioms`，并对照 `data/en/theorems.json`。
+```bash
+lake build
+```
 
-## 结论
+或：
 
-已经完成：
+```bash
+python3 scripts/check_lean.py
+```
+
+## 今日结束节点
+
+今日到此暂停：
 
 ```text
-Phase 0/1 机制卡
-Phase 2a Lean 工具链
-Phase 2b Spin 形式化
-Phase 2c Heisenberg dimer + typed 组合边
+Phase 2c 完成
+9 个 theorem ID 全部 proved
+22 个 Lean declarations 公理审计通过
+typed 组合边已建立
+Python 9 tests OK
+check_lean.py 通过
 ```
 
-Lean 侧当前是可信的：
+不做：
 
-- build 通过；
-- 无 sorry；
-- 公理审计通过；
-- 9 个 theorem ID 全部 proved；
-- 物理证据仍 open。
-
-但还不能把项目称为“完整可审计”：
-
-- 缺少 theorem ID → Lean 声明映射；
-- 缺少 statement audit 证据；
-- 命名空间不统一；
-- 没有数据/Lean 同步 CI。
-
-## 下一步优先级
-
-1. 给每个 law 加 `lean_declarations`；
-2. 把 Spin 移入 `LoomSciPhys` namespace；
-3. 补 `statement_audit` 记录；
-4. 增加 `check_lean.py` / CI；
-5. 再进入 C1 中文人类版。
+```text
+不进入 C1 中文页
+不新增章节
+不运行数值/实验验证
+不把 evidence 提升为 supported/confirmed
+```

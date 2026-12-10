@@ -21,6 +21,8 @@ Conventions:
 
 open Matrix
 
+namespace LoomSciPhys
+
 noncomputable section
 
 set_option maxHeartbeats 800000
@@ -231,3 +233,5 @@ theorem two_spin_triplet_minus_sz :
   ext i <;> fin_cases i <;> simp [twoSpinSz, tripletMinus]
 
 end
+
+end LoomSciPhys

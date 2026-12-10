@@ -262,6 +262,9 @@
         "src": "SpinPair",
         "dst": "DimerSpectrum",
         "domain": "Singlet state from the two-spin sector.",
+        "lean_declarations": [
+          "LoomSciPhys.dimer_singlet_energy"
+        ],
         "assumptions": [
           "Two spin-1/2 objects with the product basis from cm-spin.",
           "S^2 = S_1^2 + S_2^2 + 2 S_1 dot S_2.",
@@ -286,6 +289,11 @@
         "src": "SpinPair",
         "dst": "DimerSpectrum",
         "domain": "Triplet multiplet from the two-spin sector.",
+        "lean_declarations": [
+          "LoomSciPhys.dimer_triplet0_energy",
+          "LoomSciPhys.dimer_triplet_plus_energy",
+          "LoomSciPhys.dimer_triplet_minus_energy"
+        ],
         "assumptions": [
           "Two spin-1/2 objects with the product basis from cm-spin.",
           "S^2 = S_1^2 + S_2^2 + 2 S_1 dot S_2.",
@@ -310,6 +318,9 @@
         "src": "DimerHamiltonian",
         "dst": "DimerSpectrum",
         "domain": "Difference between the triplet and singlet energies.",
+        "lean_declarations": [
+          "LoomSciPhys.dimer_energy_gap"
+        ],
         "assumptions": [
           "The singlet energy is -3J/4 and the triplet energy is J/4."
         ],
@@ -337,9 +348,10 @@
     "numerical_status": "not_run",
     "evidence_status": "open",
     "composition_status": "none",
+    "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-10.md",
     "hashes": {
       "chapter_markdown_sha256": "bc2e43e0623ae08d974e737c3f84c4110f01f6b727f92780cf279149b10af4a5",
-      "mechanism_card_sha256": "4902f38b39b4b5d2b8144a51c3ef9560e79fc23befcbe2e8444b58098260b606",
+      "mechanism_card_sha256": "75071223ad28dd9f2d824f8f7e96bee4b0058c4388711fdb5b68f231967336f2",
       "references_sha256": "582e75e34ffb9c1606967869d2e43fa19dce8418b08f005318be2c7a8dd043b2"
     }
   }

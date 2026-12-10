@@ -394,6 +394,8 @@ def validate_mechanism(
     if not isinstance(outputs, list) or not outputs:
         raise BuildError(f"{path}: no outputs")
 
+    require_string(card, "statement_audit_ref", path)
+
     composition_edges = card.get("composition_edges")
     if not isinstance(composition_edges, list):
         raise BuildError(f"{path}: composition_edges must be a list")
@@ -430,6 +432,12 @@ def validate_mechanism(
         if dst not in object_ids:
             raise BuildError(f"{path}: law {law_id} has unknown dst {dst}")
         require_string(law, "domain", path)
+
+        declarations = law.get("lean_declarations")
+        if not isinstance(declarations, list) or not declarations:
+            raise BuildError(f"{path}: law {law_id} has no lean_declarations")
+        if not all(isinstance(item, str) and item.strip() for item in declarations):
+            raise BuildError(f"{path}: law {law_id} has invalid lean_declarations")
 
         theorem = theorem_by_id[law_id]
         for ref in theorem.get("source_refs", []):

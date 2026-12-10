@@ -79,11 +79,14 @@ class AgentDataTest(unittest.TestCase):
                 {theorem["id"] for theorem in chapter["theorems"]},
             )
             object_ids = {obj["id"] for obj in mechanism["objects"]}
+            self.assertTrue(mechanism["statement_audit_ref"])
             for law in mechanism["laws"]:
                 self.assertIn(law["src"], object_ids)
                 self.assertIn(law["dst"], object_ids)
                 self.assertTrue(law["assumptions"])
                 self.assertTrue(law["source_refs"])
+                self.assertTrue(law["lean_declarations"])
+                self.assertTrue(all(name.startswith("LoomSciPhys.") for name in law["lean_declarations"]))
                 self.assertIn(law["formal_status"], {"unstated", "statement_review", "proof_open", "proved"})
                 self.assertIn(law["statement_audit"], {"pending", "passed", "flagged"})
 

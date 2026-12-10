@@ -52,19 +52,30 @@
       "id": "thm-dimer-singlet-energy",
       "src": "SpinPair",
       "dst": "DimerSpectrum",
-      "domain": "Singlet state from the two-spin sector."
+      "domain": "Singlet state from the two-spin sector.",
+      "lean_declarations": [
+        "LoomSciPhys.dimer_singlet_energy"
+      ]
     },
     {
       "id": "thm-dimer-triplet-energy",
       "src": "SpinPair",
       "dst": "DimerSpectrum",
-      "domain": "Triplet multiplet from the two-spin sector."
+      "domain": "Triplet multiplet from the two-spin sector.",
+      "lean_declarations": [
+        "LoomSciPhys.dimer_triplet0_energy",
+        "LoomSciPhys.dimer_triplet_plus_energy",
+        "LoomSciPhys.dimer_triplet_minus_energy"
+      ]
     },
     {
       "id": "thm-dimer-gap",
       "src": "DimerHamiltonian",
       "dst": "DimerSpectrum",
-      "domain": "Difference between the triplet and singlet energies."
+      "domain": "Difference between the triplet and singlet energies.",
+      "lean_declarations": [
+        "LoomSciPhys.dimer_energy_gap"
+      ]
     }
   ],
   "outputs": [
@@ -76,5 +87,6 @@
   "source_review_status": "pending",
   "numerical_status": "not_run",
   "evidence_status": "open",
-  "composition_status": "none"
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-10.md"
 }

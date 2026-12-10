@@ -94,37 +94,66 @@
       "id": "thm-pauli-algebra",
       "src": "PauliMatrices",
       "dst": "PauliAlgebra",
-      "domain": "Standard Pauli matrices with epsilon_xyz = +1."
+      "domain": "Standard Pauli matrices with epsilon_xyz = +1.",
+      "lean_declarations": [
+        "LoomSciPhys.pauli_algebra"
+      ]
     },
     {
       "id": "thm-spin-commutation",
       "src": "SpinOperators",
       "dst": "SpinAlgebra",
-      "domain": "Spin-1/2 operators with hbar = 1."
+      "domain": "Spin-1/2 operators with hbar = 1.",
+      "lean_declarations": [
+        "LoomSciPhys.spin_commutation"
+      ]
     },
     {
       "id": "thm-casimir-spin-half",
       "src": "SpinOperators",
       "dst": "SpinSpectrum",
-      "domain": "Spin-1/2 operators on C^2 with hbar = 1."
+      "domain": "Spin-1/2 operators on C^2 with hbar = 1.",
+      "lean_declarations": [
+        "LoomSciPhys.casimir_spin_half"
+      ]
     },
     {
       "id": "thm-sz-spectrum",
       "src": "SpinHalfState",
       "dst": "SpinSpectrum",
-      "domain": "Standard computational basis of C^2."
+      "domain": "Standard computational basis of C^2.",
+      "lean_declarations": [
+        "LoomSciPhys.sz_up",
+        "LoomSciPhys.sz_down"
+      ]
     },
     {
       "id": "thm-ladder-spin-half",
       "src": "SpinHalfState",
       "dst": "LadderAction",
-      "domain": "Standard computational basis of C^2."
+      "domain": "Standard computational basis of C^2.",
+      "lean_declarations": [
+        "LoomSciPhys.ladder_plus_down",
+        "LoomSciPhys.ladder_plus_up",
+        "LoomSciPhys.ladder_minus_up",
+        "LoomSciPhys.ladder_minus_down"
+      ]
     },
     {
       "id": "thm-two-spin-singlet-triplet",
       "src": "TwoSpinState",
       "dst": "TwoSpinSpectrum",
-      "domain": "Two spin-1/2 objects with hbar = 1."
+      "domain": "Two spin-1/2 objects with hbar = 1.",
+      "lean_declarations": [
+        "LoomSciPhys.two_spin_singlet_sq",
+        "LoomSciPhys.two_spin_triplet0_sq",
+        "LoomSciPhys.two_spin_triplet_plus_sq",
+        "LoomSciPhys.two_spin_triplet_minus_sq",
+        "LoomSciPhys.two_spin_singlet_sz",
+        "LoomSciPhys.two_spin_triplet0_sz",
+        "LoomSciPhys.two_spin_triplet_plus_sz",
+        "LoomSciPhys.two_spin_triplet_minus_sz"
+      ]
     }
   ],
   "outputs": [
@@ -145,5 +174,6 @@
   "source_review_status": "pending",
   "numerical_status": "not_run",
   "evidence_status": "open",
-  "composition_status": "typed"
+  "composition_status": "typed",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-10.md"
 }
