@@ -18,7 +18,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-spin.json",
       "theorem_count": 6,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-heisenberg-dimer",
+      "title": "Heisenberg dimer",
+      "subtitle": "Exchange coupling, singlet/triplet splitting, and the two-spin spectrum",
+      "part": 1,
+      "part_title": "Spin and magnetism",
+      "order": 2,
+      "reading_minutes": 16,
+      "url": "/formal/data/en/condensed-matter/heisenberg-dimer.json",
+      "markdown": "/formal/data/en/condensed-matter/heisenberg-dimer.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-heisenberg-dimer.json",
+      "theorem_count": 3,
+      "status": "source"
     }
   ],
-  "mechanism_count": 1
+  "mechanism_count": 2
 }

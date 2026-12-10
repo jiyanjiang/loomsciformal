@@ -1,0 +1,80 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-heisenberg-dimer",
+  "title": "Heisenberg dimer",
+  "representation": "finite_dimensional_hamiltonian",
+  "objects": [
+    {
+      "id": "SpinPair",
+      "fields": {
+        "state": "vector in C^2 tensor C^2",
+        "basis": "|up up>, |up down>, |down up>, |down down>"
+      },
+      "domain": "Two spin-1/2 objects with hbar = 1."
+    },
+    {
+      "id": "ExchangeDot",
+      "fields": {
+        "S1_dot_S2": "sum of x, y, z two-spin operator products"
+      },
+      "domain": "Isotropic exchange dot product on the two-spin sector."
+    },
+    {
+      "id": "DimerHamiltonian",
+      "fields": {
+        "H": "J S1 dot S2",
+        "J": "exchange constant"
+      },
+      "domain": "Isotropic Heisenberg dimer, no anisotropy or external field."
+    },
+    {
+      "id": "DimerSpectrum",
+      "fields": {
+        "singlet_energy": "-3J/4",
+        "triplet_energy": "+J/4",
+        "gap": "J"
+      },
+      "domain": "Four-dimensional two-spin sector."
+    }
+  ],
+  "params": {
+    "hbar": "1",
+    "spin": "1/2",
+    "J": "exchange constant"
+  },
+  "conditions": [
+    "The state space is finite-dimensional.",
+    "The exchange is isotropic and nearest-neighbor within the dimer.",
+    "No anisotropy, disorder, bath, or external magnetic field is included."
+  ],
+  "laws": [
+    {
+      "id": "thm-dimer-singlet-energy",
+      "src": "SpinPair",
+      "dst": "DimerSpectrum",
+      "domain": "Singlet state from the two-spin sector."
+    },
+    {
+      "id": "thm-dimer-triplet-energy",
+      "src": "SpinPair",
+      "dst": "DimerSpectrum",
+      "domain": "Triplet multiplet from the two-spin sector."
+    },
+    {
+      "id": "thm-dimer-gap",
+      "src": "DimerHamiltonian",
+      "dst": "DimerSpectrum",
+      "domain": "Difference between the triplet and singlet energies."
+    }
+  ],
+  "outputs": [
+    "Singlet energy -3J/4",
+    "Triplet energy J/4",
+    "Singlet-triplet gap J"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none"
+}

@@ -1,1 +1,2 @@
 import LoomSciPhys.Spin
+import LoomSciPhys.HeisenbergDimer

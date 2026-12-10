@@ -1,0 +1,136 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-heisenberg-dimer",
+  "title": "Heisenberg dimer",
+  "representation": "finite_dimensional_hamiltonian",
+  "objects": [
+    {
+      "id": "SpinPair",
+      "fields": {
+        "state": "vector in C^2 tensor C^2",
+        "basis": "|up up>, |up down>, |down up>, |down down>"
+      },
+      "domain": "Two spin-1/2 objects with hbar = 1."
+    },
+    {
+      "id": "ExchangeDot",
+      "fields": {
+        "S1_dot_S2": "sum of x, y, z two-spin operator products"
+      },
+      "domain": "Isotropic exchange dot product on the two-spin sector."
+    },
+    {
+      "id": "DimerHamiltonian",
+      "fields": {
+        "H": "J S1 dot S2",
+        "J": "exchange constant"
+      },
+      "domain": "Isotropic Heisenberg dimer, no anisotropy or external field."
+    },
+    {
+      "id": "DimerSpectrum",
+      "fields": {
+        "singlet_energy": "-3J/4",
+        "triplet_energy": "+J/4",
+        "gap": "J"
+      },
+      "domain": "Four-dimensional two-spin sector."
+    }
+  ],
+  "params": {
+    "hbar": "1",
+    "spin": "1/2",
+    "J": "exchange constant"
+  },
+  "conditions": [
+    "The state space is finite-dimensional.",
+    "The exchange is isotropic and nearest-neighbor within the dimer.",
+    "No anisotropy, disorder, bath, or external magnetic field is included."
+  ],
+  "laws": [
+    {
+      "id": "thm-dimer-singlet-energy",
+      "src": "SpinPair",
+      "dst": "DimerSpectrum",
+      "domain": "Singlet state from the two-spin sector.",
+      "assumptions": [
+        "Two spin-1/2 objects with the product basis from cm-spin.",
+        "S^2 = S_1^2 + S_2^2 + 2 S_1 dot S_2.",
+        "S_1^2 = S_2^2 = (3/4) I."
+      ],
+      "dependencies": [
+        "def-exchange-dot",
+        "def-heisenberg-dimer-hamiltonian"
+      ],
+      "source_refs": [
+        "auerbach-1994",
+        "sakurai-2020"
+      ],
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_target": "LoomSciPhys/HeisenbergDimer.lean",
+      "lean_file": "LoomSciPhys/HeisenbergDimer.lean",
+      "statement_markdown": "**Statement.** The singlet `|0,0>` is an eigenstate of `H = J S_1 dot S_2`\nwith eigenvalue `-3J/4`."
+    },
+    {
+      "id": "thm-dimer-triplet-energy",
+      "src": "SpinPair",
+      "dst": "DimerSpectrum",
+      "domain": "Triplet multiplet from the two-spin sector.",
+      "assumptions": [
+        "Two spin-1/2 objects with the product basis from cm-spin.",
+        "S^2 = S_1^2 + S_2^2 + 2 S_1 dot S_2.",
+        "S_1^2 = S_2^2 = (3/4) I."
+      ],
+      "dependencies": [
+        "def-exchange-dot",
+        "def-heisenberg-dimer-hamiltonian"
+      ],
+      "source_refs": [
+        "auerbach-1994",
+        "sakurai-2020"
+      ],
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_target": "LoomSciPhys/HeisenbergDimer.lean",
+      "lean_file": "LoomSciPhys/HeisenbergDimer.lean",
+      "statement_markdown": "**Statement.** Each triplet state `|1,+1>`, `|1,0>`, `|1,-1>` is an\neigenstate of `H = J S_1 dot S_2` with eigenvalue `J/4`."
+    },
+    {
+      "id": "thm-dimer-gap",
+      "src": "DimerHamiltonian",
+      "dst": "DimerSpectrum",
+      "domain": "Difference between the triplet and singlet energies.",
+      "assumptions": [
+        "The singlet energy is -3J/4 and the triplet energy is J/4."
+      ],
+      "dependencies": [
+        "thm-dimer-singlet-energy",
+        "thm-dimer-triplet-energy"
+      ],
+      "source_refs": [
+        "auerbach-1994"
+      ],
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_target": "LoomSciPhys/HeisenbergDimer.lean",
+      "lean_file": "LoomSciPhys/HeisenbergDimer.lean",
+      "statement_markdown": "**Statement.** The singlet-triplet energy gap is `J`."
+    }
+  ],
+  "outputs": [
+    "Singlet energy -3J/4",
+    "Triplet energy J/4",
+    "Singlet-triplet gap J"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "hashes": {
+    "chapter_markdown_sha256": "bc2e43e0623ae08d974e737c3f84c4110f01f6b727f92780cf279149b10af4a5",
+    "mechanism_card_sha256": "4902f38b39b4b5d2b8144a51c3ef9560e79fc23befcbe2e8444b58098260b606",
+    "references_sha256": "582e75e34ffb9c1606967869d2e43fa19dce8418b08f005318be2c7a8dd043b2"
+  }
+}

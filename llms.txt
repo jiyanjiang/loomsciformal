@@ -12,3 +12,6 @@
 - /formal/data/en/condensed-matter/spin.json
 - /formal/data/en/condensed-matter/spin.md
 - /formal/data/en/mechanisms/cm-spin.json
+- /formal/data/en/condensed-matter/heisenberg-dimer.json
+- /formal/data/en/condensed-matter/heisenberg-dimer.md
+- /formal/data/en/mechanisms/cm-heisenberg-dimer.json

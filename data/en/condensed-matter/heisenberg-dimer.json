@@ -1,0 +1,346 @@
+{
+  "schema": "loomsci.formal.chapter.v1",
+  "language": "en",
+  "chapter_id": "cm-heisenberg-dimer",
+  "slug": "heisenberg-dimer",
+  "mechanism_ref": "mechanisms/cm-heisenberg-dimer.json",
+  "title": "Heisenberg dimer",
+  "subtitle": "Exchange coupling, singlet/triplet splitting, and the two-spin spectrum",
+  "part": 1,
+  "part_title": "Spin and magnetism",
+  "order": 2,
+  "reading_minutes": 16,
+  "prerequisites": [
+    "cm-spin"
+  ],
+  "translation_status": "source",
+  "updated_at": "2026-12-10",
+  "node_refs": [],
+  "sections": [
+    {
+      "id": "sec-what-this-chapter-asks",
+      "heading": "What this chapter asks",
+      "body_markdown": "What happens when two spin-1/2 objects are coupled by an exchange interaction?\nWhy does the four-dimensional product space split into one singlet and three\ntriplet states? And what is the energy gap between them?\n\nThis chapter is the first composition step: it takes the two-spin sector and\nthe singlet/triplet basis from `cm-spin` and adds a Heisenberg exchange term."
+    },
+    {
+      "id": "sec-learning-objectives",
+      "heading": "Learning objectives",
+      "body_markdown": "After this chapter, a reader should be able to:\n\n1. write the Heisenberg dimer Hamiltonian `H = J S_1 dot S_2`;\n2. derive the singlet and triplet energies from `S^2`;\n3. identify the singlet as the ground state for antiferromagnetic `J > 0`;\n4. state the singlet-triplet gap;\n5. explain why the dimer is a minimal exchange-coupled model."
+    },
+    {
+      "id": "sec-prerequisites",
+      "heading": "Prerequisites",
+      "body_markdown": "- the two-spin product basis from `cm-spin`;\n- the singlet and triplet vectors from `cm-spin`;\n- the identity `S^2 = S_1^2 + S_2^2 + 2 S_1 dot S_2`;\n- `hbar = 1`."
+    },
+    {
+      "id": "sec-physical-picture",
+      "heading": "Physical picture",
+      "body_markdown": "Two localized spin-1/2 moments can lower their energy by anti-aligning when the\nexchange coupling is antiferromagnetic. The singlet is rotationally invariant;\nthe triplet carries total spin one and is threefold degenerate in the absence\nof anisotropy or a magnetic field.\n\nThe model is deliberately minimal. It keeps only the isotropic exchange term.\nAnisotropy, dipole interactions, disorder, and coupling to a bath are separate\nextensions."
+    },
+    {
+      "id": "sec-definitions",
+      "heading": "Definitions"
+    },
+    {
+      "id": "sec-theorems",
+      "heading": "Theorems"
+    },
+    {
+      "id": "sec-proof-sketches",
+      "heading": "Proof sketches",
+      "body_markdown": "**Singlet and triplet energies.** Use\n\n`S_1 dot S_2 = (S^2 - S_1^2 - S_2^2) / 2`.\n\nFor two spin-1/2 objects, `S_1^2 = S_2^2 = (3/4) I`. The singlet has\n`S^2 = 0`, so\n\n`S_1 dot S_2 = (0 - 3/4 - 3/4) / 2 = -3/4`.\n\nEach triplet has `S^2 = 2`, so\n\n`S_1 dot S_2 = (2 - 3/4 - 3/4) / 2 = 1/4`.\n\nMultiplying by `J` gives the stated energies.\n\n**Gap.** Subtracting the singlet energy from the triplet energy gives\n`J/4 - (-3J/4) = J`."
+    },
+    {
+      "id": "sec-formalization-notes",
+      "heading": "Formalization notes",
+      "body_markdown": "The Lean target is `LoomSciPhys/HeisenbergDimer.lean`. It imports\n`LoomSciPhys/Spin.lean`, defines `twoSpinDot` and `dimerHamiltonian`, and\nchecks the singlet, triplet, and gap statements by matrix computation over\n`Complex`.\n\nThe formal statement uses a complex exchange constant `J`. The sign\ninterpretation `J > 0` antiferromagnetic is a physical convention, not part of\nthe matrix algebra."
+    },
+    {
+      "id": "sec-exercises",
+      "heading": "Exercises"
+    },
+    {
+      "id": "sec-answers",
+      "heading": "Answers"
+    },
+    {
+      "id": "sec-common-misconceptions",
+      "heading": "Common misconceptions",
+      "body_markdown": "- **The gap is not `3J/4`.** The energies are `-3J/4` and `J/4`; the\n  difference is `J`.\n- **The triplet is not one state.** It is a three-dimensional multiplet in the\n  isotropic model.\n- **The dimer is not a thermodynamic phase.** It is a two-spin model; chains\n  and lattices require additional structure.\n- **A Lean proof is not an experimental confirmation.** It verifies the\n  matrix model, not a material."
+    },
+    {
+      "id": "sec-references",
+      "heading": "References",
+      "body_markdown": "- `auerbach-1994` — A. Auerbach, *Interacting Electrons and Quantum\n  Magnetism*, Springer, 1994, Ch. 2.\n- `sakurai-2020` — J. J. Sakurai and J. Napolitano, *Modern Quantum\n  Mechanics*, 3rd ed., Cambridge University Press, 2020, Ch. 3."
+    },
+    {
+      "id": "sec-related-nodes",
+      "heading": "Related nodes",
+      "body_markdown": "This chapter composes after `cm-spin`. The composition edge is recorded in\nthe `cm-spin` mechanism card and uses the two-spin state space and the\nsinglet/triplet basis as its interface."
+    }
+  ],
+  "definitions": [
+    {
+      "id": "def-exchange-dot",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/HeisenbergDimer.lean",
+      "body_markdown": "The exchange dot product is\n\n`S_1 dot S_2 = S_1x S_2x + S_1y S_2y + S_1z S_2z`.\n\nWith `hbar = 1`, the two-spin operators are the matrices from `cm-spin` in the\nordered basis\n\n`|up up>`, `|up down>`, `|down up>`, `|down down>`."
+    },
+    {
+      "id": "def-heisenberg-dimer-hamiltonian",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/HeisenbergDimer.lean",
+      "body_markdown": "The isotropic Heisenberg dimer Hamiltonian is\n\n`H = J S_1 dot S_2`,\n\nwhere `J` is the exchange constant. Positive `J` is antiferromagnetic;\nnegative `J` is ferromagnetic."
+    },
+    {
+      "id": "def-dimer-spectrum",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/HeisenbergDimer.lean",
+      "body_markdown": "The dimer spectrum is the pair of energies\n\n`E_s = -3J/4` on the singlet,\n\n`E_t = +J/4` on each triplet state.\n\nThe singlet-triplet gap is `E_t - E_s = J`."
+    }
+  ],
+  "theorems": [
+    {
+      "id": "thm-dimer-singlet-energy",
+      "type": "theorem",
+      "chapter_id": "cm-heisenberg-dimer",
+      "mechanism_id": "cm-heisenberg-dimer",
+      "chapter_title": "Heisenberg dimer",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/HeisenbergDimer.lean",
+      "lean_target": "LoomSciPhys/HeisenbergDimer.lean",
+      "assumptions": [
+        "Two spin-1/2 objects with the product basis from cm-spin.",
+        "S^2 = S_1^2 + S_2^2 + 2 S_1 dot S_2.",
+        "S_1^2 = S_2^2 = (3/4) I."
+      ],
+      "dependencies": [
+        "def-exchange-dot",
+        "def-heisenberg-dimer-hamiltonian"
+      ],
+      "source_refs": [
+        "auerbach-1994",
+        "sakurai-2020"
+      ],
+      "statement_markdown": "**Statement.** The singlet `|0,0>` is an eigenstate of `H = J S_1 dot S_2`\nwith eigenvalue `-3J/4`."
+    },
+    {
+      "id": "thm-dimer-triplet-energy",
+      "type": "theorem",
+      "chapter_id": "cm-heisenberg-dimer",
+      "mechanism_id": "cm-heisenberg-dimer",
+      "chapter_title": "Heisenberg dimer",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/HeisenbergDimer.lean",
+      "lean_target": "LoomSciPhys/HeisenbergDimer.lean",
+      "assumptions": [
+        "Two spin-1/2 objects with the product basis from cm-spin.",
+        "S^2 = S_1^2 + S_2^2 + 2 S_1 dot S_2.",
+        "S_1^2 = S_2^2 = (3/4) I."
+      ],
+      "dependencies": [
+        "def-exchange-dot",
+        "def-heisenberg-dimer-hamiltonian"
+      ],
+      "source_refs": [
+        "auerbach-1994",
+        "sakurai-2020"
+      ],
+      "statement_markdown": "**Statement.** Each triplet state `|1,+1>`, `|1,0>`, `|1,-1>` is an\neigenstate of `H = J S_1 dot S_2` with eigenvalue `J/4`."
+    },
+    {
+      "id": "thm-dimer-gap",
+      "type": "theorem",
+      "chapter_id": "cm-heisenberg-dimer",
+      "mechanism_id": "cm-heisenberg-dimer",
+      "chapter_title": "Heisenberg dimer",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/HeisenbergDimer.lean",
+      "lean_target": "LoomSciPhys/HeisenbergDimer.lean",
+      "assumptions": [
+        "The singlet energy is -3J/4 and the triplet energy is J/4."
+      ],
+      "dependencies": [
+        "thm-dimer-singlet-energy",
+        "thm-dimer-triplet-energy"
+      ],
+      "source_refs": [
+        "auerbach-1994"
+      ],
+      "statement_markdown": "**Statement.** The singlet-triplet energy gap is `J`."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-dimer-01",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "Starting from `S^2 = S_1^2 + S_2^2 + 2 S_1 dot S_2`, derive the singlet\nenergy."
+    },
+    {
+      "id": "ex-dimer-02",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "Evaluate `S_1 dot S_2` on a triplet state and explain why all three triplet\nstates have the same energy in the isotropic model."
+    },
+    {
+      "id": "ex-dimer-03",
+      "type": "exercise",
+      "difficulty": "medium",
+      "body_markdown": "For `J > 0`, identify the ground state. What changes when `J < 0`?"
+    }
+  ],
+  "answers": [
+    {
+      "for": "ex-dimer-01",
+      "body_markdown": "On the singlet `S^2 = 0` and `S_1^2 = S_2^2 = 3/4`. Therefore\n`S_1 dot S_2 = (0 - 3/2)/2 = -3/4`, and `H = J S_1 dot S_2` has energy\n`-3J/4`."
+    },
+    {
+      "for": "ex-dimer-02",
+      "body_markdown": "On every triplet, `S^2 = 2`, so\n`S_1 dot S_2 = (2 - 3/2)/2 = 1/4`. Isotropic exchange depends only on total\nspin, so the three triplet states are degenerate."
+    },
+    {
+      "for": "ex-dimer-03",
+      "body_markdown": "For `J > 0`, the singlet has the lower energy and is the ground state. For\n`J < 0`, the triplet lies lower and becomes the ground-state multiplet."
+    }
+  ],
+  "mechanism": {
+    "schema": "loomsci.formal.mechanism.v1",
+    "mechanism_id": "cm-heisenberg-dimer",
+    "title": "Heisenberg dimer",
+    "representation": "finite_dimensional_hamiltonian",
+    "objects": [
+      {
+        "id": "SpinPair",
+        "fields": {
+          "state": "vector in C^2 tensor C^2",
+          "basis": "|up up>, |up down>, |down up>, |down down>"
+        },
+        "domain": "Two spin-1/2 objects with hbar = 1."
+      },
+      {
+        "id": "ExchangeDot",
+        "fields": {
+          "S1_dot_S2": "sum of x, y, z two-spin operator products"
+        },
+        "domain": "Isotropic exchange dot product on the two-spin sector."
+      },
+      {
+        "id": "DimerHamiltonian",
+        "fields": {
+          "H": "J S1 dot S2",
+          "J": "exchange constant"
+        },
+        "domain": "Isotropic Heisenberg dimer, no anisotropy or external field."
+      },
+      {
+        "id": "DimerSpectrum",
+        "fields": {
+          "singlet_energy": "-3J/4",
+          "triplet_energy": "+J/4",
+          "gap": "J"
+        },
+        "domain": "Four-dimensional two-spin sector."
+      }
+    ],
+    "params": {
+      "hbar": "1",
+      "spin": "1/2",
+      "J": "exchange constant"
+    },
+    "conditions": [
+      "The state space is finite-dimensional.",
+      "The exchange is isotropic and nearest-neighbor within the dimer.",
+      "No anisotropy, disorder, bath, or external magnetic field is included."
+    ],
+    "laws": [
+      {
+        "id": "thm-dimer-singlet-energy",
+        "src": "SpinPair",
+        "dst": "DimerSpectrum",
+        "domain": "Singlet state from the two-spin sector.",
+        "assumptions": [
+          "Two spin-1/2 objects with the product basis from cm-spin.",
+          "S^2 = S_1^2 + S_2^2 + 2 S_1 dot S_2.",
+          "S_1^2 = S_2^2 = (3/4) I."
+        ],
+        "dependencies": [
+          "def-exchange-dot",
+          "def-heisenberg-dimer-hamiltonian"
+        ],
+        "source_refs": [
+          "auerbach-1994",
+          "sakurai-2020"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/HeisenbergDimer.lean",
+        "lean_file": "LoomSciPhys/HeisenbergDimer.lean",
+        "statement_markdown": "**Statement.** The singlet `|0,0>` is an eigenstate of `H = J S_1 dot S_2`\nwith eigenvalue `-3J/4`."
+      },
+      {
+        "id": "thm-dimer-triplet-energy",
+        "src": "SpinPair",
+        "dst": "DimerSpectrum",
+        "domain": "Triplet multiplet from the two-spin sector.",
+        "assumptions": [
+          "Two spin-1/2 objects with the product basis from cm-spin.",
+          "S^2 = S_1^2 + S_2^2 + 2 S_1 dot S_2.",
+          "S_1^2 = S_2^2 = (3/4) I."
+        ],
+        "dependencies": [
+          "def-exchange-dot",
+          "def-heisenberg-dimer-hamiltonian"
+        ],
+        "source_refs": [
+          "auerbach-1994",
+          "sakurai-2020"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/HeisenbergDimer.lean",
+        "lean_file": "LoomSciPhys/HeisenbergDimer.lean",
+        "statement_markdown": "**Statement.** Each triplet state `|1,+1>`, `|1,0>`, `|1,-1>` is an\neigenstate of `H = J S_1 dot S_2` with eigenvalue `J/4`."
+      },
+      {
+        "id": "thm-dimer-gap",
+        "src": "DimerHamiltonian",
+        "dst": "DimerSpectrum",
+        "domain": "Difference between the triplet and singlet energies.",
+        "assumptions": [
+          "The singlet energy is -3J/4 and the triplet energy is J/4."
+        ],
+        "dependencies": [
+          "thm-dimer-singlet-energy",
+          "thm-dimer-triplet-energy"
+        ],
+        "source_refs": [
+          "auerbach-1994"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/HeisenbergDimer.lean",
+        "lean_file": "LoomSciPhys/HeisenbergDimer.lean",
+        "statement_markdown": "**Statement.** The singlet-triplet energy gap is `J`."
+      }
+    ],
+    "outputs": [
+      "Singlet energy -3J/4",
+      "Triplet energy J/4",
+      "Singlet-triplet gap J"
+    ],
+    "composition_edges": [],
+    "source_review_status": "pending",
+    "numerical_status": "not_run",
+    "evidence_status": "open",
+    "composition_status": "none",
+    "hashes": {
+      "chapter_markdown_sha256": "bc2e43e0623ae08d974e737c3f84c4110f01f6b727f92780cf279149b10af4a5",
+      "mechanism_card_sha256": "4902f38b39b4b5d2b8144a51c3ef9560e79fc23befcbe2e8444b58098260b606",
+      "references_sha256": "582e75e34ffb9c1606967869d2e43fa19dce8418b08f005318be2c7a8dd043b2"
+    }
+  }
+}

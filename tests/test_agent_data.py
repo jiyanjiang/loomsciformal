@@ -21,19 +21,24 @@ class AgentDataTest(unittest.TestCase):
         theorems = json.loads((DATA / "theorems.json").read_text(encoding="utf-8"))
         self.assertEqual(index["language"], "en")
         self.assertEqual(theorems["language"], "en")
-        self.assertEqual(len(index["chapters"]), 1)
-        self.assertEqual(len(theorems["theorems"]), 6)
+        self.assertEqual(len(index["chapters"]), 2)
+        self.assertEqual(len(theorems["theorems"]), 9)
+        self.assertEqual({c["chapter_id"] for c in index["chapters"]},
+                         {"cm-spin", "cm-heisenberg-dimer"})
 
     def test_ids_are_unique_and_chapter_matches(self):
-        chapter = json.loads(
-            (DATA / "condensed-matter" / "spin.json").read_text(encoding="utf-8")
-        )
-        ids = [d["id"] for d in chapter["definitions"]]
-        ids += [t["id"] for t in chapter["theorems"]]
-        ids += [e["id"] for e in chapter["exercises"]]
-        self.assertEqual(len(ids), len(set(ids)))
+        chapters = [
+            json.loads(p.read_text(encoding="utf-8"))
+            for p in sorted((DATA / "condensed-matter").glob("*.json"))
+        ]
+        all_ids = []
+        for chapter in chapters:
+            all_ids += [d["id"] for d in chapter["definitions"]]
+            all_ids += [t["id"] for t in chapter["theorems"]]
+            all_ids += [e["id"] for e in chapter["exercises"]]
+        self.assertEqual(len(all_ids), len(set(all_ids)))
         self.assertEqual(
-            {t["id"] for t in chapter["theorems"]},
+            {t["id"] for c in chapters for t in c["theorems"]},
             {t["id"] for t in json.loads(
                 (DATA / "theorems.json").read_text(encoding="utf-8")
             )["theorems"]},
@@ -59,25 +64,41 @@ class AgentDataTest(unittest.TestCase):
 
     def test_mechanism_laws_match_theorems(self):
         registry = json.loads((DATA / "mechanisms.json").read_text(encoding="utf-8"))
-        chapter = json.loads(
-            (DATA / "condensed-matter" / "spin.json").read_text(encoding="utf-8")
-        )
+        chapters = {
+            c["chapter_id"]: c for c in (
+                json.loads(p.read_text(encoding="utf-8"))
+                for p in sorted((DATA / "condensed-matter").glob("*.json"))
+            )
+        }
         self.assertEqual(registry["schema"], "loomsci.formal.mechanisms.v1")
-        self.assertEqual(len(registry["mechanisms"]), 1)
-        mechanism = registry["mechanisms"][0]
-        self.assertEqual(mechanism["mechanism_id"], chapter["chapter_id"])
-        self.assertEqual(
-            {law["id"] for law in mechanism["laws"]},
-            {theorem["id"] for theorem in chapter["theorems"]},
-        )
-        object_ids = {obj["id"] for obj in mechanism["objects"]}
-        for law in mechanism["laws"]:
-            self.assertIn(law["src"], object_ids)
-            self.assertIn(law["dst"], object_ids)
-            self.assertTrue(law["assumptions"])
-            self.assertTrue(law["source_refs"])
-            self.assertIn(law["formal_status"], {"unstated", "statement_review", "proof_open", "proved"})
-            self.assertIn(law["statement_audit"], {"pending", "passed", "flagged"})
+        self.assertEqual(len(registry["mechanisms"]), 2)
+        for mechanism in registry["mechanisms"]:
+            chapter = chapters[mechanism["mechanism_id"]]
+            self.assertEqual(
+                {law["id"] for law in mechanism["laws"]},
+                {theorem["id"] for theorem in chapter["theorems"]},
+            )
+            object_ids = {obj["id"] for obj in mechanism["objects"]}
+            for law in mechanism["laws"]:
+                self.assertIn(law["src"], object_ids)
+                self.assertIn(law["dst"], object_ids)
+                self.assertTrue(law["assumptions"])
+                self.assertTrue(law["source_refs"])
+                self.assertIn(law["formal_status"], {"unstated", "statement_review", "proof_open", "proved"})
+                self.assertIn(law["statement_audit"], {"pending", "passed", "flagged"})
+
+    def test_composition_edges_resolve_to_chapters(self):
+        registry = json.loads((DATA / "mechanisms.json").read_text(encoding="utf-8"))
+        chapter_ids = {
+            c["chapter_id"] for c in (
+                json.loads(p.read_text(encoding="utf-8"))
+                for p in sorted((DATA / "condensed-matter").glob("*.json"))
+            )
+        }
+        for mechanism in registry["mechanisms"]:
+            for edge in mechanism["composition_edges"]:
+                self.assertIn(edge["to"], chapter_ids)
+                self.assertIn(edge["status"], {"none", "candidate", "typed", "verified"})
 
     def test_mechanism_hashes_match_sources(self):
         chapter = json.loads(
@@ -101,7 +122,11 @@ class AgentDataTest(unittest.TestCase):
         self.assertIn(mechanism["numerical_status"], {"not_run", "passed", "failed", "not_applicable"})
         self.assertIn(mechanism["evidence_status"], {"open", "partial", "supported", "confirmed"})
         self.assertIn(mechanism["composition_status"], {"none", "candidate", "typed", "verified"})
-        self.assertEqual(mechanism["composition_edges"], [])
+        self.assertEqual(mechanism["composition_edges"], [{
+            "to": "cm-heisenberg-dimer",
+            "status": "typed",
+            "note": "TwoSpinState and the singlet/triplet basis are the input interface for the dimer exchange term.",
+        }])
 
 
 if __name__ == "__main__":

@@ -46,6 +46,15 @@
       "publisher": "Cambridge University Press",
       "year": 2018,
       "locator": "Ch. 4"
+    },
+    "auerbach-1994": {
+      "authors": [
+        "A. Auerbach"
+      ],
+      "title": "Interacting Electrons and Quantum Magnetism",
+      "publisher": "Springer",
+      "year": 1994,
+      "locator": "Ch. 2"
     }
   }
 }

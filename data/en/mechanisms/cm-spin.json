@@ -240,14 +240,20 @@
     "Ladder operator action",
     "Two-spin singlet/triplet spectrum"
   ],
-  "composition_edges": [],
+  "composition_edges": [
+    {
+      "to": "cm-heisenberg-dimer",
+      "status": "typed",
+      "note": "TwoSpinState and the singlet/triplet basis are the input interface for the dimer exchange term."
+    }
+  ],
   "source_review_status": "pending",
   "numerical_status": "not_run",
   "evidence_status": "open",
-  "composition_status": "none",
+  "composition_status": "typed",
   "hashes": {
     "chapter_markdown_sha256": "a8a383296e9f7fee631420cb193a2fcea89e20d9098924468569e0b749d8a32a",
-    "mechanism_card_sha256": "e08090b5e1491fec1dc769744b6f3f94de94aeb2f08e68227ee893e16fb70114",
-    "references_sha256": "ee6666d6ab377500fb6d7e48ae0f118d1d85a5619cb0b8c670b905454a990946"
+    "mechanism_card_sha256": "58c98f937ddb5136354670f4f7e6c3d151c2545f8f3c61004363cc7aff21092c",
+    "references_sha256": "582e75e34ffb9c1606967869d2e43fa19dce8418b08f005318be2c7a8dd043b2"
   }
 }

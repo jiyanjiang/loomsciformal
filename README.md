@@ -3,16 +3,16 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current stage: **Phase 2b — Mathlib and spin formalization**.
+Current stage: **Phase 2c — first composition edge (spin → Heisenberg dimer)**.
 
 - English is the canonical content language.
 - The public Chinese human edition is not built yet.
 - The English human edition is not built yet.
 - Lean 4.12.0 and Mathlib `v4.12.0` are installed locally.
-- `lean/LoomSciPhys/Spin.lean` contains definitions and kernel-checked proofs
-  for the six `cm-spin` theorem statements.
-- `cm-spin` has a typed mechanism card with interfaces, domains, laws,
-  composition edges, and source hashes.
+- `lean/LoomSciPhys/Spin.lean` contains definitions and kernel-checked proofs for the six `cm-spin` theorem statements.
+- `lean/LoomSciPhys/HeisenbergDimer.lean` contains the dimer Hamiltonian and its singlet/triplet spectrum.
+- `cm-spin` and `cm-heisenberg-dimer` each have a typed mechanism card.
+- `cm-spin` has a `typed` composition edge to `cm-heisenberg-dimer`.
 - The two-spin formalization uses explicit 4x4 matrices in the ordered basis
   `|up up>, |up down>, |down up>, |down down>`.
 
@@ -81,6 +81,7 @@ lean/
   lakefile.lean         package «loomsci-phys» + Mathlib v4.12.0
   LoomSciPhys.lean      library root
   LoomSciPhys/Spin.lean spin-1/2 and two-spin definitions/proofs
+  LoomSciPhys/HeisenbergDimer.lean dimer Hamiltonian and spectrum proofs
 ```
 
 No Mathlib source build is used. `lake exe cache get` staged the precompiled
@@ -115,8 +116,9 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All six `cm-spin` theorem statements are currently `proved` and
-`statement_audit: passed`; their `lean_file` is `LoomSciPhys/Spin.lean`.
+All nine theorem statements in the two chapters are currently `proved` and
+`statement_audit: passed`. `cm-spin` points to `LoomSciPhys/Spin.lean`;
+`cm-heisenberg-dimer` points to `LoomSciPhys/HeisenbergDimer.lean`.
 
 ## First chapter
 
@@ -133,3 +135,13 @@ The mechanism card records:
 - six laws with source/domain/Lean target/status;
 - no composition edges yet;
 - SHA-256 hashes of the chapter, mechanism card, and references.
+
+
+## Second chapter and composition
+
+`cm-heisenberg-dimer` — exchange coupling, singlet/triplet splitting, and the
+two-spin spectrum.
+
+The `cm-spin` mechanism card records a `typed` composition edge to
+`cm-heisenberg-dimer`. The interface is the two-spin state space plus the
+singlet/triplet basis; the dimer adds `H = J S_1 dot S_2` and its spectrum.

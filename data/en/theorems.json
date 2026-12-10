@@ -4,6 +4,78 @@
   "updated_at": "2026-12-10",
   "theorems": [
     {
+      "id": "thm-dimer-gap",
+      "type": "theorem",
+      "chapter_id": "cm-heisenberg-dimer",
+      "mechanism_id": "cm-heisenberg-dimer",
+      "chapter_title": "Heisenberg dimer",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/HeisenbergDimer.lean",
+      "lean_target": "LoomSciPhys/HeisenbergDimer.lean",
+      "assumptions": [
+        "The singlet energy is -3J/4 and the triplet energy is J/4."
+      ],
+      "dependencies": [
+        "thm-dimer-singlet-energy",
+        "thm-dimer-triplet-energy"
+      ],
+      "source_refs": [
+        "auerbach-1994"
+      ],
+      "statement_markdown": "**Statement.** The singlet-triplet energy gap is `J`."
+    },
+    {
+      "id": "thm-dimer-singlet-energy",
+      "type": "theorem",
+      "chapter_id": "cm-heisenberg-dimer",
+      "mechanism_id": "cm-heisenberg-dimer",
+      "chapter_title": "Heisenberg dimer",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/HeisenbergDimer.lean",
+      "lean_target": "LoomSciPhys/HeisenbergDimer.lean",
+      "assumptions": [
+        "Two spin-1/2 objects with the product basis from cm-spin.",
+        "S^2 = S_1^2 + S_2^2 + 2 S_1 dot S_2.",
+        "S_1^2 = S_2^2 = (3/4) I."
+      ],
+      "dependencies": [
+        "def-exchange-dot",
+        "def-heisenberg-dimer-hamiltonian"
+      ],
+      "source_refs": [
+        "auerbach-1994",
+        "sakurai-2020"
+      ],
+      "statement_markdown": "**Statement.** The singlet `|0,0>` is an eigenstate of `H = J S_1 dot S_2`\nwith eigenvalue `-3J/4`."
+    },
+    {
+      "id": "thm-dimer-triplet-energy",
+      "type": "theorem",
+      "chapter_id": "cm-heisenberg-dimer",
+      "mechanism_id": "cm-heisenberg-dimer",
+      "chapter_title": "Heisenberg dimer",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/HeisenbergDimer.lean",
+      "lean_target": "LoomSciPhys/HeisenbergDimer.lean",
+      "assumptions": [
+        "Two spin-1/2 objects with the product basis from cm-spin.",
+        "S^2 = S_1^2 + S_2^2 + 2 S_1 dot S_2.",
+        "S_1^2 = S_2^2 = (3/4) I."
+      ],
+      "dependencies": [
+        "def-exchange-dot",
+        "def-heisenberg-dimer-hamiltonian"
+      ],
+      "source_refs": [
+        "auerbach-1994",
+        "sakurai-2020"
+      ],
+      "statement_markdown": "**Statement.** Each triplet state `|1,+1>`, `|1,0>`, `|1,-1>` is an\neigenstate of `H = J S_1 dot S_2` with eigenvalue `J/4`."
+    },
+    {
       "id": "thm-casimir-spin-half",
       "type": "theorem",
       "chapter_id": "cm-spin",

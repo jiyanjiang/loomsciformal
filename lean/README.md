@@ -24,3 +24,9 @@ Mathlib is already staged and cached. Do not build Mathlib from source.
 - kernel-checked Pauli algebra and spin commutators;
 - `S^2 = 3/4` and the `S_z` spectrum;
 - two-spin singlet/triplet definitions and spectrum checks.
+
+`LoomSciPhys/HeisenbergDimer.lean` contains:
+
+- `twoSpinDot` and `dimerHamiltonian`;
+- singlet and triplet energies;
+- the singlet-triplet gap.
