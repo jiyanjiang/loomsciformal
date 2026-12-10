@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LoomSci Formal · 磁盘清理规划 · 2026-12-10</title>
+<style>
+:root{--ink:#161616;--muted:#6f6f6f;--line:#e0e0e0;--soft:#f4f4f4;--accent:#0f62fe;--navy:#0b1b2b;--green:#0e6027;--amber:#8a3800;--red:#a2191f}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#f4f4f4;color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
+.page{max-width:1040px;margin:32px auto;background:#fff;border-top:4px solid var(--accent);padding:42px 50px 54px}
+.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(30px,4.5vw,44px);line-height:1.12;letter-spacing:-.04em;margin:10px 0 8px}
+.sub{color:#525252;font-size:17px;max-width:820px;margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--muted)}
+.meta span{border:1px solid var(--line);padding:3px 8px}
+h2{font-family:Georgia,"Noto Serif SC",serif;font-size:24px;line-height:1.3;margin:34px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:18px 0 6px}
+p,li{color:#393939}p{margin:0 0 12px}ul,ol{padding-left:24px;margin:6px 0 14px}li{margin:5px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--soft);padding:2px 5px}
+pre{background:var(--navy);color:#e8f1ff;padding:14px 16px;overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:12px 0 18px}
+table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#fafafa}
+.callout{border-left:3px solid var(--accent);background:#edf5ff;padding:12px 16px;margin:16px 0}
+.ok{border-left:3px solid var(--green);background:#defbe6;padding:12px 16px;margin:16px 0}
+.warn{border-left:3px solid #f1c21b;background:#fff8e1;padding:12px 16px;margin:16px 0}
+.red{border-left:3px solid var(--red);background:#fff1f1;padding:12px 16px;margin:16px 0}
+.pill{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;font-weight:700;padding:2px 6px;background:var(--soft);color:#525252;white-space:nowrap}
+.pill.g{background:#defbe6;color:var(--green)}.pill.a{background:#fff1e6;color:var(--amber)}.pill.r{background:#fff1f1;color:var(--red)}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+a{color:var(--accent)}
+@media(max-width:720px){.page{margin:0;padding:26px 18px 40px}table{display:block;overflow-x:auto;white-space:nowrap}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="kicker">LOOMSCI · FORMAL · DISK PLAN</div>
+<h1>磁盘清理规划</h1>
+<p class="sub">先释放低风险缓存与冗余备份，再把冷项目迁到外置盘。不删除当前 LoomSci/LoomRadar 工作数据。</p>
+<div class="meta"><span>2026-12-10</span><span>plan v0.1</span><span>可用 110.6 GiB</span><span>已用 88%</span></div>
+
+<div class="callout"><strong>结论：</strong>Lean + Mathlib 约 10–12 GB，不是问题；真正占空间的是 <code>Downloads</code> 525 GB。先做 Tier 0/1，可安全释放约 <strong>40–60 GB</strong>；再把冷项目迁外置盘，可释放 <strong>150–250 GB</strong>。</div>
+
+<h2>1. 当前空间分布</h2>
+<table>
+<thead><tr><th>位置</th><th>大小</th><th>判断</th></tr></thead>
+<tbody>
+<tr><td><code>~/Downloads</code></td><td>525 GB</td><td>主要占用</td></tr>
+<tr><td><code>~/Library</code></td><td>27 GB</td><td>应用数据/缓存</td></tr>
+<tr><td><code>~/.cache</code></td><td>21 GB</td><td>可清理一部分</td></tr>
+<tr><td><code>~/WorkBuddy</code></td><td>933 MB</td><td>小</td></tr>
+<tr><td><code>~/Movies</code></td><td>498 MB</td><td>小</td></tr>
+</tbody>
+</table>
+
+<h2>2. Downloads 里的大头</h2>
+<table>
+<thead><tr><th>目录</th><th>大小</th><th>性质</th></tr></thead>
+<tbody>
+<tr><td><code>Loom_City</code></td><td>175 GB</td><td>有活跃迹象；其中 <code>client01/data/materials</code> 161 GB</td></tr>
+<tr><td><code>sci365</code></td><td>124 GB</td><td>8 月后基本未动；<code>data/sci365.duckdb</code> 80 GB</td></tr>
+<tr><td><code>share</code></td><td>79 GB</td><td><code>seedance</code> 32 GB、<code>_backups</code> 17 GB、<code>proj_teams</code> 15 GB</td></tr>
+<tr><td><code>loom</code></td><td>51 GB</td><td>ComfyUI 模型 29 GB、LoRA 8 GB、LLM 7 GB</td></tr>
+<tr><td><code>backup</code></td><td>18 GB</td><td>旧 ZIP，含 <code>loom_science.zip</code> 13 GB</td></tr>
+<tr><td><code>loomXiv</code></td><td>13 GB</td><td><code>data/backups</code> 9.9 GB</td></tr>
+<tr><td><code>free_tts</code></td><td>13 GB</td><td>TTS checkpoints</td></tr>
+<tr><td><code>loom_media</code></td><td>12 GB</td><td>uploads/media</td></tr>
+<tr><td><code>loomsci_lexicon</code></td><td>11 GB</td><td>多个 share 版本</td></tr>
+<tr><td><code>loom_science</code></td><td>11 GB</td><td>5 月旧项目</td></tr>
+</tbody>
+</table>
+
+<h2>3. Tier 0：低风险缓存清理</h2>
+<div class="ok"><strong>预计释放：7–10 GB</strong>，不碰项目数据。</div>
+<table>
+<thead><tr><th>项</th><th>大小</th><th>动作</th></tr></thead>
+<tbody>
+<tr><td><code>~/.cache/uv</code></td><td>3.0 GB</td><td><code>uv cache clean</code></td></tr>
+<tr><td><code>~/.npm</code></td><td>2.6 GB</td><td><code>npm cache clean --force</code></td></tr>
+<tr><td><code>~/Library/Caches/Homebrew</code></td><td>0.9 GB</td><td><code>brew cleanup --prune=all</code></td></tr>
+<tr><td><code>ms-playwright</code></td><td>0.5 GB</td><td>不用 Playwright 时删除</td></tr>
+<tr><td><code>node-gyp</code></td><td>0.2 GB</td><td>可删除，按需重建</td></tr>
+</tbody>
+</table>
+<p class="small">HuggingFace / KaggleHub / ModelScope 缓存合计约 18 GB，但可能被项目使用；放到 Tier 1 逐项确认，不默认删除。</p>
+
+<h2>4. Tier 1：冗余备份与旧版本</h2>
+<div class="ok"><strong>预计释放：35–55 GB</strong>，先校验/归档，再删本地。</div>
+<table>
+<thead><tr><th>项</th><th>大小</th><th>建议</th></tr></thead>
+<tbody>
+<tr><td><code>share/web_backend/_backups</code></td><td>17 GB</td><td>保留最新一份，其余归档到外置盘</td></tr>
+<tr><td><code>Downloads/backup</code></td><td>18 GB</td><td>旧 ZIP 归档；其中 <code>loom_science.zip</code> 13 GB</td></tr>
+<tr><td><code>loomXiv/data/backups</code></td><td>9.9 GB</td><td>保留当前 <code>loomxiv.duckdb</code>，旧 4 份归档</td></tr>
+<tr><td><code>Loom_City/.../deliver_*</code></td><td>约 10 GB</td><td>保留最新 deliver，旧版本归档</td></tr>
+<tr><td><code>Loom_City/.../materials/backup</code></td><td>10 GB</td><td>审计后归档</td></tr>
+<tr><td><code>sci365/data/backups</code></td><td>3.4 GB</td><td>归档</td></tr>
+<tr><td><code>loomsci_lexicon/share_*</code></td><td>2.7 GB</td><td>保留最新 1–2 版</td></tr>
+</tbody>
+</table>
+
+<h2>5. Tier 2：冷项目迁外置盘</h2>
+<div class="warn"><strong>预计释放：150–250 GB</strong>，但需要外置 SSD 或云端归档，不做本地直接删除。</div>
+<table>
+<thead><tr><th>项</th><th>大小</th><th>判断</th></tr></thead>
+<tbody>
+<tr><td><code>sci365</code></td><td>124 GB</td><td>8 月后未动，优先迁外置</td></tr>
+<tr><td><code>loom</code></td><td>51 GB</td><td>图像/模型资产；不用时迁外置</td></tr>
+<tr><td><code>seedance</code></td><td>32 GB</td><td>视频样本/项目；非当前主线可迁</td></tr>
+<tr><td><code>free_tts</code></td><td>13 GB</td><td>TTS 模型；不用时迁</td></tr>
+<tr><td><code>loom_science</code></td><td>11 GB</td><td>5 月旧项目，归档</td></tr>
+<tr><td><code>loom_media</code></td><td>12 GB</td><td>审计后归档</td></tr>
+</tbody>
+</table>
+
+<h2>6. 不建议动</h2>
+<div class="red"><strong>不要删除：</strong><code>Loom_Projects</code>、<code>reading</code>、<code>loomsci_com</code>、<code>loomsciformal</code>、<code>wechat</code>、<code>proj_teams</code>、当前数据库、<code>.env</code> / API key、Loom_City 当前 <code>raw/clean</code> 数据。</div>
+<ul>
+<li>不直接 <code>rm -rf</code> 项目目录。</li>
+<li>Tier 1 先做 sha256/文件清单，再归档，再删本地。</li>
+<li>Tier 2 先复制到外置盘，校验哈希，再删本地。</li>
+<li>不在当前 Loom_City 数据上做“清理实验”。</li>
+</ul>
+
+<h2>7. 执行顺序</h2>
+<ol>
+<li><strong>先做 Tier 0</strong>：约 7–10 GB，低风险。</li>
+<li><strong>再做 Tier 1</strong>：逐项确认，归档后释放 35–55 GB。</li>
+<li><strong>Tier 2</strong>：等外置盘到位，迁冷项目。</li>
+<li>最后才装 Lean + Mathlib；10–12 GB 放在清理后的空间里。</li>
+</ol>
+
+<h2>8. 与 Lean 的关系</h2>
+<div class="ok"><strong>能做什么：</strong>有限维自旋、矩阵、张量积、有限链、Ising/SSH/Kitaev、定义域保持、证明复用。<br><strong>不能做什么：</strong>FQH/CFT/QFT 整体、热力学极限、连续介质严格化、实验确认、自动发现。<br><strong>是否符合项目：</strong>符合当前 LoomSci Formal 第一阶段；Mathlib 足够，无需源码编译。</div>
+
+<p class="small">本规划只做审计，未删除任何文件。Tier 0 可在确认后执行。</p>
+</main>
+</body>
+</html>
