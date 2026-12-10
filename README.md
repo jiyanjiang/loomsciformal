@@ -3,13 +3,15 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current stage: **Phase 0 + Phase 1 — mechanism cards for the English agent edition**.
+Current stage: **Phase 2a — Lean toolchain and empty project**.
 
 - English is the canonical content language.
 - The public Chinese human edition is not built yet.
 - The English human edition is not built yet.
-- No Lean file exists yet. Every theorem is `formal_status: unstated` and
-  `statement_audit: pending`.
+- Lean 4.12.0 toolchain is installed locally.
+- `lean/` contains an empty `LoomSciPhys` package with a smoke test.
+- No physics theorem is proved yet. Every theorem remains
+  `formal_status: unstated` and `statement_audit: pending`.
 - `cm-spin` now has a typed mechanism card with interfaces, domains, laws,
   composition edges, and source hashes.
 
@@ -20,6 +22,7 @@ content/en/condensed-matter/ English canonical Markdown
 content/en/mechanisms/       Typed mechanism cards (English)
 content/en/references.json   Shared reference keys
 data/en/                     Generated English agent data
+lean/                        Lean 4.12 package (LoomSciPhys)
 data/en/mechanisms/          Per-mechanism JSON
 scripts/build.py             Build and validation
 llms.txt                     Agent navigation, English only
@@ -27,8 +30,17 @@ llms.txt                     Agent navigation, English only
 
 ## Build
 
+Content/agent data:
+
 ```bash
 python3 scripts/build.py
+```
+
+Lean skeleton:
+
+```bash
+cd lean
+~/.elan/bin/lake build
 ```
 
 The build:
@@ -56,6 +68,18 @@ The build:
 /formal/data/en/condensed-matter/spin.json
 /formal/data/en/condensed-matter/spin.md
 ```
+
+## Lean package
+
+```text
+lean/
+  lean-toolchain        leanprover/lean4:v4.12.0
+  lakefile.lean         package «loomsci-phys»
+  LoomSciPhys.lean      library root
+  LoomSciPhys/Spin.lean smoke test and future spin definitions
+```
+
+No Mathlib dependency is installed yet. Do not run a source build of Mathlib.
 
 ## Status semantics
 

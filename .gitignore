@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Lean build artifacts
+lean/.lake/
+lean/build/
