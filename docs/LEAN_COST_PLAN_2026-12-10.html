@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LoomSci Formal · Lean 安装成本规划 · 2026-12-10</title>
+<style>
+:root{--ink:#161616;--muted:#6f6f6f;--line:#e0e0e0;--soft:#f4f4f4;--accent:#0f62fe;--navy:#0b1b2b;--green:#0e6027;--amber:#8a3800;--red:#a2191f}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#f4f4f4;color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
+.page{max-width:1000px;margin:32px auto;background:#fff;border-top:4px solid var(--accent);padding:42px 50px 54px}
+.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(30px,4.5vw,44px);line-height:1.12;letter-spacing:-.04em;margin:10px 0 8px}
+.sub{color:#525252;font-size:17px;max-width:780px;margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--muted)}
+.meta span{border:1px solid var(--line);padding:3px 8px}
+h2{font-family:Georgia,"Noto Serif SC",serif;font-size:24px;line-height:1.3;margin:34px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:18px 0 6px}
+p,li{color:#393939}p{margin:0 0 12px}ul,ol{padding-left:24px;margin:6px 0 14px}li{margin:5px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--soft);padding:2px 5px}
+pre{background:var(--navy);color:#e8f1ff;padding:14px 16px;overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:12px 0 18px}
+table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#fafafa}
+.callout{border-left:3px solid var(--accent);background:#edf5ff;padding:12px 16px;margin:16px 0}
+.ok{border-left:3px solid var(--green);background:#defbe6;padding:12px 16px;margin:16px 0}
+.warn{border-left:3px solid #f1c21b;background:#fff8e1;padding:12px 16px;margin:16px 0}
+.red{border-left:3px solid var(--red);background:#fff1f1;padding:12px 16px;margin:16px 0}
+.pill{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;font-weight:700;padding:2px 6px;background:var(--soft);color:#525252;white-space:nowrap}
+.pill.g{background:#defbe6;color:var(--green)}.pill.a{background:#fff1e6;color:var(--amber)}.pill.r{background:#fff1f1;color:var(--red)}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+a{color:var(--accent)}
+@media(max-width:720px){.page{margin:0;padding:26px 18px 40px}table{display:block;overflow-x:auto;white-space:nowrap}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="kicker">LOOMSCI · FORMAL · COST PLAN</div>
+<h1>Lean 安装成本规划</h1>
+<p class="sub">先判断 elan / Lean 4 / Mathlib 的磁盘、时间、维护成本，再决定本地安装、选择性缓存还是外置盘。当前还没有安装。</p>
+<div class="meta"><span>2026-12-10</span><span>plan v0.1</span><span>macOS arm64</span><span>32 GB RAM</span><span>10 cores</span></div>
+
+<div class="callout"><strong>实测环境：</strong>当前可用 <strong>110.6 GiB</strong>（约 116 GB），不是“只剩几个 GB”。全量 Lean + Mathlib 约 10–12 GB，占剩余空间约 9–11%。真正成本是下载时间、版本管理和后续缓存维护，不是现在的磁盘红线。</div>
+
+<h2>1. 成本拆解</h2>
+<table>
+<thead><tr><th>项</th><th>磁盘</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>elan</td><td>2–5 MB</td><td>Lean 版本管理器，几乎忽略不计</td></tr>
+<tr><td>Lean 4 工具链</td><td>2.5–3.0 GB</td><td>4.12.0 aarch64 压缩包约 217 MB，解压后约 2.5–3 GB</td></tr>
+<tr><td>Mathlib 源码 + 依赖</td><td>0.8–1.2 GB</td><td>mathlib4 仓库约 508 MB；batteries/aesop/Qq 等再加几百 MB</td></tr>
+<tr><td>Mathlib 预编译 .olean</td><td>约 5.4 GB</td><td>不自己编译 Mathlib，下载缓存</td></tr>
+<tr><td>Mathlib 缓存压缩包</td><td>0.9–1.4 GB</td><td>共享在 <code>~/.cache/mathlib</code></td></tr>
+<tr><td>本项目 .lake</td><td>10–100 MB</td><td>只编译自己的 Spin 定义，不重复编译 Mathlib</td></tr>
+<tr><td>VS Code + Lean 扩展（可选）</td><td>0.3–0.5 GB</td><td>不做也可以纯命令行</td></tr>
+</tbody>
+</table>
+<div class="ok"><strong>全量本地成本：</strong>约 <strong>10–12 GB</strong>。<br><strong>Lean-only 成本：</strong>约 <strong>3 GB</strong>。<br><strong>源码编译 Mathlib：</strong>不建议；可能 20 GB+，还要数小时。</div>
+
+<h2>2. 三种方案</h2>
+<table>
+<thead><tr><th>方案</th><th>磁盘</th><th>优点</th><th>代价</th></tr></thead>
+<tbody>
+<tr><td><strong>A. Lean-only</strong></td><td>约 3 GB</td><td>先验证工具链；可在核心 Lean 里写骨架</td><td>Matrix / Complex / Mathlib 引理不可用，Spin 正式化会卡住</td></tr>
+<tr><td><strong>B. 选择性 Mathlib 缓存</strong></td><td>约 6–8 GB</td><td>只取需要的模块，省 2–4 GB</td><td>依赖解析可能仍拉较多；维护更复杂</td></tr>
+<tr><td><strong>C. 全量 Mathlib 缓存</strong></td><td>约 10–12 GB</td><td>最省心；后续章节不反复折腾</td><td>一次性下载 5–7 GB，首次准备 10–40 分钟</td></tr>
+<tr><td><strong>D. 外置 SSD</strong></td><td>本机 &lt;1 GB</td><td>不占内置盘；可多项目共享</td><td>需要外置盘；路径/符号链接配置更复杂</td></tr>
+</tbody>
+</table>
+
+<h2>3. 推荐：分阶段本地安装</h2>
+<div class="ok"><strong>推荐 C，但按 A → C 分阶段执行。</strong></div>
+<ol>
+<li><strong>Phase 2a：</strong>安装 elan + Lean 4.12，成本约 3 GB；创建 <code>lean/lean-toolchain</code>、<code>lakefile.lean</code>、<code>LoomSciPhys</code> 骨架。</li>
+<li><strong>Phase 2b：</strong>加 Mathlib；先尝试 selective cache，若依赖复杂就直接 <code>lake exe cache get</code> 全量。最终总成本约 10–12 GB。</li>
+<li>全机只保留<strong>一份</strong> Mathlib 和<strong>一个</strong>匹配的 Lean 工具链；不要每个项目各装一份。</li>
+</ol>
+<p>以当前 110.6 GiB 可用空间，全量安装后仍有约 100 GiB；不会触发空间危机。</p>
+
+<h2>4. 时间成本</h2>
+<table>
+<thead><tr><th>步骤</th><th>时间</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>elan + Lean 工具链</td><td>5–15 分钟</td><td>取决于网络</td></tr>
+<tr><td>Mathlib 源码 + 依赖</td><td>5–15 分钟</td><td>首次 clone</td></tr>
+<tr><td><code>lake exe cache get</code></td><td>10–30 分钟</td><td>下载/解压 5–7 GB</td></tr>
+<tr><td>本项目首次 build</td><td>1–5 分钟</td><td>Mathlib 已缓存</td></tr>
+<tr><td>从源码编译 Mathlib</td><td>数小时</td><td>不推荐</td></tr>
+</tbody>
+</table>
+
+<h2>5. 如果一定要省空间</h2>
+<ul>
+<li>先只装 Lean，暂不装 Mathlib：省约 7 GB。</li>
+<li>只缓存 <code>Mathlib.Data.Complex.*</code>、<code>Mathlib.LinearAlgebra.Matrix.*</code> 等实际 import 的模块。</li>
+<li>把 <code>~/.cache/mathlib</code> 或整个项目放到外置 SSD，并用符号链接或环境变量指向外置盘。</li>
+<li>不保留多个 Lean 版本；用 <code>elan toolchain gc --delete</code> 清理未使用工具链。</li>
+<li>不手工 <code>lake build</code> Mathlib；始终先用 <code>lake exe cache get</code>。</li>
+<li>项目稳定后再删旧的 <code>.lake</code> 缓存；不要删 Mathlib 共享缓存。</li>
+</ul>
+
+<h2>6. 风险与约束</h2>
+<ul>
+<li>Lean、Mathlib、项目必须版本匹配；否则 cache 不可用，会触发大编译。</li>
+<li>Mathlib 版本升级可能带来新的 5–7 GB 缓存；不要频繁切换。</li>
+<li>首次下载受网络影响，可能比磁盘更痛苦。</li>
+<li>VS Code 扩展不是必需；命令行 <code>lake build</code> 足够。</li>
+<li>本规划没有执行安装；等确认后再做 Phase 2a。</li>
+</ul>
+
+<h2>7. 结论</h2>
+<div class="callout"><strong>磁盘不是当前瓶颈。</strong>建议先装 Lean-only（约 3 GB）验证工具链，再按需加 Mathlib（最终约 10–12 GB）。如果希望把内置盘占用压到最低，再走外置 SSD 方案。</div>
+<p>下一步只做 Phase 2a：elan + Lean 4.12 + 空项目 build；不下载 Mathlib，不写证明。</p>
+
+<p class="small">LoomSci Formal · Lean 成本规划 v0.1 · 2026-12-10 · 未执行安装。</p>
+</main>
+</body>
+</html>
