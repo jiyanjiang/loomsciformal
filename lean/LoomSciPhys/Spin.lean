@@ -7,9 +7,9 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 # Spin-1/2 algebra
 
 This file formalizes the finite-dimensional spin-1/2 definitions and the
-elementary identities stated in `content/en/condensed-matter/spin.md`.
-The two-spin singlet/triplet statement remains a separate Phase 2b item; the
-single-spin definitions and identities below are kernel-checked.
+elementary identities stated in `content/en/condensed-matter/spin.md`,
+including the two-spin singlet/triplet spectrum. The definitions and
+theorems below are kernel-checked.
 
 Conventions:
 

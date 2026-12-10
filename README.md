@@ -71,6 +71,9 @@ Do not build Mathlib from source; the precompiled cache is already staged.
 /formal/data/en/references.json
 /formal/data/en/condensed-matter/spin.json
 /formal/data/en/condensed-matter/spin.md
+/formal/data/en/mechanisms/cm-heisenberg-dimer.json
+/formal/data/en/condensed-matter/heisenberg-dimer.json
+/formal/data/en/condensed-matter/heisenberg-dimer.md
 ```
 
 ## Lean package
@@ -124,6 +127,9 @@ All nine theorem statements in the two chapters are currently `proved` and
 
 `cm-spin` — Spin algebra: spin-1/2, Pauli matrices, and the two-spin
 singlet/triplet.
+
+`cm-heisenberg-dimer` — Heisenberg exchange on two spins, singlet/triplet
+energies, and the singlet-triplet gap.
 
 The chapter contains six theorem statements with informal proof sketches and
 kernel-checked Lean counterparts.

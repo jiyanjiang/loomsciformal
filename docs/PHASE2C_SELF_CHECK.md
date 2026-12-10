@@ -63,7 +63,7 @@ mechanisms: 2
 theorems: 9
 formal_status: ['proved']
 statement_audit: ['passed']
-8 tests OK
+9 tests OK
 ```
 
 ## Status
