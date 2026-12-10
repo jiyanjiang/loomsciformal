@@ -164,9 +164,9 @@ squared is
 
 :::theorem
 id: thm-pauli-algebra
-formal_status: unstated
-statement_audit: pending
-lean_file: null
+formal_status: proved
+statement_audit: passed
+lean_file: LoomSciPhys/Spin.lean
 lean_target: LoomSciPhys/Spin.lean
 assumptions:
   - The Pauli matrices are the standard matrices in def-pauli-matrices.
@@ -187,9 +187,9 @@ with summation over the repeated index `k`.
 
 :::theorem
 id: thm-spin-commutation
-formal_status: unstated
-statement_audit: pending
-lean_file: null
+formal_status: proved
+statement_audit: passed
+lean_file: LoomSciPhys/Spin.lean
 lean_target: LoomSciPhys/Spin.lean
 assumptions:
   - hbar = 1.
@@ -211,9 +211,9 @@ with summation over `k`.
 
 :::theorem
 id: thm-casimir-spin-half
-formal_status: unstated
-statement_audit: pending
-lean_file: null
+formal_status: proved
+statement_audit: passed
+lean_file: LoomSciPhys/Spin.lean
 lean_target: LoomSciPhys/Spin.lean
 assumptions:
   - The state space is C^2.
@@ -236,9 +236,9 @@ eigenvalue `3/4`.
 
 :::theorem
 id: thm-sz-spectrum
-formal_status: unstated
-statement_audit: pending
-lean_file: null
+formal_status: proved
+statement_audit: passed
+lean_file: LoomSciPhys/Spin.lean
 lean_target: LoomSciPhys/Spin.lean
 assumptions:
   - The basis is |up> = (1, 0)^T and |down> = (0, 1)^T.
@@ -256,9 +256,9 @@ eigenvectors `|up>` and `|down>` respectively.
 
 :::theorem
 id: thm-ladder-spin-half
-formal_status: unstated
-statement_audit: pending
-lean_file: null
+formal_status: proved
+statement_audit: passed
+lean_file: LoomSciPhys/Spin.lean
 lean_target: LoomSciPhys/Spin.lean
 assumptions:
   - S_+ = S_x + i S_y and S_- = S_x - i S_y.
@@ -279,9 +279,9 @@ source_refs:
 
 :::theorem
 id: thm-two-spin-singlet-triplet
-formal_status: unstated
-statement_audit: pending
-lean_file: null
+formal_status: proved
+statement_audit: passed
+lean_file: LoomSciPhys/Spin.lean
 lean_target: LoomSciPhys/Spin.lean
 assumptions:
   - Two spin-1/2 objects.
@@ -351,29 +351,27 @@ singlet/triplet basis.
 
 ## Formalization notes
 
-The intended Lean target is `LoomSciPhys/Spin.lean`, but that file does not
-exist yet. This chapter does not claim any machine-checked result.
+The Lean target is `LoomSciPhys/Spin.lean`. Mathlib `v4.12.0` is staged and the
+file is checked by `lake build`.
 
-A natural first formalization is:
+Formalized objects:
 
 - `SpinHalf` as `Fin 2 -> Complex`;
 - `pauliX`, `pauliY`, `pauliZ` as `Matrix (Fin 2) (Fin 2) Complex`;
 - `spinX`, `spinY`, `spinZ` as half the corresponding Pauli matrices;
 - `totalSpinSq` as the sum of squares;
-- a statement-level theorem for the Pauli algebra and the spin commutator.
+- `TwoSpin` as `Fin 4 -> Complex`, with explicit two-spin `S_x`, `S_y`,
+  `S_z`, and `S^2` matrices;
+- normalized singlet and triplet vectors.
 
-Before proving anything, the statements must be audited against the informal
-text. In particular, the formalization must fix:
-
-- the field (`Complex` or `Real`);
-- the meaning of `i`;
-- the index type for `x, y, z`;
-- the summation convention;
-- whether `hbar` is set to one or kept explicit.
+The six theorem statements in this chapter are represented by kernel-checked
+Lean theorems: the Pauli algebra, spin commutators, `S^2 = 3/4`,
+the `S_z` spectrum, the ladder action, and the two-spin singlet/triplet
+spectrum.
 
 The formal status and the physical evidence status are separate. A completed
-Lean proof would only move `formal_status` to `proved`; it would not by itself
-establish any experimental claim.
+Lean proof moves `formal_status` to `proved`; it does not by itself establish
+any experimental claim.
 
 ## Exercises
 

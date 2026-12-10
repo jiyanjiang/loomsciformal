@@ -3,17 +3,18 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current stage: **Phase 2a — Lean toolchain and empty project**.
+Current stage: **Phase 2b — Mathlib and spin formalization**.
 
 - English is the canonical content language.
 - The public Chinese human edition is not built yet.
 - The English human edition is not built yet.
-- Lean 4.12.0 toolchain is installed locally.
-- `lean/` contains an empty `LoomSciPhys` package with a smoke test.
-- No physics theorem is proved yet. Every theorem remains
-  `formal_status: unstated` and `statement_audit: pending`.
-- `cm-spin` now has a typed mechanism card with interfaces, domains, laws,
+- Lean 4.12.0 and Mathlib `v4.12.0` are installed locally.
+- `lean/LoomSciPhys/Spin.lean` contains definitions and kernel-checked proofs
+  for the six `cm-spin` theorem statements.
+- `cm-spin` has a typed mechanism card with interfaces, domains, laws,
   composition edges, and source hashes.
+- The two-spin formalization uses explicit 4x4 matrices in the ordered basis
+  `|up up>, |up down>, |down up>, |down down>`.
 
 ## Structure
 
@@ -36,14 +37,14 @@ Content/agent data:
 python3 scripts/build.py
 ```
 
-Lean skeleton:
+Lean package:
 
 ```bash
 cd lean
 ~/.elan/bin/lake build
 ```
 
-The build:
+The Python build:
 
 - parses the chapter front matter and typed blocks;
 - validates theorem IDs, dependencies, references, and status values;
@@ -55,6 +56,9 @@ The build:
 - writes `data/en/mechanisms/<mechanism_id>.json`;
 - writes the per-chapter JSON and Markdown mirror;
 - regenerates `llms.txt`.
+
+The Lean build checks `LoomSciPhys/Spin.lean` against Mathlib `v4.12.0`.
+Do not build Mathlib from source; the precompiled cache is already staged.
 
 ## Agent entry points
 
@@ -74,12 +78,13 @@ The build:
 ```text
 lean/
   lean-toolchain        leanprover/lean4:v4.12.0
-  lakefile.lean         package «loomsci-phys»
+  lakefile.lean         package «loomsci-phys» + Mathlib v4.12.0
   LoomSciPhys.lean      library root
-  LoomSciPhys/Spin.lean smoke test and future spin definitions
+  LoomSciPhys/Spin.lean spin-1/2 and two-spin definitions/proofs
 ```
 
-No Mathlib dependency is installed yet. Do not run a source build of Mathlib.
+No Mathlib source build is used. `lake exe cache get` staged the precompiled
+Mathlib artifacts; `lake build` checks this package only.
 
 ## Status semantics
 
@@ -110,16 +115,16 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-A `proved` theorem must have a `lean_file`. In the current edition, no theorem
-is proved.
+All six `cm-spin` theorem statements are currently `proved` and
+`statement_audit: passed`; their `lean_file` is `LoomSciPhys/Spin.lean`.
 
 ## First chapter
 
 `cm-spin` — Spin algebra: spin-1/2, Pauli matrices, and the two-spin
 singlet/triplet.
 
-The chapter contains six theorem statements with informal proof sketches. The
-proof sketches are explanatory prose; they do not create a formal proof.
+The chapter contains six theorem statements with informal proof sketches and
+kernel-checked Lean counterparts.
 
 The mechanism card records:
 

@@ -51,7 +51,7 @@
     {
       "id": "sec-formalization-notes",
       "heading": "Formalization notes",
-      "body_markdown": "The intended Lean target is `LoomSciPhys/Spin.lean`, but that file does not\nexist yet. This chapter does not claim any machine-checked result.\n\nA natural first formalization is:\n\n- `SpinHalf` as `Fin 2 -> Complex`;\n- `pauliX`, `pauliY`, `pauliZ` as `Matrix (Fin 2) (Fin 2) Complex`;\n- `spinX`, `spinY`, `spinZ` as half the corresponding Pauli matrices;\n- `totalSpinSq` as the sum of squares;\n- a statement-level theorem for the Pauli algebra and the spin commutator.\n\nBefore proving anything, the statements must be audited against the informal\ntext. In particular, the formalization must fix:\n\n- the field (`Complex` or `Real`);\n- the meaning of `i`;\n- the index type for `x, y, z`;\n- the summation convention;\n- whether `hbar` is set to one or kept explicit.\n\nThe formal status and the physical evidence status are separate. A completed\nLean proof would only move `formal_status` to `proved`; it would not by itself\nestablish any experimental claim."
+      "body_markdown": "The Lean target is `LoomSciPhys/Spin.lean`. Mathlib `v4.12.0` is staged and the\nfile is checked by `lake build`.\n\nFormalized objects:\n\n- `SpinHalf` as `Fin 2 -> Complex`;\n- `pauliX`, `pauliY`, `pauliZ` as `Matrix (Fin 2) (Fin 2) Complex`;\n- `spinX`, `spinY`, `spinZ` as half the corresponding Pauli matrices;\n- `totalSpinSq` as the sum of squares;\n- `TwoSpin` as `Fin 4 -> Complex`, with explicit two-spin `S_x`, `S_y`,\n  `S_z`, and `S^2` matrices;\n- normalized singlet and triplet vectors.\n\nThe six theorem statements in this chapter are represented by kernel-checked\nLean theorems: the Pauli algebra, spin commutators, `S^2 = 3/4`,\nthe `S_z` spectrum, the ladder action, and the two-spin singlet/triplet\nspectrum.\n\nThe formal status and the physical evidence status are separate. A completed\nLean proof moves `formal_status` to `proved`; it does not by itself establish\nany experimental claim."
     },
     {
       "id": "sec-exercises",
@@ -116,9 +116,9 @@
       "chapter_id": "cm-spin",
       "mechanism_id": "cm-spin",
       "chapter_title": "Spin algebra",
-      "formal_status": "unstated",
-      "statement_audit": "pending",
-      "lean_file": null,
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/Spin.lean",
       "lean_target": "LoomSciPhys/Spin.lean",
       "assumptions": [
         "The Pauli matrices are the standard matrices in def-pauli-matrices.",
@@ -140,9 +140,9 @@
       "chapter_id": "cm-spin",
       "mechanism_id": "cm-spin",
       "chapter_title": "Spin algebra",
-      "formal_status": "unstated",
-      "statement_audit": "pending",
-      "lean_file": null,
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/Spin.lean",
       "lean_target": "LoomSciPhys/Spin.lean",
       "assumptions": [
         "hbar = 1.",
@@ -165,9 +165,9 @@
       "chapter_id": "cm-spin",
       "mechanism_id": "cm-spin",
       "chapter_title": "Spin algebra",
-      "formal_status": "unstated",
-      "statement_audit": "pending",
-      "lean_file": null,
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/Spin.lean",
       "lean_target": "LoomSciPhys/Spin.lean",
       "assumptions": [
         "The state space is C^2.",
@@ -190,9 +190,9 @@
       "chapter_id": "cm-spin",
       "mechanism_id": "cm-spin",
       "chapter_title": "Spin algebra",
-      "formal_status": "unstated",
-      "statement_audit": "pending",
-      "lean_file": null,
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/Spin.lean",
       "lean_target": "LoomSciPhys/Spin.lean",
       "assumptions": [
         "The basis is |up> = (1, 0)^T and |down> = (0, 1)^T.",
@@ -214,9 +214,9 @@
       "chapter_id": "cm-spin",
       "mechanism_id": "cm-spin",
       "chapter_title": "Spin algebra",
-      "formal_status": "unstated",
-      "statement_audit": "pending",
-      "lean_file": null,
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/Spin.lean",
       "lean_target": "LoomSciPhys/Spin.lean",
       "assumptions": [
         "S_+ = S_x + i S_y and S_- = S_x - i S_y.",
@@ -238,9 +238,9 @@
       "chapter_id": "cm-spin",
       "mechanism_id": "cm-spin",
       "chapter_title": "Spin algebra",
-      "formal_status": "unstated",
-      "statement_audit": "pending",
-      "lean_file": null,
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/Spin.lean",
       "lean_target": "LoomSciPhys/Spin.lean",
       "assumptions": [
         "Two spin-1/2 objects.",
@@ -421,10 +421,10 @@
           "sakurai-2020",
           "nielsen-chuang-2010"
         ],
-        "formal_status": "unstated",
-        "statement_audit": "pending",
+        "formal_status": "proved",
+        "statement_audit": "passed",
         "lean_target": "LoomSciPhys/Spin.lean",
-        "lean_file": null,
+        "lean_file": "LoomSciPhys/Spin.lean",
         "statement_markdown": "**Statement.** The Pauli matrices satisfy\n\n`sigma_i sigma_j = delta_ij I_2 + i epsilon_ijk sigma_k`,\n\nwith summation over the repeated index `k`."
       },
       {
@@ -445,10 +445,10 @@
           "sakurai-2020",
           "cohen-tannoudji-1977"
         ],
-        "formal_status": "unstated",
-        "statement_audit": "pending",
+        "formal_status": "proved",
+        "statement_audit": "passed",
         "lean_target": "LoomSciPhys/Spin.lean",
-        "lean_file": null,
+        "lean_file": "LoomSciPhys/Spin.lean",
         "statement_markdown": "**Statement.** The spin operators satisfy\n\n`[S_i, S_j] = i epsilon_ijk S_k`,\n\nwith summation over `k`."
       },
       {
@@ -469,10 +469,10 @@
           "sakurai-2020",
           "griffiths-2018"
         ],
-        "formal_status": "unstated",
-        "statement_audit": "pending",
+        "formal_status": "proved",
+        "statement_audit": "passed",
         "lean_target": "LoomSciPhys/Spin.lean",
-        "lean_file": null,
+        "lean_file": "LoomSciPhys/Spin.lean",
         "statement_markdown": "**Statement.** On the spin-1/2 state space,\n\n`S^2 = (3/4) I_2`.\n\nIn particular, every vector in `C^2` is an eigenvector of `S^2` with\neigenvalue `3/4`."
       },
       {
@@ -492,10 +492,10 @@
           "sakurai-2020",
           "cohen-tannoudji-1977"
         ],
-        "formal_status": "unstated",
-        "statement_audit": "pending",
+        "formal_status": "proved",
+        "statement_audit": "passed",
         "lean_target": "LoomSciPhys/Spin.lean",
-        "lean_file": null,
+        "lean_file": "LoomSciPhys/Spin.lean",
         "statement_markdown": "**Statement.** The operator `S_z` has eigenvalues `+1/2` and `-1/2`, with\neigenvectors `|up>` and `|down>` respectively."
       },
       {
@@ -515,10 +515,10 @@
           "sakurai-2020",
           "griffiths-2018"
         ],
-        "formal_status": "unstated",
-        "statement_audit": "pending",
+        "formal_status": "proved",
+        "statement_audit": "passed",
         "lean_target": "LoomSciPhys/Spin.lean",
-        "lean_file": null,
+        "lean_file": "LoomSciPhys/Spin.lean",
         "statement_markdown": "**Statement.** The ladder operators act as\n\n`S_+ |down> = |up>`, `S_+ |up> = 0`,\n\n`S_- |up> = |down>`, `S_- |down> = 0`."
       },
       {
@@ -539,10 +539,10 @@
           "sakurai-2020",
           "cohen-tannoudji-1977"
         ],
-        "formal_status": "unstated",
-        "statement_audit": "pending",
+        "formal_status": "proved",
+        "statement_audit": "passed",
         "lean_target": "LoomSciPhys/Spin.lean",
-        "lean_file": null,
+        "lean_file": "LoomSciPhys/Spin.lean",
         "statement_markdown": "**Statement.** The two-spin space decomposes into one singlet and three\ntriplet states:\n\n`|1, 1> = |up up>`,\n\n`|1, 0> = (|up down> + |down up>) / sqrt(2)`,\n\n`|1, -1> = |down down>`,\n\n`|0, 0> = (|up down> - |down up>) / sqrt(2)`.\n\nThe triplet states have `S^2 = 2`; the singlet has `S^2 = 0`. The\ncorresponding `S_z` eigenvalues are `+1, 0, -1` for the triplet and `0` for\nthe singlet."
       }
     ],
@@ -560,7 +560,7 @@
     "evidence_status": "open",
     "composition_status": "none",
     "hashes": {
-      "chapter_markdown_sha256": "4fd57c8816fc6a2a45ebf318a782bb577b18093fe36202f39151921a6a630971",
+      "chapter_markdown_sha256": "a8a383296e9f7fee631420cb193a2fcea89e20d9098924468569e0b749d8a32a",
       "mechanism_card_sha256": "e08090b5e1491fec1dc769744b6f3f94de94aeb2f08e68227ee893e16fb70114",
       "references_sha256": "ee6666d6ab377500fb6d7e48ae0f118d1d85a5619cb0b8c670b905454a990946"
     }

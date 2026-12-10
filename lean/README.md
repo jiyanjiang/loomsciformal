@@ -4,8 +4,9 @@ Lean 4 package for LoomSci Formal.
 
 ```text
 Toolchain: Lean 4.12.0
-Package: loomsci-phys
-Library: LoomSciPhys
+Mathlib:   v4.12.0
+Package:   loomsci-phys
+Library:   LoomSciPhys
 ```
 
 ## Build
@@ -15,7 +16,11 @@ cd lean
 ~/.elan/bin/lake build
 ```
 
-The current `Spin.lean` contains only a toolchain smoke test. Physics
-definitions and statements are added in Phase 2b after Mathlib is staged.
+Mathlib is already staged and cached. Do not build Mathlib from source.
 
-Do not build Mathlib from source. Use `lake exe cache get` in Phase 2b.
+`LoomSciPhys/Spin.lean` contains:
+
+- spin-1/2 state space, Pauli matrices, spin operators, ladder operators;
+- kernel-checked Pauli algebra and spin commutators;
+- `S^2 = 3/4` and the `S_z` spectrum;
+- two-spin singlet/triplet definitions and spectrum checks.
