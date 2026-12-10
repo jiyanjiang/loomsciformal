@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LoomSci Formal · HTML 文档模板</title>
+<style>
+:root{--ink:#161616;--muted:#6f6f6f;--line:#e0e0e0;--soft:#f4f4f4;--accent:#0f62fe;--navy:#0b1b2b;--green:#0e6027;--amber:#8a3800;--red:#a2191f}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:#f4f4f4;color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
+.page{max-width:1000px;margin:32px auto;background:#fff;border-top:4px solid var(--accent);padding:44px 52px 56px}
+.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Georgia,"Noto Serif SC",serif;font-size:clamp(30px,4.5vw,44px);line-height:1.12;letter-spacing:-.04em;margin:10px 0 8px}
+.sub{color:#525252;font-size:17px;max-width:780px;margin:0 0 16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 26px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--muted)}
+.meta span{border:1px solid var(--line);padding:3px 8px}
+h2{font-family:Georgia,"Noto Serif SC",serif;font-size:24px;line-height:1.3;margin:34px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:18px 0 6px}
+p,li{color:#393939}p{margin:0 0 12px}ul,ol{padding-left:24px;margin:6px 0 14px}li{margin:5px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--soft);padding:2px 5px}
+pre{background:var(--navy);color:#e8f1ff;padding:14px 16px;overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:12px 0 18px}
+table{width:100%;border-collapse:collapse;margin:12px 0 20px;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#fafafa}
+.callout{border-left:3px solid var(--accent);background:#edf5ff;padding:12px 16px;margin:16px 0}
+.warn{border-left:3px solid #f1c21b;background:#fff8e1;padding:12px 16px;margin:16px 0}
+.ok{border-left:3px solid var(--green);background:#defbe6;padding:12px 16px;margin:16px 0}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+a{color:var(--accent)}
+@media(max-width:720px){.page{margin:0;padding:26px 18px 40px}table{display:block;overflow-x:auto;white-space:nowrap}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="kicker">LOOMSCI · FORMAL</div>
+<h1>文档标题</h1>
+<p class="sub">一句话说清这份文档解决什么问题。</p>
+<div class="meta"><span>YYYY-MM-DD</span><span>vX.Y</span><span>状态：草案 / 决策 / 复核</span><span>作者：human + agent</span></div>
+
+<div class="callout"><strong>结论：</strong>先写结论，再写论证。</div>
+
+<h2>1. 决策</h2>
+<ul>
+<li>已决定：</li>
+<li>未决定：</li>
+<li>需要人审：</li>
+</ul>
+
+<h2>2. 变更</h2>
+<table>
+<thead><tr><th>项</th><th>旧</th><th>新</th><th>原因</th></tr></thead>
+<tbody>
+<tr><td>示例</td><td>--</td><td>--</td><td>--</td></tr>
+</tbody>
+</table>
+
+<h2>3. 证据</h2>
+<p>来源、实验、Lean 文件、数据、链接。</p>
+<pre>source_refs:
+lean:
+numerical:
+evidence:</pre>
+
+<h2>4. 自检</h2>
+<ul>
+<li>[ ] 文件/链接可访问</li>
+<li>[ ] 状态未被跨层提升</li>
+<li>[ ] 没有假证明</li>
+<li>[ ] 移动端可读</li>
+</ul>
+
+<h2>5. 开放问题</h2>
+<ol>
+<li></li>
+<li></li>
+</ol>
+
+<h2>6. 下一步</h2>
+<div class="ok"><strong>只做一件事：</strong>写清下一个最小交付。</div>
+
+<p class="small">LoomSci Formal · HTML 文档模板 · 方案/决策/变更以本格式归档。</p>
+</main>
+</body>
+</html>
