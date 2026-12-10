@@ -1,0 +1,253 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-spin",
+  "title": "Spin algebra",
+  "representation": "finite_dimensional_algebra",
+  "objects": [
+    {
+      "id": "PauliMatrices",
+      "fields": {
+        "sigma_x": "2x2 complex matrix",
+        "sigma_y": "2x2 complex matrix",
+        "sigma_z": "2x2 complex matrix"
+      },
+      "domain": "Standard Pauli matrices in the computational basis."
+    },
+    {
+      "id": "SpinOperators",
+      "fields": {
+        "S_x": "operator on C^2",
+        "S_y": "operator on C^2",
+        "S_z": "operator on C^2",
+        "S_sq": "operator on C^2"
+      },
+      "domain": "Spin-1/2 operators with hbar = 1."
+    },
+    {
+      "id": "SpinHalfState",
+      "fields": {
+        "basis": "{|up>, |down>}",
+        "state": "vector in C^2"
+      },
+      "domain": "Finite-dimensional complex Hilbert space of dimension two."
+    },
+    {
+      "id": "TwoSpinState",
+      "fields": {
+        "basis": "{|up up>, |up down>, |down up>, |down down>}",
+        "state": "vector in C^2 tensor C^2"
+      },
+      "domain": "Two spin-1/2 objects with hbar = 1."
+    },
+    {
+      "id": "PauliAlgebra",
+      "fields": {
+        "product_rules": "sigma_i sigma_j = delta_ij I + i epsilon_ijk sigma_k"
+      },
+      "domain": "Symbolic identities on the standard Pauli matrices."
+    },
+    {
+      "id": "SpinAlgebra",
+      "fields": {
+        "commutators": "[S_i, S_j] = i epsilon_ijk S_k"
+      },
+      "domain": "Symbolic identities on spin-1/2 operators."
+    },
+    {
+      "id": "SpinSpectrum",
+      "fields": {
+        "S_sq_eigenvalue": "3/4",
+        "S_z_eigenvalues": "+1/2, -1/2"
+      },
+      "domain": "Real eigenvalues on the spin-1/2 state space."
+    },
+    {
+      "id": "LadderAction",
+      "fields": {
+        "S_plus": "|down> -> |up>; |up> -> 0",
+        "S_minus": "|up> -> |down>; |down> -> 0"
+      },
+      "domain": "Computational basis of the spin-1/2 state space."
+    },
+    {
+      "id": "TwoSpinSpectrum",
+      "fields": {
+        "singlet": "S_sq = 0",
+        "triplet": "S_sq = 2",
+        "S_z_values": "+1, 0, -1 (triplet); 0 (singlet)"
+      },
+      "domain": "Four-dimensional two-spin state space."
+    }
+  ],
+  "params": {
+    "hbar": "1",
+    "spin": "1/2"
+  },
+  "conditions": [
+    "The state spaces are finite-dimensional.",
+    "Matrices are over the complex numbers.",
+    "The computational basis is the standard S_z basis.",
+    "No thermodynamic limit, field theory, or topology is assumed."
+  ],
+  "laws": [
+    {
+      "id": "thm-pauli-algebra",
+      "src": "PauliMatrices",
+      "dst": "PauliAlgebra",
+      "domain": "Standard Pauli matrices with epsilon_xyz = +1.",
+      "assumptions": [
+        "The Pauli matrices are the standard matrices in def-pauli-matrices.",
+        "Indices i, j, k range over x, y, z.",
+        "The Levi-Civita symbol is normalized by epsilon_xyz = +1."
+      ],
+      "dependencies": [
+        "def-pauli-matrices"
+      ],
+      "source_refs": [
+        "sakurai-2020",
+        "nielsen-chuang-2010"
+      ],
+      "formal_status": "unstated",
+      "statement_audit": "pending",
+      "lean_target": "LoomSciPhys/Spin.lean",
+      "lean_file": null,
+      "statement_markdown": "**Statement.** The Pauli matrices satisfy\n\n`sigma_i sigma_j = delta_ij I_2 + i epsilon_ijk sigma_k`,\n\nwith summation over the repeated index `k`."
+    },
+    {
+      "id": "thm-spin-commutation",
+      "src": "SpinOperators",
+      "dst": "SpinAlgebra",
+      "domain": "Spin-1/2 operators with hbar = 1.",
+      "assumptions": [
+        "hbar = 1.",
+        "S_i = (1/2) sigma_i.",
+        "The Pauli algebra of thm-pauli-algebra holds."
+      ],
+      "dependencies": [
+        "def-spin-operators",
+        "thm-pauli-algebra"
+      ],
+      "source_refs": [
+        "sakurai-2020",
+        "cohen-tannoudji-1977"
+      ],
+      "formal_status": "unstated",
+      "statement_audit": "pending",
+      "lean_target": "LoomSciPhys/Spin.lean",
+      "lean_file": null,
+      "statement_markdown": "**Statement.** The spin operators satisfy\n\n`[S_i, S_j] = i epsilon_ijk S_k`,\n\nwith summation over `k`."
+    },
+    {
+      "id": "thm-casimir-spin-half",
+      "src": "SpinOperators",
+      "dst": "SpinSpectrum",
+      "domain": "Spin-1/2 operators on C^2 with hbar = 1.",
+      "assumptions": [
+        "The state space is C^2.",
+        "S_i = (1/2) sigma_i.",
+        "S^2 = S_x^2 + S_y^2 + S_z^2."
+      ],
+      "dependencies": [
+        "def-spin-operators",
+        "def-pauli-matrices"
+      ],
+      "source_refs": [
+        "sakurai-2020",
+        "griffiths-2018"
+      ],
+      "formal_status": "unstated",
+      "statement_audit": "pending",
+      "lean_target": "LoomSciPhys/Spin.lean",
+      "lean_file": null,
+      "statement_markdown": "**Statement.** On the spin-1/2 state space,\n\n`S^2 = (3/4) I_2`.\n\nIn particular, every vector in `C^2` is an eigenvector of `S^2` with\neigenvalue `3/4`."
+    },
+    {
+      "id": "thm-sz-spectrum",
+      "src": "SpinHalfState",
+      "dst": "SpinSpectrum",
+      "domain": "Standard computational basis of C^2.",
+      "assumptions": [
+        "The basis is |up> = (1, 0)^T and |down> = (0, 1)^T.",
+        "S_z = (1/2) sigma_z."
+      ],
+      "dependencies": [
+        "def-spin-half-state-space",
+        "def-pauli-matrices"
+      ],
+      "source_refs": [
+        "sakurai-2020",
+        "cohen-tannoudji-1977"
+      ],
+      "formal_status": "unstated",
+      "statement_audit": "pending",
+      "lean_target": "LoomSciPhys/Spin.lean",
+      "lean_file": null,
+      "statement_markdown": "**Statement.** The operator `S_z` has eigenvalues `+1/2` and `-1/2`, with\neigenvectors `|up>` and `|down>` respectively."
+    },
+    {
+      "id": "thm-ladder-spin-half",
+      "src": "SpinHalfState",
+      "dst": "LadderAction",
+      "domain": "Standard computational basis of C^2.",
+      "assumptions": [
+        "S_+ = S_x + i S_y and S_- = S_x - i S_y.",
+        "The basis is |up>, |down>."
+      ],
+      "dependencies": [
+        "def-ladder-operators",
+        "def-spin-half-state-space"
+      ],
+      "source_refs": [
+        "sakurai-2020",
+        "griffiths-2018"
+      ],
+      "formal_status": "unstated",
+      "statement_audit": "pending",
+      "lean_target": "LoomSciPhys/Spin.lean",
+      "lean_file": null,
+      "statement_markdown": "**Statement.** The ladder operators act as\n\n`S_+ |down> = |up>`, `S_+ |up> = 0`,\n\n`S_- |up> = |down>`, `S_- |down> = 0`."
+    },
+    {
+      "id": "thm-two-spin-singlet-triplet",
+      "src": "TwoSpinState",
+      "dst": "TwoSpinSpectrum",
+      "domain": "Two spin-1/2 objects with hbar = 1.",
+      "assumptions": [
+        "Two spin-1/2 objects.",
+        "S = S_1 + S_2 and S^2 = S_x^2 + S_y^2 + S_z^2.",
+        "The product basis is |up up>, |up down>, |down up>, |down down>."
+      ],
+      "dependencies": [
+        "def-two-spin-total",
+        "thm-casimir-spin-half"
+      ],
+      "source_refs": [
+        "sakurai-2020",
+        "cohen-tannoudji-1977"
+      ],
+      "formal_status": "unstated",
+      "statement_audit": "pending",
+      "lean_target": "LoomSciPhys/Spin.lean",
+      "lean_file": null,
+      "statement_markdown": "**Statement.** The two-spin space decomposes into one singlet and three\ntriplet states:\n\n`|1, 1> = |up up>`,\n\n`|1, 0> = (|up down> + |down up>) / sqrt(2)`,\n\n`|1, -1> = |down down>`,\n\n`|0, 0> = (|up down> - |down up>) / sqrt(2)`.\n\nThe triplet states have `S^2 = 2`; the singlet has `S^2 = 0`. The\ncorresponding `S_z` eigenvalues are `+1, 0, -1` for the triplet and `0` for\nthe singlet."
+    }
+  ],
+  "outputs": [
+    "Pauli algebra",
+    "Spin commutation relations",
+    "S_sq = 3/4 for spin-1/2",
+    "S_z spectrum",
+    "Ladder operator action",
+    "Two-spin singlet/triplet spectrum"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "hashes": {
+    "chapter_markdown_sha256": "4fd57c8816fc6a2a45ebf318a782bb577b18093fe36202f39151921a6a630971",
+    "mechanism_card_sha256": "e08090b5e1491fec1dc769744b6f3f94de94aeb2f08e68227ee893e16fb70114",
+    "references_sha256": "ee6666d6ab377500fb6d7e48ae0f118d1d85a5619cb0b8c670b905454a990946"
+  }
+}

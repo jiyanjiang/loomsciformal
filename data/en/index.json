@@ -2,7 +2,8 @@
   "schema": "loomsci.formal.index.v1",
   "language": "en",
   "title": "Formal Condensed Matter and Magnetism",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
+  "mechanism_schema": "/formal/data/en/mechanism-schema.json",
   "chapters": [
     {
       "chapter_id": "cm-spin",
@@ -14,8 +15,10 @@
       "reading_minutes": 22,
       "url": "/formal/data/en/condensed-matter/spin.json",
       "markdown": "/formal/data/en/condensed-matter/spin.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-spin.json",
       "theorem_count": 6,
       "status": "source"
     }
-  ]
+  ],
+  "mechanism_count": 1
 }

@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
 """Build the English agent edition of LoomSci Formal.
 
-The English Markdown chapter is the canonical source. This script extracts
-front matter and typed blocks, writes the machine-readable JSON files, copies
-the Markdown mirror, and generates llms.txt.
+The English Markdown chapter is the canonical prose source. Mechanism cards
+are sidecar JSON records with typed interfaces, domains, laws, statuses, and
+composition edges. This script validates and exports both.
 
 No third-party dependencies are required.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +25,10 @@ DATA_EN = ROOT / "data" / "en"
 VALID_FORMAL_STATUS = {"unstated", "statement_review", "proof_open", "proved"}
 VALID_STATEMENT_AUDIT = {"pending", "passed", "flagged"}
 VALID_TRANSLATION_STATUS = {"source", "draft", "reviewed", "published", "stale"}
+VALID_SOURCE_REVIEW = {"pending", "reviewed", "flagged"}
+VALID_NUMERICAL_STATUS = {"not_run", "passed", "failed", "not_applicable"}
+VALID_EVIDENCE_STATUS = {"open", "partial", "supported", "confirmed"}
+VALID_COMPOSITION_STATUS = {"none", "candidate", "typed", "verified"}
 CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 
 
@@ -187,6 +193,14 @@ def require_string(block: dict[str, Any], key: str, path: Path) -> str:
     return value
 
 
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def build_chapter(path: Path, references: dict[str, Any]) -> dict[str, Any]:
     text = path.read_text(encoding="utf-8")
     front, body = split_frontmatter(text, path)
@@ -270,6 +284,7 @@ def build_chapter(path: Path, references: dict[str, Any]) -> dict[str, Any]:
                 "id": block["id"],
                 "type": "theorem",
                 "chapter_id": chapter_id,
+                "mechanism_id": chapter_id,
                 "chapter_title": front["title"],
                 "formal_status": block["formal_status"],
                 "statement_audit": block["statement_audit"],
@@ -287,6 +302,7 @@ def build_chapter(path: Path, references: dict[str, Any]) -> dict[str, Any]:
         "language": "en",
         "chapter_id": chapter_id,
         "slug": front.get("slug"),
+        "mechanism_ref": front.get("mechanism_ref"),
         "title": front.get("title"),
         "subtitle": front.get("subtitle"),
         "part": front.get("part"),
@@ -327,6 +343,125 @@ def build_chapter(path: Path, references: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def validate_mechanism(
+    card: dict[str, Any],
+    chapter: dict[str, Any],
+    references: dict[str, Any],
+    path: Path,
+    hashes: dict[str, str],
+) -> dict[str, Any]:
+    if card.get("schema") != "loomsci.formal.mechanism.v1":
+        raise BuildError(f"{path}: invalid mechanism schema")
+    if card.get("mechanism_id") != chapter["chapter_id"]:
+        raise BuildError(f"{path}: mechanism_id does not match chapter_id")
+
+    for key in ("title", "representation"):
+        require_string(card, key, path)
+
+    objects = card.get("objects")
+    if not isinstance(objects, list) or not objects:
+        raise BuildError(f"{path}: no objects")
+    object_ids: set[str] = set()
+    for obj in objects:
+        if not isinstance(obj, dict):
+            raise BuildError(f"{path}: object is not an object")
+        obj_id = require_string(obj, "id", path)
+        if obj_id in object_ids:
+            raise BuildError(f"{path}: duplicate object id {obj_id}")
+        object_ids.add(obj_id)
+        require_string(obj, "domain", path)
+        fields = obj.get("fields")
+        if not isinstance(fields, dict) or not fields:
+            raise BuildError(f"{path}: object {obj_id} has no fields")
+
+    params = card.get("params")
+    if not isinstance(params, dict) or not params:
+        raise BuildError(f"{path}: no params")
+    conditions = card.get("conditions")
+    if not isinstance(conditions, list) or not conditions:
+        raise BuildError(f"{path}: no conditions")
+
+    for key, valid in (
+        ("source_review_status", VALID_SOURCE_REVIEW),
+        ("numerical_status", VALID_NUMERICAL_STATUS),
+        ("evidence_status", VALID_EVIDENCE_STATUS),
+        ("composition_status", VALID_COMPOSITION_STATUS),
+    ):
+        if card.get(key) not in valid:
+            raise BuildError(f"{path}: invalid {key}: {card.get(key)!r}")
+
+    outputs = card.get("outputs")
+    if not isinstance(outputs, list) or not outputs:
+        raise BuildError(f"{path}: no outputs")
+
+    composition_edges = card.get("composition_edges")
+    if not isinstance(composition_edges, list):
+        raise BuildError(f"{path}: composition_edges must be a list")
+    for edge in composition_edges:
+        if not isinstance(edge, dict):
+            raise BuildError(f"{path}: composition edge is not an object")
+        require_string(edge, "to", path)
+        if edge.get("status") not in VALID_COMPOSITION_STATUS:
+            raise BuildError(f"{path}: invalid composition edge status")
+
+    laws = card.get("laws")
+    if not isinstance(laws, list) or not laws:
+        raise BuildError(f"{path}: no laws")
+
+    theorem_by_id = {t["id"]: t for t in chapter["theorems"]}
+    law_ids: set[str] = set()
+    enriched_laws: list[dict[str, Any]] = []
+
+    for law in laws:
+        if not isinstance(law, dict):
+            raise BuildError(f"{path}: law is not an object")
+        law_id = require_string(law, "id", path)
+        if law_id in law_ids:
+            raise BuildError(f"{path}: duplicate law id {law_id}")
+        law_ids.add(law_id)
+
+        if law_id not in theorem_by_id:
+            raise BuildError(f"{path}: law {law_id} has no matching theorem")
+
+        src = require_string(law, "src", path)
+        dst = require_string(law, "dst", path)
+        if src not in object_ids:
+            raise BuildError(f"{path}: law {law_id} has unknown src {src}")
+        if dst not in object_ids:
+            raise BuildError(f"{path}: law {law_id} has unknown dst {dst}")
+        require_string(law, "domain", path)
+
+        theorem = theorem_by_id[law_id]
+        for ref in theorem.get("source_refs", []):
+            if ref not in references:
+                raise BuildError(f"{path}: law {law_id} has unknown source_ref {ref}")
+
+        enriched_laws.append(
+            {
+                **law,
+                "assumptions": theorem.get("assumptions", []),
+                "dependencies": theorem.get("dependencies", []),
+                "source_refs": theorem.get("source_refs", []),
+                "formal_status": theorem.get("formal_status"),
+                "statement_audit": theorem.get("statement_audit"),
+                "lean_target": theorem.get("lean_target"),
+                "lean_file": theorem.get("lean_file"),
+                "statement_markdown": theorem.get("statement_markdown"),
+            }
+        )
+
+    if law_ids != set(theorem_by_id):
+        missing = sorted(set(theorem_by_id) - law_ids)
+        extra = sorted(law_ids - set(theorem_by_id))
+        raise BuildError(f"{path}: theorem/law mismatch; missing={missing} extra={extra}")
+
+    return {
+        **card,
+        "laws": enriched_laws,
+        "hashes": hashes,
+    }
+
+
 def ensure_no_cjk(text: str, label: str) -> None:
     match = CJK_RE.search(text)
     if match:
@@ -350,16 +485,48 @@ def main() -> int:
     if not references:
         raise BuildError(f"{references_path}: no references")
 
+    mechanism_cards: dict[str, dict[str, Any]] = {}
+    mechanism_paths = sorted((CONTENT_EN / "mechanisms").glob("*.json"))
+    if not mechanism_paths:
+        raise BuildError("no mechanism cards found")
+    for path in mechanism_paths:
+        card = json.loads(path.read_text(encoding="utf-8"))
+        mechanism_id = require_string(card, "mechanism_id", path)
+        if mechanism_id in mechanism_cards:
+            raise BuildError(f"{path}: duplicate mechanism_id {mechanism_id}")
+        mechanism_cards[mechanism_id] = card
+
     chapter_paths = sorted((CONTENT_EN / "condensed-matter").glob("*.md"))
     if not chapter_paths:
         raise BuildError("no English chapters found")
 
+    now = datetime.now(UTC).date().isoformat()
     chapters: list[dict[str, Any]] = []
+    mechanisms: list[dict[str, Any]] = []
     all_theorems: list[dict[str, Any]] = []
 
     for chapter_path in chapter_paths:
         chapter = build_chapter(chapter_path, references)
+        chapter_id = chapter["chapter_id"]
+        card = mechanism_cards.get(chapter_id)
+        if card is None:
+            raise BuildError(f"{chapter_path}: no mechanism card for {chapter_id}")
+
+        ref = chapter.get("mechanism_ref") or f"mechanisms/{chapter_id}.json"
+        card_path = CONTENT_EN / ref
+        if not card_path.exists():
+            raise BuildError(f"{chapter_path}: mechanism_ref not found: {ref}")
+
+        hashes = {
+            "chapter_markdown_sha256": sha256_file(chapter_path),
+            "mechanism_card_sha256": sha256_file(card_path),
+            "references_sha256": sha256_file(references_path),
+        }
+        mechanism = validate_mechanism(card, chapter, references, card_path, hashes)
+
+        chapter["mechanism"] = mechanism
         chapters.append(chapter)
+        mechanisms.append(mechanism)
         all_theorems.extend(chapter["theorems"])
 
         if chapter["slug"] is None:
@@ -368,6 +535,9 @@ def main() -> int:
         chapter_out = DATA_EN / "condensed-matter" / f"{chapter['slug']}.json"
         write_json(chapter_out, chapter)
 
+        mechanism_out = DATA_EN / "mechanisms" / f"{chapter_id}.json"
+        write_json(mechanism_out, mechanism)
+
         mirror_path = DATA_EN / "condensed-matter" / f"{chapter['slug']}.md"
         mirror_path.parent.mkdir(parents=True, exist_ok=True)
         mirror = chapter_path.read_text(encoding="utf-8")
@@ -375,13 +545,15 @@ def main() -> int:
         mirror_path.write_text(mirror, encoding="utf-8")
 
     chapters.sort(key=lambda c: (c.get("part", 0), c.get("order", 0)))
+    mechanisms.sort(key=lambda m: m["mechanism_id"])
     all_theorems.sort(key=lambda t: (t["chapter_id"], t["id"]))
 
     index = {
         "schema": "loomsci.formal.index.v1",
         "language": "en",
         "title": "Formal Condensed Matter and Magnetism",
-        "updated_at": "2026-12-09",
+        "updated_at": now,
+        "mechanism_schema": "/formal/data/en/mechanism-schema.json",
         "chapters": [
             {
                 "chapter_id": chapter["chapter_id"],
@@ -393,30 +565,42 @@ def main() -> int:
                 "reading_minutes": chapter["reading_minutes"],
                 "url": f"/formal/data/en/condensed-matter/{chapter['slug']}.json",
                 "markdown": f"/formal/data/en/condensed-matter/{chapter['slug']}.md",
+                "mechanism": f"/formal/data/en/mechanisms/{chapter['chapter_id']}.json",
                 "theorem_count": len(chapter["theorems"]),
                 "status": chapter["translation_status"],
             }
             for chapter in chapters
         ],
+        "mechanism_count": len(mechanisms),
     }
 
     theorems_doc = {
         "schema": "loomsci.formal.theorems.v1",
         "language": "en",
-        "updated_at": "2026-12-09",
+        "updated_at": now,
         "theorems": all_theorems,
+    }
+
+    mechanisms_doc = {
+        "schema": "loomsci.formal.mechanisms.v1",
+        "language": "en",
+        "updated_at": now,
+        "mechanisms": mechanisms,
     }
 
     write_json(DATA_EN / "index.json", index)
     write_json(DATA_EN / "theorems.json", theorems_doc)
+    write_json(DATA_EN / "mechanisms.json", mechanisms_doc)
     write_json(DATA_EN / "references.json", references_doc)
 
     llms = """# LoomSci Formal
-> Formal condensed matter and magnetism, with machine-checked statements.
+> Formal condensed matter and magnetism, with typed mechanism cards.
 
 ## Index
 - /formal/data/en/index.json
 - /formal/data/en/theorems.json
+- /formal/data/en/mechanisms.json
+- /formal/data/en/mechanism-schema.json
 - /formal/data/en/references.json
 
 ## Chapters
@@ -424,11 +608,13 @@ def main() -> int:
     for chapter in chapters:
         llms += f"- /formal/data/en/condensed-matter/{chapter['slug']}.json\n"
         llms += f"- /formal/data/en/condensed-matter/{chapter['slug']}.md\n"
+        llms += f"- /formal/data/en/mechanisms/{chapter['chapter_id']}.json\n"
 
     ensure_no_cjk(llms, "llms.txt")
     (ROOT / "llms.txt").write_text(llms, encoding="utf-8")
 
     print(f"chapters: {len(chapters)}")
+    print(f"mechanisms: {len(mechanisms)}")
     print(f"theorems: {len(all_theorems)}")
     print(f"formal_status: {sorted({t['formal_status'] for t in all_theorems})}")
     print(f"statement_audit: {sorted({t['statement_audit'] for t in all_theorems})}")

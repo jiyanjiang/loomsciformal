@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.loomsci.com/formal/data/en/mechanism-schema.json",
+  "title": "LoomSci Formal Mechanism Card",
+  "type": "object",
+  "required": [
+    "schema",
+    "mechanism_id",
+    "title",
+    "representation",
+    "objects",
+    "params",
+    "conditions",
+    "laws",
+    "outputs",
+    "composition_edges",
+    "source_review_status",
+    "numerical_status",
+    "evidence_status",
+    "composition_status",
+    "hashes"
+  ],
+  "properties": {
+    "schema": {"const": "loomsci.formal.mechanism.v1"},
+    "mechanism_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "representation": {"type": "string", "minLength": 1},
+    "objects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "fields", "domain"],
+        "properties": {
+          "id": {"type": "string"},
+          "fields": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {"type": "string"}
+          },
+          "domain": {"type": "string"}
+        }
+      }
+    },
+    "params": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "string"}
+    },
+    "conditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string"}
+    },
+    "laws": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "src",
+          "dst",
+          "domain",
+          "assumptions",
+          "formal_status",
+          "statement_audit",
+          "source_refs"
+        ],
+        "properties": {
+          "id": {"type": "string"},
+          "src": {"type": "string"},
+          "dst": {"type": "string"},
+          "domain": {"type": "string"},
+          "assumptions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string"}
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "source_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {"type": "string"}
+          },
+          "formal_status": {
+            "enum": ["unstated", "statement_review", "proof_open", "proved"]
+          },
+          "statement_audit": {
+            "enum": ["pending", "passed", "flagged"]
+          },
+          "lean_target": {"type": ["string", "null"]},
+          "lean_file": {"type": ["string", "null"]},
+          "statement_markdown": {"type": "string"}
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string"}
+    },
+    "composition_edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["to", "status"],
+        "properties": {
+          "to": {"type": "string"},
+          "status": {
+            "enum": ["none", "candidate", "typed", "verified"]
+          },
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "source_review_status": {
+      "enum": ["pending", "reviewed", "flagged"]
+    },
+    "numerical_status": {
+      "enum": ["not_run", "passed", "failed", "not_applicable"]
+    },
+    "evidence_status": {
+      "enum": ["open", "partial", "supported", "confirmed"]
+    },
+    "composition_status": {
+      "enum": ["none", "candidate", "typed", "verified"]
+    },
+    "hashes": {
+      "type": "object",
+      "required": [
+        "chapter_markdown_sha256",
+        "mechanism_card_sha256",
+        "references_sha256"
+      ],
+      "properties": {
+        "chapter_markdown_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "mechanism_card_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "references_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    }
+  }
+}

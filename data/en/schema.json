@@ -12,7 +12,9 @@
     "order",
     "sections",
     "definitions",
-    "theorems"
+    "theorems",
+    "mechanism_ref",
+    "mechanism"
   ],
   "properties": {
     "schema": {
@@ -49,7 +51,13 @@
       "minimum": 1
     },
     "translation_status": {
-      "enum": ["source", "draft", "reviewed", "published", "stale"]
+      "enum": [
+        "source",
+        "draft",
+        "reviewed",
+        "published",
+        "stale"
+      ]
     },
     "updated_at": {
       "type": "string"
@@ -58,11 +66,20 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "heading"],
+        "required": [
+          "id",
+          "heading"
+        ],
         "properties": {
-          "id": {"type": "string"},
-          "heading": {"type": "string"},
-          "body_markdown": {"type": "string"}
+          "id": {
+            "type": "string"
+          },
+          "heading": {
+            "type": "string"
+          },
+          "body_markdown": {
+            "type": "string"
+          }
         }
       }
     },
@@ -70,12 +87,27 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "type", "body_markdown"],
+        "required": [
+          "id",
+          "type",
+          "body_markdown"
+        ],
         "properties": {
-          "id": {"type": "string"},
-          "type": {"const": "definition"},
-          "lean_target": {"type": ["string", "null"]},
-          "body_markdown": {"type": "string"}
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "const": "definition"
+          },
+          "lean_target": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "body_markdown": {
+            "type": "string"
+          }
         }
       }
     },
@@ -92,31 +124,64 @@
           "statement_markdown"
         ],
         "properties": {
-          "id": {"type": "string"},
-          "type": {"const": "theorem"},
-          "chapter_id": {"type": "string"},
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "const": "theorem"
+          },
+          "chapter_id": {
+            "type": "string"
+          },
           "formal_status": {
-            "enum": ["unstated", "statement_review", "proof_open", "proved"]
+            "enum": [
+              "unstated",
+              "statement_review",
+              "proof_open",
+              "proved"
+            ]
           },
           "statement_audit": {
-            "enum": ["pending", "passed", "flagged"]
+            "enum": [
+              "pending",
+              "passed",
+              "flagged"
+            ]
           },
-          "lean_file": {"type": ["string", "null"]},
-          "lean_target": {"type": ["string", "null"]},
+          "lean_file": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lean_target": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "assumptions": {
             "type": "array",
-            "items": {"type": "string"},
+            "items": {
+              "type": "string"
+            },
             "minItems": 1
           },
           "dependencies": {
             "type": "array",
-            "items": {"type": "string"}
+            "items": {
+              "type": "string"
+            }
           },
           "source_refs": {
             "type": "array",
-            "items": {"type": "string"}
+            "items": {
+              "type": "string"
+            }
           },
-          "statement_markdown": {"type": "string"}
+          "statement_markdown": {
+            "type": "string"
+          }
         }
       }
     },
@@ -124,12 +189,27 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "type", "body_markdown"],
+        "required": [
+          "id",
+          "type",
+          "body_markdown"
+        ],
         "properties": {
-          "id": {"type": "string"},
-          "type": {"const": "exercise"},
-          "difficulty": {"type": ["string", "null"]},
-          "body_markdown": {"type": "string"}
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "const": "exercise"
+          },
+          "difficulty": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "body_markdown": {
+            "type": "string"
+          }
         }
       }
     },
@@ -137,12 +217,28 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["for", "body_markdown"],
+        "required": [
+          "for",
+          "body_markdown"
+        ],
         "properties": {
-          "for": {"type": "string"},
-          "body_markdown": {"type": "string"}
+          "for": {
+            "type": "string"
+          },
+          "body_markdown": {
+            "type": "string"
+          }
         }
       }
+    },
+    "mechanism_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mechanism": {
+      "$ref": "mechanism-schema.json"
     }
   }
 }

@@ -1,0 +1,143 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-spin",
+  "title": "Spin algebra",
+  "representation": "finite_dimensional_algebra",
+  "objects": [
+    {
+      "id": "PauliMatrices",
+      "fields": {
+        "sigma_x": "2x2 complex matrix",
+        "sigma_y": "2x2 complex matrix",
+        "sigma_z": "2x2 complex matrix"
+      },
+      "domain": "Standard Pauli matrices in the computational basis."
+    },
+    {
+      "id": "SpinOperators",
+      "fields": {
+        "S_x": "operator on C^2",
+        "S_y": "operator on C^2",
+        "S_z": "operator on C^2",
+        "S_sq": "operator on C^2"
+      },
+      "domain": "Spin-1/2 operators with hbar = 1."
+    },
+    {
+      "id": "SpinHalfState",
+      "fields": {
+        "basis": "{|up>, |down>}",
+        "state": "vector in C^2"
+      },
+      "domain": "Finite-dimensional complex Hilbert space of dimension two."
+    },
+    {
+      "id": "TwoSpinState",
+      "fields": {
+        "basis": "{|up up>, |up down>, |down up>, |down down>}",
+        "state": "vector in C^2 tensor C^2"
+      },
+      "domain": "Two spin-1/2 objects with hbar = 1."
+    },
+    {
+      "id": "PauliAlgebra",
+      "fields": {
+        "product_rules": "sigma_i sigma_j = delta_ij I + i epsilon_ijk sigma_k"
+      },
+      "domain": "Symbolic identities on the standard Pauli matrices."
+    },
+    {
+      "id": "SpinAlgebra",
+      "fields": {
+        "commutators": "[S_i, S_j] = i epsilon_ijk S_k"
+      },
+      "domain": "Symbolic identities on spin-1/2 operators."
+    },
+    {
+      "id": "SpinSpectrum",
+      "fields": {
+        "S_sq_eigenvalue": "3/4",
+        "S_z_eigenvalues": "+1/2, -1/2"
+      },
+      "domain": "Real eigenvalues on the spin-1/2 state space."
+    },
+    {
+      "id": "LadderAction",
+      "fields": {
+        "S_plus": "|down> -> |up>; |up> -> 0",
+        "S_minus": "|up> -> |down>; |down> -> 0"
+      },
+      "domain": "Computational basis of the spin-1/2 state space."
+    },
+    {
+      "id": "TwoSpinSpectrum",
+      "fields": {
+        "singlet": "S_sq = 0",
+        "triplet": "S_sq = 2",
+        "S_z_values": "+1, 0, -1 (triplet); 0 (singlet)"
+      },
+      "domain": "Four-dimensional two-spin state space."
+    }
+  ],
+  "params": {
+    "hbar": "1",
+    "spin": "1/2"
+  },
+  "conditions": [
+    "The state spaces are finite-dimensional.",
+    "Matrices are over the complex numbers.",
+    "The computational basis is the standard S_z basis.",
+    "No thermodynamic limit, field theory, or topology is assumed."
+  ],
+  "laws": [
+    {
+      "id": "thm-pauli-algebra",
+      "src": "PauliMatrices",
+      "dst": "PauliAlgebra",
+      "domain": "Standard Pauli matrices with epsilon_xyz = +1."
+    },
+    {
+      "id": "thm-spin-commutation",
+      "src": "SpinOperators",
+      "dst": "SpinAlgebra",
+      "domain": "Spin-1/2 operators with hbar = 1."
+    },
+    {
+      "id": "thm-casimir-spin-half",
+      "src": "SpinOperators",
+      "dst": "SpinSpectrum",
+      "domain": "Spin-1/2 operators on C^2 with hbar = 1."
+    },
+    {
+      "id": "thm-sz-spectrum",
+      "src": "SpinHalfState",
+      "dst": "SpinSpectrum",
+      "domain": "Standard computational basis of C^2."
+    },
+    {
+      "id": "thm-ladder-spin-half",
+      "src": "SpinHalfState",
+      "dst": "LadderAction",
+      "domain": "Standard computational basis of C^2."
+    },
+    {
+      "id": "thm-two-spin-singlet-triplet",
+      "src": "TwoSpinState",
+      "dst": "TwoSpinSpectrum",
+      "domain": "Two spin-1/2 objects with hbar = 1."
+    }
+  ],
+  "outputs": [
+    "Pauli algebra",
+    "Spin commutation relations",
+    "S_sq = 3/4 for spin-1/2",
+    "S_z spectrum",
+    "Ladder operator action",
+    "Two-spin singlet/triplet spectrum"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none"
+}

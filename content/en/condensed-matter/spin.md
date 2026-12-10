@@ -2,6 +2,7 @@
 schema: loomsci.formal.chapter.v1
 chapter_id: cm-spin
 slug: spin
+mechanism_ref: mechanisms/cm-spin.json
 lang: en
 title: Spin algebra
 subtitle: Spin-1/2, Pauli matrices, and the two-spin singlet/triplet

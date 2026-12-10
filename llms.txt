@@ -1,11 +1,14 @@
 # LoomSci Formal
-> Formal condensed matter and magnetism, with machine-checked statements.
+> Formal condensed matter and magnetism, with typed mechanism cards.
 
 ## Index
 - /formal/data/en/index.json
 - /formal/data/en/theorems.json
+- /formal/data/en/mechanisms.json
+- /formal/data/en/mechanism-schema.json
 - /formal/data/en/references.json
 
 ## Chapters
 - /formal/data/en/condensed-matter/spin.json
 - /formal/data/en/condensed-matter/spin.md
+- /formal/data/en/mechanisms/cm-spin.json
