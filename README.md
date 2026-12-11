@@ -16,6 +16,17 @@ Current stage: **C1 — Chinese human edition (with E0 agent data)**.
 - The two-spin formalization uses explicit 4x4 matrices in the ordered basis
   `|up up>, |up down>, |down up>, |down down>`.
 
+## Framework specification
+
+The architecture for current and future chapters is fixed in:
+
+```text
+docs/FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md
+```
+
+It defines the human reading layer, the agent file contract, URL layout,
+status semantics, MathJax support, and the stepwise rollout.
+
 ## Structure
 
 ```text
