@@ -62,6 +62,13 @@ class AgentDataTest(unittest.TestCase):
         self.assertIn("/formal/data/en/theorems.json", text)
         self.assertIn("/formal/data/en/mechanisms.json", text)
 
+    def test_llms_has_agent_contract(self):
+        text = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        self.assertIn("Agent contract", text)
+        self.assertIn("HTML pages only for human narrative context", text)
+        self.assertIn("Do not infer formal_status from visual styling", text)
+        self.assertIn("A proved formal statement is not a physical confirmation", text)
+
     def test_mechanism_laws_match_theorems(self):
         registry = json.loads((DATA / "mechanisms.json").read_text(encoding="utf-8"))
         chapters = {

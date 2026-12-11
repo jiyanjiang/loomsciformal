@@ -117,6 +117,10 @@ answers, and status notes. MathJax renders `$...$` / `$$...$$` formulas.
 Headings, theorem IDs, Lean declarations, and agent JSON remain shared with the
 English canonical edition.
 
+Chapter pages default to **reading mode** and expose a `?view=formal`
+link/button for the full formal view. Agent pages are not separate HTML pages;
+every page points to `/formal/llms.txt` and the JSON contract.
+
 ## Agent entry points
 
 ```text

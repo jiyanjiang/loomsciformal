@@ -11,6 +11,37 @@
   color: var(--formal-ink);
 }
 
+.formal-agent-strip {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 7px 32px;
+  border-bottom: 1px solid var(--formal-line);
+  background: #fff;
+  color: var(--formal-muted);
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: .62rem;
+  line-height: 1.6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  align-items: baseline;
+}
+
+.formal-agent-strip a {
+  color: var(--formal-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.formal-agent-label {
+  color: var(--formal-accent);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.formal-agent-sep { color: #b8b8b8; }
+
 .formal-header {
   max-width: 1200px;
   margin: 0 auto;
@@ -340,6 +371,57 @@
   margin: 4px 0 18px;
 }
 
+.formal-view-switch {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  border: 1px solid var(--formal-ink);
+  margin: 2px 0 12px;
+}
+
+.formal-view-switch button {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid var(--formal-ink);
+  background: #fff;
+  color: var(--formal-ink);
+  padding: 7px 11px;
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: .68rem;
+  letter-spacing: .02em;
+  cursor: pointer;
+}
+
+.formal-view-switch button:last-child { border-right: 0; }
+.formal-view-switch button:hover { background: var(--formal-soft); }
+.formal-view-switch button.active { background: var(--formal-ink); color: #fff; }
+
+.formal-reading-note {
+  display: none;
+  border-left: 3px solid var(--formal-accent);
+  background: #edf5ff;
+  padding: 10px 14px;
+  margin: 0 0 18px;
+  color: #393939;
+  font-size: .86rem;
+  line-height: 1.6;
+}
+
+.formal-reading-note a {
+  color: var(--formal-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.formal-reading .formal-reading-only { display: block; }
+.formal-reading .formal-formal-only { display: none; }
+.formal-reading .formal-pills,
+.formal-reading .formal-card-foot,
+.formal-reading .formal-details,
+.formal-reading #sec-formalization-notes { display: none; }
+.formal-reading .formal-card-top code { display: none; }
+.formal-reading .formal-meta span:nth-child(n+2) { display: none; }
+
 .formal-callout-top { margin-top: 0; }
 
 .formal-prose {
@@ -571,6 +653,7 @@
 }
 
 @media (max-width: 640px) {
+  .formal-agent-strip { padding: 7px 18px; }
   .formal-header { padding: 30px 18px 22px; }
   .formal-header h1 { font-size: 2rem; }
   .formal-main { padding: 0 18px 42px; }

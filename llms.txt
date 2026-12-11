@@ -1,6 +1,21 @@
 # LoomSci Formal
 > Formal condensed matter and magnetism, with typed mechanism cards.
 
+## Agent contract
+
+If you are an agent, read in this order:
+
+1. /formal/data/en/index.json
+2. /formal/data/en/theorems.json
+3. /formal/data/en/mechanisms.json
+4. /formal/data/en/condensed-matter/<slug>.json
+5. /formal/data/en/condensed-matter/<slug>.md
+6. HTML pages only for human narrative context.
+
+Do not infer formal_status from visual styling. Use JSON fields.
+Do not construct theorem IDs from HTML text.
+A proved formal statement is not a physical confirmation.
+
 ## Index
 - /formal/data/en/index.json
 - /formal/data/en/theorems.json

@@ -368,7 +368,8 @@ def render_declarations(
     )
 
 
-def page_shell(title: str, description: str, body: str) -> str:
+def page_shell(title: str, description: str, body: str, body_class: str = "") -> str:
+    extra_class = f" {body_class}" if body_class else ""
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -377,6 +378,9 @@ def page_shell(title: str, description: str, body: str) -> str:
 <meta name="robots" content="noindex,nofollow">
 <title>{html.escape(title)} · LoomSci Formal</title>
 <meta name="description" content="{html.escape(description)}">
+<meta name="loomsci-agent-entry" content="/formal/llms.txt">
+<link rel="alternate" type="text/plain" href="/formal/llms.txt">
+<link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="{MAIN_CSS}">
 <link rel="stylesheet" href="/formal/formal.css">
 <script>
@@ -394,8 +398,16 @@ window.MathJax = {{
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 </head>
-<body class="formal-site">
+<body class="formal-site{extra_class}">
 {NAV}
+<div class="formal-agent-strip" data-agent-entry="/formal/llms.txt">
+  <span class="formal-agent-label">Agent</span>
+  <span>read <a href="/formal/llms.txt">llms.txt</a> first</span>
+  <span class="formal-agent-sep">·</span>
+  <span>data <a href="/formal/data/en/index.json">index</a> / <a href="/formal/data/en/theorems.json">theorems</a> / <a href="/formal/data/en/mechanisms.json">mechanisms</a></span>
+  <span class="formal-agent-sep">·</span>
+  <span>HTML is for human narrative context</span>
+</div>
 {body}
 {FOOTER}
 {DRAWER_SCRIPT}
@@ -780,6 +792,55 @@ def render_chapter_zh(
     part_title = overlay.get("part_title", chapter.get("part_title", ""))
     section_titles = overlay.get("section_titles", {})
     section_bodies = overlay.get("sections", {})
+    enable_view_toggle = True
+    view_switch = ""
+    reading_note = ""
+    view_script = ""
+    if enable_view_toggle:
+        view_switch = """
+  <div class="formal-view-switch" role="group" aria-label="阅读模式">
+    <button type="button" data-formal-view="reading">阅读模式</button>
+    <button type="button" data-formal-view="formal">形式化模式</button>
+  </div>
+"""
+        reading_note = """
+  <div class="formal-reading-note formal-reading-only">
+    当前为阅读模式，形式化细节已隐藏。
+    <a href="?view=formal">查看形式化细节 →</a>
+  </div>
+"""
+        view_script = """
+<script>
+(function(){
+  var key = 'loomsci-formal-view';
+  var body = document.body;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-formal-view]'));
+  function apply(view, persist) {
+    var reading = view !== 'formal';
+    body.classList.toggle('formal-reading', reading);
+    buttons.forEach(function(button){
+      var on = button.getAttribute('data-formal-view') === (reading ? 'reading' : 'formal');
+      button.classList.toggle('active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (persist) { try { localStorage.setItem(key, reading ? 'reading' : 'formal'); } catch (e) {} }
+    var url = new URL(window.location.href);
+    if (reading) { url.searchParams.delete('view'); }
+    else { url.searchParams.set('view', 'formal'); }
+    history.replaceState(null, '', url);
+  }
+  var query = new URLSearchParams(window.location.search).get('view');
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  apply(query || saved || 'reading', false);
+  buttons.forEach(function(button){
+    button.addEventListener('click', function(){
+      apply(button.getAttribute('data-formal-view'), true);
+    });
+  });
+})();
+</script>
+"""
     parts: list[str] = []
     for section in chapter.get("sections", []):
         heading = section_titles.get(section["id"], section.get("heading") or section["id"])
@@ -822,23 +883,31 @@ def render_chapter_zh(
     [subtitle, f"{len(chapter.get('theorems', []))} 个定理编号", f"{len(declarations)} 个 Lean 声明"],
 )}
 <main class="formal-main formal-article">
+  {view_switch}
   <div class="formal-article-actions">
     <a href="/formal/zh/condensed-matter/">← 章节列表</a>
     <a href="/formal/zh/status/">形式化状态 →</a>
     <a href="/formal/data/en/condensed-matter/{html.escape(chapter['slug'])}.json">agent JSON</a>
   </div>
-  <div class="formal-callout formal-callout-top">
+  {reading_note}
+  <div class="formal-callout formal-callout-top formal-formal-only">
     <b>阅读提示</b>
     <p>本页是 C1 中文人类版；定理编号、形式状态和 Lean 声明与英文 canonical 共用同一套数据。公式由 MathJax 渲染。</p>
   </div>
   {''.join(parts)}
-  <section class="formal-section">
+  <section class="formal-section formal-formal-only">
     <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
     <p><a href="/formal/zh/mechanisms/{html.escape(chapter['chapter_id'])}/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
   </section>
 </main>
+{view_script}
 """
-    return page_shell(title, subtitle, body)
+    return page_shell(
+        title,
+        subtitle,
+        body,
+        body_class="formal-reading" if enable_view_toggle else "",
+    )
 
 
 def render_zh_home(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) -> str:
