@@ -642,4 +642,6 @@ https://www.loomsci.com/formal/zh/
 https://www.loomsci.com/formal/llms.txt
 ```
 
-下一步才进入新章节：`cm-three-spin-heisenberg`。
+- [x] Phase 3a：`cm-three-spin-heisenberg` 对称三自旋三角形（3 章 / 14 个定理编号 / 27 个 Lean 声明）。
+
+框架完成后，下一章继续复用本规范。
