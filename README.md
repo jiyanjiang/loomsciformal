@@ -26,8 +26,10 @@ data/en/                     Generated English agent data
 lean/                        Lean 4.12 package (LoomSciPhys)
 data/en/mechanisms/          Per-mechanism JSON
 scripts/build.py             Build and validation
+scripts/build_public.py      Public preview and agent data mirror
 scripts/check_lean.py        Lean declaration and axiom audit
 scripts/verify.sh            Full build, test, and Lean verification gate
+site/formal.css              Public preview stylesheet
 llms.txt                     Agent navigation, English only
 ```
 
@@ -76,6 +78,29 @@ The Python build:
 The Lean build checks `LoomSciPhys/Spin.lean` and
 `LoomSciPhys/HeisenbergDimer.lean` against Mathlib `v4.12.0`.
 Do not build Mathlib from source; the precompiled cache is already staged.
+
+## Public preview
+
+Build the E0 agent mirror and the human preview:
+
+```bash
+python3 scripts/build_public.py --out ../loomsci_com/formal
+```
+
+The public output contains:
+
+```text
+/formal/                         Chinese navigation + English canonical body
+/formal/status/                  theorem → Lean declaration audit
+/formal/mechanisms/              typed mechanism cards
+/formal/data/en/**               byte-identical agent data
+/formal/llms.txt                 agent navigation
+/formal/artifacts/               optional Lean source archive
+```
+
+This is an **E0 human preview**, not the full C1 Chinese edition. The chapter
+bodies remain English; Chinese is used for navigation, status, and reading
+guidance.
 
 ## Agent entry points
 
