@@ -1,0 +1,112 @@
+{
+  "chapter_id": "cm-spin",
+  "title": "自旋代数",
+  "subtitle": "自旋-1/2、Pauli 矩阵与两自旋单态/三重态",
+  "lead": "本章从二维复希尔伯特空间出发，写出自旋-1/2 的矩阵表示、对易关系、$S^2$ 与 $S_z$ 的谱，以及两自旋的单态/三重态。所有定义和定理都有对应的 Lean 声明。",
+  "section_titles": {
+    "sec-what-this-chapter-asks": "本章要回答什么",
+    "sec-learning-objectives": "学习目标",
+    "sec-prerequisites": "预备知识",
+    "sec-physical-picture": "物理图像",
+    "sec-definitions": "定义",
+    "sec-theorems": "定理",
+    "sec-proof-sketches": "证明思路",
+    "sec-formalization-notes": "形式化说明",
+    "sec-exercises": "习题",
+    "sec-answers": "参考答案",
+    "sec-common-misconceptions": "常见误解",
+    "sec-references": "参考文献",
+    "sec-related-nodes": "相关节点"
+  },
+  "sections": {
+    "sec-what-this-chapter-asks": "一个两能级量子系统如何携带角动量？自旋-1/2 的算符、对易关系和本征态是什么？两个自旋-1/2 组合后又会发生什么？\n\n本章建立磁学中最小的非平凡模型。它小到可以写出显式矩阵，却又足以包含单态/三重态结构；这一结构会反复出现在交换相互作用、Heisenberg dimer 以及后续模型中。\n\n本章刻意停留在有限维：不引入热力学极限、场论或拓扑。",
+    "sec-learning-objectives": "读完本章，读者应能：\n\n1. 用 Pauli 矩阵写出自旋-1/2 算符；\n2. 推导自旋算符的对易关系；\n3. 计算单个自旋-1/2 的 $S^2$ 与 $S_z$ 谱；\n4. 把升、降算符作用在计算基上；\n5. 构造两自旋单态与三重态；\n6. 区分自然语言证明与 Lean 证明。",
+    "sec-prerequisites": "- 复数与 $2\\times 2$ 矩阵；\n- 向量空间、基、本征值与 eigenvectors；\n- 到 $|\\uparrow\\rangle$、$|\\downarrow\\rangle$ 程度的 Dirac 记号；\n- 两个二维空间张量积的直观概念。\n\n不要求预先学过磁学。",
+    "sec-physical-picture": "自旋-1/2 不是一枚微小的经典箭头。它是一个二维量子系统；可观测角动量有固定大小，但沿某个选定轴只有两个可能取值。\n\n取 $\\hbar=1$，三个自旋分量就是 Pauli 矩阵的一半。Pauli 矩阵的不对易性正是量子行为的代数来源：不同自旋分量不能同时取确定值。总自旋平方 $S^2$ 与每个分量都对易，因此可以与一个选定分量（通常取 $S_z$）同时确定。\n\n对两个自旋，张量积空间有四维。四个态分成一个单态和三个三重态。单态在旋转下不变，并且是纠缠态；三重态携带总自旋 1。这是角动量相加的第一个例子，也是交换 Hamiltonian 第一次自然出现的地方。\n\n全章取 $\\hbar=1$。恢复 $\\hbar$ 只需把每个自旋算符乘以 $\\hbar$。",
+    "sec-proof-sketches": "下面的证明是自然语言说明。它们不改变定理的形式状态；当前形式状态以 Lean 声明和 theorem 卡片为准。\n\n**Pauli 代数。** 直接计算乘积。对角乘积给出 $\\sigma_x^2=\\sigma_y^2=\\sigma_z^2=I_2$。非对角乘积给出 $\\sigma_x\\sigma_y=i\\sigma_z$、$\\sigma_y\\sigma_z=i\\sigma_x$、$\\sigma_z\\sigma_x=i\\sigma_y$；交换顺序会改变符号。这六个恒等式正是 Pauli 代数的内容。\n\n**自旋对易子。** 利用 $S_i=\\frac{1}{2}\\sigma_i$ 与 Pauli 对易子 $[\\sigma_i,\\sigma_j]=2i\\varepsilon_{ijk}\\sigma_k$。两边除以四，即得所需的自旋对易关系。\n\n**自旋-1/2 的 Casimir。** 每个 Pauli 矩阵平方都是单位矩阵，所以每个 $S_i^2$ 等于 $\\frac{1}{4}I_2$。三项相加得到 $S^2=\\frac{3}{4}I_2$。\n\n**$S_z$ 的谱。** 在所选取的基中，$S_z=\\frac{1}{2}\\operatorname{diag}(1,-1)$ 是对角矩阵，因此本征值和本征向量可以直接读出。\n\n**升、降算符的作用。** 在 $|\\uparrow\\rangle,|\\downarrow\\rangle$ 基中，\n\n$S_+=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$，$S_-=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}$。\n\n把它们作用在基向量上，就得到四个作用关系。\n\n**单态与三重态。** 利用\n\n$S^2=S_1^2+S_2^2+2S_1\\cdot S_2$。\n\n对两个自旋-1/2，$S_1^2=S_2^2=\\frac{3}{4}I$，所以前两项给出 $\\frac{3}{2}I$。算符 $S_1\\cdot S_2$ 在单态上的本征值为 $-\\frac{3}{4}$，在三重态上为 $+\\frac{1}{4}$。代入可得单态 $S^2=0$，三重态 $S^2=2$。所列向量就是标准的单态/三重态基。",
+    "sec-formalization-notes": "Lean 目标文件是 `LoomSciPhys/Spin.lean`。Mathlib `v4.12.0` 已预编译，文件由 `lake build` 检查。\n\n已形式化的对象包括：\n\n- `SpinHalf`，即 `Fin 2 -> Complex`；\n- `pauliX`、`pauliY`、`pauliZ`，即 `Matrix (Fin 2) (Fin 2) Complex`；\n- `spinX`、`spinY`、`spinZ`，即对应 Pauli 矩阵的一半；\n- `totalSpinSq`，即三项平方和；\n- `TwoSpin`，即 `Fin 4 -> Complex`，以及显式的两自旋 $S_x,S_y,S_z,S^2$ 矩阵；\n- 归一化的单态与三重态向量。\n\n本章六个定理陈述都由 kernel-checked Lean 定理表示：Pauli 代数、自旋对易子、$S^2=\\frac{3}{4}$、$S_z$ 谱、升/降算符作用，以及两自旋单态/三重态谱。\n\n形式状态与物理证据状态是分开的。Lean 证明完成只把 `formal_status` 推到 `proved`；它本身不建立任何实验结论。",
+    "sec-common-misconceptions": "- **自旋不是经典箭头。** $|\\uparrow\\rangle$ 和 $|\\downarrow\\rangle$ 是相对于选定量子化轴而言，不是字面意义上的空间朝向。\n- **$S^2$ 不是 $S_z^2$。** 对自旋-1/2，$S^2$ 的本征值是 $\\frac{3}{4}$，而 $S_z^2$ 在两个基态上的本征值都是 $\\frac{1}{4}$。\n- **单态不是乘积态。** 它是纠缠态；单态中任何一个自旋都没有确定的 $S_z$ 值。\n- **单位很重要。** 上面的矩阵取 $\\hbar=1$。恢复 $\\hbar$ 时，每个自旋算符都要乘以 $\\hbar$。\n- **形式证明不是物理确认。** Lean 可以检查关于模型的陈述，但它本身不能确认该模型描述了某种具体材料。",
+    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\n\n- `sakurai-2020` — J. J. Sakurai and J. Napolitano, *Modern Quantum Mechanics*, 3rd ed., Cambridge University Press, 2020, Ch. 3.\n- `cohen-tannoudji-1977` — C. Cohen-Tannoudji, B. Diu, and F. Laloë, *Quantum Mechanics*, Vol. 1, Wiley, 1977, Ch. IV.\n- `nielsen-chuang-2010` — M. A. Nielsen and I. L. Chuang, *Quantum Computation and Quantum Information*, 10th anniversary ed., Cambridge University Press, 2010, Sec. 4.2.\n- `griffiths-2018` — D. J. Griffiths and D. F. Schroeter, *Introduction to Quantum Mechanics*, 3rd ed., Cambridge University Press, 2018, Ch. 4.",
+    "sec-related-nodes": "第一版 agent edition 尚未链接材料节点。节点链接要等节点审计完成后再加入，避免让形式化章节看起来像是在为某个材料主张提供证据。"
+  },
+  "definitions": {
+    "def-spin-half-state-space": "单个自旋-1/2 的状态空间是二维复希尔伯特空间\n\n$\\mathcal{H}_1=\\mathbb{C}^2$，\n\n其正交归一基写作\n\n$|\\uparrow\\rangle=(1,0)^T$，$|\\downarrow\\rangle=(0,1)^T$。\n\n一般纯态为 $\\alpha|\\uparrow\\rangle+\\beta|\\downarrow\\rangle$，并满足 $|\\alpha|^2+|\\beta|^2=1$。在这个基中，$|\\uparrow\\rangle$ 和 $|\\downarrow\\rangle$ 是 $S_z$ 的本征态，本征值分别为 $+\\frac{1}{2}$ 和 $-\\frac{1}{2}$。",
+    "def-pauli-matrices": "Pauli 矩阵为\n\n$\\sigma_x=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$，\n\n$\\sigma_y=\\begin{pmatrix}0&-i\\\\i&0\\end{pmatrix}$，\n\n$\\sigma_z=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$。\n\n它们都是 Hermitian、无迹，并且平方等于单位矩阵：\n\n$\\sigma_i^2=I_2$，其中 $i=x,y,z$。",
+    "def-spin-operators": "自旋算符为\n\n$S_i=\\frac{1}{2}\\sigma_i$，$i=x,y,z$，\n\n总自旋平方为\n\n$S^2=S_x^2+S_y^2+S_z^2$。\n\n取 $\\hbar=1$ 时，这些算符具有通常的作用量角动量量纲。两个算符的对易子定义为 $[A,B]=AB-BA$。",
+    "def-ladder-operators": "升、降算符为\n\n$S_+=S_x+iS_y$，\n\n$S_-=S_x-iS_y$。\n\n它们不是 Hermitian 的：$(S_+)^\\dagger=S_-$。它们的作用是在 $S_z$ 本征态之间移动。",
+    "def-two-spin-total": "对两个自旋-1/2，两自旋状态空间为\n\n$\\mathcal{H}_2=\\mathcal{H}_1\\otimes\\mathcal{H}_1$，\n\n其乘积基为\n\n$|\\uparrow\\uparrow\\rangle$、$|\\uparrow\\downarrow\\rangle$、$|\\downarrow\\uparrow\\rangle$、$|\\downarrow\\downarrow\\rangle$。\n\n总自旋算符为\n\n$S=S_1+S_2$，\n\n其中 $S_1$ 作用在第一个因子上，$S_2$ 作用在第二个因子上。总自旋平方为\n\n$S^2=S_x^2+S_y^2+S_z^2$。"
+  },
+  "theorems": {
+    "thm-pauli-algebra": "**陈述。** Pauli 矩阵满足\n\n$\\sigma_i\\sigma_j=\\delta_{ij}I_2+i\\varepsilon_{ijk}\\sigma_k$，\n\n其中对重复指标 $k$ 求和。",
+    "thm-spin-commutation": "**陈述。** 自旋算符满足\n\n$[S_i,S_j]=i\\varepsilon_{ijk}S_k$，\n\n其中对 $k$ 求和。",
+    "thm-casimir-spin-half": "**陈述。** 在自旋-1/2 状态空间上，\n\n$S^2=\\frac{3}{4}I_2$。\n\n特别地，$\\mathbb{C}^2$ 中每个向量都是 $S^2$ 的本征向量，本征值为 $\\frac{3}{4}$。",
+    "thm-sz-spectrum": "**陈述。** 算符 $S_z$ 的本征值为 $+\\frac{1}{2}$ 和 $-\\frac{1}{2}$，对应本征向量分别为 $|\\uparrow\\rangle$ 和 $|\\downarrow\\rangle$。",
+    "thm-ladder-spin-half": "**陈述。** 升、降算符的作用为\n\n$S_+|\\downarrow\\rangle=|\\uparrow\\rangle$，$S_+|\\uparrow\\rangle=0$，\n\n$S_-|\\uparrow\\rangle=|\\downarrow\\rangle$，$S_-|\\downarrow\\rangle=0$。",
+    "thm-two-spin-singlet-triplet": "**陈述。** 两自旋空间分解为一个单态和三个三重态：\n\n$|1,1\\rangle=|\\uparrow\\uparrow\\rangle$，\n\n$|1,0\\rangle=\\frac{1}{\\sqrt{2}}(|\\uparrow\\downarrow\\rangle+|\\downarrow\\uparrow\\rangle)$，\n\n$|1,-1\\rangle=|\\downarrow\\downarrow\\rangle$，\n\n$|0,0\\rangle=\\frac{1}{\\sqrt{2}}(|\\uparrow\\downarrow\\rangle-|\\downarrow\\uparrow\\rangle)$。\n\n三重态的 $S^2=2$，单态的 $S^2=0$。对应的 $S_z$ 本征值对三重态为 $+1,0,-1$，对单态为 $0$。"
+  },
+  "exercises": {
+    "ex-spin-01": "用矩阵乘法验证\n\n$\\sigma_x\\sigma_y=i\\sigma_z$，$\\sigma_y\\sigma_x=-i\\sigma_z$。",
+    "ex-spin-02": "利用 $S^2=S_x^2+S_y^2+S_z^2$ 计算 $S^2|\\uparrow\\rangle$。",
+    "ex-spin-03": "计算 $S_+|\\downarrow\\rangle$ 与 $S_-|\\uparrow\\rangle$，并解释“升”“降”这两个名字为什么合适。",
+    "ex-spin-04": "证明单态向量\n\n$|0,0\\rangle=\\frac{1}{\\sqrt{2}}(|\\uparrow\\downarrow\\rangle-|\\downarrow\\uparrow\\rangle)$\n\n被 $S_z$ 和 $S^2$ 湮灭。",
+    "ex-spin-05": "计算 $S_1\\cdot S_2$ 在 $|1,1\\rangle$ 和 $|0,0\\rangle$ 上的本征值。"
+  },
+  "answers": {
+    "ex-spin-01": "利用 Pauli 矩阵，\n\n$\\sigma_x\\sigma_y=\\begin{pmatrix}i&0\\\\0&-i\\end{pmatrix}=i\\sigma_z$，\n\n交换顺序则得到 $-i\\sigma_z$。其余 Pauli 乘积可由循环置换得到。",
+    "ex-spin-02": "每个 $S_i^2$ 都是 $\\frac{1}{4}I_2$，所以\n\n$S^2|\\uparrow\\rangle=\\frac{3}{4}|\\uparrow\\rangle$。\n\n因此 $|\\uparrow\\rangle$ 是 $S^2$ 的本征向量，本征值为 $\\frac{3}{4}$。",
+    "ex-spin-03": "$S_+|\\downarrow\\rangle=|\\uparrow\\rangle$，$S_-|\\uparrow\\rangle=|\\downarrow\\rangle$。在 $S_z$ 基中，$S_+$ 把本征值提高一个单位，$S_-$ 把本征值降低一个单位，因此分别称为升算符和降算符。",
+    "ex-spin-04": "单态是 $|\\uparrow\\downarrow\\rangle$ 与 $|\\downarrow\\uparrow\\rangle$ 的异号叠加，所以总 $S_z$ 本征值为 $\\frac{1}{2}+(-\\frac{1}{2})=0$。利用 $S^2=\\frac{3}{2}I+2S_1\\cdot S_2$，且单态上 $S_1\\cdot S_2=-\\frac{3}{4}$，得到 $S^2=0$。",
+    "ex-spin-05": "$S_1\\cdot S_2$ 在三重态 $|1,1\\rangle$ 上的本征值为 $+\\frac{1}{4}$，在单态 $|0,0\\rangle$ 上为 $-\\frac{3}{4}$。等价地，$S^2$ 在三重态上为 $2$，在单态上为 $0$。"
+  },
+  "mechanism_title": "自旋代数机制",
+  "mechanism_conditions": [
+    "状态空间取有限维 $\\mathbb{C}^2$ 或两自旋张量积。",
+    "取 $\\hbar=1$。",
+    "Pauli 矩阵取标准计算基。",
+    "形式结论只针对这些显式矩阵模型。"
+  ],
+  "mechanism_object_domains": {
+    "SpinHalf": "单个自旋-1/2 的二维复状态空间。",
+    "PauliMatrices": "计算基下的标准 Pauli 矩阵。",
+    "SpinOperators": "由 Pauli 矩阵定义的自旋算符。",
+    "LadderOperators": "在 $S_z$ 本征态之间移动的升、降算符。",
+    "TwoSpinState": "两个自旋-1/2 的张量积状态空间。",
+    "SingletTripletBasis": "两自旋的单态/三重态基。",
+    "SpinHalfState": "二维有限维复希尔伯特空间。",
+    "PauliAlgebra": "标准 Pauli 矩阵上的符号恒等式。",
+    "SpinAlgebra": "自旋-1/2 算符上的符号恒等式。",
+    "SpinSpectrum": "自旋-1/2 状态空间上的实本征值。",
+    "LadderAction": "自旋-1/2 状态空间的计算基。",
+    "TwoSpinSpectrum": "四维两自旋状态空间。"
+  },
+  "theorem_assumptions": {
+    "thm-pauli-algebra": [
+      "Pauli 矩阵取 `def-pauli-matrices` 中的标准矩阵。",
+      "指标 $i,j,k$ 取 $x,y,z$。",
+      "Levi-Civita 符号取 $\\varepsilon_{xyz}=+1$。"
+    ],
+    "thm-spin-commutation": [
+      "$\\hbar=1$。",
+      "$S_i=\\frac{1}{2}\\sigma_i$。",
+      "`thm-pauli-algebra` 的 Pauli 代数成立。"
+    ],
+    "thm-casimir-spin-half": [
+      "状态空间为 $\\mathbb{C}^2$。",
+      "$S_i=\\frac{1}{2}\\sigma_i$。",
+      "$S^2=S_x^2+S_y^2+S_z^2$。"
+    ],
+    "thm-sz-spectrum": [
+      "基为 $|\\uparrow\\rangle=(1,0)^T$ 与 $|\\downarrow\\rangle=(0,1)^T$。",
+      "$S_z=\\frac{1}{2}\\sigma_z$。"
+    ],
+    "thm-ladder-spin-half": [
+      "$S_+=S_x+iS_y$，$S_-=S_x-iS_y$。",
+      "基为 $|\\uparrow\\rangle,|\\downarrow\\rangle$。"
+    ],
+    "thm-two-spin-singlet-triplet": [
+      "两个自旋-1/2 对象。",
+      "$S=S_1+S_2$，$S^2=S_x^2+S_y^2+S_z^2$。",
+      "乘积基为 $|\\uparrow\\uparrow\\rangle,|\\uparrow\\downarrow\\rangle,|\\downarrow\\uparrow\\rangle,|\\downarrow\\downarrow\\rangle$。"
+    ]
+  }
+}

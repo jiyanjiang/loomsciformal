@@ -3,10 +3,10 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current stage: **Phase 2c — first composition edge (spin → Heisenberg dimer)**.
+Current stage: **C1 — Chinese human edition (with E0 agent data)**.
 
 - English is the canonical content language.
-- The public Chinese human edition is not built yet.
+- The Chinese human edition is built under `/formal/zh/`.
 - The English human edition is not built yet.
 - Lean 4.12.0 and Mathlib `v4.12.0` are installed locally.
 - `lean/LoomSciPhys/Spin.lean` contains definitions and kernel-checked proofs for the six `cm-spin` theorem statements.
@@ -22,6 +22,7 @@ Current stage: **Phase 2c — first composition edge (spin → Heisenberg dimer)
 content/en/condensed-matter/ English canonical Markdown
 content/en/mechanisms/       Typed mechanism cards (English)
 content/en/references.json   Shared reference keys
+content/zh/condensed-matter/ C1 Chinese translation overlays by section/block ID
 data/en/                     Generated English agent data
 lean/                        Lean 4.12 package (LoomSciPhys)
 data/en/mechanisms/          Per-mechanism JSON
@@ -90,17 +91,20 @@ python3 scripts/build_public.py --out ../loomsci_com/formal
 The public output contains:
 
 ```text
-/formal/                         Chinese navigation + English canonical body
-/formal/status/                  theorem → Lean declaration audit
-/formal/mechanisms/              typed mechanism cards
+/formal/                         language relay
+/formal/zh/                      C1 Chinese human edition
+/formal/zh/status/               Chinese theorem → Lean audit
+/formal/zh/mechanisms/           Chinese mechanism summaries
+/formal/condensed-matter/        English canonical preview
 /formal/data/en/**               byte-identical agent data
 /formal/llms.txt                 agent navigation
 /formal/artifacts/               optional Lean source archive
 ```
 
-This is an **E0 human preview**, not the full C1 Chinese edition. The chapter
-bodies remain English; Chinese is used for navigation, status, and reading
-guidance.
+C1 uses Chinese chapter bodies, definitions, theorem statements, exercises,
+answers, and status notes. MathJax renders `$...$` / `$$...$$` formulas.
+Headings, theorem IDs, Lean declarations, and agent JSON remain shared with the
+English canonical edition.
 
 ## Agent entry points
 

@@ -25,6 +25,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "en"
+ZH = ROOT / "content" / "zh"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
 SITE_VERSION = "v0.2c"
@@ -196,6 +197,19 @@ def load_data() -> dict[str, Any]:
     }
 
 
+def load_zh_overlays(data: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    overlays: dict[str, dict[str, Any]] = {}
+    for chapter in data["chapters"].values():
+        path = ZH / "condensed-matter" / f"{chapter['slug']}.zh.json"
+        if path.exists():
+            overlays[chapter["chapter_id"]] = load_json(path)
+    return overlays
+
+
+def zh_overlay(overlays: dict[str, dict[str, Any]], chapter_id: str) -> dict[str, Any]:
+    return overlays.get(chapter_id, {})
+
+
 def inline(text: str) -> str:
     text = html.escape(text)
     text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
@@ -336,6 +350,20 @@ def page_shell(title: str, description: str, body: str) -> str:
 <meta name="description" content="{html.escape(description)}">
 <link rel="stylesheet" href="{MAIN_CSS}">
 <link rel="stylesheet" href="/formal/formal.css">
+<script>
+window.MathJax = {{
+  tex: {{
+    inlineMath: [['$', '$'], ['\\\\(', '\\\\)']],
+    displayMath: [['$$', '$$'], ['\\\\[', '\\\\]']],
+    processEscapes: true
+  }},
+  options: {{
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }},
+  svg: {{ fontCache: 'global' }}
+}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 </head>
 <body class="formal-site">
 {NAV}
@@ -594,6 +622,513 @@ def render_chapter(chapter: dict[str, Any], data: dict[str, Any]) -> str:
 </main>
 """
     return page_shell(chapter["title"], chapter.get("subtitle", ""), body)
+
+
+def stats_html_zh(data: dict[str, Any]) -> str:
+    chapters = data["chapters"]
+    theorems = data["theorems"]["theorems"]
+    laws = [law for m in data["mechanisms"]["mechanisms"] for law in m.get("laws", [])]
+    declarations = {name for law in laws for name in law.get("lean_declarations", [])}
+    proved = sum(1 for theorem in theorems if theorem.get("formal_status") == "proved")
+    edges = sum(len(m.get("composition_edges", [])) for m in data["mechanisms"]["mechanisms"])
+    review_pending = sum(
+        1 for m in data["mechanisms"]["mechanisms"] if m.get("source_review_status") == "pending"
+    )
+    return f"""
+<section class="formal-stats" aria-label="当前规模">
+  <div><b>{len(chapters)}</b><span>章</span></div>
+  <div><b>{len(theorems)}</b><span>定理编号</span></div>
+  <div><b>{len(declarations)}</b><span>Lean 声明</span></div>
+  <div><b>{proved}</b><span>已证明</span></div>
+  <div><b>{len(AXIOMS)}</b><span>允许公理</span></div>
+  <div><b>{edges}</b><span>typed 组合边</span></div>
+</section>
+<div class="formal-note">
+  <strong>C1 中文完整版。</strong> 章节正文、定义、定理、习题和状态说明均为中文；
+  公式由 MathJax 渲染。机器可读的 theorem ID、Lean 声明和 agent JSON 仍保持英文 canonical。
+  <span class="formal-inline-status">{review_pending} 个机制仍待 source review。</span>
+</div>
+"""
+
+
+def chapter_card_zh(chapter: dict[str, Any], data: dict[str, Any], overlays: dict[str, dict[str, Any]]) -> str:
+    overlay = zh_overlay(overlays, chapter["chapter_id"])
+    mechanism = data["mechanism_by_id"].get(chapter["chapter_id"], {})
+    laws = mechanism.get("laws", [])
+    declarations = {name for law in laws for name in law.get("lean_declarations", [])}
+    title = overlay.get("title", chapter["title"])
+    subtitle = overlay.get("subtitle", chapter.get("subtitle", ""))
+    return f"""
+<a class="formal-chapter-card" href="/formal/zh/condensed-matter/{chapter['slug']}/">
+  <div class="formal-card-top"><span>第 {int(chapter.get('order', 0)):02d} 章</span><span>{html.escape(chapter.get('part_title', ''))}</span></div>
+  <h3>{html.escape(title)}</h3>
+  <p>{html.escape(subtitle)}</p>
+  <div class="formal-card-stats">
+    <span>{len(chapter.get('theorems', []))} 个定理编号</span>
+    <span>{len(declarations)} 个 Lean 声明</span>
+    <span>{chapter.get('reading_minutes', '—')} 分钟</span>
+  </div>
+</a>
+"""
+
+
+def render_definition_zh(definition: dict[str, Any], overlay: dict[str, Any]) -> str:
+    body = overlay.get("definitions", {}).get(definition["id"], definition.get("body_markdown", ""))
+    return f"""
+<article class="formal-def" id="{html.escape(definition['id'])}">
+  <div class="formal-card-top"><span>定义</span><code>{html.escape(definition['id'])}</code></div>
+  <div class="formal-prose">{render_markdown(body)}</div>
+  <div class="formal-card-foot">Lean 文件：<code>{html.escape(definition.get('lean_target', ''))}</code></div>
+</article>
+"""
+
+
+def render_theorem_zh(theorem: dict[str, Any], data: dict[str, Any], overlay: dict[str, Any]) -> str:
+    mechanism, law = data["law_by_id"].get(theorem["id"], ({}, {}))
+    declarations = law.get("lean_declarations", []) if law else []
+    decl_html = "".join(
+        f"<code>LoomSciPhys.{html.escape(name.split('.')[-1])}</code>" for name in declarations
+    )
+    assumptions = overlay.get("theorem_assumptions", {}).get(
+        theorem["id"], theorem.get("assumptions") or []
+    )
+    assumption_html = "".join(f"<li>{inline(str(item))}</li>" for item in assumptions)
+    statement = overlay.get("theorems", {}).get(
+        theorem["id"], theorem.get("statement_markdown", "")
+    )
+    source_review = mechanism.get("source_review_status", "pending")
+    return f"""
+<article class="formal-theorem" id="{html.escape(theorem['id'])}">
+  <div class="formal-card-top"><span>定理</span><code>{html.escape(theorem['id'])}</code></div>
+  <div class="formal-pills">
+    {pill(theorem.get('formal_status'))}
+    {pill(theorem.get('statement_audit'))}
+    {pill(source_review)}
+  </div>
+  <div class="formal-prose">{render_markdown(statement)}</div>
+  <div class="formal-card-foot">
+    <div><b>Lean</b> {decl_html or '<span class="formal-muted">未映射</span>'}</div>
+    <div><b>文件</b> <code>{html.escape(theorem.get('lean_file', ''))}</code></div>
+  </div>
+  <details class="formal-details"><summary>假设与边界</summary><ul>{assumption_html}</ul></details>
+</article>
+"""
+
+
+def render_exercises_zh(chapter: dict[str, Any], overlay: dict[str, Any]) -> str:
+    answers = {a["for"]: a for a in chapter.get("answers", [])}
+    cards = []
+    for exercise in chapter.get("exercises", []):
+        answer = answers.get(exercise["id"])
+        body = overlay.get("exercises", {}).get(exercise["id"], exercise.get("body_markdown", ""))
+        answer_body = (
+            overlay.get("answers", {}).get(answer["for"], answer.get("body_markdown", ""))
+            if answer
+            else ""
+        )
+        answer_html = (
+            f'<details class="formal-details"><summary>参考答案</summary>'
+            f'<div class="formal-prose">{render_markdown(answer_body)}</div></details>'
+            if answer
+            else ""
+        )
+        cards.append(
+            f'<article class="formal-exercise" id="{html.escape(exercise["id"])}">'
+            f'<div class="formal-card-top"><span>习题</span><code>{html.escape(exercise["id"])}</code></div>'
+            f'<div class="formal-prose">{render_markdown(body)}</div>'
+            f"{answer_html}</article>"
+        )
+    return "".join(cards)
+
+
+def render_chapter_zh(
+    chapter: dict[str, Any], data: dict[str, Any], overlays: dict[str, dict[str, Any]]
+) -> str:
+    overlay = zh_overlay(overlays, chapter["chapter_id"])
+    mechanism = data["mechanism_by_id"].get(chapter["chapter_id"], {})
+    laws = mechanism.get("laws", [])
+    declarations = {name for law in laws for name in law.get("lean_declarations", [])}
+    title = overlay.get("title", chapter["title"])
+    subtitle = overlay.get("subtitle", chapter.get("subtitle", ""))
+    lead = overlay.get("lead", subtitle)
+    section_titles = overlay.get("section_titles", {})
+    section_bodies = overlay.get("sections", {})
+    parts: list[str] = []
+    for section in chapter.get("sections", []):
+        heading = section_titles.get(section["id"], section.get("heading") or section["id"])
+        body = section_bodies.get(section["id"], section.get("body_markdown", ""))
+        if section.get("heading") == "Definitions":
+            parts.append(
+                f'<section class="formal-section" id="{html.escape(section["id"])}">'
+                f"<h2>{html.escape(heading)}</h2>"
+                + "".join(render_definition_zh(d, overlay) for d in chapter.get("definitions", []))
+                + "</section>"
+            )
+        elif section.get("heading") == "Theorems":
+            parts.append(
+                f'<section class="formal-section" id="{html.escape(section["id"])}">'
+                f"<h2>{html.escape(heading)}</h2>"
+                + "".join(render_theorem_zh(t, data, overlay) for t in chapter.get("theorems", []))
+                + "</section>"
+            )
+        elif section.get("heading") == "Exercises":
+            parts.append(
+                f'<section class="formal-section" id="{html.escape(section["id"])}">'
+                f"<h2>{html.escape(heading)}</h2>"
+                + render_exercises_zh(chapter, overlay)
+                + "</section>"
+            )
+        elif section.get("heading") == "Answers":
+            continue
+        elif body:
+            parts.append(
+                f'<section class="formal-section" id="{html.escape(section["id"])}">'
+                f"<h2>{html.escape(heading)}</h2>"
+                f'<div class="formal-prose">{render_markdown(body)}</div>'
+                "</section>"
+            )
+    body = f"""
+{page_header(
+    f"第 {int(chapter.get('order', 0)):02d} 章 · {chapter.get('part_title', '')}",
+    title,
+    lead,
+    [subtitle, f"{len(chapter.get('theorems', []))} 个定理编号", f"{len(declarations)} 个 Lean 声明"],
+)}
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/zh/condensed-matter/">← 章节列表</a>
+    <a href="/formal/zh/status/">形式化状态 →</a>
+    <a href="/formal/data/en/condensed-matter/{html.escape(chapter['slug'])}.json">agent JSON</a>
+  </div>
+  <div class="formal-callout formal-callout-top">
+    <b>阅读提示</b>
+    <p>本页是 C1 中文人类版；定理编号、形式状态和 Lean 声明与英文 canonical 共用同一套数据。公式由 MathJax 渲染。</p>
+  </div>
+  {''.join(parts)}
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
+    <p><a href="/formal/zh/mechanisms/{html.escape(chapter['chapter_id'])}/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+  </section>
+</main>
+"""
+    return page_shell(title, subtitle, body)
+
+
+def render_zh_home(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) -> str:
+    index = data["index"]
+    cards = "".join(
+        chapter_card_zh(data["chapters"][item["chapter_id"]], data, overlays)
+        for item in index["chapters"]
+    )
+    body = f"""
+{page_header(
+    "LOOMSCI · FORMAL · 中文版",
+    "凝聚态与磁学形式化讲义",
+    "从自旋代数开始，一本可以运行、可以检查的中文凝聚态讲义。这里展示已经形式化的定义、定理、机制卡和 Lean 对应关系。",
+    ["C1 中文完整版", f"内容日期 {index['updated_at']}", f"站点 {SITE_VERSION}"],
+)}
+<main class="formal-main">
+  {stats_html_zh(data)}
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>阅读路径</h2><span>自旋 → Heisenberg 二聚体</span></div>
+    <div class="formal-chapter-grid">{cards}</div>
+  </section>
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>当前证明了什么</h2>
+      <p>9 个 theorem ID 全部为 <code>proved</code>，陈述映射审计为 <code>passed</code>；Lean 声明只依赖三条标准公理。</p>
+      <p class="formal-small">这不等于物理陈述已经被文献确认，也不等于数值/实验证据已经成立。</p>
+      <p><a class="formal-button" href="/formal/zh/status/">查看形式化状态总览 →</a></p>
+    </div>
+    <div class="formal-edge-card">
+      <div class="formal-kicker">TYPED COMPOSITION</div>
+      <div class="formal-edge-line"><a href="/formal/zh/mechanisms/cm-spin/">cm-spin</a><span>→</span><a href="/formal/zh/mechanisms/cm-heisenberg-dimer/">cm-heisenberg-dimer</a></div>
+      <p>两自旋状态空间和单态/三重态基是二聚体交换项的输入接口。</p>
+    </div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>辅助页面</h2><span>navigation</span></div>
+    <div class="formal-agent-grid">
+      <a href="/formal/zh/condensed-matter/"><b>章节目录</b><span>2 个章节</span></a>
+      <a href="/formal/zh/status/"><b>形式化状态</b><span>定理 → Lean</span></a>
+      <a href="/formal/zh/mechanisms/"><b>机制卡</b><span>对象与组合边</span></a>
+      <a href="/formal/zh/reference/"><b>状态说明</b><span>proved ≠ confirmed</span></a>
+    </div>
+  </section>
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>语言与数据</h2>
+      <ul class="formal-list">
+        <li>中文正文：本页与后续章节；</li>
+        <li>英文 canonical：用于 theorem ID、Lean 映射和 agent JSON；</li>
+        <li>英文预览：<a href="/formal/preview/">/formal/preview/</a>；</li>
+        <li>agent 数据：<a href="/formal/data/en/index.json">/formal/data/en/index.json</a>。</li>
+      </ul>
+    </div>
+    <div class="formal-callout">
+      <b>下一阶段</b>
+      <p>C1 先完成两章中文阅读体验；随后继续 <code>cm-three-spin-heisenberg</code> 或补完来源审阅。</p>
+      <p><a href="/formal/zh/reference/">先看状态语义 →</a></p>
+    </div>
+  </section>
+</main>
+"""
+    return page_shell("凝聚态与磁学形式化讲义", "LoomSci Formal C1 中文完整版。", body)
+
+
+def render_zh_chapter_index(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) -> str:
+    cards = "".join(
+        chapter_card_zh(data["chapters"][item["chapter_id"]], data, overlays)
+        for item in data["index"]["chapters"]
+    )
+    body = f"""
+{page_header(
+    "LOOMSCI · FORMAL · 中文版 · 章节",
+    "章节目录",
+    "当前包含自旋代数与 Heisenberg 二聚体两章。后续章节先完成形式化状态审计，再进入中文版。",
+    ["2 章", "有限维", "Lean 4.12.0"],
+)}
+<main class="formal-main">
+  <div class="formal-chapter-grid">{cards}</div>
+  <section class="formal-section"><a class="formal-button" href="/formal/zh/">← 返回中文首页</a></section>
+</main>
+"""
+    return page_shell("章节目录", "LoomSci Formal 中文章节目录。", body)
+
+
+def render_zh_status(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) -> str:
+    rows = []
+    for theorem in data["theorems"]["theorems"]:
+        mechanism, law = data["law_by_id"].get(theorem["id"], ({}, {}))
+        overlay = zh_overlay(overlays, theorem["chapter_id"])
+        declarations = law.get("lean_declarations", []) if law else []
+        decl_html = "<br>".join(
+            f"<code>LoomSciPhys.{html.escape(name.split('.')[-1])}</code>" for name in declarations
+        )
+        rows.append(
+            f"<tr><td><code>{html.escape(theorem['id'])}</code></td>"
+            f"<td>{html.escape(overlay.get('title', theorem['chapter_id']))}</td>"
+            f"<td>{pill(theorem.get('formal_status'))}</td>"
+            f"<td>{pill(theorem.get('statement_audit'))}</td>"
+            f"<td>{pill(mechanism.get('source_review_status'))}</td>"
+            f"<td>{decl_html}</td></tr>"
+        )
+    mechanism_rows = "".join(
+        f"<tr><td><code>{html.escape(m['mechanism_id'])}</code></td>"
+        f"<td>{pill(m.get('source_review_status'))}</td>"
+        f"<td>{pill(m.get('numerical_status'))}</td>"
+        f"<td>{pill(m.get('composition_status'))}</td>"
+        f"<td>{pill(m.get('evidence_status'))}</td></tr>"
+        for m in data["mechanisms"]["mechanisms"]
+    )
+    body = f"""
+{page_header(
+    "LOOMSCI · FORMAL · 中文版 · 状态",
+    "形式化状态总览",
+    "把形式证明、陈述审计、来源审阅、数值状态和物理证据分开看。Lean 通过只改变 formal_status。",
+    [f"构建内容日期 {data['index']['updated_at']}", "9 个定理编号", "22 个 Lean 声明"],
+)}
+<main class="formal-main">
+  <div class="formal-callout formal-callout-top">
+    <b>关键区别</b>
+    <p><code>proved</code> 表示 Lean kernel 接受了形式陈述；<code>statement_audit: passed</code> 表示形式陈述与英文陈述的映射已审计；<code>source_review_status: pending</code> 表示文献来源审阅尚未完成；<code>evidence_status: open</code> 表示物理证据仍未确认。</p>
+  </div>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>定理 → Lean</h2><span>公理审计通过</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>定理</th><th>章节</th><th>形式状态</th><th>陈述审计</th><th>来源审阅</th><th>Lean 声明</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>机制状态</h2><span>分离的状态轴</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>机制</th><th>来源审阅</th><th>数值</th><th>组合</th><th>物理证据</th></tr></thead><tbody>{mechanism_rows}</tbody></table></div>
+  </section>
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>公理审计</h2>
+      <p>所有映射声明只依赖：</p>
+      <pre class="formal-json">{html.escape('\n'.join(AXIOMS))}</pre>
+      <p>未发现 <code>sorryAx</code>、<code>admit</code> 或 <code>native_decide</code>。</p>
+    </div>
+    <div class="formal-callout">
+      <b>下一步</b>
+      <p>来源审阅仍是 release blocker。下一章的形式化可以继续，但公开 C1 的正式发布前应完成来源审阅和人工签字。</p>
+    </div>
+  </section>
+</main>
+"""
+    return page_shell("形式化状态总览", "LoomSci Formal 中文形式化状态。", body)
+
+
+def render_zh_reference(data: dict[str, Any]) -> str:
+    body = f"""
+{page_header(
+    "LOOMSCI · FORMAL · 中文版 · 参考",
+    "状态与阅读说明",
+    "这些标签是分开的，不能互相替代。形式化证明、物理确认和文献审阅是三件事。",
+    ["状态语义", "阅读边界", "agent 数据"],
+)}
+<main class="formal-main formal-article">
+  <section class="formal-section">
+    <h2>formal_status</h2>
+    <div class="formal-table-wrap"><table class="formal-table"><tbody>
+      <tr><td><code>unstated</code></td><td>还没有形式陈述。</td></tr>
+      <tr><td><code>statement_review</code></td><td>陈述已写，正在审计。</td></tr>
+      <tr><td><code>proof_open</code></td><td>陈述已写，证明仍未完成。</td></tr>
+      <tr><td><code>proved</code></td><td>Lean kernel 接受了当前形式陈述。</td></tr>
+    </tbody></table></div>
+    <h2>statement_audit</h2>
+    <p><code>passed</code> 只表示英文陈述与 Lean 声明的映射审计通过，不表示来源审阅或物理确认。</p>
+    <h2>source_review_status</h2>
+    <p><code>pending</code> / <code>reviewed</code> / <code>flagged</code> 是文献来源审阅，当前两个机制仍为 pending。</p>
+    <h2>evidence_status</h2>
+    <p><code>open</code> / <code>partial</code> / <code>supported</code> / <code>confirmed</code> 表示物理证据状态；当前全部为 open。</p>
+    <h2>一句话</h2>
+    <div class="formal-callout"><b>proved ≠ confirmed.</b> 形式化通过只说明模型内陈述成立；它不自动说明模型适用于世界。</div>
+  </section>
+</main>
+"""
+    return page_shell("状态与阅读说明", "LoomSci Formal 中文状态语义。", body)
+
+
+def render_zh_mech_index(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) -> str:
+    cards = []
+    for mechanism in data["mechanisms"]["mechanisms"]:
+        overlay = zh_overlay(overlays, mechanism["mechanism_id"])
+        laws = mechanism.get("laws", [])
+        declarations = {name for law in laws for name in law.get("lean_declarations", [])}
+        cards.append(
+            f'<a class="formal-chapter-card" href="/formal/zh/mechanisms/{html.escape(mechanism["mechanism_id"])}/">'
+            f'<div class="formal-card-top"><span>机制卡</span><span>{pill(mechanism.get("composition_status"))}</span></div>'
+            f'<h3>{html.escape(overlay.get("mechanism_title", mechanism["mechanism_id"]))}</h3>'
+            f'<p><code>{html.escape(mechanism["mechanism_id"])}</code></p>'
+            f'<div class="formal-card-stats"><span>{len(laws)} 条定律</span><span>{len(declarations)} 个 Lean 声明</span></div>'
+            f"</a>"
+        )
+    body = f"""
+{page_header(
+    "LOOMSCI · FORMAL · 中文版 · 机制",
+    "机制卡",
+    "机制卡把对象、参数、条件、定律和 Lean 声明连在一起。机器可读字段保留英文，定理陈述使用中文。",
+    [f"{len(data['mechanisms']['mechanisms'])} 个机制", "typed objects", "Lean mapping"],
+)}
+<main class="formal-main">
+  <div class="formal-chapter-grid">{''.join(cards)}</div>
+</main>
+"""
+    return page_shell("机制卡", "LoomSci Formal 中文机制卡。", body)
+
+
+def render_zh_mechanism(
+    mechanism: dict[str, Any], data: dict[str, Any], overlays: dict[str, dict[str, Any]]
+) -> str:
+    overlay = zh_overlay(overlays, mechanism["mechanism_id"])
+    chapter = data["chapters"].get(mechanism["mechanism_id"], {})
+    chapter_slug = chapter.get("slug", mechanism["mechanism_id"])
+    objects = mechanism.get("objects", [])
+    laws = mechanism.get("laws", [])
+    edges = mechanism.get("composition_edges", [])
+    object_rows = "".join(
+        f"<tr><td><code>{html.escape(obj['id'])}</code></td>"
+        f"<td>{html.escape(overlay.get('mechanism_object_domains', {}).get(obj['id'], obj.get('domain', '')))}</td>"
+        f"<td>{'<br>'.join(f'<code>{html.escape(k)}</code>: {html.escape(str(v))}' for k, v in (obj.get('fields') or {}).items())}</td></tr>"
+        for obj in objects
+    )
+    conditions = overlay.get("mechanism_conditions", mechanism.get("conditions", []))
+    condition_html = "".join(f"<li>{inline(str(item))}</li>" for item in conditions)
+    law_cards = "".join(
+        f'<article class="formal-theorem" id="{html.escape(law["id"])}">'
+        f'<div class="formal-card-top"><span>定律</span><code>{html.escape(law["id"])}</code></div>'
+        f'<div class="formal-pills">{pill(law.get("formal_status"))}{pill(law.get("statement_audit"))}</div>'
+        f'<div class="formal-prose">{render_markdown(overlay.get("theorems", {}).get(law["id"], law.get("statement_markdown", "")))}</div>'
+        f'<div class="formal-card-foot"><div><b>Lean</b> '
+        + " ".join(f"<code>LoomSciPhys.{html.escape(name.split('.')[-1])}</code>" for name in law.get("lean_declarations", []))
+        + f'</div><div><b>文件</b> <code>{html.escape(law.get("lean_file", ""))}</code></div></div>'
+        f'</article>'
+        for law in laws
+    )
+    edge_html = ""
+    if edges:
+        edge_html = "".join(
+            f'<div class="formal-edge-card"><div class="formal-kicker">组合边</div>'
+            f'<div class="formal-edge-line"><span>{html.escape(mechanism["mechanism_id"])}</span><span>→</span>'
+            f'<a href="/formal/zh/mechanisms/{html.escape(edge["to"])}/">{html.escape(edge["to"])}</a></div>'
+            f'<p>{html.escape(edge.get("note", ""))}</p><div>{pill(edge.get("status"))}</div></div>'
+            for edge in edges
+        )
+    else:
+        edge_html = '<p class="formal-muted">本机制卡没有 outgoing composition edge。</p>'
+    body = f"""
+{page_header(
+    f"机制 · {mechanism['mechanism_id']}",
+    overlay.get("mechanism_title", mechanism.get("title", mechanism["mechanism_id"])),
+    "对象、参数、条件、定律和 Lean 声明共同构成一个可检查的机制接口。",
+    [mechanism.get("representation", ""), f"{len(laws)} 条定律", f"{len(objects)} 个对象"],
+)}
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/zh/mechanisms/">← 机制卡列表</a>
+    <a href="/formal/zh/condensed-matter/{html.escape(chapter_slug)}/">章节页 →</a>
+    <a href="/formal/data/en/mechanisms/{html.escape(mechanism['mechanism_id'])}.json">agent JSON</a>
+  </div>
+  <div class="formal-callout formal-callout-top">
+    <b>说明</b><p>对象 ID、字段名和 JSON 保持机器可读的英文；定理陈述、条件和机制说明为中文。</p>
+  </div>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>状态</h2><span>分离的状态轴</span></div>
+    <div class="formal-pills">
+      {pill(mechanism.get('source_review_status'))}
+      {pill(mechanism.get('numerical_status'))}
+      {pill(mechanism.get('composition_status'))}
+      {pill(mechanism.get('evidence_status'))}
+    </div>
+  </section>
+  <section class="formal-section">
+    <h2>对象</h2>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>id</th><th>定义域</th><th>字段</th></tr></thead><tbody>{object_rows}</tbody></table></div>
+  </section>
+  <section class="formal-section"><h2>条件</h2><ul class="formal-list">{condition_html}</ul></section>
+  <section class="formal-section"><h2>定律</h2>{law_cards}</section>
+  <section class="formal-section"><h2>组合</h2>{edge_html}</section>
+  <section class="formal-section"><h2>参数</h2><pre class="formal-json">{html.escape(json.dumps(mechanism.get('params', {}), ensure_ascii=False, indent=2))}</pre></section>
+</main>
+"""
+    return page_shell(overlay.get("mechanism_title", mechanism["mechanism_id"]), "LoomSci Formal 中文机制卡。", body)
+
+
+def render_language_relay(data: dict[str, Any]) -> str:
+    body = f"""
+{page_header(
+    "LOOMSCI · FORMAL",
+    "LoomSci Formal",
+    "选择阅读语言。中文为 C1 人类完整版；英文页面保留 canonical 正文与 E0 agent 数据入口。",
+    ["C1 中文版", "E0 agent data", "Lean verified"],
+)}
+<main class="formal-main">
+  <div class="formal-chapter-grid">
+    <a class="formal-chapter-card" href="/formal/zh/">
+      <div class="formal-card-top"><span>中文</span><span>C1 人类完整版</span></div>
+      <h3>凝聚态与磁学形式化讲义</h3>
+      <p>中文正文、定义、定理、习题与状态说明；公式由 MathJax 渲染。</p>
+      <div class="formal-card-stats"><span>2 章</span><span>9 个定理</span><span>22 个 Lean 声明</span></div>
+    </a>
+    <a class="formal-chapter-card" href="/formal/preview/">
+      <div class="formal-card-top"><span>English</span><span>E0 human preview</span></div>
+      <h3>Formal Condensed Matter and Magnetism</h3>
+      <p>English canonical chapter bodies with theorem status and Lean mapping.</p>
+      <div class="formal-card-stats"><span>2 chapters</span><span>9 theorem IDs</span><span>22 Lean declarations</span></div>
+    </a>
+  </div>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Agent data</h2><span>machine-readable</span></div>
+    <div class="formal-agent-grid">
+      <a href="/formal/llms.txt"><b>llms.txt</b><span>navigation</span></a>
+      <a href="/formal/data/en/index.json"><b>index.json</b><span>chapters</span></a>
+      <a href="/formal/data/en/theorems.json"><b>theorems.json</b><span>theorem registry</span></a>
+      <a href="/formal/data/en/mechanisms.json"><b>mechanisms.json</b><span>Lean mapping</span></a>
+    </div>
+  </section>
+</main>
+"""
+    return page_shell("选择语言", "LoomSci Formal 中文版与 agent 数据入口。", body)
 
 
 def render_chapter_index(data: dict[str, Any]) -> str:
@@ -878,7 +1413,7 @@ def build_info(data: dict[str, Any], artifact: Path | None) -> dict[str, Any]:
     declarations = {name for law in laws for name in law.get("lean_declarations", [])}
     return {
         "site": "LoomSci Formal",
-        "stage": "E0 human preview",
+        "stage": "C1 Chinese human edition + E0 agent data",
         "version": SITE_VERSION,
         "content_updated_at": data["index"]["updated_at"],
         "chapters": len(data["chapters"]),
@@ -892,11 +1427,17 @@ def build_info(data: dict[str, Any], artifact: Path | None) -> dict[str, Any]:
 
 def build(out: Path) -> None:
     data = load_data()
+    overlays = load_zh_overlays(data)
     out.mkdir(parents=True, exist_ok=True)
     css = CSS_SOURCE.read_text(encoding="utf-8")
     (out / "formal.css").write_text(css, encoding="utf-8")
 
-    write_page(out / "index.html", render_home(data))
+    # Language relay at /formal/; English preview remains reachable at its
+    # existing chapter paths, while C1 lives under /formal/zh/.
+    write_page(out / "index.html", render_language_relay(data))
+    write_page(out / "preview" / "index.html", render_home(data))
+
+    # English canonical preview and agent-facing status pages.
     write_page(out / "condensed-matter" / "index.html", render_chapter_index(data))
     for chapter in data["chapters"].values():
         write_page(
@@ -912,6 +1453,24 @@ def build(out: Path) -> None:
     write_page(out / "status" / "index.html", render_status(data))
     write_page(out / "reference" / "index.html", render_reference(data))
 
+    # C1 Chinese human edition.
+    zh = out / "zh"
+    write_page(zh / "index.html", render_zh_home(data, overlays))
+    write_page(zh / "condensed-matter" / "index.html", render_zh_chapter_index(data, overlays))
+    for chapter in data["chapters"].values():
+        write_page(
+            zh / "condensed-matter" / chapter["slug"] / "index.html",
+            render_chapter_zh(chapter, data, overlays),
+        )
+    write_page(zh / "mechanisms" / "index.html", render_zh_mech_index(data, overlays))
+    for mechanism in data["mechanisms"]["mechanisms"]:
+        write_page(
+            zh / "mechanisms" / mechanism["mechanism_id"] / "index.html",
+            render_zh_mechanism(mechanism, data, overlays),
+        )
+    write_page(zh / "status" / "index.html", render_zh_status(data, overlays))
+    write_page(zh / "reference" / "index.html", render_zh_reference(data))
+
     copy_agent_data(out)
     artifact = build_artifact(out)
     (out / "build-info.json").write_text(
@@ -922,6 +1481,7 @@ def build(out: Path) -> None:
     print(f"built {out}")
     print(f"chapters: {len(data['chapters'])}")
     print(f"theorems: {len(data['theorems']['theorems'])}")
+    print(f"zh overlays: {len(overlays)}")
     print(f"artifact: {artifact}")
 
 

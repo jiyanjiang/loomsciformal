@@ -1,0 +1,80 @@
+{
+  "chapter_id": "cm-heisenberg-dimer",
+  "title": "Heisenberg 二聚体",
+  "subtitle": "交换耦合、单态/三重态劈裂与两自旋谱",
+  "lead": "本章把两自旋扇区接上 Heisenberg 交换项 $H=J\\,S_1\\cdot S_2$，得到单态与三重态能量，以及自旋能隙。它也是当前第一条 typed 组合边。",
+  "section_titles": {
+    "sec-what-this-chapter-asks": "本章要回答什么",
+    "sec-learning-objectives": "学习目标",
+    "sec-prerequisites": "预备知识",
+    "sec-physical-picture": "物理图像",
+    "sec-definitions": "定义",
+    "sec-theorems": "定理",
+    "sec-proof-sketches": "证明思路",
+    "sec-formalization-notes": "形式化说明",
+    "sec-exercises": "习题",
+    "sec-answers": "参考答案",
+    "sec-common-misconceptions": "常见误解",
+    "sec-references": "参考文献",
+    "sec-related-nodes": "相关节点"
+  },
+  "sections": {
+    "sec-what-this-chapter-asks": "两个自旋-1/2 通过交换相互作用耦合后会发生什么？为什么四维乘积空间会分成一个单态和三个三重态？它们之间的能隙是多少？\n\n本章是第一个组合步骤：它从 `cm-spin` 取来两自旋扇区和单态/三重态基，再加入 Heisenberg 交换项。",
+    "sec-learning-objectives": "读完本章，读者应能：\n\n1. 写出 Heisenberg 二聚体 Hamiltonian $H=J\\,S_1\\cdot S_2$；\n2. 从 $S^2$ 推导单态与三重态能量；\n3. 对反铁磁 $J>0$ 识别单态为基态；\n4. 写出单态-三重态能隙；\n5. 解释为什么二聚体是最小的交换耦合模型。",
+    "sec-prerequisites": "- `cm-spin` 中的两自旋乘积基；\n- `cm-spin` 中的单态与三重态向量；\n- 恒等式 $S^2=S_1^2+S_2^2+2S_1\\cdot S_2$；\n- $\\hbar=1$。",
+    "sec-physical-picture": "两个局域自旋-1/2 磁矩可以通过反平行排列降低能量，只要交换耦合是反铁磁的。单态在旋转下不变；三重态携带总自旋 1，在没有各向异性或磁场时三重简并。\n\n这个模型刻意保持最小：只保留各向同性交换项。各向异性、偶极相互作用、无序和与环境的耦合都是后续扩展。",
+    "sec-proof-sketches": "**单态与三重态能量。** 利用\n\n$S_1\\cdot S_2=\\frac{1}{2}\\left(S^2-S_1^2-S_2^2\\right)$。\n\n对两个自旋-1/2，$S_1^2=S_2^2=\\frac{3}{4}I$。单态 $S^2=0$，所以\n\n$S_1\\cdot S_2=\\frac{1}{2}\\left(0-\\frac{3}{4}-\\frac{3}{4}\\right)=-\\frac{3}{4}$。\n\n每个三重态 $S^2=2$，所以\n\n$S_1\\cdot S_2=\\frac{1}{2}\\left(2-\\frac{3}{4}-\\frac{3}{4}\\right)=\\frac{1}{4}$。\n\n乘以 $J$ 即得所列能量。\n\n**能隙。** 用三重态能量减去单态能量：\n\n$\\frac{J}{4}-\\left(-\\frac{3J}{4}\\right)=J$。",
+    "sec-formalization-notes": "Lean 目标文件是 `LoomSciPhys/HeisenbergDimer.lean`。它导入 `LoomSciPhys/Spin.lean`，定义 `twoSpinDot` 与 `dimerHamiltonian`，并在 $\\mathbb{C}$ 上通过矩阵计算检查单态、三重态和能隙陈述。\n\n形式陈述使用复交换常数 $J$。$J>0$ 为反铁磁的符号解释是物理约定，不属于矩阵代数本身。",
+    "sec-common-misconceptions": "- **能隙不是 $\\frac{3J}{4}$。** 能量分别是 $-\\frac{3J}{4}$ 与 $\\frac{J}{4}$，差值是 $J$。\n- **三重态不是一个态。** 在各向同性模型中，它是三维多重态。\n- **二聚体不是热力学相。** 它是两个自旋的模型；链和晶格需要额外结构。\n- **Lean 证明不是实验确认。** 它验证的是矩阵模型，不是某种材料。",
+    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\n\n- `auerbach-1994` — A. Auerbach, *Interacting Electrons and Quantum Magnetism*, Springer, 1994, Ch. 2.\n- `sakurai-2020` — J. J. Sakurai and J. Napolitano, *Modern Quantum Mechanics*, 3rd ed., Cambridge University Press, 2020, Ch. 3.",
+    "sec-related-nodes": "本章组合在 `cm-spin` 之后。组合边记录在 `cm-spin` 机制卡中，接口是两自旋状态空间与单态/三重态基。"
+  },
+  "definitions": {
+    "def-exchange-dot": "交换点积为\n\n$S_1\\cdot S_2=S_{1x}S_{2x}+S_{1y}S_{2y}+S_{1z}S_{2z}$。\n\n取 $\\hbar=1$ 时，两自旋算符就是 `cm-spin` 中有序基\n\n$|\\uparrow\\uparrow\\rangle$、$|\\uparrow\\downarrow\\rangle$、$|\\downarrow\\uparrow\\rangle$、$|\\downarrow\\downarrow\\rangle$\n\n下的矩阵。",
+    "def-heisenberg-dimer-hamiltonian": "各向同性 Heisenberg 二聚体 Hamiltonian 为\n\n$H=J\\,S_1\\cdot S_2$，\n\n其中 $J$ 是交换常数。$J>0$ 为反铁磁，$J<0$ 为铁磁。",
+    "def-dimer-spectrum": "二聚体谱由两个能量组成：\n\n单态 $E_s=-\\frac{3J}{4}$，\n\n每个三重态 $E_t=+\\frac{J}{4}$。\n\n单态-三重态能隙为 $E_t-E_s=J$。"
+  },
+  "theorems": {
+    "thm-dimer-singlet-energy": "**陈述。** 单态 $|0,0\\rangle$ 是 $H=J\\,S_1\\cdot S_2$ 的本征态，本征值为 $-\\frac{3J}{4}$。",
+    "thm-dimer-triplet-energy": "**陈述。** 每个三重态 $|1,+1\\rangle$、$|1,0\\rangle$、$|1,-1\\rangle$ 都是 $H=J\\,S_1\\cdot S_2$ 的本征态，本征值为 $\\frac{J}{4}$。",
+    "thm-dimer-gap": "**陈述。** 单态-三重态能隙为 $J$。"
+  },
+  "exercises": {
+    "ex-dimer-01": "从 $S^2=S_1^2+S_2^2+2S_1\\cdot S_2$ 出发，推导单态能量。",
+    "ex-dimer-02": "计算三重态上的 $S_1\\cdot S_2$，并解释为什么各向同性模型中三个三重态能量相同。",
+    "ex-dimer-03": "对 $J>0$，指出基态。若 $J<0$ 会怎样？"
+  },
+  "answers": {
+    "ex-dimer-01": "单态上 $S^2=0$，$S_1^2=S_2^2=\\frac{3}{4}$。因此 $S_1\\cdot S_2=\\frac{1}{2}(0-\\frac{3}{2})=-\\frac{3}{4}$，所以 $H=J\\,S_1\\cdot S_2$ 的能量为 $-\\frac{3J}{4}$。",
+    "ex-dimer-02": "每个三重态上 $S^2=2$，所以 $S_1\\cdot S_2=\\frac{1}{2}(2-\\frac{3}{2})=\\frac{1}{4}$。各向同性交换只依赖总自旋，因此三个三重态简并。",
+    "ex-dimer-03": "对 $J>0$，单态能量更低，是基态。对 $J<0$，三重态能量更低，三重态多重态成为基态。"
+  },
+  "mechanism_title": "Heisenberg 二聚体机制",
+  "mechanism_conditions": [
+    "两个自旋-1/2 位于有限维张量积空间。",
+    "只保留各向同性交换项 $J\\,S_1\\cdot S_2$。",
+    "取 $\\hbar=1$。",
+    "$J>0$ 的反铁磁解释属于物理约定。"
+  ],
+  "mechanism_object_domains": {
+    "SpinPair": "带乘积基的两个自旋-1/2 系统。",
+    "DimerHamiltonian": "各向同性 Heisenberg 二聚体，不含各向异性或外场。",
+    "DimerSpectrum": "单态与三重态能量及能隙。",
+    "ExchangeDot": "两自旋扇区上的各向同性交换点积。"
+  },
+  "theorem_assumptions": {
+    "thm-dimer-singlet-energy": [
+      "两个自旋-1/2，使用 `cm-spin` 的乘积基。",
+      "$S^2=S_1^2+S_2^2+2S_1\\cdot S_2$。",
+      "$S_1^2=S_2^2=\\frac{3}{4}I$。"
+    ],
+    "thm-dimer-triplet-energy": [
+      "两个自旋-1/2，使用 `cm-spin` 的乘积基。",
+      "$S^2=S_1^2+S_2^2+2S_1\\cdot S_2$。",
+      "$S_1^2=S_2^2=\\frac{3}{4}I$。"
+    ],
+    "thm-dimer-gap": [
+      "单态能量为 $-\\frac{3J}{4}$，三重态能量为 $\\frac{J}{4}$。"
+    ]
+  }
+}
