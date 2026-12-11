@@ -2,7 +2,7 @@
 
 版本：v1.0  
 日期：2026-12-11  
-状态：框架冻结候选  
+状态：框架已冻结（v1.0）  
 适用：当前两章及后续章节  
 规范路径：`/formal/`
 
@@ -617,3 +617,28 @@ Agent：
 ## 13. 一句话
 
 > **人类看页面，机器读文件；页面负责解释，文件负责契约；同一份 canonical 数据同时驱动两者。**
+
+---
+
+## 14. 实施状态（2026-12-11）
+
+框架步骤 1–4 已完成：
+
+- [x] Agent 提示条与 `<head>` alternate links；
+- [x] `llms.txt` agent contract；
+- [x] `spin` 阅读 / 形式化模式；
+- [x] `heisenberg-dimer` 阅读 / 形式化模式；
+- [x] 390 / 768 / 1200 宽度无页面横向溢出；
+- [x] MathJax 公式渲染；
+- [x] 长 Lean 列表卡片内横向滚动；
+- [x] 公开站点已更新。
+
+Live entry:
+
+```text
+https://www.loomsci.com/formal/
+https://www.loomsci.com/formal/zh/
+https://www.loomsci.com/formal/llms.txt
+```
+
+下一步才进入新章节：`cm-three-spin-heisenberg`。
