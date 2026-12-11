@@ -14,7 +14,6 @@ import hashlib
 import json
 import re
 import sys
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -508,7 +507,6 @@ def main() -> int:
     if not chapter_paths:
         raise BuildError("no English chapters found")
 
-    now = datetime.now(UTC).date().isoformat()
     chapters: list[dict[str, Any]] = []
     mechanisms: list[dict[str, Any]] = []
     all_theorems: list[dict[str, Any]] = []
@@ -555,6 +553,9 @@ def main() -> int:
     chapters.sort(key=lambda c: (c.get("part", 0), c.get("order", 0)))
     mechanisms.sort(key=lambda m: m["mechanism_id"])
     all_theorems.sort(key=lambda t: (t["chapter_id"], t["id"]))
+
+    content_dates = [str(c["updated_at"]) for c in chapters if c.get("updated_at")]
+    now = max(content_dates) if content_dates else "unknown"
 
     index = {
         "schema": "loomsci.formal.index.v1",

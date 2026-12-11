@@ -117,6 +117,16 @@ class AgentDataTest(unittest.TestCase):
             self.assertEqual(hashes[key], digest)
             self.assertRegex(hashes[key], r"^[a-f0-9]{64}$")
 
+    def test_generated_updated_at_is_content_dated(self):
+        chapters = [
+            json.loads(p.read_text(encoding="utf-8"))
+            for p in sorted((DATA / "condensed-matter").glob("*.json"))
+        ]
+        expected = max(chapter["updated_at"] for chapter in chapters)
+        for name in ("index.json", "theorems.json", "mechanisms.json"):
+            payload = json.loads((DATA / name).read_text(encoding="utf-8"))
+            self.assertEqual(payload["updated_at"], expected)
+
     def test_mechanism_statuses_are_separate(self):
         mechanism = json.loads(
             (DATA / "mechanisms" / "cm-spin.json").read_text(encoding="utf-8")

@@ -26,18 +26,34 @@ data/en/                     Generated English agent data
 lean/                        Lean 4.12 package (LoomSciPhys)
 data/en/mechanisms/          Per-mechanism JSON
 scripts/build.py             Build and validation
+scripts/check_lean.py        Lean declaration and axiom audit
+scripts/verify.sh            Full build, test, and Lean verification gate
 llms.txt                     Agent navigation, English only
 ```
 
-## Build
+## Build and verify
 
-Content/agent data:
+Full verification:
+
+```bash
+scripts/verify.sh
+```
+
+This runs the Python build, the `unittest` suite, and the Lean axiom audit.
+
+Content/agent data only:
 
 ```bash
 python3 scripts/build.py
 ```
 
-Lean package:
+Python tests only:
+
+```bash
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+Lean package only:
 
 ```bash
 cd lean
@@ -57,7 +73,8 @@ The Python build:
 - writes the per-chapter JSON and Markdown mirror;
 - regenerates `llms.txt`.
 
-The Lean build checks `LoomSciPhys/Spin.lean` against Mathlib `v4.12.0`.
+The Lean build checks `LoomSciPhys/Spin.lean` and
+`LoomSciPhys/HeisenbergDimer.lean` against Mathlib `v4.12.0`.
 Do not build Mathlib from source; the precompiled cache is already staged.
 
 ## Agent entry points
@@ -131,7 +148,7 @@ singlet/triplet.
 `cm-heisenberg-dimer` — Heisenberg exchange on two spins, singlet/triplet
 energies, and the singlet-triplet gap.
 
-The chapter contains six theorem statements with informal proof sketches and
+`cm-spin` contains six theorem statements with informal proof sketches and
 kernel-checked Lean counterparts.
 
 The mechanism card records:
@@ -139,7 +156,7 @@ The mechanism card records:
 - objects and their fields/domains;
 - parameters and chapter-level conditions;
 - six laws with source/domain/Lean target/status;
-- no composition edges yet;
+- one `typed` composition edge to `cm-heisenberg-dimer`;
 - SHA-256 hashes of the chapter, mechanism card, and references.
 
 
