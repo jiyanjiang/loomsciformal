@@ -592,8 +592,9 @@ Agent：
 
 工程：
 - verify.sh 通过；
-- 11+ tests 通过；
-- Lean 22 声明 / 3 公理；
+- 12+ tests 通过；
+- 当前 3 章 / 14 个定理编号 / 27 个 Lean 声明；
+- 3 条标准公理；
 - 站内链接 0 broken；
 - build-info.json 存在；
 - live 200。

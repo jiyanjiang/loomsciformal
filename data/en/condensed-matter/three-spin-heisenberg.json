@@ -1,0 +1,465 @@
+{
+  "schema": "loomsci.formal.chapter.v1",
+  "language": "en",
+  "chapter_id": "cm-three-spin-heisenberg",
+  "slug": "three-spin-heisenberg",
+  "mechanism_ref": "mechanisms/cm-three-spin-heisenberg.json",
+  "title": "Three-spin Heisenberg triangle",
+  "subtitle": "Symmetric triangle, quartet/doublet spectrum, and antiferromagnetic preference",
+  "part": 1,
+  "part_title": "Spin and magnetism",
+  "order": 3,
+  "reading_minutes": 14,
+  "prerequisites": [
+    "cm-spin",
+    "cm-heisenberg-dimer"
+  ],
+  "translation_status": "source",
+  "updated_at": "2026-12-11",
+  "node_refs": [],
+  "sections": [
+    {
+      "id": "sec-what-this-chapter-asks",
+      "heading": "What this chapter asks",
+      "body_markdown": "What happens when three spin-1/2 objects are coupled pairwise on a triangle?\nWhy does the eight-dimensional product space split into a four-dimensional\nquartet and two doublets? And which sector is lower for an antiferromagnetic\ncoupling?\n\nThis chapter extends the dimer composition edge to a three-body interaction\ngraph. It keeps the same finite-dimensional matrix language."
+    },
+    {
+      "id": "sec-learning-objectives",
+      "heading": "Learning objectives",
+      "body_markdown": "After this chapter, a reader should be able to:\n\n1. write the symmetric three-spin Heisenberg Hamiltonian;\n2. identify the quartet and doublet sectors;\n3. state the quartet and doublet energies;\n4. compute the quartet-doublet gap;\n5. explain why the doublet is lower for `J > 0`."
+    },
+    {
+      "id": "sec-prerequisites",
+      "heading": "Prerequisites",
+      "body_markdown": "- the spin-1/2 operators and two-spin basis from `cm-spin`;\n- the dimer Hamiltonian and singlet/triplet spectrum from `cm-heisenberg-dimer`;\n- finite-dimensional matrix notation;\n- `hbar = 1`."
+    },
+    {
+      "id": "sec-physical-picture",
+      "heading": "Physical picture",
+      "body_markdown": "Three localized spin-1/2 moments on a triangle are coupled by isotropic exchange.\nThe total spin is still a good quantum number because every pairwise coupling\nhas the same strength in the symmetric triangle.\n\nThe product space has dimension eight. Angular-momentum addition gives one\nquartet with total spin `3/2` and two doublets with total spin `1/2`. In the\nsymmetric triangle the Hamiltonian is diagonal in this total-spin basis: the\nquartet has energy `3J/4`, and both doublets have energy `-3J/4`.\n\nFor `J > 0` the doublet is lower. The model is deliberately minimal: it excludes\nanisotropy, a magnetic field, disorder, and coupling to an environment."
+    },
+    {
+      "id": "sec-definitions",
+      "heading": "Definitions"
+    },
+    {
+      "id": "sec-theorems",
+      "heading": "Theorems"
+    },
+    {
+      "id": "sec-proof-sketches",
+      "heading": "Proof sketches",
+      "body_markdown": "**Total-spin decomposition.** For three spin-1/2 objects,\n\n`S_total^2 = S_A^2 + S_B^2 + S_C^2 + 2 (S_A dot S_B + S_B dot S_C + S_A dot S_C)`.\n\nEach single-spin Casimir is `3/4 I`, so the first three terms give `9/4 I`.\nTherefore the pairwise sum is `(S_total^2 - 9/4 I)/2`. Multiplying by `J`\ngives the Hamiltonian in the total-spin basis.\n\n**Spectrum.** The total-spin sectors satisfy `S_total^2 = 15/4 I` on the\nquartet and `S_total^2 = 3/4 I` on each doublet. Substitution gives\n`3J/4` and `-3J/4`.\n\n**Gap.** Subtract the doublet energy from the quartet energy:\n\n`3J/4 - (-3J/4) = 3J/2`.\n\n**Antiferromagnetic preference.** For `J > 0`, `-3J/4 < 3J/4`, so the doublet\nis lower."
+    },
+    {
+      "id": "sec-formalization-notes",
+      "heading": "Formalization notes",
+      "body_markdown": "The Lean target is `LoomSciPhys/ThreeSpinHeisenberg.lean`. The file defines the\neight-dimensional product basis, the symmetric triangle Hamiltonian, explicit\nquartet/doublet vectors, and kernel-checked eigenvalue equations.\n\nThe formal exchange constant is complex in the matrix eigenvalue statements.\nThe real-coupling Hermiticity theorem and the `J > 0` comparison are stated\nseparately. This separates matrix algebra from the physical sign convention."
+    },
+    {
+      "id": "sec-exercises",
+      "heading": "Exercises"
+    },
+    {
+      "id": "sec-answers",
+      "heading": "Answers"
+    },
+    {
+      "id": "sec-common-misconceptions",
+      "heading": "Common misconceptions",
+      "body_markdown": "- **Three spins do not give a single total-spin sector.** The product space\n  splits into one quartet and two doublets.\n- **The gap is not `J`.** In the symmetric triangle the quartet-doublet gap is\n  `3J/2`, not the dimer gap `J`.\n- **The vectors in Lean are unnormalized.** Normalization changes the vector,\n  not the eigenvalue.\n- **A formal proof is not an experimental confirmation.** It verifies the\n  matrix model, not a material."
+    },
+    {
+      "id": "sec-references",
+      "heading": "References",
+      "body_markdown": "- `auerbach-1994` — A. Auerbach, *Interacting Electrons and Quantum Magnetism*,\n  Springer, 1994, Ch. 2.\n- `sakurai-2020` — J. J. Sakurai and J. Napolitano, *Modern Quantum Mechanics*,\n  3rd ed., Cambridge University Press, 2020, Ch. 3."
+    },
+    {
+      "id": "sec-related-nodes",
+      "heading": "Related nodes",
+      "body_markdown": "This chapter extends the spin and dimer chapters from two-body exchange to a\nthree-body triangle. It is the first multi-edge interaction graph in the\nformal library."
+    }
+  ],
+  "definitions": [
+    {
+      "id": "def-three-spin-state-space",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+      "body_markdown": "The three-spin product space is\n\n`H_3 = C^2 tensor C^2 tensor C^2`,\n\nwith ordered product basis\n\n`|up up up>`, `|up up down>`, `|up down up>`, `|up down down>`,\n`|down up up>`, `|down up down>`, `|down down up>`, `|down down down>`.\n\nIt is an eight-dimensional complex vector space. We use `hbar = 1`."
+    },
+    {
+      "id": "def-symmetric-triangle-hamiltonian",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+      "body_markdown": "The symmetric three-spin Heisenberg Hamiltonian is\n\n`H = J (S_A dot S_B + S_B dot S_C + S_A dot S_C)`,\n\nwhere `S_A`, `S_B`, and `S_C` are the spin operators on the three sites.\nThe coupling `J` is the same on every edge of the triangle.\n\nEquivalently, in the total-spin basis,\n\n`H = (J/2) (S_total^2 - (9/4) I)`."
+    },
+    {
+      "id": "def-three-spin-total-spin-basis",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+      "body_markdown": "The eight product states decompose into:\n\n- one quartet with total spin `3/2` and four states;\n- two doublets with total spin `1/2`, four states total.\n\nThe explicit vectors used in the formalization are unnormalized eigenvectors.\nTheir normalization does not affect the eigenvalue equations."
+    }
+  ],
+  "theorems": [
+    {
+      "id": "thm-three-spin-hamiltonian-hermitian",
+      "type": "theorem",
+      "chapter_id": "cm-three-spin-heisenberg",
+      "mechanism_id": "cm-three-spin-heisenberg",
+      "chapter_title": "Three-spin Heisenberg triangle",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+      "lean_target": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+      "assumptions": [
+        "The state space is the eight-dimensional three-spin product space.",
+        "The coupling J is real.",
+        "The Hamiltonian is the symmetric triangle H = J sum of pairwise spin dot products."
+      ],
+      "dependencies": [
+        "def-three-spin-state-space",
+        "def-symmetric-triangle-hamiltonian"
+      ],
+      "source_refs": [
+        "auerbach-1994",
+        "sakurai-2020"
+      ],
+      "statement_markdown": "**Statement.** For real `J`, the symmetric three-spin Heisenberg Hamiltonian\nis Hermitian."
+    },
+    {
+      "id": "thm-three-spin-quartet-energy",
+      "type": "theorem",
+      "chapter_id": "cm-three-spin-heisenberg",
+      "mechanism_id": "cm-three-spin-heisenberg",
+      "chapter_title": "Three-spin Heisenberg triangle",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+      "lean_target": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+      "assumptions": [
+        "The state space is the eight-dimensional three-spin product space.",
+        "The Hamiltonian is the symmetric triangle.",
+        "The quartet vectors span the total-spin 3/2 sector."
+      ],
+      "dependencies": [
+        "def-three-spin-state-space",
+        "def-symmetric-triangle-hamiltonian",
+        "def-three-spin-total-spin-basis"
+      ],
+      "source_refs": [
+        "auerbach-1994",
+        "sakurai-2020"
+      ],
+      "statement_markdown": "**Statement.** Every quartet state is an eigenstate of\n`H = J (S_A dot S_B + S_B dot S_C + S_A dot S_C)` with eigenvalue `3J/4`."
+    },
+    {
+      "id": "thm-three-spin-doublet-energy",
+      "type": "theorem",
+      "chapter_id": "cm-three-spin-heisenberg",
+      "mechanism_id": "cm-three-spin-heisenberg",
+      "chapter_title": "Three-spin Heisenberg triangle",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+      "lean_target": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+      "assumptions": [
+        "The state space is the eight-dimensional three-spin product space.",
+        "The Hamiltonian is the symmetric triangle.",
+        "The doublet vectors span the two total-spin 1/2 sectors."
+      ],
+      "dependencies": [
+        "def-three-spin-state-space",
+        "def-symmetric-triangle-hamiltonian",
+        "def-three-spin-total-spin-basis"
+      ],
+      "source_refs": [
+        "auerbach-1994",
+        "sakurai-2020"
+      ],
+      "statement_markdown": "**Statement.** Every doublet state is an eigenstate of\n`H = J (S_A dot S_B + S_B dot S_C + S_A dot S_C)` with eigenvalue `-3J/4`."
+    },
+    {
+      "id": "thm-three-spin-gap",
+      "type": "theorem",
+      "chapter_id": "cm-three-spin-heisenberg",
+      "mechanism_id": "cm-three-spin-heisenberg",
+      "chapter_title": "Three-spin Heisenberg triangle",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+      "lean_target": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+      "assumptions": [
+        "Quartet energy is 3J/4.",
+        "Doublet energy is -3J/4."
+      ],
+      "dependencies": [
+        "thm-three-spin-quartet-energy",
+        "thm-three-spin-doublet-energy"
+      ],
+      "source_refs": [
+        "auerbach-1994"
+      ],
+      "statement_markdown": "**Statement.** The quartet-doublet energy gap is `3J/2`."
+    },
+    {
+      "id": "thm-three-spin-antiferromagnetic",
+      "type": "theorem",
+      "chapter_id": "cm-three-spin-heisenberg",
+      "mechanism_id": "cm-three-spin-heisenberg",
+      "chapter_title": "Three-spin Heisenberg triangle",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+      "lean_target": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+      "assumptions": [
+        "J is a positive real number.",
+        "The doublet energy is -3J/4 and the quartet energy is 3J/4."
+      ],
+      "dependencies": [
+        "thm-three-spin-gap"
+      ],
+      "source_refs": [
+        "auerbach-1994"
+      ],
+      "statement_markdown": "**Statement.** For `J > 0`, the doublet energy `-3J/4` is lower than the\nquartet energy `3J/4`."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-three-spin-01",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "Use angular-momentum addition to explain why three spin-1/2 objects give one\nquartet and two doublets."
+    },
+    {
+      "id": "ex-three-spin-02",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "Compute `S_total^2` on the quartet and on a doublet."
+    },
+    {
+      "id": "ex-three-spin-03",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "For which sign of `J` is the doublet the lower sector? What happens for the\nopposite sign?"
+    }
+  ],
+  "answers": [
+    {
+      "for": "ex-three-spin-01",
+      "body_markdown": "Combine two spins first: `1/2 tensor 1/2 = 1 + 0`. Adding the third spin gives\n`(1 tensor 1/2) = 3/2 + 1/2` and `(0 tensor 1/2) = 1/2`. Thus one quartet and\ntwo doublets."
+    },
+    {
+      "for": "ex-three-spin-02",
+      "body_markdown": "The quartet has `S_total^2 = (3/2)(5/2) = 15/4`. Each doublet has\n`S_total^2 = (1/2)(3/2) = 3/4`."
+    },
+    {
+      "for": "ex-three-spin-03",
+      "body_markdown": "For `J > 0`, the doublet energy `-3J/4` is lower. For `J < 0`, the quartet\nenergy `3J/4` is lower."
+    }
+  ],
+  "mechanism": {
+    "schema": "loomsci.formal.mechanism.v1",
+    "mechanism_id": "cm-three-spin-heisenberg",
+    "title": "Symmetric three-spin Heisenberg triangle",
+    "representation": "finite_dimensional_hamiltonian",
+    "objects": [
+      {
+        "id": "ThreeSpinState",
+        "fields": {
+          "state": "vector in C^2 tensor C^2 tensor C^2",
+          "basis": "|up up up>, |up up down>, |up down up>, |up down down>, |down up up>, |down up down>, |down down up>, |down down down>"
+        },
+        "domain": "Three spin-1/2 objects with hbar = 1."
+      },
+      {
+        "id": "TriangleHamiltonian",
+        "fields": {
+          "H": "J (S_A dot S_B + S_B dot S_C + S_A dot S_C)",
+          "J": "symmetric exchange constant"
+        },
+        "domain": "Isotropic three-spin triangle with equal couplings."
+      },
+      {
+        "id": "TotalSpinBasis",
+        "fields": {
+          "quartet": "four states with S_total = 3/2",
+          "doublets": "two sectors with S_total = 1/2"
+        },
+        "domain": "Total-spin basis of the eight-dimensional three-spin space."
+      },
+      {
+        "id": "TriangleSpectrum",
+        "fields": {
+          "quartet_energy": "3J/4",
+          "doublet_energy": "-3J/4",
+          "gap": "3J/2"
+        },
+        "domain": "Symmetric three-spin Heisenberg triangle."
+      }
+    ],
+    "params": {
+      "hbar": "1",
+      "spin": "1/2",
+      "J": "symmetric exchange constant",
+      "geometry": "triangle"
+    },
+    "conditions": [
+      "The state space is finite-dimensional.",
+      "All three pairwise exchange couplings are equal.",
+      "No anisotropy, disorder, bath, or external magnetic field is included.",
+      "The Hamiltonian is isotropic and spin-rotation invariant."
+    ],
+    "laws": [
+      {
+        "id": "thm-three-spin-hamiltonian-hermitian",
+        "src": "TriangleHamiltonian",
+        "dst": "TriangleHamiltonian",
+        "domain": "Real exchange coupling and the symmetric triangle.",
+        "lean_declarations": [
+          "LoomSciPhys.threeSpin_hamiltonian_hermitian"
+        ],
+        "assumptions": [
+          "The state space is the eight-dimensional three-spin product space.",
+          "The coupling J is real.",
+          "The Hamiltonian is the symmetric triangle H = J sum of pairwise spin dot products."
+        ],
+        "dependencies": [
+          "def-three-spin-state-space",
+          "def-symmetric-triangle-hamiltonian"
+        ],
+        "source_refs": [
+          "auerbach-1994",
+          "sakurai-2020"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+        "lean_file": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+        "statement_markdown": "**Statement.** For real `J`, the symmetric three-spin Heisenberg Hamiltonian\nis Hermitian."
+      },
+      {
+        "id": "thm-three-spin-quartet-energy",
+        "src": "ThreeSpinState",
+        "dst": "TriangleSpectrum",
+        "domain": "Quartet sector of the symmetric triangle.",
+        "lean_declarations": [
+          "LoomSciPhys.threeSpin_quartet_energy"
+        ],
+        "assumptions": [
+          "The state space is the eight-dimensional three-spin product space.",
+          "The Hamiltonian is the symmetric triangle.",
+          "The quartet vectors span the total-spin 3/2 sector."
+        ],
+        "dependencies": [
+          "def-three-spin-state-space",
+          "def-symmetric-triangle-hamiltonian",
+          "def-three-spin-total-spin-basis"
+        ],
+        "source_refs": [
+          "auerbach-1994",
+          "sakurai-2020"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+        "lean_file": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+        "statement_markdown": "**Statement.** Every quartet state is an eigenstate of\n`H = J (S_A dot S_B + S_B dot S_C + S_A dot S_C)` with eigenvalue `3J/4`."
+      },
+      {
+        "id": "thm-three-spin-doublet-energy",
+        "src": "ThreeSpinState",
+        "dst": "TriangleSpectrum",
+        "domain": "Doublet sectors of the symmetric triangle.",
+        "lean_declarations": [
+          "LoomSciPhys.threeSpin_doublet_energy"
+        ],
+        "assumptions": [
+          "The state space is the eight-dimensional three-spin product space.",
+          "The Hamiltonian is the symmetric triangle.",
+          "The doublet vectors span the two total-spin 1/2 sectors."
+        ],
+        "dependencies": [
+          "def-three-spin-state-space",
+          "def-symmetric-triangle-hamiltonian",
+          "def-three-spin-total-spin-basis"
+        ],
+        "source_refs": [
+          "auerbach-1994",
+          "sakurai-2020"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+        "lean_file": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+        "statement_markdown": "**Statement.** Every doublet state is an eigenstate of\n`H = J (S_A dot S_B + S_B dot S_C + S_A dot S_C)` with eigenvalue `-3J/4`."
+      },
+      {
+        "id": "thm-three-spin-gap",
+        "src": "TriangleHamiltonian",
+        "dst": "TriangleSpectrum",
+        "domain": "Difference between quartet and doublet energies.",
+        "lean_declarations": [
+          "LoomSciPhys.threeSpin_energy_gap"
+        ],
+        "assumptions": [
+          "Quartet energy is 3J/4.",
+          "Doublet energy is -3J/4."
+        ],
+        "dependencies": [
+          "thm-three-spin-quartet-energy",
+          "thm-three-spin-doublet-energy"
+        ],
+        "source_refs": [
+          "auerbach-1994"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+        "lean_file": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+        "statement_markdown": "**Statement.** The quartet-doublet energy gap is `3J/2`."
+      },
+      {
+        "id": "thm-three-spin-antiferromagnetic",
+        "src": "TriangleHamiltonian",
+        "dst": "TriangleSpectrum",
+        "domain": "Positive exchange coupling J > 0.",
+        "lean_declarations": [
+          "LoomSciPhys.threeSpin_antiferromagnetic"
+        ],
+        "assumptions": [
+          "J is a positive real number.",
+          "The doublet energy is -3J/4 and the quartet energy is 3J/4."
+        ],
+        "dependencies": [
+          "thm-three-spin-gap"
+        ],
+        "source_refs": [
+          "auerbach-1994"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+        "lean_file": "LoomSciPhys/ThreeSpinHeisenberg.lean",
+        "statement_markdown": "**Statement.** For `J > 0`, the doublet energy `-3J/4` is lower than the\nquartet energy `3J/4`."
+      }
+    ],
+    "outputs": [
+      "Quartet energy 3J/4",
+      "Doublet energy -3J/4",
+      "Quartet-doublet gap 3J/2",
+      "Doublet lower for J > 0"
+    ],
+    "composition_edges": [],
+    "source_review_status": "pending",
+    "numerical_status": "not_run",
+    "evidence_status": "open",
+    "composition_status": "none",
+    "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-11.md",
+    "hashes": {
+      "chapter_markdown_sha256": "425804153339b9a2db5fd37389d7e47755c893b680792827770744b79b727309",
+      "mechanism_card_sha256": "69c59fcaa64e0805c2161c5c063adc174d41c79fef5d7eab75aa1548ee484f99",
+      "references_sha256": "582e75e34ffb9c1606967869d2e43fa19dce8418b08f005318be2c7a8dd043b2"
+    }
+  }
+}

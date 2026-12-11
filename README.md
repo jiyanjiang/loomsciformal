@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current stage: **C1 — Chinese human edition (with E0 agent data)**.
+Current stage: **C1 + first multi-edge model (symmetric three-spin triangle)**.
 
 - English is the canonical content language.
 - The Chinese human edition is built under `/formal/zh/`.
@@ -180,9 +180,9 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All nine theorem statements in the two chapters are currently `proved` and
+All fourteen theorem statements in the three chapters are currently `proved` and
 `statement_audit: passed`. `cm-spin` points to `LoomSciPhys/Spin.lean`;
-`cm-heisenberg-dimer` points to `LoomSciPhys/HeisenbergDimer.lean`.
+`cm-heisenberg-dimer` and `cm-three-spin-heisenberg` use the dimer/triangle Lean files.
 
 ## First chapter
 
@@ -212,3 +212,11 @@ two-spin spectrum.
 The `cm-spin` mechanism card records a `typed` composition edge to
 `cm-heisenberg-dimer`. The interface is the two-spin state space plus the
 singlet/triplet basis; the dimer adds `H = J S_1 dot S_2` and its spectrum.
+
+
+## Third chapter and multi-edge interaction
+
+`cm-three-spin-heisenberg` — symmetric three-spin Heisenberg triangle. The
+quartet has energy `3J/4`, the two doublets have energy `-3J/4`, and the
+doublet is lower for `J > 0`. This is the first three-body interaction graph
+in the formal library.

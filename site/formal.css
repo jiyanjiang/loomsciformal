@@ -667,3 +667,18 @@
   .formal-section-head span { display: block; margin-top: 4px; }
   .formal-table { min-width: 680px; }
 }
+
+/* MathJax SVG can be wider than a phone viewport. Keep the page width fixed
+   and let the formula itself scroll horizontally when necessary. */
+.formal-prose mjx-container {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  scrollbar-width: thin;
+}
+
+.formal-prose mjx-container[display="true"] {
+  display: block;
+}

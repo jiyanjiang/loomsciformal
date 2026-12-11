@@ -30,3 +30,6 @@ A proved formal statement is not a physical confirmation.
 - /formal/data/en/condensed-matter/heisenberg-dimer.json
 - /formal/data/en/condensed-matter/heisenberg-dimer.md
 - /formal/data/en/mechanisms/cm-heisenberg-dimer.json
+- /formal/data/en/condensed-matter/three-spin-heisenberg.json
+- /formal/data/en/condensed-matter/three-spin-heisenberg.md
+- /formal/data/en/mechanisms/cm-three-spin-heisenberg.json

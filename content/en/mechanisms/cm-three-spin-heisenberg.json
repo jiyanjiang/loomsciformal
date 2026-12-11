@@ -1,0 +1,112 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-three-spin-heisenberg",
+  "title": "Symmetric three-spin Heisenberg triangle",
+  "representation": "finite_dimensional_hamiltonian",
+  "objects": [
+    {
+      "id": "ThreeSpinState",
+      "fields": {
+        "state": "vector in C^2 tensor C^2 tensor C^2",
+        "basis": "|up up up>, |up up down>, |up down up>, |up down down>, |down up up>, |down up down>, |down down up>, |down down down>"
+      },
+      "domain": "Three spin-1/2 objects with hbar = 1."
+    },
+    {
+      "id": "TriangleHamiltonian",
+      "fields": {
+        "H": "J (S_A dot S_B + S_B dot S_C + S_A dot S_C)",
+        "J": "symmetric exchange constant"
+      },
+      "domain": "Isotropic three-spin triangle with equal couplings."
+    },
+    {
+      "id": "TotalSpinBasis",
+      "fields": {
+        "quartet": "four states with S_total = 3/2",
+        "doublets": "two sectors with S_total = 1/2"
+      },
+      "domain": "Total-spin basis of the eight-dimensional three-spin space."
+    },
+    {
+      "id": "TriangleSpectrum",
+      "fields": {
+        "quartet_energy": "3J/4",
+        "doublet_energy": "-3J/4",
+        "gap": "3J/2"
+      },
+      "domain": "Symmetric three-spin Heisenberg triangle."
+    }
+  ],
+  "params": {
+    "hbar": "1",
+    "spin": "1/2",
+    "J": "symmetric exchange constant",
+    "geometry": "triangle"
+  },
+  "conditions": [
+    "The state space is finite-dimensional.",
+    "All three pairwise exchange couplings are equal.",
+    "No anisotropy, disorder, bath, or external magnetic field is included.",
+    "The Hamiltonian is isotropic and spin-rotation invariant."
+  ],
+  "laws": [
+    {
+      "id": "thm-three-spin-hamiltonian-hermitian",
+      "src": "TriangleHamiltonian",
+      "dst": "TriangleHamiltonian",
+      "domain": "Real exchange coupling and the symmetric triangle.",
+      "lean_declarations": [
+        "LoomSciPhys.threeSpin_hamiltonian_hermitian"
+      ]
+    },
+    {
+      "id": "thm-three-spin-quartet-energy",
+      "src": "ThreeSpinState",
+      "dst": "TriangleSpectrum",
+      "domain": "Quartet sector of the symmetric triangle.",
+      "lean_declarations": [
+        "LoomSciPhys.threeSpin_quartet_energy"
+      ]
+    },
+    {
+      "id": "thm-three-spin-doublet-energy",
+      "src": "ThreeSpinState",
+      "dst": "TriangleSpectrum",
+      "domain": "Doublet sectors of the symmetric triangle.",
+      "lean_declarations": [
+        "LoomSciPhys.threeSpin_doublet_energy"
+      ]
+    },
+    {
+      "id": "thm-three-spin-gap",
+      "src": "TriangleHamiltonian",
+      "dst": "TriangleSpectrum",
+      "domain": "Difference between quartet and doublet energies.",
+      "lean_declarations": [
+        "LoomSciPhys.threeSpin_energy_gap"
+      ]
+    },
+    {
+      "id": "thm-three-spin-antiferromagnetic",
+      "src": "TriangleHamiltonian",
+      "dst": "TriangleSpectrum",
+      "domain": "Positive exchange coupling J > 0.",
+      "lean_declarations": [
+        "LoomSciPhys.threeSpin_antiferromagnetic"
+      ]
+    }
+  ],
+  "outputs": [
+    "Quartet energy 3J/4",
+    "Doublet energy -3J/4",
+    "Quartet-doublet gap 3J/2",
+    "Doublet lower for J > 0"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-11.md"
+}

@@ -1,0 +1,93 @@
+{
+  "chapter_id": "cm-three-spin-heisenberg",
+  "title": "三自旋 Heisenberg 三角形",
+  "subtitle": "对称三角形、四重态/双重态谱与反铁磁偏好",
+  "part_title": "自旋与磁性",
+  "lead": "本章把两体交换推广到三自旋三角形：$H=J\\sum_{i<j}S_i\\cdot S_j$。八维乘积空间分成一个四重态和两个双重态；对称三角形中，四重态能量为 $3J/4$，双重态能量为 $-3J/4$。",
+  "section_titles": {
+    "sec-what-this-chapter-asks": "本章要回答什么",
+    "sec-learning-objectives": "学习目标",
+    "sec-prerequisites": "预备知识",
+    "sec-physical-picture": "物理图像",
+    "sec-definitions": "定义",
+    "sec-theorems": "定理",
+    "sec-proof-sketches": "证明思路",
+    "sec-formalization-notes": "形式化说明",
+    "sec-exercises": "习题",
+    "sec-answers": "参考答案",
+    "sec-common-misconceptions": "常见误解",
+    "sec-references": "参考文献",
+    "sec-related-nodes": "相关节点"
+  },
+  "sections": {
+    "sec-what-this-chapter-asks": "三个自旋-1/2 在三角形上两两耦合时会发生什么？为什么八维乘积空间会分成一个四维四重态和两个双重态？对反铁磁耦合，哪一个扇区能量更低？\n\n本章把 dimer 的二体组合边推广到三体相互作用图。它仍然使用有限维矩阵语言。",
+    "sec-learning-objectives": "读完本章，读者应能：\n\n1. 写出对称三自旋 Heisenberg Hamiltonian；\n2. 识别四重态与双重态扇区；\n3. 写出四重态与双重态能量；\n4. 计算四重态-双重态能隙；\n5. 解释为什么 $J>0$ 时双重态更低。",
+    "sec-prerequisites": "- `cm-spin` 中的自旋-1/2 算符与两自旋基；\n- `cm-heisenberg-dimer` 中的 dimer Hamiltonian 与单态/三重态谱；\n- 有限维矩阵记号；\n- $\\hbar=1$。",
+    "sec-physical-picture": "三个局域自旋-1/2 磁矩位于三角形上，通过各向同性交换耦合。对称三角形中每条边的耦合相同，因此总自旋仍然是好量子数。\n\n乘积空间是八维的。角动量相加给出一个总自旋 $3/2$ 的四重态，以及两个总自旋 $1/2$ 的双重态。在对称三角形中，Hamiltonian 在总自旋基下是对角的：四重态能量为 $3J/4$，两个双重态能量都是 $-3J/4$。\n\n对 $J>0$，双重态更低。这个模型刻意保持最小：不含各向异性、磁场、无序或与环境的耦合。",
+    "sec-proof-sketches": "**总自旋分解。** 对三个自旋-1/2，\n\n$S_{\\mathrm{total}}^2=S_A^2+S_B^2+S_C^2+2(S_A\\cdot S_B+S_B\\cdot S_C+S_A\\cdot S_C)$。\n\n每个单自旋 Casimir 都是 $\\frac{3}{4}I$，所以前三项给出 $\\frac{9}{4}I$。因此两两交换之和等于 $(S_{\\mathrm{total}}^2-\\frac{9}{4}I)/2$。乘以 $J$ 就得到总自旋基下的 Hamiltonian。\n\n**谱。** 四重态满足 $S_{\\mathrm{total}}^2=\\frac{15}{4}I$，每个双重态满足 $S_{\\mathrm{total}}^2=\\frac{3}{4}I$。代入得到 $3J/4$ 和 $-3J/4$。\n\n**能隙。** 用四重态能量减去双重态能量：\n\n$\\frac{3J}{4}-\\left(-\\frac{3J}{4}\\right)=\\frac{3J}{2}$。\n\n**反铁磁偏好。** 对 $J>0$，$-\\frac{3J}{4}<\\frac{3J}{4}$，所以双重态更低。",
+    "sec-formalization-notes": "Lean 目标文件是 `LoomSciPhys/ThreeSpinHeisenberg.lean`。文件定义八维乘积基、对称三角形 Hamiltonian、显式四重态/双重态向量，以及 kernel-checked 本征值方程。\n\n形式陈述中的交换常数在矩阵本征值定理里取复数；实耦合 Hermiticity 和 $J>0$ 比较分别陈述。这样把矩阵代数与物理符号约定分开。",
+    "sec-common-misconceptions": "- **三个自旋不会只给出一个总自旋扇区。** 乘积空间分成一个四重态和两个双重态。\n- **能隙不是 $J$。** 对称三角形的四重态-双重态能隙是 $\\frac{3J}{2}$，不是 dimer 的 $J$。\n- **Lean 中的向量未归一化。** 归一化会改变向量，但不改变本征值。\n- **形式证明不是实验确认。** 它验证的是矩阵模型，不是某种材料。",
+    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\n\n- `auerbach-1994` — A. Auerbach, *Interacting Electrons and Quantum Magnetism*, Springer, 1994, Ch. 2.\n- `sakurai-2020` — J. J. Sakurai and J. Napolitano, *Modern Quantum Mechanics*, 3rd ed., Cambridge University Press, 2020, Ch. 3.",
+    "sec-related-nodes": "本章把 spin 与 dimer 两章从两体交换推广到三体三角形。它是形式库中第一个多边相互作用图。"
+  },
+  "definitions": {
+    "def-three-spin-state-space": "三自旋乘积空间为\n\n$\\mathcal{H}_3=\\mathbb{C}^2\\otimes\\mathbb{C}^2\\otimes\\mathbb{C}^2$，\n\n其有序乘积基为\n\n$|\\uparrow\\uparrow\\uparrow\\rangle$、$|\\uparrow\\uparrow\\downarrow\\rangle$、$|\\uparrow\\downarrow\\uparrow\\rangle$、$|\\uparrow\\downarrow\\downarrow\\rangle$、$|\\downarrow\\uparrow\\uparrow\\rangle$、$|\\downarrow\\uparrow\\downarrow\\rangle$、$|\\downarrow\\downarrow\\uparrow\\rangle$、$|\\downarrow\\downarrow\\downarrow\\rangle$。\n\n这是一个八维复向量空间。取 $\\hbar=1$。",
+    "def-symmetric-triangle-hamiltonian": "对称三自旋 Heisenberg Hamiltonian 为\n\n$H=J\\left(S_A\\cdot S_B+S_B\\cdot S_C+S_A\\cdot S_C\\right)$，\n\n其中 $S_A,S_B,S_C$ 是三个格点上的自旋算符。三角形三条边的耦合 $J$ 相同。\n\n等价地，在总自旋基下，\n\n$H=\\frac{J}{2}\\left(S_{\\mathrm{total}}^2-\\frac{9}{4}I\\right)$。",
+    "def-three-spin-total-spin-basis": "八个乘积态分解为：\n\n- 一个总自旋 $3/2$ 的四重态，共四个态；\n- 两个总自旋 $1/2$ 的双重态，共四个态。\n\n形式化使用的显式向量是未归一化的本征向量。归一化不改变本征值方程。"
+  },
+  "theorems": {
+    "thm-three-spin-hamiltonian-hermitian": "**陈述。** 对实 $J$，对称三自旋 Heisenberg Hamiltonian 是 Hermitian 的。",
+    "thm-three-spin-quartet-energy": "**陈述。** 每个四重态都是 $H=J(S_A\\cdot S_B+S_B\\cdot S_C+S_A\\cdot S_C)$ 的本征态，本征值为 $\\frac{3J}{4}$。",
+    "thm-three-spin-doublet-energy": "**陈述。** 每个双重态都是 $H=J(S_A\\cdot S_B+S_B\\cdot S_C+S_A\\cdot S_C)$ 的本征态，本征值为 $-\\frac{3J}{4}$。",
+    "thm-three-spin-gap": "**陈述。** 四重态-双重态能隙为 $\\frac{3J}{2}$。",
+    "thm-three-spin-antiferromagnetic": "**陈述。** 对 $J>0$，双重态能量 $-\\frac{3J}{4}$ 低于四重态能量 $\\frac{3J}{4}$。"
+  },
+  "theorem_assumptions": {
+    "thm-three-spin-hamiltonian-hermitian": [
+      "状态空间是八维三自旋乘积空间。",
+      "耦合 $J$ 是实数。",
+      "Hamiltonian 是对称三角形的 $H=J\\sum_{i<j}S_i\\cdot S_j$。"
+    ],
+    "thm-three-spin-quartet-energy": [
+      "状态空间是八维三自旋乘积空间。",
+      "Hamiltonian 是对称三角形。",
+      "四重态向量张成总自旋 $3/2$ 扇区。"
+    ],
+    "thm-three-spin-doublet-energy": [
+      "状态空间是八维三自旋乘积空间。",
+      "Hamiltonian 是对称三角形。",
+      "双重态向量张成两个总自旋 $1/2$ 扇区。"
+    ],
+    "thm-three-spin-gap": [
+      "四重态能量为 $\\frac{3J}{4}$。",
+      "双重态能量为 $-\\frac{3J}{4}$。"
+    ],
+    "thm-three-spin-antiferromagnetic": [
+      "$J$ 是正实数。",
+      "双重态能量为 $-\\frac{3J}{4}$，四重态能量为 $\\frac{3J}{4}$。"
+    ]
+  },
+  "exercises": {
+    "ex-three-spin-01": "用角动量相加解释：为什么三个自旋-1/2 给出一个四重态和两个双重态？",
+    "ex-three-spin-02": "计算四重态与一个双重态上的 $S_{\\mathrm{total}}^2$。",
+    "ex-three-spin-03": "对哪个符号的 $J$，双重态是较低扇区？相反符号会怎样？"
+  },
+  "answers": {
+    "ex-three-spin-01": "先合成两个自旋：$\\frac{1}{2}\\otimes\\frac{1}{2}=1\\oplus0$。再加入第三个自旋：$1\\otimes\\frac{1}{2}=\\frac{3}{2}\\oplus\\frac{1}{2}$，而 $0\\otimes\\frac{1}{2}=\\frac{1}{2}$。因此得到一个四重态和两个双重态。",
+    "ex-three-spin-02": "四重态上 $S_{\\mathrm{total}}^2=\\frac{3}{2}\\cdot\\frac{5}{2}=\\frac{15}{4}$；每个双重态上 $S_{\\mathrm{total}}^2=\\frac{1}{2}\\cdot\\frac{3}{2}=\\frac{3}{4}$。",
+    "ex-three-spin-03": "对 $J>0$，双重态能量 $-\\frac{3J}{4}$ 更低。对 $J<0$，四重态能量 $\\frac{3J}{4}$ 更低。"
+  },
+  "mechanism_title": "对称三自旋 Heisenberg 三角形机制",
+  "mechanism_conditions": [
+    "状态空间有限维。",
+    "三条边的交换耦合相等。",
+    "不含各向异性、无序、环境或外磁场。",
+    "Hamiltonian 各向同性，并具有自旋旋转不变性。"
+  ],
+  "mechanism_object_domains": {
+    "ThreeSpinState": "三个自旋-1/2，取 $\\hbar=1$。",
+    "TriangleHamiltonian": "耦合相等的各向同性三自旋三角形。",
+    "TotalSpinBasis": "八维三自旋空间的总自旋基。",
+    "TriangleSpectrum": "对称三自旋 Heisenberg 三角形的谱。"
+  }
+}

@@ -21,10 +21,10 @@ class AgentDataTest(unittest.TestCase):
         theorems = json.loads((DATA / "theorems.json").read_text(encoding="utf-8"))
         self.assertEqual(index["language"], "en")
         self.assertEqual(theorems["language"], "en")
-        self.assertEqual(len(index["chapters"]), 2)
-        self.assertEqual(len(theorems["theorems"]), 9)
+        self.assertEqual(len(index["chapters"]), 3)
+        self.assertEqual(len(theorems["theorems"]), 14)
         self.assertEqual({c["chapter_id"] for c in index["chapters"]},
-                         {"cm-spin", "cm-heisenberg-dimer"})
+                         {"cm-spin", "cm-heisenberg-dimer", "cm-three-spin-heisenberg"})
 
     def test_ids_are_unique_and_chapter_matches(self):
         chapters = [
@@ -78,7 +78,7 @@ class AgentDataTest(unittest.TestCase):
             )
         }
         self.assertEqual(registry["schema"], "loomsci.formal.mechanisms.v1")
-        self.assertEqual(len(registry["mechanisms"]), 2)
+        self.assertEqual(len(registry["mechanisms"]), 3)
         for mechanism in registry["mechanisms"]:
             chapter = chapters[mechanism["mechanism_id"]]
             self.assertEqual(

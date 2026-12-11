@@ -28,7 +28,7 @@ DATA = ROOT / "data" / "en"
 ZH = ROOT / "content" / "zh"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.2c"
+SITE_VERSION = "v0.3.0"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
 
@@ -195,6 +195,12 @@ def load_data() -> dict[str, Any]:
         "mechanism_by_id": mechanism_by_id,
         "law_by_id": law_by_id,
     }
+
+
+def data_counts(data: dict[str, Any]) -> tuple[int, int, int]:
+    laws = [law for m in data["mechanisms"]["mechanisms"] for law in m.get("laws", [])]
+    declarations = {name for law in laws for name in law.get("lean_declarations", [])}
+    return len(data["chapters"]), len(data["theorems"]["theorems"]), len(declarations)
 
 
 def load_zh_overlays(data: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -475,6 +481,7 @@ def chapter_card(chapter: dict[str, Any], data: dict[str, Any]) -> str:
 
 def render_home(data: dict[str, Any]) -> str:
     index = data["index"]
+    _chapters, theorem_count, declaration_count = data_counts(data)
     chapters = [data["chapters"][c["chapter_id"]] for c in index["chapters"]]
     cards = "".join(chapter_card(chapter, data) for chapter in chapters)
     body = f"""
@@ -487,13 +494,13 @@ def render_home(data: dict[str, Any]) -> str:
 <main class="formal-main">
   {stats_html(data)}
   <section class="formal-section">
-    <div class="formal-section-head"><h2>阅读路径</h2><span>Spin → Heisenberg dimer</span></div>
+    <div class="formal-section-head"><h2>阅读路径</h2><span>Spin → dimer → triangle</span></div>
     <div class="formal-chapter-grid">{cards}</div>
   </section>
   <section class="formal-section formal-two-col">
     <div>
       <h2>当前证明了什么</h2>
-      <p>9 个定理编号全部为 <code>proved</code>，陈述映射审计为 <code>passed</code>；Lean 声明只依赖三条标准公理。</p>
+      <p>{theorem_count} 个定理编号全部为 <code>proved</code>，陈述映射审计为 <code>passed</code>；{declaration_count} 个 Lean 声明只依赖三条标准公理。</p>
       <p class="formal-small">这不等于物理陈述已经被文献确认，也不等于数值/实验证据已经成立。</p>
       <p><a class="formal-button" href="/formal/status/">查看形式化状态总览 →</a></p>
     </div>
@@ -508,7 +515,7 @@ def render_home(data: dict[str, Any]) -> str:
     <div class="formal-agent-grid">
       <a href="/formal/llms.txt"><b>llms.txt</b><span>导航与入口</span></a>
       <a href="/formal/data/en/index.json"><b>index.json</b><span>章节索引</span></a>
-      <a href="/formal/data/en/theorems.json"><b>theorems.json</b><span>9 个 theorem</span></a>
+      <a href="/formal/data/en/theorems.json"><b>theorems.json</b><span>{theorem_count} 个 theorem</span></a>
       <a href="/formal/data/en/mechanisms.json"><b>mechanisms.json</b><span>定律与 Lean 映射</span></a>
     </div>
   </section>
@@ -912,6 +919,7 @@ def render_chapter_zh(
 
 def render_zh_home(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) -> str:
     index = data["index"]
+    _chapters, theorem_count, declaration_count = data_counts(data)
     cards = "".join(
         chapter_card_zh(data["chapters"][item["chapter_id"]], data, overlays)
         for item in index["chapters"]
@@ -926,13 +934,13 @@ def render_zh_home(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) ->
 <main class="formal-main">
   {stats_html_zh(data)}
   <section class="formal-section">
-    <div class="formal-section-head"><h2>阅读路径</h2><span>自旋 → Heisenberg 二聚体</span></div>
+    <div class="formal-section-head"><h2>阅读路径</h2><span>自旋 → 二聚体 → 三角形</span></div>
     <div class="formal-chapter-grid">{cards}</div>
   </section>
   <section class="formal-section formal-two-col">
     <div>
       <h2>当前证明了什么</h2>
-      <p>9 个定理编号全部为 <code>proved</code>，陈述映射审计为 <code>passed</code>；Lean 声明只依赖三条标准公理。</p>
+      <p>{theorem_count} 个定理编号全部为 <code>proved</code>，陈述映射审计为 <code>passed</code>；{declaration_count} 个 Lean 声明只依赖三条标准公理。</p>
       <p class="formal-small">这不等于物理陈述已经被文献确认，也不等于数值/实验证据已经成立。</p>
       <p><a class="formal-button" href="/formal/zh/status/">查看形式化状态总览 →</a></p>
     </div>
@@ -963,7 +971,7 @@ def render_zh_home(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) ->
     </div>
     <div class="formal-callout">
       <b>下一阶段</b>
-      <p>C1 先完成两章中文阅读体验；随后继续 <code>cm-three-spin-heisenberg</code> 或补完来源审阅。</p>
+      <p>C1 已覆盖三章中文阅读体验；下一步可以补完来源审阅，或继续新的有限维模型。</p>
       <p><a href="/formal/zh/reference/">先看状态语义 →</a></p>
     </div>
   </section>
@@ -981,8 +989,8 @@ def render_zh_chapter_index(data: dict[str, Any], overlays: dict[str, dict[str, 
 {page_header(
     "LOOMSCI · FORMAL · 中文版 · 章节",
     "章节目录",
-    "当前包含自旋代数与 Heisenberg 二聚体两章。后续章节先完成形式化状态审计，再进入中文版。",
-    ["2 章", "有限维", "Lean 4.12.0"],
+    f"当前包含 {len(data['chapters'])} 章：自旋代数、Heisenberg 二聚体与对称三自旋三角形。后续章节先完成形式化状态审计，再进入中文版。",
+    [f"{len(data['chapters'])} 章", "有限维", "Lean 4.12.0"],
 )}
 <main class="formal-main">
   <div class="formal-chapter-grid">{cards}</div>
@@ -1022,7 +1030,7 @@ def render_zh_status(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) 
     "LOOMSCI · FORMAL · 中文版 · 状态",
     "形式化状态总览",
     "把形式证明、陈述审计、来源审阅、数值状态和物理证据分开看。Lean 通过只改变 formal_status。",
-    [f"构建内容日期 {data['index']['updated_at']}", "9 个定理编号", "22 个 Lean 声明"],
+    [f"构建内容日期 {data['index']['updated_at']}", f"{len(data['theorems']['theorems'])} 个定理编号", f"{len({name for m in data['mechanisms']['mechanisms'] for law in m.get('laws', []) for name in law.get('lean_declarations', [])})} 个 Lean 声明"],
 )}
 <main class="formal-main">
   <div class="formal-callout formal-callout-top">
@@ -1203,13 +1211,13 @@ def render_language_relay(data: dict[str, Any]) -> str:
       <div class="formal-card-top"><span>中文</span><span>C1 人类完整版</span></div>
       <h3>凝聚态与磁学形式化讲义</h3>
       <p>中文正文、定义、定理、习题与状态说明；公式由 MathJax 渲染。</p>
-      <div class="formal-card-stats"><span>2 章</span><span>9 个定理</span><span>22 个 Lean 声明</span></div>
+      <div class="formal-card-stats"><span>{len(data['chapters'])} 章</span><span>{len(data['theorems']['theorems'])} 个定理</span><span>{len({name for m in data['mechanisms']['mechanisms'] for law in m.get('laws', []) for name in law.get('lean_declarations', [])})} 个 Lean 声明</span></div>
     </a>
     <a class="formal-chapter-card" href="/formal/preview/">
       <div class="formal-card-top"><span>English</span><span>E0 human preview</span></div>
       <h3>Formal Condensed Matter and Magnetism</h3>
       <p>English canonical chapter bodies with theorem status and Lean mapping.</p>
-      <div class="formal-card-stats"><span>2 chapters</span><span>9 theorem IDs</span><span>22 Lean declarations</span></div>
+      <div class="formal-card-stats"><span>{len(data['chapters'])} chapters</span><span>{len(data['theorems']['theorems'])} theorem IDs</span><span>{len({name for m in data['mechanisms']['mechanisms'] for law in m.get('laws', []) for name in law.get('lean_declarations', [])})} Lean declarations</span></div>
     </a>
   </div>
   <section class="formal-section">
@@ -1235,8 +1243,8 @@ def render_chapter_index(data: dict[str, Any]) -> str:
 {page_header(
     "LOOMSCI · FORMAL · CHAPTERS",
     "章节目录",
-    "当前只包含自旋代数与 Heisenberg dimer 两章。后续章节先完成形式化状态审计，再进入公开预览。",
-    ["2 chapters", "finite-dimensional", "Lean 4.12.0"],
+    f"当前包含 {len(data['chapters'])} 章。后续章节先完成形式化状态审计，再进入公开预览。",
+    [f"{len(data['chapters'])} chapters", "finite-dimensional", "Lean 4.12.0"],
 )}
 <main class="formal-main">
   <div class="formal-chapter-grid">{cards}</div>
@@ -1378,7 +1386,7 @@ def render_status(data: dict[str, Any]) -> str:
     "LOOMSCI · FORMAL · STATUS",
     "形式化状态总览",
     "把形式证明、陈述审计、来源审阅、数值状态和物理证据分开看。Lean 通过只改变 formal_status。",
-    [f"built {data['index']['updated_at']}", "9 theorem IDs", "22 Lean declarations"],
+    [f"built {data['index']['updated_at']}", f"{len(data['theorems']['theorems'])} theorem IDs", f"{len({name for m in data['mechanisms']['mechanisms'] for law in m.get('laws', []) for name in law.get('lean_declarations', [])})} Lean declarations"],
 )}
 <main class="formal-main">
   <div class="formal-callout formal-callout-top">
@@ -1467,7 +1475,11 @@ def build_artifact(out: Path) -> Path:
         "lean/LoomSciPhys/HeisenbergDimer.lean",
         "README.md",
         "docs/STATEMENT_AUDIT_2026-12-10.md",
+        "docs/STATEMENT_AUDIT_2026-12-11.md",
     ]
+    for old in artifacts.glob("loomsciformal-lean-*.tar.gz"):
+        if old.name != archive.name:
+            old.unlink()
     with tarfile.open(archive, "w:gz") as tar:
         for rel in files:
             path = ROOT / rel
