@@ -108,5 +108,6 @@
       "$S=S_1+S_2$，$S^2=S_x^2+S_y^2+S_z^2$。",
       "乘积基为 $|\\uparrow\\uparrow\\rangle,|\\uparrow\\downarrow\\rangle,|\\downarrow\\uparrow\\rangle,|\\downarrow\\downarrow\\rangle$。"
     ]
-  }
+  },
+  "part_title": "自旋与磁性"
 }

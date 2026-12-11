@@ -452,7 +452,7 @@ def render_home(data: dict[str, Any]) -> str:
   <section class="formal-section formal-two-col">
     <div>
       <h2>当前证明了什么</h2>
-      <p>9 个 theorem ID 全部为 <code>proved</code>，陈述映射审计为 <code>passed</code>；Lean 声明只依赖三条标准公理。</p>
+      <p>9 个定理编号全部为 <code>proved</code>，陈述映射审计为 <code>passed</code>；Lean 声明只依赖三条标准公理。</p>
       <p class="formal-small">这不等于物理陈述已经被文献确认，也不等于数值/实验证据已经成立。</p>
       <p><a class="formal-button" href="/formal/status/">查看形式化状态总览 →</a></p>
     </div>
@@ -658,9 +658,10 @@ def chapter_card_zh(chapter: dict[str, Any], data: dict[str, Any], overlays: dic
     declarations = {name for law in laws for name in law.get("lean_declarations", [])}
     title = overlay.get("title", chapter["title"])
     subtitle = overlay.get("subtitle", chapter.get("subtitle", ""))
+    part_title = overlay.get("part_title", chapter.get("part_title", ""))
     return f"""
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/{chapter['slug']}/">
-  <div class="formal-card-top"><span>第 {int(chapter.get('order', 0)):02d} 章</span><span>{html.escape(chapter.get('part_title', ''))}</span></div>
+  <div class="formal-card-top"><span>第 {int(chapter.get('order', 0)):02d} 章</span><span>{html.escape(part_title)}</span></div>
   <h3>{html.escape(title)}</h3>
   <p>{html.escape(subtitle)}</p>
   <div class="formal-card-stats">
@@ -751,6 +752,7 @@ def render_chapter_zh(
     title = overlay.get("title", chapter["title"])
     subtitle = overlay.get("subtitle", chapter.get("subtitle", ""))
     lead = overlay.get("lead", subtitle)
+    part_title = overlay.get("part_title", chapter.get("part_title", ""))
     section_titles = overlay.get("section_titles", {})
     section_bodies = overlay.get("sections", {})
     parts: list[str] = []
@@ -789,7 +791,7 @@ def render_chapter_zh(
             )
     body = f"""
 {page_header(
-    f"第 {int(chapter.get('order', 0)):02d} 章 · {chapter.get('part_title', '')}",
+    f"第 {int(chapter.get('order', 0)):02d} 章 · {part_title}",
     title,
     lead,
     [subtitle, f"{len(chapter.get('theorems', []))} 个定理编号", f"{len(declarations)} 个 Lean 声明"],
@@ -836,7 +838,7 @@ def render_zh_home(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) ->
   <section class="formal-section formal-two-col">
     <div>
       <h2>当前证明了什么</h2>
-      <p>9 个 theorem ID 全部为 <code>proved</code>，陈述映射审计为 <code>passed</code>；Lean 声明只依赖三条标准公理。</p>
+      <p>9 个定理编号全部为 <code>proved</code>，陈述映射审计为 <code>passed</code>；Lean 声明只依赖三条标准公理。</p>
       <p class="formal-small">这不等于物理陈述已经被文献确认，也不等于数值/实验证据已经成立。</p>
       <p><a class="formal-button" href="/formal/zh/status/">查看形式化状态总览 →</a></p>
     </div>
