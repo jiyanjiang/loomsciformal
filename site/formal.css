@@ -401,6 +401,14 @@
   padding-top: 10px;
   font-size: .76rem;
   color: var(--formal-muted);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.formal-card-foot > div {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .formal-card-foot b {
@@ -409,6 +417,66 @@
   font-size: .62rem;
   text-transform: uppercase;
   margin-right: 4px;
+}
+
+.formal-decl-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.formal-decl-scroll {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0 7px;
+  scrollbar-width: thin;
+  scrollbar-color: #b8b8b8 transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.formal-decl-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.formal-decl-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.formal-decl-scroll::-webkit-scrollbar-thumb {
+  background: #c6c6c6;
+  border-radius: 3px;
+}
+
+.formal-scroll-hint {
+  display: block;
+  margin-top: 1px;
+  font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: .58rem;
+  letter-spacing: .02em;
+  color: var(--formal-muted);
+}
+
+.formal-decl-scroll code {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.formal-decl-scroll:focus-visible {
+  outline: 2px solid var(--formal-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .formal-card-foot {
+    flex-direction: column;
+    gap: 8px;
+  }
 }
 
 .formal-pills {

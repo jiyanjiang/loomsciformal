@@ -339,6 +339,35 @@ def pill(value: str | None, kind: str | None = None) -> str:
     return f'<span class="formal-pill {cls}">{html.escape(label)}</span>'
 
 
+def render_declarations(
+    declarations: list[str], hint: str = "左右滑动查看全部"
+) -> str:
+    """Render Lean names as a horizontally scrollable chip strip.
+
+    Long theorem statements can map to many declarations. Rendering them as
+    adjacent inline <code> nodes without whitespace makes the card overflow the
+    viewport, so keep each name as a non-wrapping chip inside a bounded scroller.
+    """
+    if not declarations:
+        return '<span class="formal-muted">未映射</span>'
+    chips = "".join(
+        f'<code>LoomSciPhys.{html.escape(name.split(".")[-1])}</code>'
+        for name in declarations
+    )
+    hint_html = (
+        f'<span class="formal-scroll-hint">{html.escape(hint)}</span>'
+        if len(declarations) > 3
+        else ""
+    )
+    return (
+        '<div class="formal-decl-wrap">'
+        '<div class="formal-decl-scroll" tabindex="0" '
+        'aria-label="Lean declarations, horizontally scrollable" '
+        'title="可横向滚动查看全部 Lean 声明">'
+        f"{chips}</div>{hint_html}</div>"
+    )
+
+
 def page_shell(title: str, description: str, body: str) -> str:
     return f"""<!doctype html>
 <html lang="zh-CN">
@@ -510,9 +539,7 @@ def render_definition(definition: dict[str, Any]) -> str:
 def render_theorem(theorem: dict[str, Any], data: dict[str, Any]) -> str:
     mechanism, law = data["law_by_id"].get(theorem["id"], ({}, {}))
     declarations = law.get("lean_declarations", []) if law else []
-    decl_html = "".join(
-        f"<code>LoomSciPhys.{html.escape(name.split('.')[-1])}</code>" for name in declarations
-    )
+    decl_html = render_declarations(declarations, "Scroll horizontally")
     assumptions = theorem.get("assumptions") or []
     assumption_html = "".join(f"<li>{inline(item)}</li>" for item in assumptions)
     source_review = mechanism.get("source_review_status", "pending")
@@ -529,7 +556,7 @@ def render_theorem(theorem: dict[str, Any], data: dict[str, Any]) -> str:
   </div>
   <div class="formal-prose">{render_markdown(theorem.get('statement_markdown', ''))}</div>
   <div class="formal-card-foot">
-    <div><b>Lean</b> {decl_html or '<span class="formal-muted">未映射</span>'}</div>
+    <div><b>Lean</b> {decl_html}</div>
     <div><b>File</b> <code>{html.escape(theorem.get('lean_file', ''))}</code></div>
   </div>
   <details class="formal-details"><summary>假设与边界</summary><ul>{assumption_html}</ul></details>
@@ -687,9 +714,7 @@ def render_definition_zh(definition: dict[str, Any], overlay: dict[str, Any]) ->
 def render_theorem_zh(theorem: dict[str, Any], data: dict[str, Any], overlay: dict[str, Any]) -> str:
     mechanism, law = data["law_by_id"].get(theorem["id"], ({}, {}))
     declarations = law.get("lean_declarations", []) if law else []
-    decl_html = "".join(
-        f"<code>LoomSciPhys.{html.escape(name.split('.')[-1])}</code>" for name in declarations
-    )
+    decl_html = render_declarations(declarations)
     assumptions = overlay.get("theorem_assumptions", {}).get(
         theorem["id"], theorem.get("assumptions") or []
     )
@@ -708,7 +733,7 @@ def render_theorem_zh(theorem: dict[str, Any], data: dict[str, Any], overlay: di
   </div>
   <div class="formal-prose">{render_markdown(statement)}</div>
   <div class="formal-card-foot">
-    <div><b>Lean</b> {decl_html or '<span class="formal-muted">未映射</span>'}</div>
+    <div><b>Lean</b> {decl_html}</div>
     <div><b>文件</b> <code>{html.escape(theorem.get('lean_file', ''))}</code></div>
   </div>
   <details class="formal-details"><summary>假设与边界</summary><ul>{assumption_html}</ul></details>
@@ -1041,9 +1066,8 @@ def render_zh_mechanism(
         f'<div class="formal-card-top"><span>定律</span><code>{html.escape(law["id"])}</code></div>'
         f'<div class="formal-pills">{pill(law.get("formal_status"))}{pill(law.get("statement_audit"))}</div>'
         f'<div class="formal-prose">{render_markdown(overlay.get("theorems", {}).get(law["id"], law.get("statement_markdown", "")))}</div>'
-        f'<div class="formal-card-foot"><div><b>Lean</b> '
-        + " ".join(f"<code>LoomSciPhys.{html.escape(name.split('.')[-1])}</code>" for name in law.get("lean_declarations", []))
-        + f'</div><div><b>文件</b> <code>{html.escape(law.get("lean_file", ""))}</code></div></div>'
+        f'<div class="formal-card-foot"><div><b>Lean</b> {render_declarations(law.get("lean_declarations", []))}</div>'
+        f'<div><b>文件</b> <code>{html.escape(law.get("lean_file", ""))}</code></div></div>'
         f'</article>'
         for law in laws
     )
@@ -1200,9 +1224,8 @@ def render_mechanism(mechanism: dict[str, Any], data: dict[str, Any]) -> str:
         f'<div class="formal-card-top"><span>LAW</span><code>{html.escape(law["id"])}</code></div>'
         f'<div class="formal-pills">{pill(law.get("formal_status"))}{pill(law.get("statement_audit"))}</div>'
         f'<div class="formal-prose">{render_markdown(law.get("statement_markdown", ""))}</div>'
-        f'<div class="formal-card-foot"><div><b>Lean</b> '
-        + " ".join(f"<code>LoomSciPhys.{html.escape(name.split('.')[-1])}</code>" for name in law.get("lean_declarations", []))
-        + f'</div><div><b>File</b> <code>{html.escape(law.get("lean_file", ""))}</code></div></div>'
+        f'<div class="formal-card-foot"><div><b>Lean</b> {render_declarations(law.get("lean_declarations", []), "Scroll horizontally")}</div>'
+        f'<div><b>File</b> <code>{html.escape(law.get("lean_file", ""))}</code></div></div>'
         f'<details class="formal-details"><summary>假设与依赖</summary><ul>'
         + "".join(f"<li>{inline(item)}</li>" for item in law.get("assumptions", []))
         + "</ul></details></article>"
