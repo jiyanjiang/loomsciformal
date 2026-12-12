@@ -98,4 +98,5 @@ A proved formal statement is not a physical confirmation.
 - /formal/data/en/library/reproductions.json
 - /formal/data/en/library/claims/claim-heisenberg-chain-ground-energy.json
 - /formal/data/en/library/claims/claim-ssh-chain-spectrum.json
+- /formal/data/en/library/runs/heisenberg-dmrg-6abe2b5b6c45.json
 - /formal/data/en/library/runs/ssh-chain-ed-731e674d7adc.json

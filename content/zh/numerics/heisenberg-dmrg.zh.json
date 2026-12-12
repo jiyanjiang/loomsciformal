@@ -25,5 +25,11 @@
     "entrypoint": "复现入口",
     "agent": "agent JSON",
     "english": "英文 canonical 页"
-  }
+  },
+  "observable": "基态能量与 bond-dimension 收敛",
+  "reproduction_limitations": [
+    "不是特定论文图的数字化复现",
+    "只覆盖有限尺寸",
+    "来源审阅仍为 pending"
+  ]
 }

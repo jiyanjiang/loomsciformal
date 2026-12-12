@@ -891,8 +891,11 @@ def render_numerical_page_zh(
         blocks = []
         for reproduction in reproductions:
             comparison = reproduction.get("comparison", {})
+            reproduction_limitations = overlay.get(
+                "reproduction_limitations", reproduction.get("limitations", [])
+            )
             limitations_html = "".join(
-                f"<li>{html.escape(str(item))}</li>" for item in reproduction.get("limitations", [])
+                f"<li>{html.escape(str(item))}</li>" for item in reproduction_limitations
             )
             blocks.append(
                 f'<div class="formal-edge-card"><div class="formal-card-top">'
@@ -917,7 +920,7 @@ def render_numerical_page_zh(
 {page_header(
     "数值模块 · 证据",
     title,
-    f"{model['title']} · {claim['observable']}",
+    f"{model['title']} · {overlay.get('observable', claim['observable'])}",
     [claim["claim_id"], f"{len(runs)} 次运行", f"{len(reproductions)} 个复现记录"],
 )}
 <main class="formal-main formal-article">

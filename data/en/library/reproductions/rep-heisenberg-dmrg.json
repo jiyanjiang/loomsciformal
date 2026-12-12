@@ -14,7 +14,9 @@
     "source review remains pending"
   ],
   "reproduction_id": "rep-heisenberg-dmrg",
-  "run_refs": [],
+  "run_refs": [
+    "heisenberg-dmrg-6abe2b5b6c45"
+  ],
   "schema": "loomsci.numerical.reproduction.v1",
   "source_refs": [
     "heisenberg-1928",

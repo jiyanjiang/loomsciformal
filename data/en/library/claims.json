@@ -58,7 +58,9 @@
           "label": "status"
         }
       ],
-      "run_refs": [],
+      "run_refs": [
+        "heisenberg-dmrg-6abe2b5b6c45"
+      ],
       "schema": "loomsci.numerical.claim.v1",
       "source_refs": [
         "heisenberg-1928",
@@ -70,7 +72,7 @@
       "status_axes": {
         "evidence_status": "open",
         "formal_status": "unstated",
-        "numerical_status": "not_run",
+        "numerical_status": "passed",
         "reproduction_status": "quantitative",
         "source_review_status": "pending"
       },

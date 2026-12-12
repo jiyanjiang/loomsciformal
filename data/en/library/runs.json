@@ -3,6 +3,339 @@
   "runs": [
     {
       "claim_ids": [
+        "claim-heisenberg-chain-ground-energy"
+      ],
+      "code": {
+        "commit": "55dc14afd8e543ece0aaa83a5be949db98873d1f",
+        "entrypoint": "cd numerics && python3 -m heisenberg_dmrg.run --config heisenberg_dmrg/configs/heisenberg_dmrg.json",
+        "repo": "loomsciformal"
+      },
+      "convergence": {
+        "criterion": "DMRG energy/entropy thresholds and bond-dimension sweep",
+        "status": "converged",
+        "value": 6.063671306929608e-10
+      },
+      "created_at": "2026-12-12T16:28:14.013655+00:00",
+      "environment": {
+        "dependency_lock_sha256": "77798dff659db0943a7629fa7976cbf7ee59d63140acc4e8c4c7c6f073f9d316",
+        "numpy": "2.5.5",
+        "platform": "macOS-26.2-arm64-arm-64bit",
+        "python": "3.12.13",
+        "scipy": "1.18.1",
+        "tenpy": "1.1.1"
+      },
+      "method": {
+        "implementation": "TeNPy finite-system DMRG with Sz conservation",
+        "method_family": "tensor_network",
+        "method_id": "heisenberg-dmrg"
+      },
+      "model_id": "heisenberg-chain",
+      "outputs": [
+        {
+          "path": "numerics/heisenberg_dmrg/runs/heisenberg-dmrg-6abe2b5b6c45/dmrg.csv",
+          "sha256": "1a6ad76917aed8012fcc2e937ff41560fdb0cdfc13e8ff723619b9f557e3a2df"
+        },
+        {
+          "path": "numerics/heisenberg_dmrg/runs/heisenberg-dmrg-6abe2b5b6c45/cases.json",
+          "sha256": "98b069d1f99be47b0bef848f4f9702b0bff2f66d6b77078885e5c70d0386bdde"
+        }
+      ],
+      "parameters": {
+        "case_count": 4,
+        "cases": [
+          {
+            "J": 1.0,
+            "N": 6,
+            "chi_max": 16
+          },
+          {
+            "J": 1.0,
+            "N": 8,
+            "chi_max": 16
+          },
+          {
+            "J": 1.0,
+            "N": 10,
+            "chi_max": 16
+          },
+          {
+            "J": 1.0,
+            "N": 10,
+            "chi_max": 32
+          }
+        ],
+        "tolerance": 1e-08
+      },
+      "results": [
+        {
+          "J": 1.0,
+          "abs_energy_error": 1.7763568394002505e-15,
+          "bond_dimensions": [
+            2,
+            4,
+            8,
+            4,
+            2
+          ],
+          "chi_max": 16,
+          "ed_energy": -2.4935771338879276,
+          "energy": -2.493577133887926,
+          "energy_minus_ed": 1.7763568394002505e-15,
+          "entanglement_entropy": [
+            0.69314718056,
+            0.375603289844,
+            0.711373047581,
+            0.375603289844,
+            0.69314718056
+          ],
+          "max_bond_dimension": 8,
+          "max_entanglement_entropy": 0.711373047581,
+          "max_truncation_error": 0.0,
+          "n_sites": 6,
+          "status": "passed",
+          "sweeps": 4,
+          "validations": [
+            {
+              "against": "exact diagonalization",
+              "metric": "abs_energy_error",
+              "status": "passed",
+              "tolerance": 1e-08,
+              "value": 1.7763568394002505e-15
+            },
+            {
+              "against": "variational lower bound",
+              "metric": "energy_minus_ed",
+              "status": "passed",
+              "tolerance": 1e-08,
+              "value": 1.7763568394002505e-15
+            },
+            {
+              "against": "truncation control",
+              "metric": "max_truncation_error",
+              "status": "passed",
+              "tolerance": 1e-06,
+              "value": 0.0
+            }
+          ]
+        },
+        {
+          "J": 1.0,
+          "abs_energy_error": 2.6645352591003757e-15,
+          "bond_dimensions": [
+            2,
+            4,
+            8,
+            16,
+            8,
+            4,
+            2
+          ],
+          "chi_max": 16,
+          "ed_energy": -3.3749325986878884,
+          "energy": -3.374932598687891,
+          "energy_minus_ed": -2.6645352591003757e-15,
+          "entanglement_entropy": [
+            0.69314718056,
+            0.397178613343,
+            0.720945095223,
+            0.456975773113,
+            0.720945095223,
+            0.397178613343,
+            0.69314718056
+          ],
+          "max_bond_dimension": 16,
+          "max_entanglement_entropy": 0.720945095223,
+          "max_truncation_error": 0.0,
+          "n_sites": 8,
+          "status": "passed",
+          "sweeps": 5,
+          "validations": [
+            {
+              "against": "exact diagonalization",
+              "metric": "abs_energy_error",
+              "status": "passed",
+              "tolerance": 1e-08,
+              "value": 2.6645352591003757e-15
+            },
+            {
+              "against": "variational lower bound",
+              "metric": "energy_minus_ed",
+              "status": "passed",
+              "tolerance": 1e-08,
+              "value": -2.6645352591003757e-15
+            },
+            {
+              "against": "truncation control",
+              "metric": "max_truncation_error",
+              "status": "passed",
+              "tolerance": 1e-06,
+              "value": 0.0
+            }
+          ]
+        },
+        {
+          "J": 1.0,
+          "abs_energy_error": 2.6462965152518336e-09,
+          "bond_dimensions": [
+            2,
+            4,
+            8,
+            16,
+            16,
+            16,
+            8,
+            4,
+            2
+          ],
+          "chi_max": 16,
+          "ed_energy": -4.258035207282894,
+          "energy": -4.258035204636598,
+          "energy_minus_ed": 2.6462965152518336e-09,
+          "entanglement_entropy": [
+            0.69314718056,
+            0.407892889617,
+            0.726192527816,
+            0.49233463961,
+            0.737869360001,
+            0.492334639578,
+            0.726192527777,
+            0.407892889589,
+            0.69314718056
+          ],
+          "max_bond_dimension": 16,
+          "max_entanglement_entropy": 0.737869360001,
+          "max_truncation_error": 6.063671306929608e-10,
+          "n_sites": 10,
+          "status": "passed",
+          "sweeps": 7,
+          "validations": [
+            {
+              "against": "exact diagonalization",
+              "metric": "abs_energy_error",
+              "status": "passed",
+              "tolerance": 1e-08,
+              "value": 2.6462965152518336e-09
+            },
+            {
+              "against": "variational lower bound",
+              "metric": "energy_minus_ed",
+              "status": "passed",
+              "tolerance": 1e-08,
+              "value": 2.6462965152518336e-09
+            },
+            {
+              "against": "truncation control",
+              "metric": "max_truncation_error",
+              "status": "passed",
+              "tolerance": 1e-06,
+              "value": 6.063671306929608e-10
+            }
+          ]
+        },
+        {
+          "J": 1.0,
+          "abs_energy_error": 1.5987211554602254e-14,
+          "bond_dimensions": [
+            2,
+            4,
+            8,
+            16,
+            32,
+            16,
+            8,
+            4,
+            2
+          ],
+          "chi_max": 32,
+          "ed_energy": -4.258035207282894,
+          "energy": -4.258035207282878,
+          "energy_minus_ed": 1.5987211554602254e-14,
+          "entanglement_entropy": [
+            0.69314718056,
+            0.407892925395,
+            0.726192579788,
+            0.49233472116,
+            0.73786943536,
+            0.49233472116,
+            0.726192579788,
+            0.407892925395,
+            0.69314718056
+          ],
+          "max_bond_dimension": 32,
+          "max_entanglement_entropy": 0.73786943536,
+          "max_truncation_error": 0.0,
+          "n_sites": 10,
+          "status": "passed",
+          "sweeps": 6,
+          "validations": [
+            {
+              "against": "exact diagonalization",
+              "metric": "abs_energy_error",
+              "status": "passed",
+              "tolerance": 1e-08,
+              "value": 1.5987211554602254e-14
+            },
+            {
+              "against": "variational lower bound",
+              "metric": "energy_minus_ed",
+              "status": "passed",
+              "tolerance": 1e-08,
+              "value": 1.5987211554602254e-14
+            },
+            {
+              "against": "truncation control",
+              "metric": "max_truncation_error",
+              "status": "passed",
+              "tolerance": 1e-06,
+              "value": 0.0
+            }
+          ]
+        }
+      ],
+      "run_id": "heisenberg-dmrg-6abe2b5b6c45",
+      "schema": "loomsci.numerical.run.v1",
+      "seeds": [
+        0
+      ],
+      "status": "passed",
+      "units": {
+        "J": "energy",
+        "N": "1",
+        "chi_max": "1"
+      },
+      "validation": [
+        {
+          "against": "N=6, chi=16",
+          "metric": "abs_energy_error",
+          "status": "passed",
+          "tolerance": 1e-08,
+          "value": 1.7763568394002505e-15
+        },
+        {
+          "against": "N=8, chi=16",
+          "metric": "abs_energy_error",
+          "status": "passed",
+          "tolerance": 1e-08,
+          "value": 2.6645352591003757e-15
+        },
+        {
+          "against": "N=10, chi=16",
+          "metric": "abs_energy_error",
+          "status": "passed",
+          "tolerance": 1e-08,
+          "value": 2.6462965152518336e-09
+        },
+        {
+          "against": "N=10, chi=32",
+          "metric": "abs_energy_error",
+          "status": "passed",
+          "tolerance": 1e-08,
+          "value": 1.5987211554602254e-14
+        }
+      ]
+    },
+    {
+      "claim_ids": [
         "claim-ssh-chain-spectrum"
       ],
       "code": {
