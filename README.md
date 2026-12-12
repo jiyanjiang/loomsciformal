@@ -180,9 +180,8 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All fourteen theorem statements in the three chapters are currently `proved` and
-`statement_audit: passed`. `cm-spin` points to `LoomSciPhys/Spin.lean`;
-`cm-heisenberg-dimer` and `cm-three-spin-heisenberg` use the dimer/triangle Lean files.
+All nineteen theorem statements in the four chapters are currently `proved` and
+`statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
 
@@ -220,3 +219,11 @@ singlet/triplet basis; the dimer adds `H = J S_1 dot S_2` and its spectrum.
 quartet has energy `3J/4`, the two doublets have energy `-3J/4`, and the
 doublet is lower for `J > 0`. This is the first three-body interaction graph
 in the formal library.
+
+
+## Fourth chapter and finite-chain topology
+
+`cm-ssh` — four-site open SSH chain. The chapter formalizes the single-particle
+matrix, chiral symmetry, symmetric spectrum, edge zero modes at `v = 0`, and
+the absence of nonzero zero modes when `v != 0`. It deliberately stops before
+Fock space, winding number, and bulk-boundary correspondence.

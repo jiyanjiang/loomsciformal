@@ -2,7 +2,7 @@
   "schema": "loomsci.formal.index.v1",
   "language": "en",
   "title": "Formal Condensed Matter and Magnetism",
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-12",
   "mechanism_schema": "/formal/data/en/mechanism-schema.json",
   "chapters": [
     {
@@ -46,7 +46,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-three-spin-heisenberg.json",
       "theorem_count": 5,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-ssh",
+      "title": "SSH open chain",
+      "subtitle": "Four-site dimerized hopping, chiral symmetry, and finite-chain zero modes",
+      "part": 2,
+      "part_title": "Topology and finite chains",
+      "order": 4,
+      "reading_minutes": 14,
+      "url": "/formal/data/en/condensed-matter/ssh.json",
+      "markdown": "/formal/data/en/condensed-matter/ssh.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-ssh.json",
+      "theorem_count": 5,
+      "status": "source"
     }
   ],
-  "mechanism_count": 3
+  "mechanism_count": 4
 }

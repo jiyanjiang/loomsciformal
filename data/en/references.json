@@ -55,6 +55,29 @@
       "publisher": "Springer",
       "year": 1994,
       "locator": "Ch. 2"
+    },
+    "su-schrieffer-heeger-1979": {
+      "authors": [
+        "W. P. Su",
+        "J. R. Schrieffer",
+        "A. J. Heeger"
+      ],
+      "title": "Solitons in Polyacetylene",
+      "journal": "Physical Review Letters",
+      "volume": "42",
+      "pages": "1698",
+      "year": 1979
+    },
+    "asboth-2016": {
+      "authors": [
+        "J. K. Asbóth",
+        "L. Oroszlány",
+        "A. Pályi"
+      ],
+      "title": "A Short Course on Topological Insulators",
+      "publisher": "Springer",
+      "year": 2016,
+      "locator": "Ch. 1"
     }
   }
 }

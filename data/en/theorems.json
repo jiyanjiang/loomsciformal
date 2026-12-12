@@ -1,7 +1,7 @@
 {
   "schema": "loomsci.formal.theorems.v1",
   "language": "en",
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-12",
   "theorems": [
     {
       "id": "thm-dimer-gap",
@@ -221,6 +221,127 @@
         "cohen-tannoudji-1977"
       ],
       "statement_markdown": "**Statement.** The two-spin space decomposes into one singlet and three\ntriplet states:\n\n`|1, 1> = |up up>`,\n\n`|1, 0> = (|up down> + |down up>) / sqrt(2)`,\n\n`|1, -1> = |down down>`,\n\n`|0, 0> = (|up down> - |down up>) / sqrt(2)`.\n\nThe triplet states have `S^2 = 2`; the singlet has `S^2 = 0`. The\ncorresponding `S_z` eigenvalues are `+1, 0, -1` for the triplet and `0` for\nthe singlet."
+    },
+    {
+      "id": "thm-ssh-chiral-symmetry",
+      "type": "theorem",
+      "chapter_id": "cm-ssh",
+      "mechanism_id": "cm-ssh",
+      "chapter_title": "SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSH.lean",
+      "lean_target": "LoomSciPhys/SSH.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The chiral operator is diag(1, -1, 1, -1).",
+        "The Hamiltonian is the four-site SSH matrix."
+      ],
+      "dependencies": [
+        "def-ssh-hamiltonian",
+        "def-ssh-chiral-operator"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The chiral operator satisfies `Gamma H Gamma = -H`."
+    },
+    {
+      "id": "thm-ssh-hamiltonian-hermitian",
+      "type": "theorem",
+      "chapter_id": "cm-ssh",
+      "mechanism_id": "cm-ssh",
+      "chapter_title": "SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSH.lean",
+      "lean_target": "LoomSciPhys/SSH.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The hopping amplitudes v and w are real.",
+        "The Hamiltonian has no on-site potential."
+      ],
+      "dependencies": [
+        "def-ssh-state-space",
+        "def-ssh-hamiltonian"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** For real `v` and `w`, the four-site open SSH Hamiltonian is\nHermitian."
+    },
+    {
+      "id": "thm-ssh-no-zero-modes",
+      "type": "theorem",
+      "chapter_id": "cm-ssh",
+      "mechanism_id": "cm-ssh",
+      "chapter_title": "SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSH.lean",
+      "lean_target": "LoomSciPhys/SSH.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The outer hopping v is nonzero.",
+        "The middle hopping w is also nonzero."
+      ],
+      "dependencies": [
+        "def-ssh-hamiltonian"
+      ],
+      "source_refs": [
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** If `v != 0` and `w != 0`, the only zero mode of the four-site\nopen SSH Hamiltonian is the zero vector."
+    },
+    {
+      "id": "thm-ssh-spectrum-symmetric",
+      "type": "theorem",
+      "chapter_id": "cm-ssh",
+      "mechanism_id": "cm-ssh",
+      "chapter_title": "SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSH.lean",
+      "lean_target": "LoomSciPhys/SSH.lean",
+      "assumptions": [
+        "H is the four-site SSH Hamiltonian.",
+        "Gamma H Gamma = -H.",
+        "Gamma squared is the identity."
+      ],
+      "dependencies": [
+        "thm-ssh-chiral-symmetry"
+      ],
+      "source_refs": [
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** If `H psi = E psi`, then `H (Gamma psi) = -E (Gamma psi)`.\nThus the spectrum is symmetric about zero."
+    },
+    {
+      "id": "thm-ssh-zero-modes",
+      "type": "theorem",
+      "chapter_id": "cm-ssh",
+      "mechanism_id": "cm-ssh",
+      "chapter_title": "SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSH.lean",
+      "lean_target": "LoomSciPhys/SSH.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "The left and right edge states are site 0 and site 3."
+      ],
+      "dependencies": [
+        "def-ssh-state-space",
+        "def-ssh-hamiltonian"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** At `v = 0`, the left edge state `|0>` and the right edge state\n`|3>` are exact zero modes of `H(0,w)`."
     },
     {
       "id": "thm-three-spin-antiferromagnetic",

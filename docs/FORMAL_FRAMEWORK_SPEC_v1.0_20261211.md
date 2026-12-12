@@ -3,7 +3,7 @@
 版本：v1.0  
 日期：2026-12-11  
 状态：框架已冻结（v1.0）  
-适用：当前两章及后续章节  
+适用：当前章节及后续章节  
 规范路径：`/formal/`
 
 ---
@@ -593,7 +593,7 @@ Agent：
 工程：
 - verify.sh 通过；
 - 12+ tests 通过；
-- 当前 3 章 / 14 个定理编号 / 27 个 Lean 声明；
+- 当前 4 章 / 19 个定理编号 / 33 个 Lean 声明；
 - 3 条标准公理；
 - 站内链接 0 broken；
 - build-info.json 存在；
@@ -642,6 +642,7 @@ https://www.loomsci.com/formal/zh/
 https://www.loomsci.com/formal/llms.txt
 ```
 
-- [x] Phase 3a：`cm-three-spin-heisenberg` 对称三自旋三角形（3 章 / 14 个定理编号 / 27 个 Lean 声明）。
+- [x] Phase 3a：`cm-three-spin-heisenberg` 对称三自旋三角形。
+- [x] Phase 3b：`cm-ssh` 四格点 SSH 开链（4 章 / 19 个定理编号 / 33 个 Lean 声明）。
 
 框架完成后，下一章继续复用本规范。

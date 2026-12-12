@@ -1,0 +1,205 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-ssh",
+  "title": "Four-site open SSH chain",
+  "representation": "finite_dimensional_single_particle_hamiltonian",
+  "objects": [
+    {
+      "id": "SSHState",
+      "fields": {
+        "state": "vector in C^4",
+        "basis": "|0>, |1>, |2>, |3>"
+      },
+      "domain": "Four-site single-particle open chain."
+    },
+    {
+      "id": "SSHHamiltonian",
+      "fields": {
+        "H": "v outer bonds + w middle bond",
+        "v": "outer hopping",
+        "w": "middle hopping"
+      },
+      "domain": "Four-site open SSH chain with no on-site potential."
+    },
+    {
+      "id": "SSHChiral",
+      "fields": {
+        "Gamma": "diag(1, -1, 1, -1)"
+      },
+      "domain": "Chiral grading of the four-site chain."
+    },
+    {
+      "id": "SSHZeroModes",
+      "fields": {
+        "left": "site 0 at v = 0",
+        "right": "site 3 at v = 0"
+      },
+      "domain": "Finite open-chain edge states."
+    }
+  ],
+  "params": {
+    "sites": "4",
+    "boundary": "open",
+    "v": "outer hopping",
+    "w": "middle hopping",
+    "onsite_potential": "0"
+  },
+  "conditions": [
+    "The chain is finite and has four sites.",
+    "The boundary is open.",
+    "There is no on-site potential.",
+    "There is no interaction, spin, or many-body Fock space."
+  ],
+  "laws": [
+    {
+      "id": "thm-ssh-hamiltonian-hermitian",
+      "src": "SSHHamiltonian",
+      "dst": "SSHHamiltonian",
+      "domain": "Real hoppings v and w.",
+      "lean_declarations": [
+        "LoomSciPhys.ssh_hamiltonian_hermitian"
+      ],
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The hopping amplitudes v and w are real.",
+        "The Hamiltonian has no on-site potential."
+      ],
+      "dependencies": [
+        "def-ssh-state-space",
+        "def-ssh-hamiltonian"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_target": "LoomSciPhys/SSH.lean",
+      "lean_file": "LoomSciPhys/SSH.lean",
+      "statement_markdown": "**Statement.** For real `v` and `w`, the four-site open SSH Hamiltonian is\nHermitian."
+    },
+    {
+      "id": "thm-ssh-chiral-symmetry",
+      "src": "SSHHamiltonian",
+      "dst": "SSHChiral",
+      "domain": "Four-site SSH Hamiltonian and chiral grading.",
+      "lean_declarations": [
+        "LoomSciPhys.ssh_chiral_symmetry"
+      ],
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The chiral operator is diag(1, -1, 1, -1).",
+        "The Hamiltonian is the four-site SSH matrix."
+      ],
+      "dependencies": [
+        "def-ssh-hamiltonian",
+        "def-ssh-chiral-operator"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_target": "LoomSciPhys/SSH.lean",
+      "lean_file": "LoomSciPhys/SSH.lean",
+      "statement_markdown": "**Statement.** The chiral operator satisfies `Gamma H Gamma = -H`."
+    },
+    {
+      "id": "thm-ssh-spectrum-symmetric",
+      "src": "SSHHamiltonian",
+      "dst": "SSHHamiltonian",
+      "domain": "Eigenpairs of the chiral-symmetric Hamiltonian.",
+      "lean_declarations": [
+        "LoomSciPhys.ssh_spectrum_symmetric"
+      ],
+      "assumptions": [
+        "H is the four-site SSH Hamiltonian.",
+        "Gamma H Gamma = -H.",
+        "Gamma squared is the identity."
+      ],
+      "dependencies": [
+        "thm-ssh-chiral-symmetry"
+      ],
+      "source_refs": [
+        "asboth-2016"
+      ],
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_target": "LoomSciPhys/SSH.lean",
+      "lean_file": "LoomSciPhys/SSH.lean",
+      "statement_markdown": "**Statement.** If `H psi = E psi`, then `H (Gamma psi) = -E (Gamma psi)`.\nThus the spectrum is symmetric about zero."
+    },
+    {
+      "id": "thm-ssh-zero-modes",
+      "src": "SSHHamiltonian",
+      "dst": "SSHZeroModes",
+      "domain": "Outer hopping v = 0 and open boundary.",
+      "lean_declarations": [
+        "LoomSciPhys.ssh_zero_mode_left",
+        "LoomSciPhys.ssh_zero_mode_right"
+      ],
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "The left and right edge states are site 0 and site 3."
+      ],
+      "dependencies": [
+        "def-ssh-state-space",
+        "def-ssh-hamiltonian"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_target": "LoomSciPhys/SSH.lean",
+      "lean_file": "LoomSciPhys/SSH.lean",
+      "statement_markdown": "**Statement.** At `v = 0`, the left edge state `|0>` and the right edge state\n`|3>` are exact zero modes of `H(0,w)`."
+    },
+    {
+      "id": "thm-ssh-no-zero-modes",
+      "src": "SSHHamiltonian",
+      "dst": "SSHZeroModes",
+      "domain": "Nonzero outer hopping v and middle hopping w.",
+      "lean_declarations": [
+        "LoomSciPhys.ssh_no_zero_mode"
+      ],
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The outer hopping v is nonzero.",
+        "The middle hopping w is also nonzero."
+      ],
+      "dependencies": [
+        "def-ssh-hamiltonian"
+      ],
+      "source_refs": [
+        "asboth-2016"
+      ],
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_target": "LoomSciPhys/SSH.lean",
+      "lean_file": "LoomSciPhys/SSH.lean",
+      "statement_markdown": "**Statement.** If `v != 0` and `w != 0`, the only zero mode of the four-site\nopen SSH Hamiltonian is the zero vector."
+    }
+  ],
+  "outputs": [
+    "Hermitian four-site Hamiltonian for real hoppings",
+    "Chiral symmetry Gamma H Gamma = -H",
+    "Spectral pairing E -> -E",
+    "Edge zero modes at v = 0",
+    "No nonzero zero mode for v != 0"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+  "hashes": {
+    "chapter_markdown_sha256": "851437a2ad44268be57f438f47b1c51999428fb9bb0086f5ffeed8ea5df2497b",
+    "mechanism_card_sha256": "d8be7800d3658a8b5d6c6cb73dd37c7f93545a7ec5c2d8284f66a7e5ab631b6d",
+    "references_sha256": "1e4efc2a39d1887f2c4c026c938b1ae42a1e07fce02bc863cd36eeee5a6eac74"
+  }
+}
