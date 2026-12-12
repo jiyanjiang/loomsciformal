@@ -1,0 +1,613 @@
+{
+  "schema": "loomsci.formal.chapter.v1",
+  "language": "en",
+  "chapter_id": "cm-ssh-chain",
+  "slug": "ssh-chain",
+  "mechanism_ref": "mechanisms/cm-ssh-chain.json",
+  "title": "Unified even-length SSH open chain",
+  "subtitle": "A single construction for 2M+2 sites, Fock lift, and edge modes",
+  "part": 3,
+  "part_title": "Many-body foundations",
+  "order": 12,
+  "reading_minutes": 20,
+  "prerequisites": [
+    "cm-ssh-six",
+    "cm-ssh-second-quantized",
+    "cm-ssh-spectrum"
+  ],
+  "translation_status": "source",
+  "updated_at": "2026-12-12",
+  "node_refs": [
+    "cm-ssh-six",
+    "cm-ssh-second-quantized"
+  ],
+  "sections": [
+    {
+      "id": "sec-what-this-chapter-asks",
+      "heading": "What this chapter asks",
+      "body_markdown": "Can the four-site and six-site SSH constructions be written as one family? What\nis the Hamiltonian for an open chain with `2M+2` sites and alternating hoppings\n`v,w,v,w,...,v`? Does the chiral symmetry hold uniformly? Do the edge zero modes\nsurvive for every `M`?\n\nThis chapter gives a single finite-chain definition and proves the structural\nproperties uniformly in `M`."
+    },
+    {
+      "id": "sec-learning-objectives",
+      "heading": "Learning objectives",
+      "body_markdown": "After this chapter, a reader should be able to:\n\n1. write the unified even-length SSH Hamiltonian;\n2. identify the alternating chiral operator;\n3. state the uniform chiral symmetry;\n4. identify the two edge zero modes at `v = 0`;\n5. lift the chain to the `2^(2M+2)`-dimensional Fock space;\n6. state the one-particle-sector equivalence and Fock zero modes;\n7. state number conservation, Fock Hermiticity, and the sector dimensions."
+    },
+    {
+      "id": "sec-prerequisites",
+      "heading": "Prerequisites",
+      "body_markdown": "- the six-site extension from `cm-ssh-six`;\n- the second-quantized SSH construction from `cm-ssh-second-quantized`;\n- the number-sector structure from `cm-ssh-spectrum`."
+    },
+    {
+      "id": "sec-physical-picture",
+      "heading": "Physical picture",
+      "body_markdown": "The unified open chain has\n\n`N = 2M + 2`\n\nsites, indexed by `Fin (2M+2)`. Its hopping pattern is\n\n`v, w, v, w, ..., v`.\n\nThe first and last bonds are `v`, so at `v = 0` the two edge sites decouple\nfrom the rest of the chain. The chiral operator is the alternating diagonal\nmatrix\n\n`Γ = diag(1, -1, 1, -1, ...)`.\n\nEvery bond connects an even site to an odd site, so\n\n`Γ H Γ = -H`.\n\nThe second-quantized Hamiltonian is\n\n`H_F = ∑_{i,j} H_ij c_i† c_j`\n\non the `2^(2M+2)`-dimensional Fock space. The one-particle sector is exactly\nthe single-particle chain. At `v = 0`, the edge one-particle states lift to\nexact Fock-space zero modes.\n\nThe total number operator commutes with `H_F`, and the Fock Hamiltonian is\nHermitian for real hoppings. The `k`-particle sector has dimension\n`Nat.choose (2M+2) k`.\n\nThis chapter does not compute the full many-body spectrum and does not take a\nthermodynamic limit."
+    },
+    {
+      "id": "sec-definitions",
+      "heading": "Definitions"
+    },
+    {
+      "id": "sec-theorems",
+      "heading": "Theorems"
+    },
+    {
+      "id": "sec-proof-sketches",
+      "heading": "Proof sketches",
+      "body_markdown": "**Hermiticity.** The matrix is real symmetric for real `v,w`. The proof checks\nthe two adjacency cases and uses the reality of the coefficients.\n\n**Chiral symmetry.** If `i` and `j` are adjacent, one is even and the other is\nodd, so the product of their chiral signs is `-1`. If they are not adjacent,\nthe Hamiltonian entry is zero. Hence `Γ H Γ = -H` entrywise.\n\n**Edge zero modes.** At `v = 0`, the only possible coupling from site `0` is\nthe bond `0–1`, whose hopping is `v = 0`. Similarly, the only possible coupling\nfrom site `2M+1` is the bond `(2M)–(2M+1)`, also of strength `v = 0`. Hence\nboth edge vectors are zero modes.\n\n**Fock lift.** The generic second-quantization theorem applies: on the\none-particle sector, `c_i† c_j |{j}> = |{i}>`. The edge zero modes lift through\nthe one-particle embedding.\n\n**Number conservation and Hermiticity.** These are inherited from the generic\nfinite second-quantization properties.\n\n**Sector dimensions.** The `k`-particle sector is the set of subsets of size\n`k` in a `2M+2`-element set, so its cardinality is `Nat.choose (2M+2) k`."
+    },
+    {
+      "id": "sec-formalization-notes",
+      "heading": "Formalization notes",
+      "body_markdown": "The Lean file is `LoomSciPhys/SSHChain.lean`. It defines the unified chain\nHamiltonian, the chiral operator, the edge zero modes, and the Fock lift. It\nproves the eight statements displayed above.\n\nThe single-particle matrix is indexed by `Fin (2M+2)`. The chain length is\n`2M+2` to ensure two nonempty edges. The Fock lift uses the generic\n`secondQuantized` construction."
+    },
+    {
+      "id": "sec-exercises",
+      "heading": "Exercises"
+    },
+    {
+      "id": "sec-answers",
+      "heading": "Answers"
+    },
+    {
+      "id": "sec-common-misconceptions",
+      "heading": "Common misconceptions",
+      "body_markdown": "- **The unified chain is not periodic.** It is an open chain.\n- **The chain length is even by construction.** We use `2M+2` sites so both\n  edges are present.\n- **The edge zero modes are one-particle states.** They do not by themselves\n  determine the full many-body spectrum.\n- **No thermodynamic limit is taken.** `M` is a finite parameter."
+    },
+    {
+      "id": "sec-references",
+      "heading": "References",
+      "body_markdown": "- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger,\n  “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on\n  Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.\n- `negele-ormsby-1988` — J. W. Negele and H. Orland, *Quantum Many-Particle\n  Systems*, Addison-Wesley, 1988, Ch. 1."
+    },
+    {
+      "id": "sec-related-nodes",
+      "heading": "Related nodes",
+      "body_markdown": "This chapter unifies the four-site and six-site constructions in\n`cm-ssh` and `cm-ssh-six`. It gives a single finite-chain family with uniform\nchiral symmetry, edge zero modes, and Fock structure."
+    }
+  ],
+  "definitions": [
+    {
+      "id": "def-ssh-chain-hamiltonian",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHChain.lean",
+      "body_markdown": "The unified even-length open SSH Hamiltonian on `Fin (2M+2)` is defined by\nnearest-neighbor hoppings\n\n`v, w, v, w, ..., v`.\n\nEquivalently, `H_ij` is nonzero only when `|i-j| = 1`, and the bond from an\neven site is `v` while the bond from an odd site is `w`."
+    },
+    {
+      "id": "def-ssh-chain-chiral",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHChain.lean",
+      "body_markdown": "The unified chiral operator is\n\n`Γ = diag(1, -1, 1, -1, ...)`,\n\nwith entries `(-1)^i` on site `i`."
+    },
+    {
+      "id": "def-ssh-chain-fock-hamiltonian",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHChain.lean",
+      "body_markdown": "The unified Fock lift is\n\n`H_F(v,w) = ∑_{i,j} H(v,w)_ij c_i† c_j`\n\non the `2M+2`-mode Fock space."
+    }
+  ],
+  "theorems": [
+    {
+      "id": "thm-ssh-chain-hamiltonian-hermitian",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain",
+      "mechanism_id": "cm-ssh-chain",
+      "chapter_title": "Unified even-length SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChain.lean",
+      "lean_target": "LoomSciPhys/SSHChain.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The hopping amplitudes v and w are real."
+      ],
+      "dependencies": [
+        "def-ssh-chain-hamiltonian"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** For real `v` and `w`, the unified SSH Hamiltonian is Hermitian."
+    },
+    {
+      "id": "thm-ssh-chain-chiral-symmetry",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain",
+      "mechanism_id": "cm-ssh-chain",
+      "chapter_title": "Unified even-length SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChain.lean",
+      "lean_target": "LoomSciPhys/SSHChain.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The chiral operator is the alternating diagonal sign matrix."
+      ],
+      "dependencies": [
+        "def-ssh-chain-chiral"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The unified chiral operator satisfies\n\n`Γ H(v,w) Γ = -H(v,w)`."
+    },
+    {
+      "id": "thm-ssh-chain-zero-modes",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain",
+      "mechanism_id": "cm-ssh-chain",
+      "chapter_title": "Unified even-length SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChain.lean",
+      "lean_target": "LoomSciPhys/SSHChain.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "The edge sites are 0 and 2M+1."
+      ],
+      "dependencies": [
+        "def-ssh-chain-hamiltonian"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** At `v = 0`, the left and right edge one-particle states are\nexact zero modes:\n\n`H(0,w) |0> = 0`, `H(0,w) |2M+1> = 0`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-one-particle",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain",
+      "mechanism_id": "cm-ssh-chain",
+      "chapter_title": "Unified even-length SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChain.lean",
+      "lean_target": "LoomSciPhys/SSHChain.lean",
+      "assumptions": [
+        "The Fock Hamiltonian is H_F = sum H_ij c_i† c_j.",
+        "The one-particle embedding is ψ ↦ sum ψ_i |{i}>."
+      ],
+      "dependencies": [
+        "def-ssh-chain-fock-hamiltonian"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** On the one-particle sector,\n\n`H_F(v,w) ι(ψ) = ι(H(v,w) ψ)`\n\nfor every `ψ ∈ C^(2M+2)`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-zero-modes",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain",
+      "mechanism_id": "cm-ssh-chain",
+      "chapter_title": "Unified even-length SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChain.lean",
+      "lean_target": "LoomSciPhys/SSHChain.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero."
+      ],
+      "dependencies": [
+        "thm-ssh-chain-fock-one-particle",
+        "thm-ssh-chain-zero-modes"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** At `v = 0`, the edge one-particle Fock states are exact zero\nmodes:\n\n`H_F(0,w) |{0}> = 0`, `H_F(0,w) |{2M+1}> = 0`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-number-conservation",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain",
+      "mechanism_id": "cm-ssh-chain",
+      "chapter_title": "Unified even-length SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChain.lean",
+      "lean_target": "LoomSciPhys/SSHChain.lean",
+      "assumptions": [
+        "The Fock Hamiltonian is the non-interacting lift of H.",
+        "N is the total occupation number operator."
+      ],
+      "dependencies": [
+        "def-ssh-chain-fock-hamiltonian"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988"
+      ],
+      "statement_markdown": "**Statement.** The total number operator commutes with `H_F`:\n\n`N H_F(v,w) = H_F(v,w) N`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-hermitian",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain",
+      "mechanism_id": "cm-ssh-chain",
+      "chapter_title": "Unified even-length SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChain.lean",
+      "lean_target": "LoomSciPhys/SSHChain.lean",
+      "assumptions": [
+        "The Fock Hamiltonian is the non-interacting lift of H.",
+        "The hoppings v and w are real."
+      ],
+      "dependencies": [
+        "thm-ssh-chain-hamiltonian-hermitian",
+        "def-ssh-chain-fock-hamiltonian"
+      ],
+      "source_refs": [
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** For real `v` and `w`, the unified Fock Hamiltonian is Hermitian."
+    },
+    {
+      "id": "thm-ssh-chain-fock-sector-dimensions",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain",
+      "mechanism_id": "cm-ssh-chain",
+      "chapter_title": "Unified even-length SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChain.lean",
+      "lean_target": "LoomSciPhys/SSHChain.lean",
+      "assumptions": [
+        "The Fock space has 2M+2 modes.",
+        "The k-particle sector is indexed by Finset (Fin (2M+2)) with cardinality k."
+      ],
+      "dependencies": [
+        "def-ssh-chain-fock-hamiltonian"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988"
+      ],
+      "statement_markdown": "**Statement.** The `k`-particle sector has dimension\n\n`dim F_(2M+2)^(k) = Nat.choose (2M+2) k`."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-ssh-chain-01",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "How many sites and bonds does the unified chain have?"
+    },
+    {
+      "id": "ex-ssh-chain-02",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "Write the chiral operator for `M = 2`."
+    },
+    {
+      "id": "ex-ssh-chain-03",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "Why does the product of chiral signs on an adjacent pair equal `-1`?"
+    },
+    {
+      "id": "ex-ssh-chain-04",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "What are the edge site indices at `v = 0`?"
+    }
+  ],
+  "answers": [
+    {
+      "for": "ex-ssh-chain-01",
+      "body_markdown": "There are `2M+2` sites and `2M+1` nearest-neighbor bonds."
+    },
+    {
+      "for": "ex-ssh-chain-02",
+      "body_markdown": "For `M=2`, there are six sites and\n`Γ = diag(1,-1,1,-1,1,-1)`."
+    },
+    {
+      "for": "ex-ssh-chain-03",
+      "body_markdown": "Adjacent indices have opposite parity, so one chiral sign is `+1` and the\nother is `-1`; their product is `-1`."
+    },
+    {
+      "for": "ex-ssh-chain-04",
+      "body_markdown": "The edge sites are `0` and `2M+1`."
+    }
+  ],
+  "mechanism": {
+    "schema": "loomsci.formal.mechanism.v1",
+    "mechanism_id": "cm-ssh-chain",
+    "title": "Unified even-length SSH open chain",
+    "representation": "finite_dimensional_uniform_ssh_chain",
+    "objects": [
+      {
+        "id": "ChainSpace",
+        "fields": {
+          "state": "vector in C^(2M+2)",
+          "basis": "|0>, ..., |2M+1>"
+        },
+        "domain": "Unified single-particle SSH chain."
+      },
+      {
+        "id": "ChainHamiltonian",
+        "fields": {
+          "H": "nearest-neighbor hoppings v,w,v,...,v"
+        },
+        "domain": "Open chain of length 2M+2."
+      },
+      {
+        "id": "ChainChiral",
+        "fields": {
+          "Gamma": "diag(1,-1,1,-1,...)"
+        },
+        "domain": "Alternating chiral operator."
+      },
+      {
+        "id": "ChainFock",
+        "fields": {
+          "HF": "sum H_ij c_i† c_j",
+          "modes": "2M+2"
+        },
+        "domain": "Finite Fock lift of the unified chain."
+      }
+    ],
+    "params": {
+      "sites": "2M+2",
+      "bonds": "2M+1",
+      "statistics": "fermionic",
+      "interaction": "none",
+      "boundary": "open",
+      "hopping_pattern": "v,w,v,...,v"
+    },
+    "conditions": [
+      "The chain has 2M+2 sites with open boundary conditions.",
+      "The hopping pattern starts and ends with v.",
+      "The Fock space uses 2M+2 spinless fermionic modes and the CAR convention from cm-fock-n.",
+      "Hermiticity assumes real hoppings.",
+      "No thermodynamic limit, interaction, or full many-body spectrum is included."
+    ],
+    "laws": [
+      {
+        "id": "thm-ssh-chain-hamiltonian-hermitian",
+        "src": "ChainHamiltonian",
+        "dst": "ChainSpace",
+        "domain": "Real hoppings on the unified chain.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_hamiltonian_hermitian"
+        ],
+        "assumptions": [
+          "The chain has 2M+2 sites with open boundary conditions.",
+          "The hopping amplitudes v and w are real."
+        ],
+        "dependencies": [
+          "def-ssh-chain-hamiltonian"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChain.lean",
+        "lean_file": "LoomSciPhys/SSHChain.lean",
+        "statement_markdown": "**Statement.** For real `v` and `w`, the unified SSH Hamiltonian is Hermitian."
+      },
+      {
+        "id": "thm-ssh-chain-chiral-symmetry",
+        "src": "ChainChiral",
+        "dst": "ChainHamiltonian",
+        "domain": "Alternating open chain.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_chiral_symmetry"
+        ],
+        "assumptions": [
+          "The chain has 2M+2 sites with open boundary conditions.",
+          "The chiral operator is the alternating diagonal sign matrix."
+        ],
+        "dependencies": [
+          "def-ssh-chain-chiral"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChain.lean",
+        "lean_file": "LoomSciPhys/SSHChain.lean",
+        "statement_markdown": "**Statement.** The unified chiral operator satisfies\n\n`Γ H(v,w) Γ = -H(v,w)`."
+      },
+      {
+        "id": "thm-ssh-chain-zero-modes",
+        "src": "ChainHamiltonian",
+        "dst": "ChainSpace",
+        "domain": "Edge sites at v = 0.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_zero_modes"
+        ],
+        "assumptions": [
+          "The chain has 2M+2 sites with open boundary conditions.",
+          "The outer hopping v is zero.",
+          "The edge sites are 0 and 2M+1."
+        ],
+        "dependencies": [
+          "def-ssh-chain-hamiltonian"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChain.lean",
+        "lean_file": "LoomSciPhys/SSHChain.lean",
+        "statement_markdown": "**Statement.** At `v = 0`, the left and right edge one-particle states are\nexact zero modes:\n\n`H(0,w) |0> = 0`, `H(0,w) |2M+1> = 0`."
+      },
+      {
+        "id": "thm-ssh-chain-fock-one-particle",
+        "src": "ChainFock",
+        "dst": "ChainSpace",
+        "domain": "One-particle sector of the unified Fock space.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_fock_one_particle"
+        ],
+        "assumptions": [
+          "The Fock Hamiltonian is H_F = sum H_ij c_i† c_j.",
+          "The one-particle embedding is ψ ↦ sum ψ_i |{i}>."
+        ],
+        "dependencies": [
+          "def-ssh-chain-fock-hamiltonian"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChain.lean",
+        "lean_file": "LoomSciPhys/SSHChain.lean",
+        "statement_markdown": "**Statement.** On the one-particle sector,\n\n`H_F(v,w) ι(ψ) = ι(H(v,w) ψ)`\n\nfor every `ψ ∈ C^(2M+2)`."
+      },
+      {
+        "id": "thm-ssh-chain-fock-zero-modes",
+        "src": "ChainFock",
+        "dst": "ChainFock",
+        "domain": "Edge one-particle Fock states at v = 0.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_fock_zero_modes"
+        ],
+        "assumptions": [
+          "The chain has 2M+2 sites with open boundary conditions.",
+          "The outer hopping v is zero."
+        ],
+        "dependencies": [
+          "thm-ssh-chain-fock-one-particle",
+          "thm-ssh-chain-zero-modes"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChain.lean",
+        "lean_file": "LoomSciPhys/SSHChain.lean",
+        "statement_markdown": "**Statement.** At `v = 0`, the edge one-particle Fock states are exact zero\nmodes:\n\n`H_F(0,w) |{0}> = 0`, `H_F(0,w) |{2M+1}> = 0`."
+      },
+      {
+        "id": "thm-ssh-chain-fock-number-conservation",
+        "src": "ChainFock",
+        "dst": "ChainFock",
+        "domain": "Total occupation number in the unified Fock space.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_fock_number_conservation"
+        ],
+        "assumptions": [
+          "The Fock Hamiltonian is the non-interacting lift of H.",
+          "N is the total occupation number operator."
+        ],
+        "dependencies": [
+          "def-ssh-chain-fock-hamiltonian"
+        ],
+        "source_refs": [
+          "negele-ormsby-1988"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChain.lean",
+        "lean_file": "LoomSciPhys/SSHChain.lean",
+        "statement_markdown": "**Statement.** The total number operator commutes with `H_F`:\n\n`N H_F(v,w) = H_F(v,w) N`."
+      },
+      {
+        "id": "thm-ssh-chain-fock-hermitian",
+        "src": "ChainFock",
+        "dst": "ChainFock",
+        "domain": "Real hoppings on the unified Fock space.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_fock_hermitian"
+        ],
+        "assumptions": [
+          "The Fock Hamiltonian is the non-interacting lift of H.",
+          "The hoppings v and w are real."
+        ],
+        "dependencies": [
+          "thm-ssh-chain-hamiltonian-hermitian",
+          "def-ssh-chain-fock-hamiltonian"
+        ],
+        "source_refs": [
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChain.lean",
+        "lean_file": "LoomSciPhys/SSHChain.lean",
+        "statement_markdown": "**Statement.** For real `v` and `w`, the unified Fock Hamiltonian is Hermitian."
+      },
+      {
+        "id": "thm-ssh-chain-fock-sector-dimensions",
+        "src": "ChainFock",
+        "dst": "ChainFock",
+        "domain": "k-particle sectors of the unified Fock space.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_fock_sector_dimensions"
+        ],
+        "assumptions": [
+          "The Fock space has 2M+2 modes.",
+          "The k-particle sector is indexed by Finset (Fin (2M+2)) with cardinality k."
+        ],
+        "dependencies": [
+          "def-ssh-chain-fock-hamiltonian"
+        ],
+        "source_refs": [
+          "negele-ormsby-1988"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChain.lean",
+        "lean_file": "LoomSciPhys/SSHChain.lean",
+        "statement_markdown": "**Statement.** The `k`-particle sector has dimension\n\n`dim F_(2M+2)^(k) = Nat.choose (2M+2) k`."
+      }
+    ],
+    "outputs": [
+      "Uniform Hermiticity",
+      "Uniform chiral symmetry",
+      "Edge zero modes at v = 0",
+      "One-particle-sector equivalence",
+      "Fock edge zero modes",
+      "Particle-number conservation",
+      "Fock-space Hermiticity",
+      "Sector dimensions Nat.choose (2M+2) k"
+    ],
+    "composition_edges": [],
+    "source_review_status": "pending",
+    "numerical_status": "not_run",
+    "evidence_status": "open",
+    "composition_status": "none",
+    "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+    "hashes": {
+      "chapter_markdown_sha256": "a0fd697524ad1d5bd6ba5bc1a161c2bb4e88fdd70742b6b58c7df96dede698f8",
+      "mechanism_card_sha256": "ef03ce562d5459525b464bd250f5304ab1d4b83e8e437c2e3dee5a66c6a28056",
+      "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+    }
+  }
+}

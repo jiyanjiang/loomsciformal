@@ -158,7 +158,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-ssh-six.json",
       "theorem_count": 7,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-ssh-chain",
+      "title": "Unified even-length SSH open chain",
+      "subtitle": "A single construction for 2M+2 sites, Fock lift, and edge modes",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 12,
+      "reading_minutes": 20,
+      "url": "/formal/data/en/condensed-matter/ssh-chain.json",
+      "markdown": "/formal/data/en/condensed-matter/ssh-chain.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain.json",
+      "theorem_count": 8,
+      "status": "source"
     }
   ],
-  "mechanism_count": 11
+  "mechanism_count": 12
 }

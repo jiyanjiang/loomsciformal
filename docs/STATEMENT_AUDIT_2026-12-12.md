@@ -142,3 +142,24 @@ correspondence or a literature source review.
 - Edge zero modes are one-particle statements.
 - No full many-body spectrum, interaction, or thermodynamic limit.
 - Source review remains `pending`.
+
+## cm-ssh-chain
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-ssh-chain-hamiltonian-hermitian` | unified chain is Hermitian for real hoppings | `LoomSciPhys.sshChain_hamiltonian_hermitian` | passed |
+| `thm-ssh-chain-chiral-symmetry` | alternating chiral conjugation reverses the chain Hamiltonian | `LoomSciPhys.sshChain_chiral_symmetry` | passed |
+| `thm-ssh-chain-zero-modes` | edge single-particle states are zero at `v = 0` | `LoomSciPhys.sshChain_zero_modes` | passed |
+| `thm-ssh-chain-fock-one-particle` | one-particle sector is the unified chain matrix | `LoomSciPhys.sshChain_fock_one_particle` | passed |
+| `thm-ssh-chain-fock-zero-modes` | edge Fock states are zero at `v = 0` | `LoomSciPhys.sshChain_fock_zero_modes` | passed |
+| `thm-ssh-chain-fock-number-conservation` | total number commutes with the unified `H_F` | `LoomSciPhys.sshChain_fock_number_conservation` | passed |
+| `thm-ssh-chain-fock-hermitian` | unified `H_F` is Hermitian for real hoppings | `LoomSciPhys.sshChain_fock_hermitian` | passed |
+| `thm-ssh-chain-fock-sector-dimensions` | `k`-particle dimension is `Nat.choose (2M+2) k` | `LoomSciPhys.sshChain_fock_sector_dimensions` | passed |
+
+### Boundary
+
+- Unified even-length open chain with `2M+2` sites and hopping pattern `v,w,...,v`.
+- Single-particle matrix and non-interacting Fock lift only.
+- Edge zero modes are one-particle statements.
+- No full many-body spectrum, interaction, or thermodynamic limit.
+- Source review remains `pending`.

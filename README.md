@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All fifty-one theorem statements in the eleven chapters are currently `proved` and
+All fifty-nine theorem statements in the twelve chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -284,3 +284,11 @@ single-particle Hermiticity, chiral symmetry, the one-particle-sector
 equivalence, edge zero modes at `v = 0`, particle-number conservation,
 Fock-space Hermiticity, and the six-mode sector dimensions
 `1,6,15,20,15,6,1`.
+
+
+## Twelfth chapter and unified SSH chain
+
+`cm-ssh-chain` — unified even-length open SSH chain with `2M+2` sites and
+hopping pattern `v,w,...,v`. It proves uniform Hermiticity, chiral symmetry,
+edge zero modes at `v = 0`, one-particle-sector equivalence, Fock edge zero
+modes, particle-number conservation, Fock Hermiticity, and sector dimensions.
