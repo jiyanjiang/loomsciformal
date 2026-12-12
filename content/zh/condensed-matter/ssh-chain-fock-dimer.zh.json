@@ -1,0 +1,77 @@
+{
+  "chapter_id": "cm-ssh-chain-fock-dimer",
+  "title": "Fock 二聚体谱与张量积构件",
+  "subtitle": "能量为 $w$ 与 $-w$ 的一粒子二聚体激发",
+  "part_title": "多体基础",
+  "lead": "本章把单粒子二聚体本征态提升到 Fock 空间，证明对称组合能量为 $w$、反对称组合能量为 $-w$。它们是 $v=0$ 多体谱张量积结构的第一批构件。",
+  "section_titles": {
+    "sec-what-this-chapter-asks": "本章要回答什么",
+    "sec-learning-objectives": "学习目标",
+    "sec-prerequisites": "预备知识",
+    "sec-physical-picture": "物理图像",
+    "sec-definitions": "定义",
+    "sec-theorems": "定理",
+    "sec-proof-sketches": "证明思路",
+    "sec-formalization-notes": "形式化说明",
+    "sec-exercises": "习题",
+    "sec-answers": "参考答案",
+    "sec-common-misconceptions": "常见误解",
+    "sec-references": "参考文献",
+    "sec-related-nodes": "相关节点"
+  },
+  "sections": {
+    "sec-what-this-chapter-asks": "单粒子二聚体本征态如何提升到 Fock 空间？它们的多体能量是多少？它们如何进入 $v=0$ 多体谱的张量积结构？\\n\\n本章证明对称与反对称二聚体组合的 Fock 提升分别是一粒子能量 $w$ 与 $-w$ 的本征态。",
+    "sec-learning-objectives": "读完本章，读者应能：\\n\\n1. 定义 Fock 对称/反对称二聚体态；\\n2. 陈述能量 $w$ 与 $-w$；\\n3. 解释单粒子嵌入的线性；\\n4. 描述局部二聚体 Fock 块作为张量积因子。",
+    "sec-prerequisites": "- `cm-ssh-chain-dimer-spectrum` 的单粒子二聚体谱；\\n- `cm-ssh-second-quantized` 的单粒子嵌入与二次量子化。",
+    "sec-physical-picture": "当 $v=0$ 时，每个二聚体给出四维 Fock 块：\\n\\n$|0\\\\rangle$，$|2m+1\\\\rangle$，$|2m+2\\\\rangle$，$|2m+1,2m+2\\\\rangle$。\\n\\n一粒子组合\\n\\n$d_+(m)=|2m+1\\\\rangle+|2m+2\\\\rangle$，\\n\\n$d_-(m)=|2m+1\\\\rangle-|2m+2\\\\rangle$\\n\\n分别是能量 $w$ 与 $-w$ 的本征态。它们的 Fock 提升为\\n\\n$\\\\iota(d_+(m))$，$\\\\iota(d_-(m))$。\\n\\n真空与全占据二聚体态是局部二聚体 Hamiltonian 的零模。因此局部二聚体 Fock 块本征值为\\n\\n$0,w,-w,0$。\\n\\n本章形式化两个一粒子本征值 $\\\\pm w$；两粒子零模与完整张量积分解留到后续层。",
+    "sec-proof-sketches": "单粒子扇区定理给出\\n\\n$H_F(0,w)\\\\iota(\\\\psi)=\\\\iota(H(0,w)\\\\psi)$。\\n\\n作用于 $d_+(m)$ 与 $d_-(m)$，并利用单粒子二聚体本征对\\n\\n$Hd_+(m)=wd_+(m)$，$Hd_-(m)=-wd_-(m)$，\\n\\n即得两个 Fock 本征态陈述。$\\\\iota$ 的线性提供标量因子。",
+    "sec-formalization-notes": "Lean 文件为 `LoomSciPhys/SSHChainFockDimer.lean`。它定义两个 Fock 二聚体态，证明单粒子嵌入的线性，并证明两个本征态定理。\\n\\n两粒子全占据二聚体零模与完整张量积分解未在本章形式化。",
+    "sec-common-misconceptions": "- **二聚体 Fock 块不是四重简并。** 本征值为 $0,w,-w,0$。\\n- **一粒子二聚体态不是格点基态。** 它们是对称/反对称组合。\\n- **完整张量积分解未在本章证明。** 只形式化了两个一粒子因子。\\n- **没有取热力学极限。**",
+    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\\n\\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.",
+    "sec-related-nodes": "本章把 `cm-ssh-chain-dimer-spectrum` 的二聚体本征对提升到 Fock 空间，为 $v=0$ 多体谱提供一粒子张量积因子。"
+  },
+  "definitions": {
+    "def-ssh-chain-fock-dimer-plus": "Fock 对称二聚体态为\\n\\n$\\\\iota(d_+(m))=\\\\sum_i d_+(m)_i|\\\\{i\\\\}\\\\rangle$。",
+    "def-ssh-chain-fock-dimer-minus": "Fock 反对称二聚体态为\\n\\n$\\\\iota(d_-(m))=\\\\sum_i d_-(m)_i|\\\\{i\\\\}\\\\rangle$。"
+  },
+  "theorems": {
+    "thm-ssh-chain-fock-dimer-plus": "**陈述。** Fock 对称二聚体态是能量 $w$ 的本征态：\\n\\n$H_F(0,w)\\\\iota(d_+(m))=w\\\\iota(d_+(m))$。",
+    "thm-ssh-chain-fock-dimer-minus": "**陈述。** Fock 反对称二聚体态是能量 $-w$ 的本征态：\\n\\n$H_F(0,w)\\\\iota(d_-(m))=-w\\\\iota(d_-(m))$。"
+  },
+  "theorem_assumptions": {
+    "thm-ssh-chain-fock-dimer-plus": [
+      "链有 $2M+2$ 格点，开边界条件。",
+      "外部跃迁 $v=0$。",
+      "$m<M$。"
+    ],
+    "thm-ssh-chain-fock-dimer-minus": [
+      "链有 $2M+2$ 格点，开边界条件。",
+      "外部跃迁 $v=0$。",
+      "$m<M$。"
+    ]
+  },
+  "exercises": {
+    "ex-ssh-chain-fock-dimer-01": "列出一个二聚体 Fock 块的四个态。",
+    "ex-ssh-chain-fock-dimer-02": "Fock $d_+$ 与 $d_-$ 态的能量是多少？",
+    "ex-ssh-chain-fock-dimer-03": "为什么单粒子嵌入是线性的？",
+    "ex-ssh-chain-fock-dimer-04": "局部二聚体 Fock 块的本征值是什么？"
+  },
+  "answers": {
+    "ex-ssh-chain-fock-dimer-01": "$|0\\\\rangle$，$|2m+1\\\\rangle$，$|2m+2\\\\rangle$，$|2m+1,2m+2\\\\rangle$。",
+    "ex-ssh-chain-fock-dimer-02": "$d_+$ 能量为 $w$；$d_-$ 能量为 $-w$。",
+    "ex-ssh-chain-fock-dimer-03": "它是带常数系数的有限和，因此保持标量乘法与加法。",
+    "ex-ssh-chain-fock-dimer-04": "本征值为 $0,w,-w,0$。"
+  },
+  "mechanism_title": "Fock 二聚体谱与张量积构件机制",
+  "mechanism_conditions": [
+    "链有 $2M+2$ 格点，开边界条件。",
+    "外部跃迁 $v=0$。",
+    "二聚体指标 $m<M$。",
+    "只形式化局部二聚体 Fock 块的一粒子部分。",
+    "不包含完整张量积分解、相互作用或热力学极限。"
+  ],
+  "mechanism_object_domains": {
+    "FockDimerPlus": "一粒子 Fock 对称二聚体态。",
+    "FockDimerMinus": "一粒子 Fock 反对称二聚体态。"
+  }
+}

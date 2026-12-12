@@ -72,3 +72,6 @@ A proved formal statement is not a physical confirmation.
 - /formal/data/en/condensed-matter/ssh-chain-dimer-spectrum.json
 - /formal/data/en/condensed-matter/ssh-chain-dimer-spectrum.md
 - /formal/data/en/mechanisms/cm-ssh-chain-dimer-spectrum.json
+- /formal/data/en/condensed-matter/ssh-chain-fock-dimer.json
+- /formal/data/en/condensed-matter/ssh-chain-fock-dimer.md
+- /formal/data/en/mechanisms/cm-ssh-chain-fock-dimer.json

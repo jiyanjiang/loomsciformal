@@ -1,0 +1,69 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-ssh-chain-fock-dimer",
+  "title": "Fock dimer spectrum and tensor-product building blocks",
+  "representation": "finite_dimensional_uniform_ssh_fock_dimer",
+  "objects": [
+    {
+      "id": "FockDimerPlus",
+      "fields": {
+        "state": "iota(d_+(m))",
+        "energy": "w"
+      },
+      "domain": "One-particle Fock symmetric dimer state."
+    },
+    {
+      "id": "FockDimerMinus",
+      "fields": {
+        "state": "iota(d_-(m))",
+        "energy": "-w"
+      },
+      "domain": "One-particle Fock antisymmetric dimer state."
+    }
+  ],
+  "params": {
+    "sites": "2M+2",
+    "dimer_pairs": "M",
+    "statistics": "fermionic",
+    "interaction": "none",
+    "boundary": "open"
+  },
+  "conditions": [
+    "The chain has 2M+2 sites with open boundary conditions.",
+    "The outer hopping v is zero.",
+    "The dimer index satisfies m < M.",
+    "Only the one-particle part of the local dimer Fock block is formalized.",
+    "No full tensor-product decomposition, interaction, or thermodynamic limit."
+  ],
+  "laws": [
+    {
+      "id": "thm-ssh-chain-fock-dimer-plus",
+      "src": "FockDimerPlus",
+      "dst": "FockDimerPlus",
+      "domain": "Fock lift of the symmetric dimer combination.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_dimer_plus_eigen"
+      ]
+    },
+    {
+      "id": "thm-ssh-chain-fock-dimer-minus",
+      "src": "FockDimerMinus",
+      "dst": "FockDimerMinus",
+      "domain": "Fock lift of the antisymmetric dimer combination.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_dimer_minus_eigen"
+      ]
+    }
+  ],
+  "outputs": [
+    "Fock dimer energy w",
+    "Fock dimer energy -w",
+    "One-particle tensor-product factors"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md"
+}

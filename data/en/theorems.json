@@ -947,6 +947,54 @@
       "statement_markdown": "**Statement.** The symmetric dimer vector is an eigenvector with eigenvalue\n`w`:\n\n`H(0,w) d_+(m) = w d_+(m)`."
     },
     {
+      "id": "thm-ssh-chain-fock-dimer-minus",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-fock-dimer",
+      "mechanism_id": "cm-ssh-chain-fock-dimer",
+      "chapter_title": "Fock dimer spectrum and tensor-product building blocks",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainFockDimer.lean",
+      "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "m < M."
+      ],
+      "dependencies": [
+        "def-ssh-chain-fock-dimer-minus"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The Fock antisymmetric dimer state is an eigenstate with energy\n`-w`:\n\n`H_F(0,w) ι(d_-(m)) = -w ι(d_-(m))`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-dimer-plus",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-fock-dimer",
+      "mechanism_id": "cm-ssh-chain-fock-dimer",
+      "chapter_title": "Fock dimer spectrum and tensor-product building blocks",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainFockDimer.lean",
+      "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "m < M."
+      ],
+      "dependencies": [
+        "def-ssh-chain-fock-dimer-plus"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The Fock symmetric dimer state is an eigenstate with energy `w`:\n\n`H_F(0,w) ι(d_+(m)) = w ι(d_+(m))`."
+    },
+    {
       "id": "thm-ssh-chain-fock-edge-subspace-zero",
       "type": "theorem",
       "chapter_id": "cm-ssh-chain-spectrum",

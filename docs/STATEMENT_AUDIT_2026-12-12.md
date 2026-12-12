@@ -229,3 +229,18 @@ correspondence or a literature source review.
 - Combined with the two edge zero modes, the `v = 0` single-particle spectrum is two zeros plus `M` pairs of `±w`.
 - No many-body spectrum, interaction, or thermodynamic limit.
 - Source review remains `pending`.
+
+## cm-ssh-chain-fock-dimer
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-ssh-chain-fock-dimer-plus` | Fock symmetric dimer state has energy `w` | `LoomSciPhys.sshChain_fock_dimer_plus_eigen` | passed |
+| `thm-ssh-chain-fock-dimer-minus` | Fock antisymmetric dimer state has energy `-w` | `LoomSciPhys.sshChain_fock_dimer_minus_eigen` | passed |
+
+### Boundary
+
+- Unified even-length open chain with `v = 0`.
+- Only the one-particle part of the local dimer Fock block is formalized.
+- The local block has physical eigenvalues `0,w,-w,0`; only `±w` are proved here.
+- No full tensor-product decomposition, interaction, or thermodynamic limit.
+- Source review remains `pending`.

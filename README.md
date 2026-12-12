@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All seventy-three theorem statements in the sixteen chapters are currently `proved` and
+All seventy-five theorem statements in the seventeen chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -321,3 +321,10 @@ so the one-particle zero-mode space is exactly the two-dimensional edge span.
 `cm-ssh-chain-dimer-spectrum` — exact `w` and `-w` dimer eigenpairs at
 `v = 0`, completing the single-particle spectrum of the unified chain together
 with the two edge zero modes.
+
+
+## Seventeenth chapter and Fock dimer spectrum
+
+`cm-ssh-chain-fock-dimer` — Fock lifts of the symmetric and antisymmetric
+dimer states, with one-particle energies `w` and `-w`. These are the
+one-particle tensor-product factors of the `v = 0` many-body spectrum.

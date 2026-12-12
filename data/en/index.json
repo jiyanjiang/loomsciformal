@@ -228,7 +228,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-dimer-spectrum.json",
       "theorem_count": 2,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-ssh-chain-fock-dimer",
+      "title": "Fock dimer spectrum and tensor-product building blocks",
+      "subtitle": "One-particle dimer excitations with energies w and -w",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 17,
+      "reading_minutes": 13,
+      "url": "/formal/data/en/condensed-matter/ssh-chain-fock-dimer.json",
+      "markdown": "/formal/data/en/condensed-matter/ssh-chain-fock-dimer.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-fock-dimer.json",
+      "theorem_count": 2,
+      "status": "source"
     }
   ],
-  "mechanism_count": 16
+  "mechanism_count": 17
 }

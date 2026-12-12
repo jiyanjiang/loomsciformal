@@ -1,0 +1,302 @@
+{
+  "schema": "loomsci.formal.chapter.v1",
+  "language": "en",
+  "chapter_id": "cm-ssh-chain-fock-dimer",
+  "slug": "ssh-chain-fock-dimer",
+  "mechanism_ref": "mechanisms/cm-ssh-chain-fock-dimer.json",
+  "title": "Fock dimer spectrum and tensor-product building blocks",
+  "subtitle": "One-particle dimer excitations with energies w and -w",
+  "part": 3,
+  "part_title": "Many-body foundations",
+  "order": 17,
+  "reading_minutes": 13,
+  "prerequisites": [
+    "cm-ssh-chain-dimer-spectrum",
+    "cm-ssh-second-quantized"
+  ],
+  "translation_status": "source",
+  "updated_at": "2026-12-12",
+  "node_refs": [
+    "cm-ssh-chain-dimer-spectrum",
+    "cm-ssh-chain"
+  ],
+  "sections": [
+    {
+      "id": "sec-what-this-chapter-asks",
+      "heading": "What this chapter asks",
+      "body_markdown": "How do the single-particle dimer eigenstates lift to the Fock space? What are\ntheir many-body energies? How does this fit into the tensor-product structure\nof the many-body spectrum at `v = 0`?\n\nThis chapter proves that the Fock lifts of the symmetric and antisymmetric\ndimer combinations are one-particle eigenstates with energies `w` and `-w`."
+    },
+    {
+      "id": "sec-learning-objectives",
+      "heading": "Learning objectives",
+      "body_markdown": "After this chapter, a reader should be able to:\n\n1. define the Fock symmetric and antisymmetric dimer states;\n2. state their energies `w` and `-w`;\n3. explain why the one-particle embedding is linear;\n4. describe the local dimer Fock block as a tensor-product factor."
+    },
+    {
+      "id": "sec-prerequisites",
+      "heading": "Prerequisites",
+      "body_markdown": "- the single-particle dimer spectrum from `cm-ssh-chain-dimer-spectrum`;\n- the one-particle embedding and second quantization from\n  `cm-ssh-second-quantized`."
+    },
+    {
+      "id": "sec-physical-picture",
+      "heading": "Physical picture",
+      "body_markdown": "At `v = 0`, each dimer contributes a four-dimensional Fock block:\n\n`|0>`, `|2m+1>`, `|2m+2>`, `|2m+1,2m+2>`.\n\nThe one-particle combinations\n\n`d_+(m) = |2m+1> + |2m+2>`,\n`d_-(m) = |2m+1> - |2m+2>`\n\nare eigenstates with energies `w` and `-w`. Their Fock lifts are\n\n`ι(d_+(m))`, `ι(d_-(m))`.\n\nThe vacuum and the fully occupied dimer state are zero modes of the local\ndimer Hamiltonian. Thus the local dimer Fock block has eigenvalues\n\n`0, w, -w, 0`.\n\nThis chapter formalizes the two one-particle eigenvalues `±w`. The\ntwo-particle zero mode and the full tensor-product decomposition are left for\na later layer."
+    },
+    {
+      "id": "sec-definitions",
+      "heading": "Definitions"
+    },
+    {
+      "id": "sec-theorems",
+      "heading": "Theorems"
+    },
+    {
+      "id": "sec-proof-sketches",
+      "heading": "Proof sketches",
+      "body_markdown": "The one-particle-sector theorem gives\n\n`H_F(0,w) ι(ψ) = ι(H(0,w) ψ)`.\n\nApplying it to `d_+(m)` and `d_-(m)`, and using the single-particle dimer\neigenpairs\n\n`H d_+(m) = w d_+(m)`, `H d_-(m) = -w d_-(m)`,\n\ngives the two Fock eigenstate statements. Linearity of `ι` supplies the scalar\nfactor."
+    },
+    {
+      "id": "sec-formalization-notes",
+      "heading": "Formalization notes",
+      "body_markdown": "The Lean file is `LoomSciPhys/SSHChainFockDimer.lean`. It defines the two Fock\ndimer states, proves linearity of the one-particle embedding, and proves the\ntwo eigenstate theorems.\n\nThe two-particle full dimer zero mode and the complete tensor-product\ndecomposition are not formalized in this chapter."
+    },
+    {
+      "id": "sec-exercises",
+      "heading": "Exercises"
+    },
+    {
+      "id": "sec-answers",
+      "heading": "Answers"
+    },
+    {
+      "id": "sec-common-misconceptions",
+      "heading": "Common misconceptions",
+      "body_markdown": "- **The dimer Fock block is not fourfold degenerate.** Its eigenvalues are\n  `0, w, -w, 0`.\n- **The one-particle dimer states are not site basis states.** They are\n  symmetric and antisymmetric combinations.\n- **The full tensor-product decomposition is not proved here.** Only the\n  one-particle factors are formalized.\n- **No thermodynamic limit is taken.**"
+    },
+    {
+      "id": "sec-references",
+      "heading": "References",
+      "body_markdown": "- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger,\n  “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on\n  Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016."
+    },
+    {
+      "id": "sec-related-nodes",
+      "heading": "Related nodes",
+      "body_markdown": "This chapter lifts the dimer eigenpairs of `cm-ssh-chain-dimer-spectrum` to\nthe Fock space. It supplies the one-particle tensor-product factors for the\nmany-body spectrum at `v = 0`."
+    }
+  ],
+  "definitions": [
+    {
+      "id": "def-ssh-chain-fock-dimer-plus",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+      "body_markdown": "The Fock symmetric dimer state is\n\n`ι(d_+(m)) = ∑_i d_+(m)_i |{i}>`."
+    },
+    {
+      "id": "def-ssh-chain-fock-dimer-minus",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+      "body_markdown": "The Fock antisymmetric dimer state is\n\n`ι(d_-(m)) = ∑_i d_-(m)_i |{i}>`."
+    }
+  ],
+  "theorems": [
+    {
+      "id": "thm-ssh-chain-fock-dimer-plus",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-fock-dimer",
+      "mechanism_id": "cm-ssh-chain-fock-dimer",
+      "chapter_title": "Fock dimer spectrum and tensor-product building blocks",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainFockDimer.lean",
+      "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "m < M."
+      ],
+      "dependencies": [
+        "def-ssh-chain-fock-dimer-plus"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The Fock symmetric dimer state is an eigenstate with energy `w`:\n\n`H_F(0,w) ι(d_+(m)) = w ι(d_+(m))`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-dimer-minus",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-fock-dimer",
+      "mechanism_id": "cm-ssh-chain-fock-dimer",
+      "chapter_title": "Fock dimer spectrum and tensor-product building blocks",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainFockDimer.lean",
+      "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "m < M."
+      ],
+      "dependencies": [
+        "def-ssh-chain-fock-dimer-minus"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The Fock antisymmetric dimer state is an eigenstate with energy\n`-w`:\n\n`H_F(0,w) ι(d_-(m)) = -w ι(d_-(m))`."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-ssh-chain-fock-dimer-01",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "List the four states of one dimer Fock block."
+    },
+    {
+      "id": "ex-ssh-chain-fock-dimer-02",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "What are the energies of the Fock `d_+` and `d_-` states?"
+    },
+    {
+      "id": "ex-ssh-chain-fock-dimer-03",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "Why is the one-particle embedding linear?"
+    },
+    {
+      "id": "ex-ssh-chain-fock-dimer-04",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "What are the eigenvalues of the local dimer Fock block?"
+    }
+  ],
+  "answers": [
+    {
+      "for": "ex-ssh-chain-fock-dimer-01",
+      "body_markdown": "`|0>`, `|2m+1>`, `|2m+2>`, `|2m+1,2m+2>`."
+    },
+    {
+      "for": "ex-ssh-chain-fock-dimer-02",
+      "body_markdown": "`d_+` has energy `w`; `d_-` has energy `-w`."
+    },
+    {
+      "for": "ex-ssh-chain-fock-dimer-03",
+      "body_markdown": "It is a finite sum with constant coefficients, so it respects scalar\nmultiplication and addition."
+    },
+    {
+      "for": "ex-ssh-chain-fock-dimer-04",
+      "body_markdown": "The local block has eigenvalues `0, w, -w, 0`."
+    }
+  ],
+  "mechanism": {
+    "schema": "loomsci.formal.mechanism.v1",
+    "mechanism_id": "cm-ssh-chain-fock-dimer",
+    "title": "Fock dimer spectrum and tensor-product building blocks",
+    "representation": "finite_dimensional_uniform_ssh_fock_dimer",
+    "objects": [
+      {
+        "id": "FockDimerPlus",
+        "fields": {
+          "state": "iota(d_+(m))",
+          "energy": "w"
+        },
+        "domain": "One-particle Fock symmetric dimer state."
+      },
+      {
+        "id": "FockDimerMinus",
+        "fields": {
+          "state": "iota(d_-(m))",
+          "energy": "-w"
+        },
+        "domain": "One-particle Fock antisymmetric dimer state."
+      }
+    ],
+    "params": {
+      "sites": "2M+2",
+      "dimer_pairs": "M",
+      "statistics": "fermionic",
+      "interaction": "none",
+      "boundary": "open"
+    },
+    "conditions": [
+      "The chain has 2M+2 sites with open boundary conditions.",
+      "The outer hopping v is zero.",
+      "The dimer index satisfies m < M.",
+      "Only the one-particle part of the local dimer Fock block is formalized.",
+      "No full tensor-product decomposition, interaction, or thermodynamic limit."
+    ],
+    "laws": [
+      {
+        "id": "thm-ssh-chain-fock-dimer-plus",
+        "src": "FockDimerPlus",
+        "dst": "FockDimerPlus",
+        "domain": "Fock lift of the symmetric dimer combination.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_fock_dimer_plus_eigen"
+        ],
+        "assumptions": [
+          "The chain has 2M+2 sites with open boundary conditions.",
+          "The outer hopping v is zero.",
+          "m < M."
+        ],
+        "dependencies": [
+          "def-ssh-chain-fock-dimer-plus"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+        "lean_file": "LoomSciPhys/SSHChainFockDimer.lean",
+        "statement_markdown": "**Statement.** The Fock symmetric dimer state is an eigenstate with energy `w`:\n\n`H_F(0,w) ι(d_+(m)) = w ι(d_+(m))`."
+      },
+      {
+        "id": "thm-ssh-chain-fock-dimer-minus",
+        "src": "FockDimerMinus",
+        "dst": "FockDimerMinus",
+        "domain": "Fock lift of the antisymmetric dimer combination.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_fock_dimer_minus_eigen"
+        ],
+        "assumptions": [
+          "The chain has 2M+2 sites with open boundary conditions.",
+          "The outer hopping v is zero.",
+          "m < M."
+        ],
+        "dependencies": [
+          "def-ssh-chain-fock-dimer-minus"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+        "lean_file": "LoomSciPhys/SSHChainFockDimer.lean",
+        "statement_markdown": "**Statement.** The Fock antisymmetric dimer state is an eigenstate with energy\n`-w`:\n\n`H_F(0,w) ι(d_-(m)) = -w ι(d_-(m))`."
+      }
+    ],
+    "outputs": [
+      "Fock dimer energy w",
+      "Fock dimer energy -w",
+      "One-particle tensor-product factors"
+    ],
+    "composition_edges": [],
+    "source_review_status": "pending",
+    "numerical_status": "not_run",
+    "evidence_status": "open",
+    "composition_status": "none",
+    "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+    "hashes": {
+      "chapter_markdown_sha256": "3b2fe04ed55b61965a44888ce9a03a775d8fcf88593747b3e467dfc97d6cd5ea",
+      "mechanism_card_sha256": "a1749af35ebe53ba6acea9ff21a3bb1ce0f47999101ba9a7dfbd357137bf59c3",
+      "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+    }
+  }
+}
