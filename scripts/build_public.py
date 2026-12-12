@@ -989,7 +989,7 @@ def render_zh_chapter_index(data: dict[str, Any], overlays: dict[str, dict[str, 
 {page_header(
     "LOOMSCI · FORMAL · 中文版 · 章节",
     "章节目录",
-    f"当前包含 {len(data['chapters'])} 章：自旋代数、Heisenberg 二聚体、对称三自旋三角形与 SSH 开链。后续章节先完成形式化状态审计，再进入中文版。",
+    f"当前包含 {len(data['chapters'])} 章：自旋代数、Heisenberg 二聚体、对称三自旋三角形、SSH 开链、两模 Fock 空间与任意 N 模 Fock 空间。后续章节先完成形式化状态审计，再进入中文版。",
     [f"{len(data['chapters'])} 章", "有限维", "Lean 4.12.0"],
 )}
 <main class="formal-main">
@@ -1466,13 +1466,16 @@ def build_artifact(out: Path) -> Path:
     artifacts = out / "artifacts"
     artifacts.mkdir(parents=True, exist_ok=True)
     archive = artifacts / f"loomsciformal-lean-{SITE_VERSION}.tar.gz"
+    lean_sources = sorted(
+        str(path.relative_to(ROOT))
+        for path in (ROOT / "lean" / "LoomSciPhys").glob("*.lean")
+    )
     files = [
         "lean/lean-toolchain",
         "lean/lakefile.lean",
         "lean/lake-manifest.json",
         "lean/LoomSciPhys.lean",
-        "lean/LoomSciPhys/Spin.lean",
-        "lean/LoomSciPhys/HeisenbergDimer.lean",
+        *lean_sources,
         "README.md",
         "docs/STATEMENT_AUDIT_2026-12-10.md",
         "docs/STATEMENT_AUDIT_2026-12-11.md",
