@@ -1,0 +1,52 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-ssh-chain-fock-dimer-block",
+  "title": "Two-particle dimer zero mode and local Fock block",
+  "representation": "finite_dimensional_uniform_ssh_fock_dimer_block",
+  "objects": [
+    {
+      "id": "FockDimerFull",
+      "fields": {
+        "state": "|2m+1,2m+2>",
+        "energy": "0"
+      },
+      "domain": "Fully occupied dimer state at v = 0."
+    }
+  ],
+  "params": {
+    "sites": "2M+2",
+    "dimer_pairs": "M",
+    "statistics": "fermionic",
+    "interaction": "none",
+    "boundary": "open",
+    "local_block_spectrum": "0,w,-w,0"
+  },
+  "conditions": [
+    "The chain has 2M+2 sites with open boundary conditions.",
+    "The outer hopping v is zero.",
+    "The dimer index satisfies m < M.",
+    "Only the local dimer Fock block is analyzed.",
+    "No global tensor-product decomposition, interaction, or thermodynamic limit."
+  ],
+  "laws": [
+    {
+      "id": "thm-ssh-chain-fock-dimer-full-zero",
+      "src": "FockDimerFull",
+      "dst": "FockDimerFull",
+      "domain": "Fully occupied dimer state.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_dimer_full_zero"
+      ]
+    }
+  ],
+  "outputs": [
+    "Two-particle dimer zero mode",
+    "Local Fock block spectrum 0,w,-w,0"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md"
+}

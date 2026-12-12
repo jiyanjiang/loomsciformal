@@ -1,0 +1,74 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-ssh-chain-fock-dimer-block",
+  "title": "Two-particle dimer zero mode and local Fock block",
+  "representation": "finite_dimensional_uniform_ssh_fock_dimer_block",
+  "objects": [
+    {
+      "id": "FockDimerFull",
+      "fields": {
+        "state": "|2m+1,2m+2>",
+        "energy": "0"
+      },
+      "domain": "Fully occupied dimer state at v = 0."
+    }
+  ],
+  "params": {
+    "sites": "2M+2",
+    "dimer_pairs": "M",
+    "statistics": "fermionic",
+    "interaction": "none",
+    "boundary": "open",
+    "local_block_spectrum": "0,w,-w,0"
+  },
+  "conditions": [
+    "The chain has 2M+2 sites with open boundary conditions.",
+    "The outer hopping v is zero.",
+    "The dimer index satisfies m < M.",
+    "Only the local dimer Fock block is analyzed.",
+    "No global tensor-product decomposition, interaction, or thermodynamic limit."
+  ],
+  "laws": [
+    {
+      "id": "thm-ssh-chain-fock-dimer-full-zero",
+      "src": "FockDimerFull",
+      "dst": "FockDimerFull",
+      "domain": "Fully occupied dimer state.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_dimer_full_zero"
+      ],
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "m < M."
+      ],
+      "dependencies": [
+        "def-ssh-chain-fock-dimer-full"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+      "lean_file": "LoomSciPhys/SSHChainFockDimer.lean",
+      "statement_markdown": "**Statement.** The fully occupied dimer state is an exact zero mode:\n\n`H_F(0,w) |2m+1,2m+2> = 0`."
+    }
+  ],
+  "outputs": [
+    "Two-particle dimer zero mode",
+    "Local Fock block spectrum 0,w,-w,0"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+  "hashes": {
+    "chapter_markdown_sha256": "d533b3bae83a2e0f0538a073f9b2ec14a2c9c8bf4930f61909971dd1bcfab065",
+    "mechanism_card_sha256": "83811bd7d8f1afa66132e2857382ce6b7806c37b4f8d2f3df68cbd6cec625013",
+    "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+  }
+}

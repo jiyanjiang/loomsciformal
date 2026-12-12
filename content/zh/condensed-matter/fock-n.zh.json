@@ -20,28 +20,28 @@
     "sec-related-nodes": "相关节点"
   },
   "sections": {
-    "sec-what-this-chapter-asks": "如何为任意有限个费米子模式建立 Fock 空间？产生和湮灭算符如何写在占据基上？为什么正则反交换关系对每个 $N$ 都成立？\\n\\n上一章用显式四乘四矩阵检查了两模情形。本章去掉固定维数：占据基由 $\\mathrm{Fin}\\,N$ 的有限子集索引，CAR 对任意 $N$ 证明。",
-    "sec-learning-objectives": "读完本章，读者应能：\\n\\n1. 写出 $N$ 模占据基；\\n2. 陈述费米子符号规则；\\n3. 把产生/湮灭算符写成有限矩阵；\\n4. 陈述任意 $N$ 的三类 CAR；\\n5. 解释 Fock 空间维数为何是 $2^N$；\\n6. 从占据基读出数算符。",
-    "sec-prerequisites": "- 有限集合与基数；\\n- 有限维复矩阵；\\n- `cm-fock-car` 的两模例子；\\n- 不要求预先学过 CAR 代数或二次量子化。",
-    "sec-physical-picture": "对 $N$ 个无自旋费米子模式，占据态是有限子集\\n\\n$S\\subseteq\\{0,\\dots,N-1\\}$，\\n\\n对应基向量 $|S\\\\rangle$。这样的态共有 $2^N$ 个。\\n\\n在模式 $i$ 产生一个费米子，就是把 $i$ 加入 $S$，前提是 $i$ 原本空着。费米子符号为\\n\\n$(-1)^{\\\\#\\\\{j\\\\in S:j<i\\\\}}$，\\n\\n即 $i$ 以下已占据模式数的奇偶性。湮灭模式 $i$ 则从 $S$ 删除 $i$，并使用同一符号规则。\\n\\n符号正是费米统计的全部内容：它迫使产生/湮灭算符反交换，并使数算符在占据基中对角。\\n\\n本章仍是有限维的，不引入热力学极限、连续场或 CAR C*-代数。",
-    "sec-proof-sketches": "证明是有限维的，但与具体维数无关。关键点是：矩阵乘基向量 $|S\\\\rangle$ 时只有一个非零项，即第 $S$ 列。因此只需在每个占据态 $|S\\\\rangle$ 上检查算符等式。\\n\\n对 $\\\\{a_i,a_j^\\\\dagger\\\\}$，分两种情形。\\n\\n若 $i=j$，先产生再湮灭模式 $i$ 会以符号平方回到 $|S\\\\rangle$。符号是 $\\\\pm1$，平方为 $1$。\\n\\n若 $i\\\\neq j$，两项只有在 $i$ 已占据且 $j$ 空着时才同时非零；两项给出同一状态，符号恰好相差一次费米子交换，因此相消。\\n\\n产生-产生与湮灭-湮灭情形类似：两次插入或两次删除要么因重复同一模式而为零，要么相差一次交换而相消。\\n\\n维数陈述就是 $N$ 元集合子集数的标准计数。",
-    "sec-formalization-notes": "Lean 目标文件是 `LoomSciPhys/FockN.lean`。它定义：\\n\\n- `NModeState N := Finset (Fin N) → ℂ`；\\n- `fockBasis S`，占据基向量；\\n- `fockCreate i` 与 `fockAnnihilate i`，带费米子符号；\\n- `fockVacuumN`，空占据态；\\n- `fockNumber i`，对角数算符。\\n\\n六条陈述都对任意 $N$ 做了 kernel-check。符号引理用有限集合基数与奇偶性证明，没有对 $N$ 做枚举。\\n\\n本章还没有定义多体 Hamiltonian。它提供二次量子化所需的有限 Fock 空间与 CAR 层。",
-    "sec-common-misconceptions": "- **Fock 空间不是 $N$ 格点自旋链。** 它是维数为 $2^N$ 的占据数空间。\\n- **符号不是可选的。** 没有它，算符就是玻色型的。\\n- **真空不是零向量。** 它是无占据态。\\n- **CAR 不需要热力学极限。** 有限 $N$ 陈述已经精确。\\n- **本章还没有二次量子化 SSH。** 它只提供 Fock 与 CAR 基础设施。",
-    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\\n\\n- `negele-ormsby-1988` — J. W. Negele and H. Orland, *Quantum Many-Particle Systems*, Addison-Wesley, 1988, Ch. 1.\\n- `fetter-walecka-2003` — A. L. Fetter and J. D. Walecka, *Quantum Theory of Many-Particle Systems*, Dover, 2003, Ch. 1.",
+    "sec-what-this-chapter-asks": "如何为任意有限个费米子模式建立 Fock 空间？产生和湮灭算符如何写在占据基上？为什么正则反交换关系对每个 $N$ 都成立？\n\n上一章用显式四乘四矩阵检查了两模情形。本章去掉固定维数：占据基由 $\\mathrm{Fin}\\,N$ 的有限子集索引，CAR 对任意 $N$ 证明。",
+    "sec-learning-objectives": "读完本章，读者应能：\n\n1. 写出 $N$ 模占据基；\n2. 陈述费米子符号规则；\n3. 把产生/湮灭算符写成有限矩阵；\n4. 陈述任意 $N$ 的三类 CAR；\n5. 解释 Fock 空间维数为何是 $2^N$；\n6. 从占据基读出数算符。",
+    "sec-prerequisites": "- 有限集合与基数；\n- 有限维复矩阵；\n- `cm-fock-car` 的两模例子；\n- 不要求预先学过 CAR 代数或二次量子化。",
+    "sec-physical-picture": "对 $N$ 个无自旋费米子模式，占据态是有限子集\n\n$S\\subseteq\\{0,\\dots,N-1\\}$，\n\n对应基向量 $|S\\rangle$。这样的态共有 $2^N$ 个。\n\n在模式 $i$ 产生一个费米子，就是把 $i$ 加入 $S$，前提是 $i$ 原本空着。费米子符号为\n\n$(-1)^{\\#\\{j\\in S:j<i\\}}$，\n\n即 $i$ 以下已占据模式数的奇偶性。湮灭模式 $i$ 则从 $S$ 删除 $i$，并使用同一符号规则。\n\n符号正是费米统计的全部内容：它迫使产生/湮灭算符反交换，并使数算符在占据基中对角。\n\n本章仍是有限维的，不引入热力学极限、连续场或 CAR C*-代数。",
+    "sec-proof-sketches": "证明是有限维的，但与具体维数无关。关键点是：矩阵乘基向量 $|S\\rangle$ 时只有一个非零项，即第 $S$ 列。因此只需在每个占据态 $|S\\rangle$ 上检查算符等式。\n\n对 $\\{a_i,a_j^\\dagger\\}$，分两种情形。\n\n若 $i=j$，先产生再湮灭模式 $i$ 会以符号平方回到 $|S\\rangle$。符号是 $\\pm1$，平方为 $1$。\n\n若 $i\\neq j$，两项只有在 $i$ 已占据且 $j$ 空着时才同时非零；两项给出同一状态，符号恰好相差一次费米子交换，因此相消。\n\n产生-产生与湮灭-湮灭情形类似：两次插入或两次删除要么因重复同一模式而为零，要么相差一次交换而相消。\n\n维数陈述就是 $N$ 元集合子集数的标准计数。",
+    "sec-formalization-notes": "Lean 目标文件是 `LoomSciPhys/FockN.lean`。它定义：\n\n- `NModeState N := Finset (Fin N) → ℂ`；\n- `fockBasis S`，占据基向量；\n- `fockCreate i` 与 `fockAnnihilate i`，带费米子符号；\n- `fockVacuumN`，空占据态；\n- `fockNumber i`，对角数算符。\n\n六条陈述都对任意 $N$ 做了 kernel-check。符号引理用有限集合基数与奇偶性证明，没有对 $N$ 做枚举。\n\n本章还没有定义多体 Hamiltonian。它提供二次量子化所需的有限 Fock 空间与 CAR 层。",
+    "sec-common-misconceptions": "- **Fock 空间不是 $N$ 格点自旋链。** 它是维数为 $2^N$ 的占据数空间。\n- **符号不是可选的。** 没有它，算符就是玻色型的。\n- **真空不是零向量。** 它是无占据态。\n- **CAR 不需要热力学极限。** 有限 $N$ 陈述已经精确。\n- **本章还没有二次量子化 SSH。** 它只提供 Fock 与 CAR 基础设施。",
+    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\n\n- `negele-ormsby-1988` — J. W. Negele and H. Orland, *Quantum Many-Particle Systems*, Addison-Wesley, 1988, Ch. 1.\n- `fetter-walecka-2003` — A. L. Fetter and J. D. Walecka, *Quantum Theory of Many-Particle Systems*, Dover, 2003, Ch. 1.",
     "sec-related-nodes": "本章把 `cm-fock-car` 从两模推广到任意有限 $N$，是四格点 SSH 链二次量子化的直接前置。"
   },
   "definitions": {
-    "def-fock-n-space": "$N$ 模 Fock 空间为\\n\\n$\\\\mathcal{F}_N=\\\\mathbb{C}^{2^N}$，\\n\\n占据基为\\n\\n$|S\\\\rangle$，$S\\\\subseteq\\\\{0,\\\\dots,N-1\\\\}$。\\n\\n等价地，基由 `Finset (Fin N)` 索引。",
-    "def-fock-n-operators": "产生算符 $a_i^\\\\dagger$ 作用为\\n\\n若 $i\\\\in S$，则 $a_i^\\\\dagger|S\\\\rangle=0$；\\n\\n否则\\n\\n$a_i^\\\\dagger|S\\\\rangle=(-1)^{\\\\#\\\\{j\\\\in S:j<i\\\\}}|S\\\\cup\\\\{i\\\\}\\\\rangle$。\\n\\n湮灭算符 $a_i$ 作用为\\n\\n若 $i\\\\notin S$，则 $a_i|S\\\\rangle=0$；\\n\\n否则\\n\\n$a_i|S\\\\rangle=(-1)^{\\\\#\\\\{j\\\\in S:j<i\\\\}}|S\\\\setminus\\\\{i\\\\}\\\\rangle$。\\n\\n它们是按 `Finset (Fin N)` 索引的有限矩阵。",
-    "def-fock-n-vacuum-number": "Fock 真空是空占据态 $|\\\\varnothing\\\\rangle$。模式 $i$ 的数算符为\\n\\n$n_i=a_i^\\\\dagger a_i$。\\n\\n它在占据基中对角：$i$ 被占据时本征值为 $1$，否则为 $0$。"
+    "def-fock-n-space": "$N$ 模 Fock 空间为\n\n$\\mathcal{F}_N=\\mathbb{C}^{2^N}$，\n\n占据基为\n\n$|S\\rangle$，$S\\subseteq\\{0,\\dots,N-1\\}$。\n\n等价地，基由 `Finset (Fin N)` 索引。",
+    "def-fock-n-operators": "产生算符 $a_i^\\dagger$ 作用为\n\n若 $i\\in S$，则 $a_i^\\dagger|S\\rangle=0$；\n\n否则\n\n$a_i^\\dagger|S\\rangle=(-1)^{\\#\\{j\\in S:j<i\\}}|S\\cup\\{i\\}\\rangle$。\n\n湮灭算符 $a_i$ 作用为\n\n若 $i\\notin S$，则 $a_i|S\\rangle=0$；\n\n否则\n\n$a_i|S\\rangle=(-1)^{\\#\\{j\\in S:j<i\\}}|S\\setminus\\{i\\}\\rangle$。\n\n它们是按 `Finset (Fin N)` 索引的有限矩阵。",
+    "def-fock-n-vacuum-number": "Fock 真空是空占据态 $|\\varnothing\\rangle$。模式 $i$ 的数算符为\n\n$n_i=a_i^\\dagger a_i$。\n\n它在占据基中对角：$i$ 被占据时本征值为 $1$，否则为 $0$。"
   },
   "theorems": {
-    "thm-fock-n-dimension": "**陈述。** $N$ 模 Fock 空间的维数为\\n\\n$\\\\dim\\\\mathcal{F}_N=2^N$。",
-    "thm-fock-n-car-creation-annihilation": "**陈述。** 对任意 $N$ 与模式 $i,j$，\\n\\n$\\\\{a_i,a_j^\\\\dagger\\\\}=\\\\delta_{ij}1$。",
-    "thm-fock-n-car-creation-creation": "**陈述。** 对任意 $N$ 与模式 $i,j$，\\n\\n$\\\\{a_i^\\\\dagger,a_j^\\\\dagger\\\\}=0$。",
-    "thm-fock-n-car-annihilation-annihilation": "**陈述。** 对任意 $N$ 与模式 $i,j$，\\n\\n$\\\\{a_i,a_j\\\\}=0$。",
-    "thm-fock-n-vacuum": "**陈述。** 每个湮灭算符都湮灭真空：\\n\\n$a_i|\\\\varnothing\\\\rangle=0$。",
-    "thm-fock-n-number": "**陈述。** 对每个模式 $i$，\\n\\n$n_i=a_i^\\\\dagger a_i$\\n\\n在占据基中对角：$i$ 被占据时本征值为 $1$，空着时为 $0$。"
+    "thm-fock-n-dimension": "**陈述。** $N$ 模 Fock 空间的维数为\n\n$\\dim\\mathcal{F}_N=2^N$。",
+    "thm-fock-n-car-creation-annihilation": "**陈述。** 对任意 $N$ 与模式 $i,j$，\n\n$\\{a_i,a_j^\\dagger\\}=\\delta_{ij}1$。",
+    "thm-fock-n-car-creation-creation": "**陈述。** 对任意 $N$ 与模式 $i,j$，\n\n$\\{a_i^\\dagger,a_j^\\dagger\\}=0$。",
+    "thm-fock-n-car-annihilation-annihilation": "**陈述。** 对任意 $N$ 与模式 $i,j$，\n\n$\\{a_i,a_j\\}=0$。",
+    "thm-fock-n-vacuum": "**陈述。** 每个湮灭算符都湮灭真空：\n\n$a_i|\\varnothing\\rangle=0$。",
+    "thm-fock-n-number": "**陈述。** 对每个模式 $i$，\n\n$n_i=a_i^\\dagger a_i$\n\n在占据基中对角：$i$ 被占据时本征值为 $1$，空着时为 $0$。"
   },
   "theorem_assumptions": {
     "thm-fock-n-dimension": [
@@ -65,20 +65,20 @@
     ],
     "thm-fock-n-number": [
       "占据基由 `Finset (Fin N)` 索引。",
-      "数算符为 $n_i=a_i^\\\\dagger a_i$。"
+      "数算符为 $n_i=a_i^\\dagger a_i$。"
     ]
   },
   "exercises": {
     "ex-fock-n-01": "写出 $N=3$ 的占据基，并数一数共有多少个态。",
-    "ex-fock-n-02": "用符号规则计算 $a_1^\\\\dagger|\\\\{0\\\\}\\\\rangle$ 与 $a_1|\\\\{0,1\\\\}\\\\rangle$。",
-    "ex-fock-n-03": "解释为什么对每个模式 $i$ 都有 $a_i^\\\\dagger a_i^\\\\dagger=0$。",
+    "ex-fock-n-02": "用符号规则计算 $a_1^\\dagger|\\{0\\}\\rangle$ 与 $a_1|\\{0,1\\}\\rangle$。",
+    "ex-fock-n-03": "解释为什么对每个模式 $i$ 都有 $a_i^\\dagger a_i^\\dagger=0$。",
     "ex-fock-n-04": "说明数算符 $n_i$ 在占据基上的本征值只有 $0$ 和 $1$。"
   },
   "answers": {
-    "ex-fock-n-01": "基为 $|\\\\varnothing\\\\rangle,|\\\\{0\\\\}\\\\rangle,|\\\\{1\\\\}\\\\rangle,|\\\\{2\\\\}\\\\rangle,|\\\\{0,1\\\\}\\\\rangle,|\\\\{0,2\\\\}\\\\rangle,|\\\\{1,2\\\\}\\\\rangle,|\\\\{0,1,2\\\\}\\\\rangle$。共有 $2^3=8$ 个态。",
-    "ex-fock-n-02": "$a_1^\\\\dagger|\\\\{0\\\\}\\\\rangle=-|\\\\{0,1\\\\}\\\\rangle$，因为模式 $0$ 在模式 $1$ 之下已占据。由同一符号规则，$a_1|\\\\{0,1\\\\}\\\\rangle=-|\\\\{0\\\\}\\\\rangle$。",
-    "ex-fock-n-03": "第一次产生后模式 $i$ 已占据，第二次产生为零。等价地，$\\\\{a_i^\\\\dagger,a_i^\\\\dagger\\\\}=2(a_i^\\\\dagger)^2=0$。",
-    "ex-fock-n-04": "在 $|S\\\\rangle$ 上，若 $i\\\\in S$，$n_i$ 返回 $|S\\\\rangle$；否则返回 $0$。因此本征值只有 $1$ 与 $0$。"
+    "ex-fock-n-01": "基为 $|\\varnothing\\rangle,|\\{0\\}\\rangle,|\\{1\\}\\rangle,|\\{2\\}\\rangle,|\\{0,1\\}\\rangle,|\\{0,2\\}\\rangle,|\\{1,2\\}\\rangle,|\\{0,1,2\\}\\rangle$。共有 $2^3=8$ 个态。",
+    "ex-fock-n-02": "$a_1^\\dagger|\\{0\\}\\rangle=-|\\{0,1\\}\\rangle$，因为模式 $0$ 在模式 $1$ 之下已占据。由同一符号规则，$a_1|\\{0,1\\}\\rangle=-|\\{0\\}\\rangle$。",
+    "ex-fock-n-03": "第一次产生后模式 $i$ 已占据，第二次产生为零。等价地，$\\{a_i^\\dagger,a_i^\\dagger\\}=2(a_i^\\dagger)^2=0$。",
+    "ex-fock-n-04": "在 $|S\\rangle$ 上，若 $i\\in S$，$n_i$ 返回 $|S\\rangle$；否则返回 $0$。因此本征值只有 $1$ 与 $0$。"
   },
   "mechanism_title": "$N$ 模 Fock 空间与 CAR 机制",
   "mechanism_conditions": [

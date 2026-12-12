@@ -20,31 +20,31 @@
     "sec-related-nodes": "相关节点"
   },
   "sections": {
-    "sec-what-this-chapter-asks": "SSH 链的二次量子化是什么意思？单粒子跃迁矩阵如何提升到有限 Fock 空间？单粒子扇区是否还记得原来的 SSH Hamiltonian？\\n\\n本章在最小的有限情形回答这些问题：在 16 维四模 Fock 空间上构造二次量子化 SSH Hamiltonian，并证明其单粒子扇区就是四格点 SSH 矩阵。随后把 $v=0$ 的边缘零模提升为 Fock 空间的精确零模。",
-    "sec-learning-objectives": "读完本章，读者应能：\\n\\n1. 写出二次量子化 SSH Hamiltonian；\\n2. 解释单粒子嵌入 $\\\\psi\\\\mapsto\\\\sum_i\\\\psi_i|\\\\{i\\\\}\\\\rangle$；\\n3. 陈述单粒子扇区等价定理；\\n4. 解释为什么 $c_i^\\\\dagger c_j$ 把 $|\\\\{j\\\\}\\\\rangle$ 映到 $|\\\\{i\\\\}\\\\rangle$；\\n5. 在 $v=0$ 时把边缘零模提升到 Fock 空间。",
-    "sec-prerequisites": "- `cm-ssh` 的四格点 SSH Hamiltonian；\\n- `cm-fock-n` 的 $N$ 模 Fock 空间与 CAR；\\n- 有限和与矩阵-向量乘法。",
-    "sec-physical-picture": "单粒子 SSH 链有四个格点，跃迁为 $v,w,v$。二次量子化把每个跃迁项替换为费米子双线性：\\n\\n$|i\\\\rangle\\\\langle j|\\\\;\\\\mapsto\\\\;c_i^\\\\dagger c_j$。\\n\\n得到的 Fock 空间算符为\\n\\n$H_F=\\\\sum_{i,j}H_{ij}c_i^\\\\dagger c_j$，\\n\\n其中 $H$ 是四乘四单粒子 SSH 矩阵。它是非相互作用费米子算符：一次只移动一个粒子，没有密度-密度项或配对项。\\n\\n四模 Fock 空间有 $2^4=16$ 个占据态。单粒子扇区是四维子空间，由\\n\\n$|\\\\{0\\\\}\\\\rangle,|\\\\{1\\\\}\\\\rangle,|\\\\{2\\\\}\\\\rangle,|\\\\{3\\\\}\\\\rangle$\\n\\n张成。\\n\\n关键点是：这个子空间在 $H_F$ 下封闭，并且在上面 $H_F$ 的作用精确等于原来的 SSH 矩阵 $H$。\\n\\n当 $v=0$ 时，单粒子边缘态 $|0\\\\rangle$ 与 $|3\\\\rangle$ 是零模，因此它们的一粒子 Fock 像 $|\\\\{0\\\\}\\\\rangle$ 与 $|\\\\{3\\\\}\\\\rangle$ 是 $H_F(0,w)$ 的精确零能态。\\n\\n本章不计算完整多体谱，不单独证明粒子数守恒，也不引入相互作用、热力学极限或体-边对应。",
-    "sec-proof-sketches": "**单粒子扇区。** 在单粒子基态 $|\\\\{j\\\\}\\\\rangle$ 上，算符 $c_i^\\\\dagger c_j$ 先删除 $j$ 处粒子，再在 $i$ 处产生粒子。因此\\n\\n$c_i^\\\\dagger c_j|\\\\{j\\\\}\\\\rangle=|\\\\{i\\\\}\\\\rangle$，\\n\\n而当输入模式不是 $j$ 时为零。于是\\n\\n$H_F|\\\\{j\\\\}\\\\rangle=\\\\sum_i H_{ij}|\\\\{i\\\\}\\\\rangle$。\\n\\n对 $\\\\psi$ 取线性组合即得所述 intertwining 关系。\\n\\n**零模。** 当 $v=0$ 时，单粒子 SSH 矩阵湮灭边缘向量 $|0\\\\rangle$ 与 $|3\\\\rangle$。把单粒子 intertwining 关系作用于这些向量，得到\\n\\n$H_F(0,w)|\\\\{0\\\\}\\\\rangle=\\\\iota(H(0,w)|0\\\\rangle)=0$，\\n\\n$|\\\\{3\\\\}\\\\rangle$ 同理。",
-    "sec-formalization-notes": "通用二次量子化位于 `LoomSciPhys/SecondQuantization.lean`，定义：\\n\\n- `secondQuantized h = ∑ i j, h i j • (c_i† c_j)`；\\n- `oneParticleState ψ = ∑ i, ψ i • |{i}>`；\\n- 单粒子扇区限制定理。\\n\\nSSH 实例位于 `LoomSciPhys/SSHSecondQuantized.lean`，定义 `sshFockHamiltonian v w`，并证明单粒子扇区定理与左右边缘零模。\\n\\n证明是有限维的，使用 `cm-fock-n` 的 CAR 表示；不引入相互作用、热力学极限或体-边/绕数构造。",
-    "sec-common-misconceptions": "- **二次量子化不是新相互作用。** 对单粒子矩阵 $H$，$\\\\sum H_{ij}c_i^\\\\dagger c_j$ 仍然是非相互作用的。\\n- **Fock 空间不是四维单粒子空间。** 它有 16 维。\\n- **单粒子扇区不是整个 Fock 空间。** 它由四个单占据态张成。\\n- **边缘零模是一粒子态。** 它不是多体简并定理。\\n- **本章没有取热力学极限。** 链仍然只有四个格点。",
-    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\\n\\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.",
+    "sec-what-this-chapter-asks": "SSH 链的二次量子化是什么意思？单粒子跃迁矩阵如何提升到有限 Fock 空间？单粒子扇区是否还记得原来的 SSH Hamiltonian？\n\n本章在最小的有限情形回答这些问题：在 16 维四模 Fock 空间上构造二次量子化 SSH Hamiltonian，并证明其单粒子扇区就是四格点 SSH 矩阵。随后把 $v=0$ 的边缘零模提升为 Fock 空间的精确零模。",
+    "sec-learning-objectives": "读完本章，读者应能：\n\n1. 写出二次量子化 SSH Hamiltonian；\n2. 解释单粒子嵌入 $\\psi\\mapsto\\sum_i\\psi_i|\\{i\\}\\rangle$；\n3. 陈述单粒子扇区等价定理；\n4. 解释为什么 $c_i^\\dagger c_j$ 把 $|\\{j\\}\\rangle$ 映到 $|\\{i\\}\\rangle$；\n5. 在 $v=0$ 时把边缘零模提升到 Fock 空间。",
+    "sec-prerequisites": "- `cm-ssh` 的四格点 SSH Hamiltonian；\n- `cm-fock-n` 的 $N$ 模 Fock 空间与 CAR；\n- 有限和与矩阵-向量乘法。",
+    "sec-physical-picture": "单粒子 SSH 链有四个格点，跃迁为 $v,w,v$。二次量子化把每个跃迁项替换为费米子双线性：\n\n$|i\\rangle\\langle j|\\;\\mapsto\\;c_i^\\dagger c_j$。\n\n得到的 Fock 空间算符为\n\n$H_F=\\sum_{i,j}H_{ij}c_i^\\dagger c_j$，\n\n其中 $H$ 是四乘四单粒子 SSH 矩阵。它是非相互作用费米子算符：一次只移动一个粒子，没有密度-密度项或配对项。\n\n四模 Fock 空间有 $2^4=16$ 个占据态。单粒子扇区是四维子空间，由\n\n$|\\{0\\}\\rangle,|\\{1\\}\\rangle,|\\{2\\}\\rangle,|\\{3\\}\\rangle$\n\n张成。\n\n关键点是：这个子空间在 $H_F$ 下封闭，并且在上面 $H_F$ 的作用精确等于原来的 SSH 矩阵 $H$。\n\n当 $v=0$ 时，单粒子边缘态 $|0\\rangle$ 与 $|3\\rangle$ 是零模，因此它们的一粒子 Fock 像 $|\\{0\\}\\rangle$ 与 $|\\{3\\}\\rangle$ 是 $H_F(0,w)$ 的精确零能态。\n\n本章不计算完整多体谱，不单独证明粒子数守恒，也不引入相互作用、热力学极限或体-边对应。",
+    "sec-proof-sketches": "**单粒子扇区。** 在单粒子基态 $|\\{j\\}\\rangle$ 上，算符 $c_i^\\dagger c_j$ 先删除 $j$ 处粒子，再在 $i$ 处产生粒子。因此\n\n$c_i^\\dagger c_j|\\{j\\}\\rangle=|\\{i\\}\\rangle$，\n\n而当输入模式不是 $j$ 时为零。于是\n\n$H_F|\\{j\\}\\rangle=\\sum_i H_{ij}|\\{i\\}\\rangle$。\n\n对 $\\psi$ 取线性组合即得所述 intertwining 关系。\n\n**零模。** 当 $v=0$ 时，单粒子 SSH 矩阵湮灭边缘向量 $|0\\rangle$ 与 $|3\\rangle$。把单粒子 intertwining 关系作用于这些向量，得到\n\n$H_F(0,w)|\\{0\\}\\rangle=\\iota(H(0,w)|0\\rangle)=0$，\n\n$|\\{3\\}\\rangle$ 同理。",
+    "sec-formalization-notes": "通用二次量子化位于 `LoomSciPhys/SecondQuantization.lean`，定义：\n\n- `secondQuantized h = ∑ i j, h i j • (c_i† c_j)`；\n- `oneParticleState ψ = ∑ i, ψ i • |{i}>`；\n- 单粒子扇区限制定理。\n\nSSH 实例位于 `LoomSciPhys/SSHSecondQuantized.lean`，定义 `sshFockHamiltonian v w`，并证明单粒子扇区定理与左右边缘零模。\n\n证明是有限维的，使用 `cm-fock-n` 的 CAR 表示；不引入相互作用、热力学极限或体-边/绕数构造。",
+    "sec-common-misconceptions": "- **二次量子化不是新相互作用。** 对单粒子矩阵 $H$，$\\sum H_{ij}c_i^\\dagger c_j$ 仍然是非相互作用的。\n- **Fock 空间不是四维单粒子空间。** 它有 16 维。\n- **单粒子扇区不是整个 Fock 空间。** 它由四个单占据态张成。\n- **边缘零模是一粒子态。** 它不是多体简并定理。\n- **本章没有取热力学极限。** 链仍然只有四个格点。",
+    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\n\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.",
     "sec-related-nodes": "本章把 `cm-ssh`（四格点单粒子链）与 `cm-fock-n`（有限 Fock 空间与 CAR）结合起来，是本系列中 SSH 模型的第一次多体提升。完整多体谱、粒子数守恒与相互作用仍是后续工作。"
   },
   "definitions": {
-    "def-ssh-fock-space": "四模 Fock 空间为\\n\\n$\\\\mathcal{F}_4=\\\\mathbb{C}^{16}$，\\n\\n占据基为\\n\\n$|S\\\\rangle$，$S\\\\subseteq\\\\{0,1,2,3\\\\}$。\\n\\n单粒子扇区由四个单占据态 $|\\\\{0\\\\}\\\\rangle,|\\\\{1\\\\}\\\\rangle,|\\\\{2\\\\}\\\\rangle,|\\\\{3\\\\}\\\\rangle$ 张成。",
-    "def-ssh-second-quantized-hamiltonian": "设 $H(v,w)$ 为四格点 SSH 矩阵。其二次量子化为\\n\\n$H_F(v,w)=\\\\sum_{i,j}H(v,w)_{ij}c_i^\\\\dagger c_j$，\\n\\n其中 $c_i^\\\\dagger,c_i$ 是 `cm-fock-n` 中的有限 Fock 空间产生/湮灭算符。\\n\\n这是非相互作用费米子算符，只含跃迁与在位双线性项。",
-    "def-ssh-one-particle-embedding": "单粒子向量 $\\\\psi\\\\in\\\\mathbb{C}^4$ 的单粒子嵌入为\\n\\n$\\\\iota(\\\\psi)=\\\\sum_{i=0}^3\\\\psi_i|\\\\{i\\\\}\\\\rangle$。\\n\\n它把单粒子 SSH 状态空间映入四模 Fock 空间的单粒子扇区。"
+    "def-ssh-fock-space": "四模 Fock 空间为\n\n$\\mathcal{F}_4=\\mathbb{C}^{16}$，\n\n占据基为\n\n$|S\\rangle$，$S\\subseteq\\{0,1,2,3\\}$。\n\n单粒子扇区由四个单占据态 $|\\{0\\}\\rangle,|\\{1\\}\\rangle,|\\{2\\}\\rangle,|\\{3\\}\\rangle$ 张成。",
+    "def-ssh-second-quantized-hamiltonian": "设 $H(v,w)$ 为四格点 SSH 矩阵。其二次量子化为\n\n$H_F(v,w)=\\sum_{i,j}H(v,w)_{ij}c_i^\\dagger c_j$，\n\n其中 $c_i^\\dagger,c_i$ 是 `cm-fock-n` 中的有限 Fock 空间产生/湮灭算符。\n\n这是非相互作用费米子算符，只含跃迁与在位双线性项。",
+    "def-ssh-one-particle-embedding": "单粒子向量 $\\psi\\in\\mathbb{C}^4$ 的单粒子嵌入为\n\n$\\iota(\\psi)=\\sum_{i=0}^3\\psi_i|\\{i\\}\\rangle$。\n\n它把单粒子 SSH 状态空间映入四模 Fock 空间的单粒子扇区。"
   },
   "theorems": {
-    "thm-ssh-fock-one-particle": "**陈述。** 对每个单粒子向量 $\\\\psi$，\\n\\n$H_F(v,w)\\\\iota(\\\\psi)=\\\\iota(H(v,w)\\\\psi)$。\\n\\n因此二次量子化 Hamiltonian 的单粒子扇区精确等于原来的四格点 SSH Hamiltonian。",
-    "thm-ssh-fock-zero-mode-left": "**陈述。** 当 $v=0$ 时，Fock 态 $|\\\\{0\\\\}\\\\rangle$ 是精确零模：\\n\\n$H_F(0,w)|\\\\{0\\\\}\\\\rangle=0$。",
-    "thm-ssh-fock-zero-mode-right": "**陈述。** 当 $v=0$ 时，Fock 态 $|\\\\{3\\\\}\\\\rangle$ 是精确零模：\\n\\n$H_F(0,w)|\\\\{3\\\\}\\\\rangle=0$。"
+    "thm-ssh-fock-one-particle": "**陈述。** 对每个单粒子向量 $\\psi$，\n\n$H_F(v,w)\\iota(\\psi)=\\iota(H(v,w)\\psi)$。\n\n因此二次量子化 Hamiltonian 的单粒子扇区精确等于原来的四格点 SSH Hamiltonian。",
+    "thm-ssh-fock-zero-mode-left": "**陈述。** 当 $v=0$ 时，Fock 态 $|\\{0\\}\\rangle$ 是精确零模：\n\n$H_F(0,w)|\\{0\\}\\rangle=0$。",
+    "thm-ssh-fock-zero-mode-right": "**陈述。** 当 $v=0$ 时，Fock 态 $|\\{3\\}\\rangle$ 是精确零模：\n\n$H_F(0,w)|\\{3\\}\\rangle=0$。"
   },
   "theorem_assumptions": {
     "thm-ssh-fock-one-particle": [
       "链有四格点，开边界条件。",
-      "二次量子化 Hamiltonian 为 $H_F=\\\\sum H_{ij}c_i^\\\\dagger c_j$。",
-      "单粒子嵌入为 $\\\\psi\\\\mapsto\\\\sum\\\\psi_i|\\\\{i\\\\}\\\\rangle$。"
+      "二次量子化 Hamiltonian 为 $H_F=\\sum H_{ij}c_i^\\dagger c_j$。",
+      "单粒子嵌入为 $\\psi\\mapsto\\sum\\psi_i|\\{i\\}\\rangle$。"
     ],
     "thm-ssh-fock-zero-mode-left": [
       "链有四格点，开边界条件。",
@@ -59,15 +59,15 @@
   },
   "exercises": {
     "ex-ssh-fock-01": "四模 Fock 空间有多少个占据态？哪四个态张成单粒子扇区？",
-    "ex-ssh-fock-02": "计算 $c_2^\\\\dagger c_1|\\\\{1\\\\}\\\\rangle$ 与 $c_2^\\\\dagger c_1|\\\\{0\\\\}\\\\rangle$。",
+    "ex-ssh-fock-02": "计算 $c_2^\\dagger c_1|\\{1\\}\\rangle$ 与 $c_2^\\dagger c_1|\\{0\\}\\rangle$。",
     "ex-ssh-fock-03": "用单粒子 intertwining 关系解释为什么 $v=0$ 的边缘零模会提升为 Fock 空间零模。",
     "ex-ssh-fock-04": "为什么 $H_F$ 不会把单粒子扇区与双粒子扇区混合？"
   },
   "answers": {
-    "ex-ssh-fock-01": "共有 $2^4=16$ 个占据态。单粒子扇区由 $|\\\\{0\\\\}\\\\rangle,|\\\\{1\\\\}\\\\rangle,|\\\\{2\\\\}\\\\rangle,|\\\\{3\\\\}\\\\rangle$ 张成。",
-    "ex-ssh-fock-02": "$c_2^\\\\dagger c_1|\\\\{1\\\\}\\\\rangle=|\\\\{2\\\\}\\\\rangle$。第二式为零，因为 $|\\\\{0\\\\}\\\\rangle$ 中模式 1 未占据，$c_1$ 将其湮灭。",
-    "ex-ssh-fock-03": "若 $H(0,w)|0\\\\rangle=0$，则 $H_F(0,w)|\\\\{0\\\\}\\\\rangle=\\\\iota(H(0,w)|0\\\\rangle)=0$。对格点 3 同理。",
-    "ex-ssh-fock-04": "每一项 $c_i^\\\\dagger c_j$ 删除一个粒子并产生一个粒子，因此保持总占据数。从单粒子态出发，结果仍是单粒子态。"
+    "ex-ssh-fock-01": "共有 $2^4=16$ 个占据态。单粒子扇区由 $|\\{0\\}\\rangle,|\\{1\\}\\rangle,|\\{2\\}\\rangle,|\\{3\\}\\rangle$ 张成。",
+    "ex-ssh-fock-02": "$c_2^\\dagger c_1|\\{1\\}\\rangle=|\\{2\\}\\rangle$。第二式为零，因为 $|\\{0\\}\\rangle$ 中模式 1 未占据，$c_1$ 将其湮灭。",
+    "ex-ssh-fock-03": "若 $H(0,w)|0\\rangle=0$，则 $H_F(0,w)|\\{0\\}\\rangle=\\iota(H(0,w)|0\\rangle)=0$。对格点 3 同理。",
+    "ex-ssh-fock-04": "每一项 $c_i^\\dagger c_j$ 删除一个粒子并产生一个粒子，因此保持总占据数。从单粒子态出发，结果仍是单粒子态。"
   },
   "mechanism_title": "二次量子化 SSH 开链机制",
   "mechanism_conditions": [
@@ -80,6 +80,6 @@
     "SSHOneParticleSpace": "四格点单粒子 SSH 空间。",
     "SSHFockSpace": "四模无自旋费米子 Fock 空间。",
     "SecondQuantizedHamiltonian": "四格点 SSH 矩阵的非相互作用提升。",
-    "OneParticleEmbedding": "$\\\\mathbb{C}^4$ 到单粒子扇区的嵌入。"
+    "OneParticleEmbedding": "$\\mathbb{C}^4$ 到单粒子扇区的嵌入。"
   }
 }

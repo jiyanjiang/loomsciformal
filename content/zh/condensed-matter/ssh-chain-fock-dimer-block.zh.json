@@ -1,0 +1,69 @@
+{
+  "chapter_id": "cm-ssh-chain-fock-dimer-block",
+  "title": "两粒子二聚体零模与局域 Fock 块",
+  "subtitle": "补全 $v=0$ 时四态二聚体块",
+  "part_title": "多体基础",
+  "lead": "本章证明全占据二聚体态是精确零模，从而补全局部二聚体 Fock 块的本征值 $0,w,-w,0$。",
+  "section_titles": {
+    "sec-what-this-chapter-asks": "本章要回答什么",
+    "sec-learning-objectives": "学习目标",
+    "sec-prerequisites": "预备知识",
+    "sec-physical-picture": "物理图像",
+    "sec-definitions": "定义",
+    "sec-theorems": "定理",
+    "sec-proof-sketches": "证明思路",
+    "sec-formalization-notes": "形式化说明",
+    "sec-exercises": "习题",
+    "sec-answers": "参考答案",
+    "sec-common-misconceptions": "常见误解",
+    "sec-references": "参考文献",
+    "sec-related-nodes": "相关节点"
+  },
+  "sections": {
+    "sec-what-this-chapter-asks": "局部二聚体 Fock 块的第四个态是什么？全占据二聚体态是否是零模？这是否补全了局域本征值 $0,w,-w,0$？\n\n本章证明在 $v=0$ 时，统一链的全占据二聚体态是精确零模。",
+    "sec-learning-objectives": "读完本章，读者应能：\n\n1. 写出全占据二聚体态；\n2. 解释为什么它被 $w$ hopping 湮灭；\n3. 陈述局部 Fock 块本征值 $0,w,-w,0$；\n4. 解释该块如何进入张量积结构。",
+    "sec-prerequisites": "- `cm-ssh-chain-fock-dimer` 的 Fock 一粒子二聚体态；\n- `cm-ssh-chain-zero-modes` 的精确零模分析。",
+    "sec-physical-picture": "当 $v=0$ 时，每个二聚体块有四个态：\n\n$|0\\rangle$，$|2m+1\\rangle$，$|2m+2\\rangle$，$|2m+1,2m+2\\rangle$。\n\n一粒子对称/反对称组合的能量为\n\n$w$，$-w$。\n\n真空能量为 $0$。全占据二聚体态也是零模：hopping 试图把一个粒子从二聚体一侧移到另一侧，但目标格点已经占据，因此被费米统计阻塞。\n\n于是局部二聚体 Fock 块本征值为\n\n$0,w,-w,0$。\n\n这补全了局部张量积因子。$v=0$ 的完整多体谱由这些因子在所有二聚体以及边缘零模上组合而成。",
+    "sec-proof-sketches": "在两个二聚体格点上，唯一非零项是\n\n$c_{2m+1}^\\dagger c_{2m+2}$ 与 $c_{2m+2}^\\dagger c_{2m+1}$。\n\n在全占据态 $|2m+1,2m+2\\rangle$ 上，湮灭算符移除一个粒子后，目标格点仍被占据，所以产生算符被阻塞。两项都为零。其余项在 $v=0$ 时系数为零。\n\n因此该态是零模。",
+    "sec-formalization-notes": "Lean 文件为 `LoomSciPhys/SSHChainFockDimer.lean`。它通过展开二次量子化 Hamiltonian 并检查两个可能的非零 hopping 项，证明全占据二聚体零模定理。\n\n结合此前的一粒子二聚体本征态，即得局部 Fock 块谱 $0,w,-w,0$。",
+    "sec-common-misconceptions": "- **全占据二聚体态不是一粒子态。** 它是二聚体块的两粒子态。\n- **局部块不是四重简并。** 本征值为 $0,w,-w,0$。\n- **张量积陈述尚未完全形式化。** 本章只补上缺失的局部零模；全局张量分解仍是后续工作。\n- **没有取热力学极限。**",
+    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\n\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.",
+    "sec-related-nodes": "本章补全 `cm-ssh-chain-fock-dimer` 的局部二聚体 Fock 块。下一步是全局张量积分解或相互作用扩展。"
+  },
+  "definitions": {
+    "def-ssh-chain-fock-dimer-full": "全占据二聚体态为\n\n$|2m+1,2m+2\\rangle$。\n\n它是二聚体块的两粒子基态。"
+  },
+  "theorems": {
+    "thm-ssh-chain-fock-dimer-full-zero": "**陈述。** 全占据二聚体态是精确零模：\n\n$H_F(0,w)|2m+1,2m+2\\rangle=0$。"
+  },
+  "theorem_assumptions": {
+    "thm-ssh-chain-fock-dimer-full-zero": [
+      "链有 $2M+2$ 格点，开边界条件。",
+      "外部跃迁 $v=0$。",
+      "$m<M$。"
+    ]
+  },
+  "exercises": {
+    "ex-ssh-chain-block-01": "列出一个二聚体 Fock 块的四个态。",
+    "ex-ssh-chain-block-02": "为什么全占据二聚体态是零模？",
+    "ex-ssh-chain-block-03": "局部二聚体 Fock 块的本征值是什么？",
+    "ex-ssh-chain-block-04": "局部二聚体块如何组合成完整的 $v=0$ 多体谱？"
+  },
+  "answers": {
+    "ex-ssh-chain-block-01": "$|0\\rangle$，$|2m+1\\rangle$，$|2m+2\\rangle$，$|2m+1,2m+2\\rangle$。",
+    "ex-ssh-chain-block-02": "hopping 会把一个粒子移到已占据格点，因此两个 hopping 项都被阻塞。",
+    "ex-ssh-chain-block-03": "$0,w,-w,0$。",
+    "ex-ssh-chain-block-04": "取四态二聚体块的张量积，再乘以边缘零模选择，并把局部能量相加。"
+  },
+  "mechanism_title": "两粒子二聚体零模与局域 Fock 块机制",
+  "mechanism_conditions": [
+    "链有 $2M+2$ 格点，开边界条件。",
+    "外部跃迁 $v=0$。",
+    "二聚体指标 $m<M$。",
+    "只分析局部二聚体 Fock 块。",
+    "不包含全局张量积分解、相互作用或热力学极限。"
+  ],
+  "mechanism_object_domains": {
+    "FockDimerFull": "$v=0$ 时的全占据二聚体态。"
+  }
+}

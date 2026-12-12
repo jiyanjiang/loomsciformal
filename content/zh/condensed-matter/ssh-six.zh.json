@@ -20,29 +20,29 @@
     "sec-related-nodes": "相关节点"
   },
   "sections": {
-    "sec-what-this-chapter-asks": "四格点 SSH 构造如何扩展到六格点开链？交替 hopping 是否仍有手征对称？Fock 提升是否仍能还原单粒子矩阵、保持粒子数，并在 $v=0$ 时给出边缘零模？\\n\\n本章对 hopping 为 $v,w,v,w,v$ 的六格点链回答这些问题。",
-    "sec-learning-objectives": "读完本章，读者应能：\\n\\n1. 写出六格点 SSH Hamiltonian；\\n2. 识别六格点手征算符；\\n3. 陈述 $\\\\Gamma H\\\\Gamma=-H$；\\n4. 把 Hamiltonian 提升到 64 维 Fock 空间；\\n5. 陈述单粒子扇区等价；\\n6. 在 $v=0$ 时识别左右边缘零模；\\n7. 陈述六模扇区维数 $1,6,15,20,15,6,1$。",
-    "sec-prerequisites": "- `cm-ssh` 的四格点 SSH 链；\\n- `cm-ssh-second-quantized` 的二次量子化 SSH 构造；\\n- `cm-ssh-spectrum` 的粒子数扇区结构。",
-    "sec-physical-picture": "六格点开 SSH 链的交替 hopping 为\\n\\n$v,w,v,w,v$。\\n\\n单粒子 Hamiltonian 是六乘六矩阵，只在五条最近邻键上有非零元。手征算符为\\n\\n$\\\\Gamma=\\\\operatorname{diag}(1,-1,1,-1,1,-1)$。\\n\\n由于每条键都连接相反宇称格点，用 $\\\\Gamma$ 共轭会改变每个 hopping 的符号：\\n\\n$\\\\Gamma H\\\\Gamma=-H$。\\n\\n当 $v=0$ 时，链解耦为三个二聚体加两个孤立边缘格点。格点 0 与 5 的边缘态是精确单粒子零模；它们的一粒子 Fock 像也是二次量子化 Hamiltonian 的精确零模。\\n\\n六模 Fock 空间维数为 $2^6=64$。粒子数扇区维数为\\n\\n$1,6,15,20,15,6,1$。\\n\\n对实 hopping，Fock Hamiltonian 是 Hermitian 的，并与总粒子数算符对易；这些性质与四格点情形一致。\\n\\n本章不计算完整多体谱，也不取热力学极限。",
-    "sec-proof-sketches": "**Hermiticity。** 矩阵的非零 hopping 元素实且对称；检查六乘六矩阵元素即可证明实 $v,w$ 下 $H_6^\\\\dagger=H_6$。\\n\\n**手征对称。** 每个非零元素都连接偶格点与奇格点；用 $\\\\operatorname{diag}(1,-1,1,-1,1,-1)$ 共轭会改变每个 hopping 的符号。\\n\\n**单粒子扇区。** 通用二次量子化定理适用：$c_i^\\\\dagger c_j|\\\\{j\\\\}\\\\rangle=|\\\\{i\\\\}\\\\rangle$，所以 $H_{F,6}$ 在单粒子扇区上的作用精确等于 $H_6$。\\n\\n**边缘零模。** 当 $v=0$ 时，$H_6\\\\psi=0$ 的第一行与最后一行给出 $\\\\psi_1=0$ 与 $\\\\psi_4=0$。因此边缘向量 $|0\\\\rangle$ 与 $|5\\\\rangle$ 是精确零模；Fock 像由单粒子等价推出。\\n\\n**粒子数守恒。** 每个双线性 $c_i^\\\\dagger c_j$ 删除一个粒子并产生一个粒子，因此保持占据基数。总粒子数算符对角，故与求和算符对易。\\n\\n**扇区维数。** 从六个模式中选 $k$ 个占据，得到 $\\\\operatorname{Nat.choose}6k$。",
-    "sec-formalization-notes": "Lean 文件为 `LoomSciPhys/SSHSix.lean`。它定义六格点矩阵、手征算符、边缘零模向量与 Fock 提升；证明 Hermiticity、手征对称、单粒子扇区定理、边缘零模、粒子数守恒、Fock Hermiticity 与扇区维数。\\n\\n证明是有限维的。Fock 提升使用通用 `secondQuantized` 构造；六格点特有的工作在于显式矩阵与零模计算。",
-    "sec-common-misconceptions": "- **六格点链不是两个四格点链的拷贝。** 它是一条有五条键的单一开链。\\n- **Fock 空间是 64 维。** 不是 6 维。\\n- **边缘零模是一粒子态。** 它们不是完整多体简并定理。\\n- **本章没有取热力学极限。** 链仍然只有六个格点。",
-    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\\n\\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.\\n- `negele-ormsby-1988` — J. W. Negele and H. Orland, *Quantum Many-Particle Systems*, Addison-Wesley, 1988, Ch. 1.",
+    "sec-what-this-chapter-asks": "四格点 SSH 构造如何扩展到六格点开链？交替 hopping 是否仍有手征对称？Fock 提升是否仍能还原单粒子矩阵、保持粒子数，并在 $v=0$ 时给出边缘零模？\n\n本章对 hopping 为 $v,w,v,w,v$ 的六格点链回答这些问题。",
+    "sec-learning-objectives": "读完本章，读者应能：\n\n1. 写出六格点 SSH Hamiltonian；\n2. 识别六格点手征算符；\n3. 陈述 $\\Gamma H\\Gamma=-H$；\n4. 把 Hamiltonian 提升到 64 维 Fock 空间；\n5. 陈述单粒子扇区等价；\n6. 在 $v=0$ 时识别左右边缘零模；\n7. 陈述六模扇区维数 $1,6,15,20,15,6,1$。",
+    "sec-prerequisites": "- `cm-ssh` 的四格点 SSH 链；\n- `cm-ssh-second-quantized` 的二次量子化 SSH 构造；\n- `cm-ssh-spectrum` 的粒子数扇区结构。",
+    "sec-physical-picture": "六格点开 SSH 链的交替 hopping 为\n\n$v,w,v,w,v$。\n\n单粒子 Hamiltonian 是六乘六矩阵，只在五条最近邻键上有非零元。手征算符为\n\n$\\Gamma=\\operatorname{diag}(1,-1,1,-1,1,-1)$。\n\n由于每条键都连接相反宇称格点，用 $\\Gamma$ 共轭会改变每个 hopping 的符号：\n\n$\\Gamma H\\Gamma=-H$。\n\n当 $v=0$ 时，链解耦为三个二聚体加两个孤立边缘格点。格点 0 与 5 的边缘态是精确单粒子零模；它们的一粒子 Fock 像也是二次量子化 Hamiltonian 的精确零模。\n\n六模 Fock 空间维数为 $2^6=64$。粒子数扇区维数为\n\n$1,6,15,20,15,6,1$。\n\n对实 hopping，Fock Hamiltonian 是 Hermitian 的，并与总粒子数算符对易；这些性质与四格点情形一致。\n\n本章不计算完整多体谱，也不取热力学极限。",
+    "sec-proof-sketches": "**Hermiticity。** 矩阵的非零 hopping 元素实且对称；检查六乘六矩阵元素即可证明实 $v,w$ 下 $H_6^\\dagger=H_6$。\n\n**手征对称。** 每个非零元素都连接偶格点与奇格点；用 $\\operatorname{diag}(1,-1,1,-1,1,-1)$ 共轭会改变每个 hopping 的符号。\n\n**单粒子扇区。** 通用二次量子化定理适用：$c_i^\\dagger c_j|\\{j\\}\\rangle=|\\{i\\}\\rangle$，所以 $H_{F,6}$ 在单粒子扇区上的作用精确等于 $H_6$。\n\n**边缘零模。** 当 $v=0$ 时，$H_6\\psi=0$ 的第一行与最后一行给出 $\\psi_1=0$ 与 $\\psi_4=0$。因此边缘向量 $|0\\rangle$ 与 $|5\\rangle$ 是精确零模；Fock 像由单粒子等价推出。\n\n**粒子数守恒。** 每个双线性 $c_i^\\dagger c_j$ 删除一个粒子并产生一个粒子，因此保持占据基数。总粒子数算符对角，故与求和算符对易。\n\n**扇区维数。** 从六个模式中选 $k$ 个占据，得到 $\\operatorname{Nat.choose}6k$。",
+    "sec-formalization-notes": "Lean 文件为 `LoomSciPhys/SSHSix.lean`。它定义六格点矩阵、手征算符、边缘零模向量与 Fock 提升；证明 Hermiticity、手征对称、单粒子扇区定理、边缘零模、粒子数守恒、Fock Hermiticity 与扇区维数。\n\n证明是有限维的。Fock 提升使用通用 `secondQuantized` 构造；六格点特有的工作在于显式矩阵与零模计算。",
+    "sec-common-misconceptions": "- **六格点链不是两个四格点链的拷贝。** 它是一条有五条键的单一开链。\n- **Fock 空间是 64 维。** 不是 6 维。\n- **边缘零模是一粒子态。** 它们不是完整多体简并定理。\n- **本章没有取热力学极限。** 链仍然只有六个格点。",
+    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\n\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.\n- `negele-ormsby-1988` — J. W. Negele and H. Orland, *Quantum Many-Particle Systems*, Addison-Wesley, 1988, Ch. 1.",
     "sec-related-nodes": "本章把 `cm-ssh` 与 `cm-ssh-second-quantized` 扩展到六格点，说明四格点构造并非偶然：手征对称、单粒子扇区、边缘零模、粒子数守恒、Hermiticity 与扇区维数都延续下来。"
   },
   "definitions": {
-    "def-ssh-six-hamiltonian": "六格点开 SSH Hamiltonian 为\\n\\n$H_6(v,w)=v(|0\\\\rangle\\\\langle1|+|1\\\\rangle\\\\langle0|)+w(|1\\\\rangle\\\\langle2|+|2\\\\rangle\\\\langle1|)+v(|2\\\\rangle\\\\langle3|+|3\\\\rangle\\\\langle2|)+w(|3\\\\rangle\\\\langle4|+|4\\\\rangle\\\\langle3|)+v(|4\\\\rangle\\\\langle5|+|5\\\\rangle\\\\langle4|)$。\\n\\n它是作用在 $\\\\mathbb{C}^6$ 上的六乘六矩阵。",
-    "def-ssh-six-chiral": "六格点手征算符为\\n\\n$\\\\Gamma_6=\\\\operatorname{diag}(1,-1,1,-1,1,-1)$。\\n\\n它满足 $\\\\Gamma_6^2=I$，并与六格点 SSH Hamiltonian 反交换。",
-    "def-ssh-six-fock-hamiltonian": "二次量子化六格点 Hamiltonian 为\\n\\n$H_{F,6}(v,w)=\\\\sum_{i,j}H_6(v,w)_{ij}c_i^\\\\dagger c_j$，\\n\\n作用在 64 维六模 Fock 空间上。"
+    "def-ssh-six-hamiltonian": "六格点开 SSH Hamiltonian 为\n\n$H_6(v,w)=v(|0\\rangle\\langle1|+|1\\rangle\\langle0|)+w(|1\\rangle\\langle2|+|2\\rangle\\langle1|)+v(|2\\rangle\\langle3|+|3\\rangle\\langle2|)+w(|3\\rangle\\langle4|+|4\\rangle\\langle3|)+v(|4\\rangle\\langle5|+|5\\rangle\\langle4|)$。\n\n它是作用在 $\\mathbb{C}^6$ 上的六乘六矩阵。",
+    "def-ssh-six-chiral": "六格点手征算符为\n\n$\\Gamma_6=\\operatorname{diag}(1,-1,1,-1,1,-1)$。\n\n它满足 $\\Gamma_6^2=I$，并与六格点 SSH Hamiltonian 反交换。",
+    "def-ssh-six-fock-hamiltonian": "二次量子化六格点 Hamiltonian 为\n\n$H_{F,6}(v,w)=\\sum_{i,j}H_6(v,w)_{ij}c_i^\\dagger c_j$，\n\n作用在 64 维六模 Fock 空间上。"
   },
   "theorems": {
     "thm-ssh-six-hamiltonian-hermitian": "**陈述。** 对实 $v,w$，六格点 SSH Hamiltonian 是 Hermitian。",
-    "thm-ssh-six-chiral-symmetry": "**陈述。** 六格点手征算符满足\\n\\n$\\\\Gamma_6H_6(v,w)\\\\Gamma_6=-H_6(v,w)$。",
-    "thm-ssh-six-fock-one-particle": "**陈述。** 对每个单粒子向量 $\\\\psi\\\\in\\\\mathbb{C}^6$，\\n\\n$H_{F,6}(v,w)\\\\iota(\\\\psi)=\\\\iota(H_6(v,w)\\\\psi)$。\\n\\n因此单粒子扇区精确等于六格点 SSH 矩阵。",
-    "thm-ssh-six-fock-zero-modes": "**陈述。** 当 $v=0$ 时，Fock 态 $|\\\\{0\\\\}\\\\rangle$ 与 $|\\\\{5\\\\}\\\\rangle$ 是精确零模：\\n\\n$H_{F,6}(0,w)|\\\\{0\\\\}\\\\rangle=0$，$H_{F,6}(0,w)|\\\\{5\\\\}\\\\rangle=0$。",
-    "thm-ssh-six-fock-number-conservation": "**陈述。** 总粒子数算符与六格点 Fock Hamiltonian 对易：\\n\\n$NH_{F,6}(v,w)=H_{F,6}(v,w)N$。",
+    "thm-ssh-six-chiral-symmetry": "**陈述。** 六格点手征算符满足\n\n$\\Gamma_6H_6(v,w)\\Gamma_6=-H_6(v,w)$。",
+    "thm-ssh-six-fock-one-particle": "**陈述。** 对每个单粒子向量 $\\psi\\in\\mathbb{C}^6$，\n\n$H_{F,6}(v,w)\\iota(\\psi)=\\iota(H_6(v,w)\\psi)$。\n\n因此单粒子扇区精确等于六格点 SSH 矩阵。",
+    "thm-ssh-six-fock-zero-modes": "**陈述。** 当 $v=0$ 时，Fock 态 $|\\{0\\}\\rangle$ 与 $|\\{5\\}\\rangle$ 是精确零模：\n\n$H_{F,6}(0,w)|\\{0\\}\\rangle=0$，$H_{F,6}(0,w)|\\{5\\}\\rangle=0$。",
+    "thm-ssh-six-fock-number-conservation": "**陈述。** 总粒子数算符与六格点 Fock Hamiltonian 对易：\n\n$NH_{F,6}(v,w)=H_{F,6}(v,w)N$。",
     "thm-ssh-six-fock-hermitian": "**陈述。** 对实 $v,w$，六格点 Fock Hamiltonian 是 Hermitian。",
-    "thm-ssh-six-fock-sector-dimensions": "**陈述。** $k$ 粒子扇区维数为\\n\\n$\\\\dim\\\\mathcal{F}_6^{(k)}=\\\\operatorname{Nat.choose}6k$。\\n\\n特别地，维数为 $1,6,15,20,15,6,1$。"
+    "thm-ssh-six-fock-sector-dimensions": "**陈述。** $k$ 粒子扇区维数为\n\n$\\dim\\mathcal{F}_6^{(k)}=\\operatorname{Nat.choose}6k$。\n\n特别地，维数为 $1,6,15,20,15,6,1$。"
   },
   "theorem_assumptions": {
     "thm-ssh-six-hamiltonian-hermitian": [
@@ -51,11 +51,11 @@
     ],
     "thm-ssh-six-chiral-symmetry": [
       "链有六格点，开边界条件。",
-      "手征算符为 $\\\\operatorname{diag}(1,-1,1,-1,1,-1)$。"
+      "手征算符为 $\\operatorname{diag}(1,-1,1,-1,1,-1)$。"
     ],
     "thm-ssh-six-fock-one-particle": [
-      "二次量子化 Hamiltonian 为 $H_{F,6}=\\\\sum H_{6,ij}c_i^\\\\dagger c_j$。",
-      "单粒子嵌入为 $\\\\psi\\\\mapsto\\\\sum\\\\psi_i|\\\\{i\\\\}\\\\rangle$。"
+      "二次量子化 Hamiltonian 为 $H_{F,6}=\\sum H_{6,ij}c_i^\\dagger c_j$。",
+      "单粒子嵌入为 $\\psi\\mapsto\\sum\\psi_i|\\{i\\}\\rangle$。"
     ],
     "thm-ssh-six-fock-zero-modes": [
       "链有六格点，开边界条件。",
@@ -83,7 +83,7 @@
   },
   "answers": {
     "ex-ssh-six-01": "hopping 为 $v,w,v,w,v$。Fock 空间有 $2^6=64$ 个态。",
-    "ex-ssh-six-02": "$\\\\Gamma_6=\\\\operatorname{diag}(1,-1,1,-1,1,-1)$。",
+    "ex-ssh-six-02": "$\\Gamma_6=\\operatorname{diag}(1,-1,1,-1,1,-1)$。",
     "ex-ssh-six-03": "键 $0$–$1$ 的 hopping 为 $v=0$，键 $4$–$5$ 的 hopping 也为 $v=0$。因此格点 0 与 5 不与邻居耦合。",
     "ex-ssh-six-04": "粒子数 $0,1,2,3,4,5,6$ 对应维数 $1,6,15,20,15,6,1$。"
   },

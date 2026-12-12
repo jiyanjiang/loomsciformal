@@ -3,7 +3,7 @@
   "title": "统一偶数长度 SSH 开链",
   "subtitle": "$2M+2$ 格点的单一构造、Fock 提升与边缘模",
   "part_title": "多体基础",
-  "lead": "本章把四格点与六格点 SSH 构造统一为 $2M+2$ 格点开链，hopping 为 $v,w,v,\\\\dots,v$。统一证明 Hermiticity、手征对称、$v=0$ 边缘零模、Fock 单粒子扇区等价、Fock 边缘零模、粒子数守恒、Fock Hermiticity 与扇区维数。",
+  "lead": "本章把四格点与六格点 SSH 构造统一为 $2M+2$ 格点开链，hopping 为 $v,w,v,\\dots,v$。统一证明 Hermiticity、手征对称、$v=0$ 边缘零模、Fock 单粒子扇区等价、Fock 边缘零模、粒子数守恒、Fock Hermiticity 与扇区维数。",
   "section_titles": {
     "sec-what-this-chapter-asks": "本章要回答什么",
     "sec-learning-objectives": "学习目标",
@@ -20,30 +20,30 @@
     "sec-related-nodes": "相关节点"
   },
   "sections": {
-    "sec-what-this-chapter-asks": "四格点与六格点 SSH 构造能否写成一个族？$2M+2$ 格点、hopping 为 $v,w,v,w,\\\\dots,v$ 的开链 Hamiltonian 是什么？手征对称是否统一成立？边缘零模是否对每个 $M$ 都保留？\\n\\n本章给出单一有限链定义，并对 $M$ 统一证明结构性质。",
-    "sec-learning-objectives": "读完本章，读者应能：\\n\\n1. 写出统一偶数长度 SSH Hamiltonian；\\n2. 识别交替手征算符；\\n3. 陈述统一手征对称；\\n4. 在 $v=0$ 时识别两个边缘零模；\\n5. 把链提升到 $2^{2M+2}$ 维 Fock 空间；\\n6. 陈述单粒子扇区等价与 Fock 零模；\\n7. 陈述粒子数守恒、Fock Hermiticity 与扇区维数。",
-    "sec-prerequisites": "- `cm-ssh-six` 的六格点扩展；\\n- `cm-ssh-second-quantized` 的二次量子化构造；\\n- `cm-ssh-spectrum` 的粒子数扇区结构。",
-    "sec-physical-picture": "统一开链有\\n\\n$N=2M+2$\\n\\n个格点，由 `Fin (2M+2)` 索引。hopping 模式为\\n\\n$v,w,v,w,\\\\dots,v$。\\n\\n首尾键都是 $v$，所以当 $v=0$ 时两个边缘格点与其余链解耦。手征算符是交替对角矩阵\\n\\n$\\\\Gamma=\\\\operatorname{diag}(1,-1,1,-1,\\\\dots)$。\\n\\n每条键都连接偶格点与奇格点，因此\\n\\n$\\\\Gamma H\\\\Gamma=-H$。\\n\\n二次量子化 Hamiltonian 为\\n\\n$H_F=\\\\sum_{i,j}H_{ij}c_i^\\\\dagger c_j$，\\n\\n作用在 $2^{2M+2}$ 维 Fock 空间上。单粒子扇区精确等于单粒子链；当 $v=0$ 时，边缘一粒子态提升为 Fock 空间的精确零模。\\n\\n总粒子数算符与 $H_F$ 对易；实 hopping 下 Fock Hamiltonian Hermitian。$k$ 粒子扇区维数为 $\\\\operatorname{Nat.choose}(2M+2)k$。\\n\\n本章不计算完整多体谱，也不取热力学极限。",
-    "sec-proof-sketches": "**Hermiticity。** 对实 $v,w$，矩阵实且对称。证明检查两个相邻情形，并利用系数实性。\\n\\n**手征对称。** 若 $i,j$ 相邻，则一奇一偶，手征符号乘积为 $-1$；若不相邻，Hamiltonian 元素为零。因此逐元素得到 $\\\\Gamma H\\\\Gamma=-H$。\\n\\n**边缘零模。** 当 $v=0$ 时，从格点 0 出发唯一可能的耦合是 $0$–$1$ 键，强度为 $v=0$；从格点 $2M+1$ 出发唯一可能的耦合是 $(2M)$–$(2M+1)$ 键，强度也为 $v=0$。因此两个边缘向量都是零模。\\n\\n**Fock 提升。** 通用二次量子化定理适用：在单粒子扇区上 $c_i^\\\\dagger c_j|\\\\{j\\\\}\\\\rangle=|\\\\{i\\\\}\\\\rangle$。边缘零模通过单粒子嵌入提升。\\n\\n**粒子数守恒与 Hermiticity。** 它们继承自通用有限二次量子化性质。\\n\\n**扇区维数。** $k$ 粒子扇区是 $2M+2$ 元集合的 $k$ 元子集，因此基数为 $\\\\operatorname{Nat.choose}(2M+2)k$。",
-    "sec-formalization-notes": "Lean 文件为 `LoomSciPhys/SSHChain.lean`。它定义统一链 Hamiltonian、手征算符、边缘零模与 Fock 提升，并证明上面八条陈述。\\n\\n单粒子矩阵由 `Fin (2M+2)` 索引。链长取 $2M+2$ 以确保两个非空边缘。Fock 提升使用通用 `secondQuantized` 构造。",
-    "sec-common-misconceptions": "- **统一链不是周期链。** 它是开链。\\n- **链长按构造为偶数。** 使用 $2M+2$ 个格点以保留两个边缘。\\n- **边缘零模是一粒子态。** 它们本身不决定完整多体谱。\\n- **没有取热力学极限。** $M$ 是有限参数。",
-    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\\n\\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.\\n- `negele-ormsby-1988` — J. W. Negele and H. Orland, *Quantum Many-Particle Systems*, Addison-Wesley, 1988, Ch. 1.",
+    "sec-what-this-chapter-asks": "四格点与六格点 SSH 构造能否写成一个族？$2M+2$ 格点、hopping 为 $v,w,v,w,\\dots,v$ 的开链 Hamiltonian 是什么？手征对称是否统一成立？边缘零模是否对每个 $M$ 都保留？\n\n本章给出单一有限链定义，并对 $M$ 统一证明结构性质。",
+    "sec-learning-objectives": "读完本章，读者应能：\n\n1. 写出统一偶数长度 SSH Hamiltonian；\n2. 识别交替手征算符；\n3. 陈述统一手征对称；\n4. 在 $v=0$ 时识别两个边缘零模；\n5. 把链提升到 $2^{2M+2}$ 维 Fock 空间；\n6. 陈述单粒子扇区等价与 Fock 零模；\n7. 陈述粒子数守恒、Fock Hermiticity 与扇区维数。",
+    "sec-prerequisites": "- `cm-ssh-six` 的六格点扩展；\n- `cm-ssh-second-quantized` 的二次量子化构造；\n- `cm-ssh-spectrum` 的粒子数扇区结构。",
+    "sec-physical-picture": "统一开链有\n\n$N=2M+2$\n\n个格点，由 `Fin (2M+2)` 索引。hopping 模式为\n\n$v,w,v,w,\\dots,v$。\n\n首尾键都是 $v$，所以当 $v=0$ 时两个边缘格点与其余链解耦。手征算符是交替对角矩阵\n\n$\\Gamma=\\operatorname{diag}(1,-1,1,-1,\\dots)$。\n\n每条键都连接偶格点与奇格点，因此\n\n$\\Gamma H\\Gamma=-H$。\n\n二次量子化 Hamiltonian 为\n\n$H_F=\\sum_{i,j}H_{ij}c_i^\\dagger c_j$，\n\n作用在 $2^{2M+2}$ 维 Fock 空间上。单粒子扇区精确等于单粒子链；当 $v=0$ 时，边缘一粒子态提升为 Fock 空间的精确零模。\n\n总粒子数算符与 $H_F$ 对易；实 hopping 下 Fock Hamiltonian Hermitian。$k$ 粒子扇区维数为 $\\operatorname{Nat.choose}(2M+2)k$。\n\n本章不计算完整多体谱，也不取热力学极限。",
+    "sec-proof-sketches": "**Hermiticity。** 对实 $v,w$，矩阵实且对称。证明检查两个相邻情形，并利用系数实性。\n\n**手征对称。** 若 $i,j$ 相邻，则一奇一偶，手征符号乘积为 $-1$；若不相邻，Hamiltonian 元素为零。因此逐元素得到 $\\Gamma H\\Gamma=-H$。\n\n**边缘零模。** 当 $v=0$ 时，从格点 0 出发唯一可能的耦合是 $0$–$1$ 键，强度为 $v=0$；从格点 $2M+1$ 出发唯一可能的耦合是 $(2M)$–$(2M+1)$ 键，强度也为 $v=0$。因此两个边缘向量都是零模。\n\n**Fock 提升。** 通用二次量子化定理适用：在单粒子扇区上 $c_i^\\dagger c_j|\\{j\\}\\rangle=|\\{i\\}\\rangle$。边缘零模通过单粒子嵌入提升。\n\n**粒子数守恒与 Hermiticity。** 它们继承自通用有限二次量子化性质。\n\n**扇区维数。** $k$ 粒子扇区是 $2M+2$ 元集合的 $k$ 元子集，因此基数为 $\\operatorname{Nat.choose}(2M+2)k$。",
+    "sec-formalization-notes": "Lean 文件为 `LoomSciPhys/SSHChain.lean`。它定义统一链 Hamiltonian、手征算符、边缘零模与 Fock 提升，并证明上面八条陈述。\n\n单粒子矩阵由 `Fin (2M+2)` 索引。链长取 $2M+2$ 以确保两个非空边缘。Fock 提升使用通用 `secondQuantized` 构造。",
+    "sec-common-misconceptions": "- **统一链不是周期链。** 它是开链。\n- **链长按构造为偶数。** 使用 $2M+2$ 个格点以保留两个边缘。\n- **边缘零模是一粒子态。** 它们本身不决定完整多体谱。\n- **没有取热力学极限。** $M$ 是有限参数。",
+    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\n\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.\n- `negele-ormsby-1988` — J. W. Negele and H. Orland, *Quantum Many-Particle Systems*, Addison-Wesley, 1988, Ch. 1.",
     "sec-related-nodes": "本章把 `cm-ssh` 与 `cm-ssh-six` 统一为一个有限链族，给出统一手征对称、边缘零模与 Fock 结构。"
   },
   "definitions": {
-    "def-ssh-chain-hamiltonian": "统一偶数长度开 SSH Hamiltonian 定义在 `Fin (2M+2)` 上，最近邻 hopping 为\\n\\n$v,w,v,w,\\\\dots,v$。\\n\\n等价地，$H_{ij}$ 仅在 $|i-j|=1$ 时非零；从偶格点出发的键为 $v$，从奇格点出发的键为 $w$。",
-    "def-ssh-chain-chiral": "统一手征算符为\\n\\n$\\\\Gamma=\\\\operatorname{diag}(1,-1,1,-1,\\\\dots)$，\\n\\n在格点 $i$ 上的元素为 $(-1)^i$。",
-    "def-ssh-chain-fock-hamiltonian": "统一 Fock 提升为\\n\\n$H_F(v,w)=\\\\sum_{i,j}H(v,w)_{ij}c_i^\\\\dagger c_j$，\\n\\n作用在 $2M+2$ 模 Fock 空间上。"
+    "def-ssh-chain-hamiltonian": "统一偶数长度开 SSH Hamiltonian 定义在 `Fin (2M+2)` 上，最近邻 hopping 为\n\n$v,w,v,w,\\dots,v$。\n\n等价地，$H_{ij}$ 仅在 $|i-j|=1$ 时非零；从偶格点出发的键为 $v$，从奇格点出发的键为 $w$。",
+    "def-ssh-chain-chiral": "统一手征算符为\n\n$\\Gamma=\\operatorname{diag}(1,-1,1,-1,\\dots)$，\n\n在格点 $i$ 上的元素为 $(-1)^i$。",
+    "def-ssh-chain-fock-hamiltonian": "统一 Fock 提升为\n\n$H_F(v,w)=\\sum_{i,j}H(v,w)_{ij}c_i^\\dagger c_j$，\n\n作用在 $2M+2$ 模 Fock 空间上。"
   },
   "theorems": {
     "thm-ssh-chain-hamiltonian-hermitian": "**陈述。** 对实 $v,w$，统一 SSH Hamiltonian 是 Hermitian。",
-    "thm-ssh-chain-chiral-symmetry": "**陈述。** 统一手征算符满足\\n\\n$\\\\Gamma H(v,w)\\\\Gamma=-H(v,w)$。",
-    "thm-ssh-chain-zero-modes": "**陈述。** 当 $v=0$ 时，左右边缘一粒子态是精确零模：\\n\\n$H(0,w)|0\\\\rangle=0$，$H(0,w)|2M+1\\\\rangle=0$。",
-    "thm-ssh-chain-fock-one-particle": "**陈述。** 在单粒子扇区上，\\n\\n$H_F(v,w)\\\\iota(\\\\psi)=\\\\iota(H(v,w)\\\\psi)$\\n\\n对每个 $\\\\psi\\\\in\\\\mathbb{C}^{2M+2}$ 成立。",
-    "thm-ssh-chain-fock-zero-modes": "**陈述。** 当 $v=0$ 时，边缘一粒子 Fock 态是精确零模：\\n\\n$H_F(0,w)|\\\\{0\\\\}\\\\rangle=0$，$H_F(0,w)|\\\\{2M+1\\\\}\\\\rangle=0$。",
-    "thm-ssh-chain-fock-number-conservation": "**陈述。** 总粒子数算符与 $H_F$ 对易：\\n\\n$NH_F(v,w)=H_F(v,w)N$。",
+    "thm-ssh-chain-chiral-symmetry": "**陈述。** 统一手征算符满足\n\n$\\Gamma H(v,w)\\Gamma=-H(v,w)$。",
+    "thm-ssh-chain-zero-modes": "**陈述。** 当 $v=0$ 时，左右边缘一粒子态是精确零模：\n\n$H(0,w)|0\\rangle=0$，$H(0,w)|2M+1\\rangle=0$。",
+    "thm-ssh-chain-fock-one-particle": "**陈述。** 在单粒子扇区上，\n\n$H_F(v,w)\\iota(\\psi)=\\iota(H(v,w)\\psi)$\n\n对每个 $\\psi\\in\\mathbb{C}^{2M+2}$ 成立。",
+    "thm-ssh-chain-fock-zero-modes": "**陈述。** 当 $v=0$ 时，边缘一粒子 Fock 态是精确零模：\n\n$H_F(0,w)|\\{0\\}\\rangle=0$，$H_F(0,w)|\\{2M+1\\}\\rangle=0$。",
+    "thm-ssh-chain-fock-number-conservation": "**陈述。** 总粒子数算符与 $H_F$ 对易：\n\n$NH_F(v,w)=H_F(v,w)N$。",
     "thm-ssh-chain-fock-hermitian": "**陈述。** 对实 $v,w$，统一 Fock Hamiltonian 是 Hermitian。",
-    "thm-ssh-chain-fock-sector-dimensions": "**陈述。** $k$ 粒子扇区维数为\\n\\n$\\\\dim\\\\mathcal{F}_{2M+2}^{(k)}=\\\\operatorname{Nat.choose}(2M+2)k$。"
+    "thm-ssh-chain-fock-sector-dimensions": "**陈述。** $k$ 粒子扇区维数为\n\n$\\dim\\mathcal{F}_{2M+2}^{(k)}=\\operatorname{Nat.choose}(2M+2)k$。"
   },
   "theorem_assumptions": {
     "thm-ssh-chain-hamiltonian-hermitian": [
@@ -60,8 +60,8 @@
       "边缘格点为 $0$ 与 $2M+1$。"
     ],
     "thm-ssh-chain-fock-one-particle": [
-      "Fock Hamiltonian 为 $H_F=\\\\sum H_{ij}c_i^\\\\dagger c_j$。",
-      "单粒子嵌入为 $\\\\psi\\\\mapsto\\\\sum\\\\psi_i|\\\\{i\\\\}\\\\rangle$。"
+      "Fock Hamiltonian 为 $H_F=\\sum H_{ij}c_i^\\dagger c_j$。",
+      "单粒子嵌入为 $\\psi\\mapsto\\sum\\psi_i|\\{i\\}\\rangle$。"
     ],
     "thm-ssh-chain-fock-zero-modes": [
       "链有 $2M+2$ 格点，开边界条件。",
@@ -88,7 +88,7 @@
   },
   "answers": {
     "ex-ssh-chain-01": "有 $2M+2$ 个格点与 $2M+1$ 条最近邻键。",
-    "ex-ssh-chain-02": "$M=2$ 时有六个格点，$\\\\Gamma=\\\\operatorname{diag}(1,-1,1,-1,1,-1)$。",
+    "ex-ssh-chain-02": "$M=2$ 时有六个格点，$\\Gamma=\\operatorname{diag}(1,-1,1,-1,1,-1)$。",
     "ex-ssh-chain-03": "相邻索引奇偶相反，所以一个手征符号为 $+1$，另一个为 $-1$；乘积为 $-1$。",
     "ex-ssh-chain-04": "边缘格点为 $0$ 与 $2M+1$。"
   },

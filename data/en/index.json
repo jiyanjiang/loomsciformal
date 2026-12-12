@@ -242,7 +242,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-fock-dimer.json",
       "theorem_count": 2,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-ssh-chain-fock-dimer-block",
+      "title": "Two-particle dimer zero mode and local Fock block",
+      "subtitle": "Completing the four-state dimer block at v = 0",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 18,
+      "reading_minutes": 13,
+      "url": "/formal/data/en/condensed-matter/ssh-chain-fock-dimer-block.json",
+      "markdown": "/formal/data/en/condensed-matter/ssh-chain-fock-dimer-block.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-fock-dimer-block.json",
+      "theorem_count": 1,
+      "status": "source"
     }
   ],
-  "mechanism_count": 17
+  "mechanism_count": 18
 }

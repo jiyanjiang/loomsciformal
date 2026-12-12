@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All seventy-five theorem statements in the seventeen chapters are currently `proved` and
+All seventy-six theorem statements in the eighteen chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -328,3 +328,10 @@ with the two edge zero modes.
 `cm-ssh-chain-fock-dimer` — Fock lifts of the symmetric and antisymmetric
 dimer states, with one-particle energies `w` and `-w`. These are the
 one-particle tensor-product factors of the `v = 0` many-body spectrum.
+
+
+## Eighteenth chapter and two-particle dimer zero mode
+
+`cm-ssh-chain-fock-dimer-block` — the fully occupied dimer state is a zero
+mode at `v = 0`, completing the local dimer Fock block spectrum
+`0,w,-w,0`. It also records the LaTeX overlay repair for C1 pages.

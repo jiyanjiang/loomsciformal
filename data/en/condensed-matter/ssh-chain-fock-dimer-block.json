@@ -1,0 +1,238 @@
+{
+  "schema": "loomsci.formal.chapter.v1",
+  "language": "en",
+  "chapter_id": "cm-ssh-chain-fock-dimer-block",
+  "slug": "ssh-chain-fock-dimer-block",
+  "mechanism_ref": "mechanisms/cm-ssh-chain-fock-dimer-block.json",
+  "title": "Two-particle dimer zero mode and local Fock block",
+  "subtitle": "Completing the four-state dimer block at v = 0",
+  "part": 3,
+  "part_title": "Many-body foundations",
+  "order": 18,
+  "reading_minutes": 13,
+  "prerequisites": [
+    "cm-ssh-chain-fock-dimer",
+    "cm-ssh-chain-zero-modes"
+  ],
+  "translation_status": "source",
+  "updated_at": "2026-12-12",
+  "node_refs": [
+    "cm-ssh-chain-fock-dimer",
+    "cm-ssh-chain-zero-modes"
+  ],
+  "sections": [
+    {
+      "id": "sec-what-this-chapter-asks",
+      "heading": "What this chapter asks",
+      "body_markdown": "What is the fourth state in the local dimer Fock block? Is the fully occupied\ndimer state a zero mode? Does this complete the local eigenvalue list\n`0, w, -w, 0`?\n\nThis chapter proves that the fully occupied dimer state is an exact zero mode\nof the unified chain at `v = 0`."
+    },
+    {
+      "id": "sec-learning-objectives",
+      "heading": "Learning objectives",
+      "body_markdown": "After this chapter, a reader should be able to:\n\n1. write the fully occupied dimer state;\n2. explain why it is annihilated by the `w` hopping;\n3. state the local Fock block eigenvalues `0, w, -w, 0`;\n4. explain how the block fits into the tensor-product structure."
+    },
+    {
+      "id": "sec-prerequisites",
+      "heading": "Prerequisites",
+      "body_markdown": "- the Fock dimer one-particle states from `cm-ssh-chain-fock-dimer`;\n- the exact zero-mode analysis from `cm-ssh-chain-zero-modes`."
+    },
+    {
+      "id": "sec-physical-picture",
+      "heading": "Physical picture",
+      "body_markdown": "At `v = 0`, each dimer block has four states:\n\n`|0>`, `|2m+1>`, `|2m+2>`, `|2m+1,2m+2>`.\n\nThe one-particle symmetric and antisymmetric combinations have energies\n\n`w`, `-w`.\n\nThe vacuum has energy `0`. The fully occupied dimer state is also a zero mode:\nthe hopping tries to move a particle from one dimer site to the other, but the\ntarget site is already occupied, so the process is blocked by Fermi statistics.\n\nThus the local dimer Fock block has eigenvalues\n\n`0, w, -w, 0`.\n\nThis completes the local tensor-product factor. The full many-body spectrum at\n`v = 0` is obtained by combining these factors over all dimers and the edge\nzero modes."
+    },
+    {
+      "id": "sec-definitions",
+      "heading": "Definitions"
+    },
+    {
+      "id": "sec-theorems",
+      "heading": "Theorems"
+    },
+    {
+      "id": "sec-proof-sketches",
+      "heading": "Proof sketches",
+      "body_markdown": "On the two dimer sites, the only nonzero terms are\n\n`c_{2m+1}† c_{2m+2}` and `c_{2m+2}† c_{2m+1}`.\n\nOn the fully occupied state `|2m+1,2m+2>`, the annihilation operator removes one\nparticle, but the target site is still occupied, so the creation operator is\nblocked. Both terms vanish. All other terms have zero coefficient at `v = 0`.\n\nTherefore the state is a zero mode."
+    },
+    {
+      "id": "sec-formalization-notes",
+      "heading": "Formalization notes",
+      "body_markdown": "The Lean file is `LoomSciPhys/SSHChainFockDimer.lean`. It proves the full dimer\nzero-mode theorem by expanding the second-quantized Hamiltonian and checking\nthe two possible nonzero hopping terms.\n\nCombined with the earlier one-particle dimer eigenstates, this gives the local\nFock block spectrum\n\n`0, w, -w, 0`."
+    },
+    {
+      "id": "sec-exercises",
+      "heading": "Exercises"
+    },
+    {
+      "id": "sec-answers",
+      "heading": "Answers"
+    },
+    {
+      "id": "sec-common-misconceptions",
+      "heading": "Common misconceptions",
+      "body_markdown": "- **The full dimer state is not a one-particle state.** It is the two-particle\n  state of the dimer block.\n- **The local block is not fourfold degenerate.** Its eigenvalues are\n  `0, w, -w, 0`.\n- **The tensor-product statement is not fully formalized.** This chapter\n  proves the missing local zero mode; the global tensor decomposition remains\n  future work.\n- **No thermodynamic limit is taken.**"
+    },
+    {
+      "id": "sec-references",
+      "heading": "References",
+      "body_markdown": "- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger,\n  “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on\n  Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016."
+    },
+    {
+      "id": "sec-related-nodes",
+      "heading": "Related nodes",
+      "body_markdown": "This chapter completes the local dimer Fock block of\n`cm-ssh-chain-fock-dimer`. The next step is the global tensor-product\ndecomposition or an interacting extension."
+    }
+  ],
+  "definitions": [
+    {
+      "id": "def-ssh-chain-fock-dimer-full",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+      "body_markdown": "The fully occupied dimer state is\n\n`|2m+1, 2m+2>`.\n\nIt is the two-particle basis state of the dimer block."
+    }
+  ],
+  "theorems": [
+    {
+      "id": "thm-ssh-chain-fock-dimer-full-zero",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-fock-dimer-block",
+      "mechanism_id": "cm-ssh-chain-fock-dimer-block",
+      "chapter_title": "Two-particle dimer zero mode and local Fock block",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainFockDimer.lean",
+      "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "m < M."
+      ],
+      "dependencies": [
+        "def-ssh-chain-fock-dimer-full"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The fully occupied dimer state is an exact zero mode:\n\n`H_F(0,w) |2m+1,2m+2> = 0`."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-ssh-chain-block-01",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "List the four states of one dimer Fock block."
+    },
+    {
+      "id": "ex-ssh-chain-block-02",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "Why is the fully occupied dimer state a zero mode?"
+    },
+    {
+      "id": "ex-ssh-chain-block-03",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "What are the eigenvalues of the local dimer Fock block?"
+    },
+    {
+      "id": "ex-ssh-chain-block-04",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "How do the local dimer blocks combine to give the full `v = 0` many-body\nspectrum?"
+    }
+  ],
+  "answers": [
+    {
+      "for": "ex-ssh-chain-block-01",
+      "body_markdown": "`|0>`, `|2m+1>`, `|2m+2>`, `|2m+1,2m+2>`."
+    },
+    {
+      "for": "ex-ssh-chain-block-02",
+      "body_markdown": "The hopping would move one particle to an already occupied site, so both\nhopping terms are blocked."
+    },
+    {
+      "for": "ex-ssh-chain-block-03",
+      "body_markdown": "`0, w, -w, 0`."
+    },
+    {
+      "for": "ex-ssh-chain-block-04",
+      "body_markdown": "Take tensor products of the four-state dimer blocks, multiply by the edge\nzero-mode choices, and add the local energies."
+    }
+  ],
+  "mechanism": {
+    "schema": "loomsci.formal.mechanism.v1",
+    "mechanism_id": "cm-ssh-chain-fock-dimer-block",
+    "title": "Two-particle dimer zero mode and local Fock block",
+    "representation": "finite_dimensional_uniform_ssh_fock_dimer_block",
+    "objects": [
+      {
+        "id": "FockDimerFull",
+        "fields": {
+          "state": "|2m+1,2m+2>",
+          "energy": "0"
+        },
+        "domain": "Fully occupied dimer state at v = 0."
+      }
+    ],
+    "params": {
+      "sites": "2M+2",
+      "dimer_pairs": "M",
+      "statistics": "fermionic",
+      "interaction": "none",
+      "boundary": "open",
+      "local_block_spectrum": "0,w,-w,0"
+    },
+    "conditions": [
+      "The chain has 2M+2 sites with open boundary conditions.",
+      "The outer hopping v is zero.",
+      "The dimer index satisfies m < M.",
+      "Only the local dimer Fock block is analyzed.",
+      "No global tensor-product decomposition, interaction, or thermodynamic limit."
+    ],
+    "laws": [
+      {
+        "id": "thm-ssh-chain-fock-dimer-full-zero",
+        "src": "FockDimerFull",
+        "dst": "FockDimerFull",
+        "domain": "Fully occupied dimer state.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_fock_dimer_full_zero"
+        ],
+        "assumptions": [
+          "The chain has 2M+2 sites with open boundary conditions.",
+          "The outer hopping v is zero.",
+          "m < M."
+        ],
+        "dependencies": [
+          "def-ssh-chain-fock-dimer-full"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+        "lean_file": "LoomSciPhys/SSHChainFockDimer.lean",
+        "statement_markdown": "**Statement.** The fully occupied dimer state is an exact zero mode:\n\n`H_F(0,w) |2m+1,2m+2> = 0`."
+      }
+    ],
+    "outputs": [
+      "Two-particle dimer zero mode",
+      "Local Fock block spectrum 0,w,-w,0"
+    ],
+    "composition_edges": [],
+    "source_review_status": "pending",
+    "numerical_status": "not_run",
+    "evidence_status": "open",
+    "composition_status": "none",
+    "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+    "hashes": {
+      "chapter_markdown_sha256": "d533b3bae83a2e0f0538a073f9b2ec14a2c9c8bf4930f61909971dd1bcfab065",
+      "mechanism_card_sha256": "83811bd7d8f1afa66132e2857382ce6b7806c37b4f8d2f3df68cbd6cec625013",
+      "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+    }
+  }
+}

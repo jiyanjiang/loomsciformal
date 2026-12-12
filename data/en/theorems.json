@@ -995,6 +995,30 @@
       "statement_markdown": "**Statement.** The Fock symmetric dimer state is an eigenstate with energy `w`:\n\n`H_F(0,w) ι(d_+(m)) = w ι(d_+(m))`."
     },
     {
+      "id": "thm-ssh-chain-fock-dimer-full-zero",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-fock-dimer-block",
+      "mechanism_id": "cm-ssh-chain-fock-dimer-block",
+      "chapter_title": "Two-particle dimer zero mode and local Fock block",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainFockDimer.lean",
+      "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "m < M."
+      ],
+      "dependencies": [
+        "def-ssh-chain-fock-dimer-full"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The fully occupied dimer state is an exact zero mode:\n\n`H_F(0,w) |2m+1,2m+2> = 0`."
+    },
+    {
       "id": "thm-ssh-chain-fock-edge-subspace-zero",
       "type": "theorem",
       "chapter_id": "cm-ssh-chain-spectrum",

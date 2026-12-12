@@ -244,3 +244,17 @@ correspondence or a literature source review.
 - The local block has physical eigenvalues `0,w,-w,0`; only `±w` are proved here.
 - No full tensor-product decomposition, interaction, or thermodynamic limit.
 - Source review remains `pending`.
+
+## cm-ssh-chain-fock-dimer-block
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-ssh-chain-fock-dimer-full-zero` | fully occupied dimer state is a zero mode | `LoomSciPhys.sshChain_fock_dimer_full_zero` | passed |
+
+### Boundary
+
+- Unified even-length open chain with `v = 0`.
+- Only the local two-particle dimer zero mode is added.
+- Together with the one-particle dimer modes, the local Fock block spectrum is `0,w,-w,0`.
+- No global tensor-product decomposition, interaction, or thermodynamic limit.
+- Source review remains `pending`.

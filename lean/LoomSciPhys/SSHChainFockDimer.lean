@@ -55,4 +55,85 @@ theorem sshChain_fock_dimer_minus_eigen (M : ℕ) (w : ℂ) (m : ℕ) (hm : m < 
   rw [sshChainFockHamiltonian, secondQuantized_oneParticle,
     sshChain_dimer_minus_eigen, oneParticleState_smul]
 
+
+/-- At `v = 0`, the odd-column entries outside the dimer partner vanish. -/
+lemma sshChain_h_col_odd_zero (M : ℕ) (w : ℂ) (m : ℕ) (hm : m < M)
+    (i : Fin (2 * M + 2)) (hi : i.val ≠ 2 * m + 2) :
+    sshChainHamiltonian M 0 w i ⟨2 * m + 1, by omega⟩ = 0 := by
+  by_cases h2 : i.val = 2 * m
+  · simp [sshChainHamiltonian, Matrix.of_apply, h2]
+  · simp [sshChainHamiltonian, Matrix.of_apply, h2, hi]
+    omega
+
+/-- At `v = 0`, the even-column entries outside the dimer partner vanish. -/
+lemma sshChain_h_col_even_zero (M : ℕ) (w : ℂ) (m : ℕ) (hm : m < M)
+    (i : Fin (2 * M + 2)) (hi : i.val ≠ 2 * m + 1) :
+    sshChainHamiltonian M 0 w i ⟨2 * m + 2, by omega⟩ = 0 := by
+  by_cases h3 : i.val = 2 * m + 3
+  · simp [sshChainHamiltonian, Matrix.of_apply, h3]
+  · simp [sshChainHamiltonian, Matrix.of_apply, h3, hi]
+
+/-- The fully occupied dimer state. -/
+def sshChainFockDimerFull (M : ℕ) (m : ℕ) (hm : m < M) :
+    NModeState (2 * M + 2) :=
+  fockBasis ({⟨2 * m + 1, by omega⟩, ⟨2 * m + 2, by omega⟩} :
+    Finset (Fin (2 * M + 2)))
+
+/-- `thm-ssh-chain-fock-dimer-full-zero`: the fully occupied dimer state is a
+zero mode at `v = 0`. -/
+theorem sshChain_fock_dimer_full_zero (M : ℕ) (w : ℂ) (m : ℕ) (hm : m < M) :
+    sshChainFockHamiltonian M 0 w *ᵥ sshChainFockDimerFull M m hm = 0 := by
+  unfold sshChainFockDimerFull
+  rw [sshChainFockHamiltonian, secondQuantized]
+  simp only [sum_mulVec, smul_mulVec']
+  apply Finset.sum_eq_zero
+  intro i _
+  apply Finset.sum_eq_zero
+  intro j _
+  by_cases hj : j ∈ ({⟨2 * m + 1, by omega⟩, ⟨2 * m + 2, by omega⟩} :
+      Finset (Fin (2 * M + 2)))
+  · have hj' : j = ⟨2 * m + 1, by omega⟩ ∨ j = ⟨2 * m + 2, by omega⟩ := by
+      simpa using hj
+    by_cases hi : i ∈ ({⟨2 * m + 1, by omega⟩, ⟨2 * m + 2, by omega⟩} :
+        Finset (Fin (2 * M + 2)))
+    · have hi' : i = ⟨2 * m + 1, by omega⟩ ∨ i = ⟨2 * m + 2, by omega⟩ := by
+        simpa using hi
+      by_cases hij : i = j
+      · subst hij
+        have hz : sshChainHamiltonian M 0 w i i = 0 := by
+          simp [sshChainHamiltonian, Matrix.of_apply]
+        rw [hz]
+        simp
+      · rcases hj' with rfl | rfl
+        · rcases hi' with rfl | rfl
+          · exact (hij rfl).elim
+          · rw [fockCreate_annihilate_basis_of_ne
+              (i := ⟨2 * m + 1, by omega⟩) (j := ⟨2 * m + 2, by omega⟩)]
+            · simp
+            · intro h
+              exact hij (by simpa using h)
+        · rcases hi' with rfl | rfl
+          · rw [fockCreate_annihilate_basis_of_ne
+              (i := ⟨2 * m + 2, by omega⟩) (j := ⟨2 * m + 1, by omega⟩)]
+            · simp
+            · intro h
+              exact hij (by simpa using h)
+          · exact (hij rfl).elim
+    · have hz : sshChainHamiltonian M 0 w i j = 0 := by
+        rcases hj' with rfl | rfl
+        · apply sshChain_h_col_odd_zero M w m hm i
+          intro h
+          apply hi
+          have hfin : i = ⟨2 * m + 2, by omega⟩ := Fin.ext h
+          simp [hfin]
+        · apply sshChain_h_col_even_zero M w m hm i
+          intro h
+          apply hi
+          have hfin : i = ⟨2 * m + 1, by omega⟩ := Fin.ext h
+          simp [hfin]
+      rw [hz]
+      simp
+  · rw [← Matrix.mulVec_mulVec, fockAnnihilate_basis]
+    simp [hj]
+
 end LoomSciPhys

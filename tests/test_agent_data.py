@@ -21,10 +21,10 @@ class AgentDataTest(unittest.TestCase):
         theorems = json.loads((DATA / "theorems.json").read_text(encoding="utf-8"))
         self.assertEqual(index["language"], "en")
         self.assertEqual(theorems["language"], "en")
-        self.assertEqual(len(index["chapters"]), 17)
-        self.assertEqual(len(theorems["theorems"]), 75)
+        self.assertEqual(len(index["chapters"]), 18)
+        self.assertEqual(len(theorems["theorems"]), 76)
         self.assertEqual({c["chapter_id"] for c in index["chapters"]},
-                         {"cm-spin", "cm-heisenberg-dimer", "cm-three-spin-heisenberg", "cm-ssh", "cm-fock-car", "cm-fock-n", "cm-ssh-second-quantized", "cm-ssh-many-body", "cm-ssh-chiral", "cm-ssh-spectrum", "cm-ssh-six", "cm-ssh-chain", "cm-ssh-chain-chiral", "cm-ssh-chain-spectrum", "cm-ssh-chain-zero-modes", "cm-ssh-chain-dimer-spectrum", "cm-ssh-chain-fock-dimer"})
+                         {"cm-spin", "cm-heisenberg-dimer", "cm-three-spin-heisenberg", "cm-ssh", "cm-fock-car", "cm-fock-n", "cm-ssh-second-quantized", "cm-ssh-many-body", "cm-ssh-chiral", "cm-ssh-spectrum", "cm-ssh-six", "cm-ssh-chain", "cm-ssh-chain-chiral", "cm-ssh-chain-spectrum", "cm-ssh-chain-zero-modes", "cm-ssh-chain-dimer-spectrum", "cm-ssh-chain-fock-dimer", "cm-ssh-chain-fock-dimer-block"})
 
     def test_ids_are_unique_and_chapter_matches(self):
         chapters = [
@@ -78,7 +78,7 @@ class AgentDataTest(unittest.TestCase):
             )
         }
         self.assertEqual(registry["schema"], "loomsci.formal.mechanisms.v1")
-        self.assertEqual(len(registry["mechanisms"]), 17)
+        self.assertEqual(len(registry["mechanisms"]), 18)
         for mechanism in registry["mechanisms"]:
             chapter = chapters[mechanism["mechanism_id"]]
             self.assertEqual(

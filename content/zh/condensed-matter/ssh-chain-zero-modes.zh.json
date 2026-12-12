@@ -3,7 +3,7 @@
   "title": "精确一粒子零模维数",
   "subtitle": "为什么 $v=0$ 统一链恰好有两个零模",
   "part_title": "多体基础",
-  "lead": "本章证明：当 $v=0$ 且 $w\\\\neq0$ 时，统一链的每个单粒子零模都必须在所有二聚体格点上为零；因此零模空间恰好是两维边缘子空间。该结论也提升到 Fock 空间的一粒子扇区。",
+  "lead": "本章证明：当 $v=0$ 且 $w\\neq0$ 时，统一链的每个单粒子零模都必须在所有二聚体格点上为零；因此零模空间恰好是两维边缘子空间。该结论也提升到 Fock 空间的一粒子扇区。",
   "section_titles": {
     "sec-what-this-chapter-asks": "本章要回答什么",
     "sec-learning-objectives": "学习目标",
@@ -20,55 +20,55 @@
     "sec-related-nodes": "相关节点"
   },
   "sections": {
-    "sec-what-this-chapter-asks": "当 $v=0$ 时，统一链有两个边缘零模；还有别的零模吗？二聚体格点 $(1,2),(3,4),\\\\dots,(2M-1,2M)$ 上会发生什么？这个结论如何提升到 Fock 空间的一粒子扇区？\\n\\n本章证明每个单粒子零模必须在所有非边缘格点上为零；结合两个边缘零模，零模空间精确为两维。",
-    "sec-learning-objectives": "读完本章，读者应能：\\n\\n1. 写出 $v=0$ 链的二聚体配对；\\n2. 解释为什么每对二聚体迫使两个分量都为零；\\n3. 陈述每个零模都只支撑在边缘；\\n4. 把结论提升到 Fock 一粒子扇区；\\n5. 断言一粒子零模空间是两维。",
-    "sec-prerequisites": "- `cm-ssh-chain` 的统一链；\\n- `cm-ssh-chain-spectrum` 的块/零模结构；\\n- `cm-ssh-second-quantized` 的单粒子嵌入。",
-    "sec-physical-picture": "当 $v=0$ 时，统一链的 hopping 为\\n\\n$0,w,0,w,\\\\dots,0$。\\n\\n非边缘格点形成不相交的二聚体\\n\\n$(1,2),(3,4),\\\\dots,(2M-1,2M)$。\\n\\n每个二聚体贡献二乘二块\\n\\n$\\\\begin{pmatrix}0&w\\\\\\\\ w&0\\\\end{pmatrix}$，\\n\\n在 $w\\\\neq0$ 时它只有零零向量。因此零模不能在任何二聚体格点上有支撑；它只能支撑在边缘格点\\n\\n$0$ 与 $2M+1$ 上。\\n\\n两个边缘态本身是零模，所以单粒子零模空间恰好是\\n\\n$\\\\operatorname{span}\\\\{|0\\\\rangle,|2M+1\\\\rangle\\\\}$，\\n\\n维数为 2。\\n\\n同一结论在 Fock 空间一粒子扇区中成立：零模空间恰好是\\n\\n$\\\\operatorname{span}\\\\{|\\\\{0\\\\}\\\\rangle,|\\\\{2M+1\\\\}\\\\rangle\\\\}$。\\n\\n本章不计算非零二聚体本征值或完整多体谱。",
-    "sec-proof-sketches": "**单粒子情形。** 在第 $2m+2$ 行，唯一的非零 hopping 是到 $2m+1$ 的 $w$ 键，因此\\n\\n$(H\\\\psi)(2m+2)=w\\\\psi(2m+1)$。\\n\\n在第 $2m+1$ 行，唯一的非零 hopping 是到 $2m+2$ 的 $w$ 键，因此\\n\\n$(H\\\\psi)(2m+1)=w\\\\psi(2m+2)$。\\n\\n若 $H\\\\psi=0$ 且 $w\\\\neq0$，两个分量都为零。\\n\\n**Fock 一粒子情形。** 单粒子等价给出\\n\\n$H_F(0,w)\\\\iota(\\\\psi)=\\\\iota(H(0,w)\\\\psi)$。\\n\\n嵌入是单射，所以 $H_F\\\\iota(\\\\psi)=0$ 推出 $H\\\\psi=0$；再用单粒子结果。\\n\\n**精确维数。** 两个边缘态是零模（`cm-ssh-chain-spectrum` 中已证），且每个零模只支撑在边缘。因此零模空间精确为两维。",
-    "sec-formalization-notes": "Lean 文件为 `LoomSciPhys/SSHChainZeroModes.lean`。它证明二聚体行公式、单粒子消失定理与 Fock 一粒子消失定理。\\n\\n证明使用 $w\\\\neq0$ 消去二聚体 hopping。边缘零模本身来自更早的统一链构造。",
-    "sec-common-misconceptions": "- **不存在二聚体零模。** 当 $w\\\\neq0$ 时，二聚体块可逆。\\n- **边缘模不是整个 Fock 空间。** 它们只张成一粒子扇区中的二维子空间。\\n- **结论需要 $w\\\\neq0$。** 若 $w=0$，整条链完全解耦。\\n- **本章不计算完整多体谱。** 只识别一粒子零模空间。",
-    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\\n\\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.\\n- `negele-ormsby-1988` — J. W. Negele and H. Orland, *Quantum Many-Particle Systems*, Addison-Wesley, 1988, Ch. 1.",
+    "sec-what-this-chapter-asks": "当 $v=0$ 时，统一链有两个边缘零模；还有别的零模吗？二聚体格点 $(1,2),(3,4),\\dots,(2M-1,2M)$ 上会发生什么？这个结论如何提升到 Fock 空间的一粒子扇区？\n\n本章证明每个单粒子零模必须在所有非边缘格点上为零；结合两个边缘零模，零模空间精确为两维。",
+    "sec-learning-objectives": "读完本章，读者应能：\n\n1. 写出 $v=0$ 链的二聚体配对；\n2. 解释为什么每对二聚体迫使两个分量都为零；\n3. 陈述每个零模都只支撑在边缘；\n4. 把结论提升到 Fock 一粒子扇区；\n5. 断言一粒子零模空间是两维。",
+    "sec-prerequisites": "- `cm-ssh-chain` 的统一链；\n- `cm-ssh-chain-spectrum` 的块/零模结构；\n- `cm-ssh-second-quantized` 的单粒子嵌入。",
+    "sec-physical-picture": "当 $v=0$ 时，统一链的 hopping 为\n\n$0,w,0,w,\\dots,0$。\n\n非边缘格点形成不相交的二聚体\n\n$(1,2),(3,4),\\dots,(2M-1,2M)$。\n\n每个二聚体贡献二乘二块\n\n$\\begin{pmatrix}0&w\\\\ w&0\\end{pmatrix}$，\n\n在 $w\\neq0$ 时它只有零零向量。因此零模不能在任何二聚体格点上有支撑；它只能支撑在边缘格点\n\n$0$ 与 $2M+1$ 上。\n\n两个边缘态本身是零模，所以单粒子零模空间恰好是\n\n$\\operatorname{span}\\{|0\\rangle,|2M+1\\rangle\\}$，\n\n维数为 2。\n\n同一结论在 Fock 空间一粒子扇区中成立：零模空间恰好是\n\n$\\operatorname{span}\\{|\\{0\\}\\rangle,|\\{2M+1\\}\\rangle\\}$。\n\n本章不计算非零二聚体本征值或完整多体谱。",
+    "sec-proof-sketches": "**单粒子情形。** 在第 $2m+2$ 行，唯一的非零 hopping 是到 $2m+1$ 的 $w$ 键，因此\n\n$(H\\psi)(2m+2)=w\\psi(2m+1)$。\n\n在第 $2m+1$ 行，唯一的非零 hopping 是到 $2m+2$ 的 $w$ 键，因此\n\n$(H\\psi)(2m+1)=w\\psi(2m+2)$。\n\n若 $H\\psi=0$ 且 $w\\neq0$，两个分量都为零。\n\n**Fock 一粒子情形。** 单粒子等价给出\n\n$H_F(0,w)\\iota(\\psi)=\\iota(H(0,w)\\psi)$。\n\n嵌入是单射，所以 $H_F\\iota(\\psi)=0$ 推出 $H\\psi=0$；再用单粒子结果。\n\n**精确维数。** 两个边缘态是零模（`cm-ssh-chain-spectrum` 中已证），且每个零模只支撑在边缘。因此零模空间精确为两维。",
+    "sec-formalization-notes": "Lean 文件为 `LoomSciPhys/SSHChainZeroModes.lean`。它证明二聚体行公式、单粒子消失定理与 Fock 一粒子消失定理。\n\n证明使用 $w\\neq0$ 消去二聚体 hopping。边缘零模本身来自更早的统一链构造。",
+    "sec-common-misconceptions": "- **不存在二聚体零模。** 当 $w\\neq0$ 时，二聚体块可逆。\n- **边缘模不是整个 Fock 空间。** 它们只张成一粒子扇区中的二维子空间。\n- **结论需要 $w\\neq0$。** 若 $w=0$，整条链完全解耦。\n- **本章不计算完整多体谱。** 只识别一粒子零模空间。",
+    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\n\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.\n- `negele-ormsby-1988` — J. W. Negele and H. Orland, *Quantum Many-Particle Systems*, Addison-Wesley, 1988, Ch. 1.",
     "sec-related-nodes": "本章完成统一链 $v=0$ 零模分析，证明一粒子零模空间精确为两维。下一步是非零二聚体谱或相互作用扩展。"
   },
   "definitions": {
-    "def-ssh-chain-dimer-pairs": "对 $m=0,\\\\dots,M-1$，二聚体配对为\\n\\n$(2m+1,2m+2)$。\\n\\n当 $v=0$ 时，唯一的非零 hopping 是这些配对内部的 $w$ 键。",
-    "def-ssh-chain-one-particle-zero-mode": "单粒子零模是满足\\n\\n$H(0,w)\\\\psi=0$\\n\\n的向量 $\\\\psi\\\\in\\\\mathbb{C}^{2M+2}$。\\n\\nFock 一粒子零模是其嵌入 $\\\\iota(\\\\psi)$ 被 $H_F(0,w)$ 湮灭的向量 $\\\\psi$。"
+    "def-ssh-chain-dimer-pairs": "对 $m=0,\\dots,M-1$，二聚体配对为\n\n$(2m+1,2m+2)$。\n\n当 $v=0$ 时，唯一的非零 hopping 是这些配对内部的 $w$ 键。",
+    "def-ssh-chain-one-particle-zero-mode": "单粒子零模是满足\n\n$H(0,w)\\psi=0$\n\n的向量 $\\psi\\in\\mathbb{C}^{2M+2}$。\n\nFock 一粒子零模是其嵌入 $\\iota(\\psi)$ 被 $H_F(0,w)$ 湮灭的向量 $\\psi$。"
   },
   "theorems": {
-    "thm-ssh-chain-one-particle-zero-modes-are-edge": "**陈述。** 每个单粒子零模在所有二聚体格点上为零：\\n\\n$H(0,w)\\\\psi=0\\\\;\\\\Rightarrow\\\\;\\\\psi(2m+1)=\\\\psi(2m+2)=0$\\n\\n对所有 $m<M$ 成立。",
-    "thm-ssh-chain-fock-one-particle-zero-modes-are-edge": "**陈述。** 在 Fock 一粒子扇区中，每个零模的二聚体分量都为零：\\n\\n$H_F(0,w)\\\\iota(\\\\psi)=0\\\\;\\\\Rightarrow\\\\;\\\\psi(2m+1)=\\\\psi(2m+2)=0$\\n\\n对所有 $m<M$ 成立。"
+    "thm-ssh-chain-one-particle-zero-modes-are-edge": "**陈述。** 每个单粒子零模在所有二聚体格点上为零：\n\n$H(0,w)\\psi=0\\;\\Rightarrow\\;\\psi(2m+1)=\\psi(2m+2)=0$\n\n对所有 $m<M$ 成立。",
+    "thm-ssh-chain-fock-one-particle-zero-modes-are-edge": "**陈述。** 在 Fock 一粒子扇区中，每个零模的二聚体分量都为零：\n\n$H_F(0,w)\\iota(\\psi)=0\\;\\Rightarrow\\;\\psi(2m+1)=\\psi(2m+2)=0$\n\n对所有 $m<M$ 成立。"
   },
   "theorem_assumptions": {
     "thm-ssh-chain-one-particle-zero-modes-are-edge": [
       "链有 $2M+2$ 格点，开边界条件。",
       "外部跃迁 $v=0$。",
-      "二聚体跃迁 $w\\\\neq0$。",
-      "$H(0,w)\\\\psi=0$。"
+      "二聚体跃迁 $w\\neq0$。",
+      "$H(0,w)\\psi=0$。"
     ],
     "thm-ssh-chain-fock-one-particle-zero-modes-are-edge": [
       "链有 $2M+2$ 格点，开边界条件。",
       "外部跃迁 $v=0$。",
-      "二聚体跃迁 $w\\\\neq0$。",
-      "$H_F(0,w)\\\\iota(\\\\psi)=0$。"
+      "二聚体跃迁 $w\\neq0$。",
+      "$H_F(0,w)\\iota(\\psi)=0$。"
     ]
   },
   "exercises": {
     "ex-ssh-chain-zero-01": "列出 $M=3$ 时的二聚体配对。",
     "ex-ssh-chain-zero-02": "写出 $v=0$ 时的二乘二二聚体块。",
-    "ex-ssh-chain-zero-03": "为什么 $w\\\\neq0$ 会迫使零模的二聚体两个分量都为零？",
+    "ex-ssh-chain-zero-03": "为什么 $w\\neq0$ 会迫使零模的二聚体两个分量都为零？",
     "ex-ssh-chain-zero-04": "为什么一粒子零模空间精确为两维？"
   },
   "answers": {
     "ex-ssh-chain-zero-01": "$M=3$ 时配对为 $(1,2)$、$(3,4)$、$(5,6)$。链有八个格点，边缘格点为 $0$ 与 $7$。",
-    "ex-ssh-chain-zero-02": "块为 $\\\\begin{pmatrix}0&w\\\\\\\\ w&0\\\\end{pmatrix}$。",
-    "ex-ssh-chain-zero-03": "两个方程是 $w\\\\psi_{\\\\mathrm{odd}}=0$ 与 $w\\\\psi_{\\\\mathrm{even}}=0$。由于 $w\\\\neq0$，两个分量都必须为零。",
+    "ex-ssh-chain-zero-02": "块为 $\\begin{pmatrix}0&w\\\\ w&0\\end{pmatrix}$。",
+    "ex-ssh-chain-zero-03": "两个方程是 $w\\psi_{\\mathrm{odd}}=0$ 与 $w\\psi_{\\mathrm{even}}=0$。由于 $w\\neq0$，两个分量都必须为零。",
     "ex-ssh-chain-zero-04": "每个零模只支撑在两个边缘格点上，而两个边缘态都是零模。因此零模空间恰好是它们的二维张成。"
   },
   "mechanism_title": "精确一粒子零模维数机制",
   "mechanism_conditions": [
     "链有 $2M+2$ 格点，开边界条件。",
     "外部跃迁 $v=0$。",
-    "二聚体跃迁 $w\\\\neq0$。",
+    "二聚体跃迁 $w\\neq0$。",
     "只分析一粒子零模空间。",
     "不包含完整多体谱、相互作用或热力学极限。"
   ],
