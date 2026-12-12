@@ -335,7 +335,6 @@
         "dst": "ChainFock",
         "domain": "Alternating chain and chiral signs (-1)^i.",
         "lean_declarations": [
-          "LoomSciPhys.fockChiral_secondQuantized",
           "LoomSciPhys.sshChain_fock_chiral_symmetry"
         ],
         "assumptions": [
@@ -412,7 +411,6 @@
         "domain": "Real hoppings on the unified Fock space.",
         "lean_declarations": [
           "LoomSciPhys.sshChainFockHamiltonian_real",
-          "LoomSciPhys.conjState_mulVec_of_real",
           "LoomSciPhys.sshChain_fock_particle_hole"
         ],
         "assumptions": [
@@ -449,7 +447,7 @@
     "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
     "hashes": {
       "chapter_markdown_sha256": "a5529ac531befe1c8c267724880ec4563b006585c5cb750370347a8a7bebd8dd",
-      "mechanism_card_sha256": "3e43486a6cb87b9cfbfe2233b365e5c43d536555c71aa9575bed8944359f1392",
+      "mechanism_card_sha256": "02a616a24484edb3277a6a186ce9f603f9ea1dbc84979542d7e434403e68556e",
       "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
     }
   }

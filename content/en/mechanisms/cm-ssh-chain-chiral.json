@@ -57,7 +57,6 @@
       "dst": "ChainFock",
       "domain": "Alternating chain and chiral signs (-1)^i.",
       "lean_declarations": [
-        "LoomSciPhys.fockChiral_secondQuantized",
         "LoomSciPhys.sshChain_fock_chiral_symmetry"
       ]
     },
@@ -86,7 +85,6 @@
       "domain": "Real hoppings on the unified Fock space.",
       "lean_declarations": [
         "LoomSciPhys.sshChainFockHamiltonian_real",
-        "LoomSciPhys.conjState_mulVec_of_real",
         "LoomSciPhys.sshChain_fock_particle_hole"
       ]
     }
