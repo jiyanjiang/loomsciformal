@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All nineteen theorem statements in the four chapters are currently `proved` and
+All twenty-four theorem statements in the five chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -227,3 +227,12 @@ in the formal library.
 matrix, chiral symmetry, symmetric spectrum, edge zero modes at `v = 0`, and
 the absence of nonzero zero modes when `v != 0`. It deliberately stops before
 Fock space, winding number, and bulk-boundary correspondence.
+
+
+## Fifth chapter and many-body infrastructure
+
+`cm-fock-car` — two-mode finite Fock space and canonical anticommutation. It
+defines explicit creation/annihilation matrices, verifies all three CAR
+families, identifies the vacuum, and proves the number operators are diagonal.
+It is infrastructure for later second quantization, not a thermodynamic-limit
+construction.

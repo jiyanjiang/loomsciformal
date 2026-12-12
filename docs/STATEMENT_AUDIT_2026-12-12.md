@@ -21,3 +21,20 @@ correspondence or a literature source review.
 - There is no Fock space, CAR, winding number, or thermodynamic limit.
 - `v = 0` is the zero-mode limit for this chosen open chain; `w = 0` is not.
 - Source review remains `pending`.
+
+## cm-fock-car
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-fock-car-creation-annihilation` | creation–annihilation anticommutators | `LoomSciPhys.car_creation_annihilation` | passed |
+| `thm-fock-car-creation-creation` | creation–creation anticommutators | `LoomSciPhys.car_creation_creation` | passed |
+| `thm-fock-car-annihilation-annihilation` | annihilation–annihilation anticommutators | `LoomSciPhys.car_annihilation_annihilation` | passed |
+| `thm-fock-vacuum` | both annihilators kill `|00>` | `LoomSciPhys.vacuum_annihilated` | passed |
+| `thm-fock-number` | number operators are diagonal | `LoomSciPhys.number_operators` | passed |
+
+### Boundary
+
+- Two modes only, dimension four.
+- The matrices are an explicit representation, not the abstract CAR algebra.
+- No thermodynamic limit or second-quantized Hamiltonian is included.
+- Source review remains `pending`.

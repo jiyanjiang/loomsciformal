@@ -593,7 +593,7 @@ Agent：
 工程：
 - verify.sh 通过；
 - 12+ tests 通过；
-- 当前 4 章 / 19 个定理编号 / 33 个 Lean 声明；
+- 当前 5 章 / 24 个定理编号 / 38 个 Lean 声明；
 - 3 条标准公理；
 - 站内链接 0 broken；
 - build-info.json 存在；
@@ -643,6 +643,7 @@ https://www.loomsci.com/formal/llms.txt
 ```
 
 - [x] Phase 3a：`cm-three-spin-heisenberg` 对称三自旋三角形。
-- [x] Phase 3b：`cm-ssh` 四格点 SSH 开链（4 章 / 19 个定理编号 / 33 个 Lean 声明）。
+- [x] Phase 3b：`cm-ssh` 四格点 SSH 开链。
+- [x] Layer B：`cm-fock-car` 两模 Fock 空间与 CAR（5 章 / 24 个定理编号 / 38 个 Lean 声明）。
 
 框架完成后，下一章继续复用本规范。

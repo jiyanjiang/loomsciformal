@@ -78,6 +78,26 @@
       "publisher": "Springer",
       "year": 2016,
       "locator": "Ch. 1"
+    },
+    "negele-ormsby-1988": {
+      "authors": [
+        "J. W. Negele",
+        "H. Orland"
+      ],
+      "title": "Quantum Many-Particle Systems",
+      "publisher": "Addison-Wesley",
+      "year": 1988,
+      "locator": "Ch. 1"
+    },
+    "fetter-walecka-2003": {
+      "authors": [
+        "A. L. Fetter",
+        "J. D. Walecka"
+      ],
+      "title": "Quantum Theory of Many-Particle Systems",
+      "publisher": "Dover",
+      "year": 2003,
+      "locator": "Ch. 1"
     }
   }
 }

@@ -1,0 +1,89 @@
+{
+  "chapter_id": "cm-fock-car",
+  "title": "两模 Fock 空间与 CAR",
+  "subtitle": "有限占据基、产生/湮灭算符与正则反交换关系",
+  "part_title": "多体基础",
+  "lead": "本章建立最小的费米子 Fock 空间：两个模式、四个占据态。用显式矩阵定义产生/湮灭算符，并逐条验证 CAR。它是 SSH 二次量子化之前的基础设施层。",
+  "section_titles": {
+    "sec-what-this-chapter-asks": "本章要回答什么",
+    "sec-learning-objectives": "学习目标",
+    "sec-prerequisites": "预备知识",
+    "sec-physical-picture": "物理图像",
+    "sec-definitions": "定义",
+    "sec-theorems": "定理",
+    "sec-proof-sketches": "证明思路",
+    "sec-formalization-notes": "形式化说明",
+    "sec-exercises": "习题",
+    "sec-answers": "参考答案",
+    "sec-common-misconceptions": "常见误解",
+    "sec-references": "参考文献",
+    "sec-related-nodes": "相关节点"
+  },
+  "sections": {
+    "sec-what-this-chapter-asks": "费米子最小的 Fock 空间是什么？产生和湮灭算符如何在占据基上表示？正则反交换关系（CAR）具体是什么？\n\n本章建立两模式有限维基础设施层，是 SSH 链二次量子化的第一步。",
+    "sec-learning-objectives": "读完本章，读者应能：\n\n1. 写出两模式占据基；\n2. 写出产生/湮灭矩阵；\n3. 陈述三类 CAR；\n4. 验证真空被湮灭；\n5. 从占据基读出数算符。",
+    "sec-prerequisites": "- 有限维复矩阵；\n- 矩阵-向量乘法；\n- 占据数的直观概念；\n- 不要求预先学过 Fock 空间形式。",
+    "sec-physical-picture": "对无自旋费米子，每个模式只能空着或占据。两个模式有四个态：\n\n$|00\\rangle,|10\\rangle,|01\\rangle,|11\\rangle$。\n\n产生算符加入一个粒子，湮灭算符移除一个粒子，并带上正确的费米子符号。符号很关键：交换两个费米子会使态改变 $-1$。CAR 正是把这条符号规则代数化。\n\n模型刻意有限：不引入热力学极限、连续场或 CAR C*-代数。",
+    "sec-proof-sketches": "产生/湮灭矩阵是稀疏的。每个 CAR 恒等式都是有限矩阵等式；逐项检查四乘四矩阵即可。\n\n对模式 0，非零作用只有\n\n$a_0|10\\rangle=|00\\rangle$，$a_0|11\\rangle=|01\\rangle$，\n\n$a_0^\\dagger|00\\rangle=|10\\rangle$，$a_0^\\dagger|01\\rangle=|11\\rangle$。\n\n对模式 1，当模式 0 已占据时符号反转：\n\n$a_1|01\\rangle=|00\\rangle$，$a_1|11\\rangle=-|10\\rangle$，\n\n$a_1^\\dagger|00\\rangle=|01\\rangle$，$a_1^\\dagger|10\\rangle=-|11\\rangle$。\n\n直接相乘即可得到反交换子。",
+    "sec-formalization-notes": "Lean 目标文件是 `LoomSciPhys/FockCAR.lean`。它定义四维占据空间、产生/湮灭矩阵、真空和数算符；所有 CAR 恒等式都是 kernel-checked 矩阵恒等式。\n\n本章不表示无限 CAR 代数，也还没有把 SSH Hamiltonian 二次量子化。",
+    "sec-common-misconceptions": "- **Fock 空间不是自旋链。** 它是占据数空间。\n- **CAR 不是对易关系。** 费米子算符反交换。\n- **真空不是零向量。** 它是无占据态。\n- **这个有限模型不是热力学极限构造。**",
+    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\n\n- `negele-ormsby-1988` — J. W. Negele and H. Orland, *Quantum Many-Particle Systems*, Addison-Wesley, 1988, Ch. 1.\n- `fetter-walecka-2003` — A. L. Fetter and J. D. Walecka, *Quantum Theory of Many-Particle Systems*, Dover, 2003, Ch. 1.",
+    "sec-related-nodes": "本章提供 SSH 链二次量子化之前所需的有限 Fock 空间层，但还没有定义多体 Hamiltonian。"
+  },
+  "definitions": {
+    "def-fock-state-space": "两模 Fock 空间为\n\n$\\mathcal{F}_2=\\mathbb{C}^4$，\n\n占据基按如下顺序排列：\n\n$|00\\rangle,|10\\rangle,|01\\rangle,|11\\rangle$。\n\n第一位是模式 0，第二位是模式 1。它是单粒子 Fock 态，不是自旋链。",
+    "def-creation-annihilation": "湮灭算符 $a_0,a_1$ 与产生算符 $a_0^\\dagger,a_1^\\dagger$ 按通常的费米子符号规则作用在占据基上。\n\n对模式 1，当模式 0 已占据时，产生或湮灭会贡献一个负号。这是 CAR 在有限维中的来源。",
+    "def-fock-vacuum-number": "Fock 真空为 $|00\\rangle$。数算符为\n\n$n_0=a_0^\\dagger a_0$，$n_1=a_1^\\dagger a_1$。\n\n在占据基中它们是对角的，本征值为 $0$ 或 $1$。"
+  },
+  "theorems": {
+    "thm-fock-car-creation-annihilation": "**陈述。** 产生-湮灭反交换子成立：\n\n$\\{a_0,a_0^\\dagger\\}=1$，$\\{a_1,a_1^\\dagger\\}=1$，\n\n$\\{a_0,a_1^\\dagger\\}=0$，$\\{a_1,a_0^\\dagger\\}=0$。",
+    "thm-fock-car-creation-creation": "**陈述。** 产生算符反交换：\n\n$\\{a_0^\\dagger,a_1^\\dagger\\}=0$，\n\n且每个模式满足 $\\{a_i^\\dagger,a_i^\\dagger\\}=0$。",
+    "thm-fock-car-annihilation-annihilation": "**陈述。** 湮灭算符反交换：\n\n$\\{a_0,a_1\\}=0$，\n\n且每个模式满足 $\\{a_i,a_i\\}=0$。",
+    "thm-fock-vacuum": "**陈述。** 两个湮灭算符都湮灭真空：\n\n$a_0|00\\rangle=0$，$a_1|00\\rangle=0$。",
+    "thm-fock-number": "**陈述。** 数算符在占据基中是对角的：\n\n$n_0=\\operatorname{diag}(0,1,0,1)$，$n_1=\\operatorname{diag}(0,0,1,1)$。"
+  },
+  "theorem_assumptions": {
+    "thm-fock-car-creation-annihilation": [
+      "Fock 空间有两个模式，基为 $|00\\rangle,|10\\rangle,|01\\rangle,|11\\rangle$。",
+      "产生/湮灭矩阵使用费米子符号约定。"
+    ],
+    "thm-fock-car-creation-creation": [
+      "Fock 空间有两个模式，使用标准占据基。",
+      "产生算符使用费米子符号约定。"
+    ],
+    "thm-fock-car-annihilation-annihilation": [
+      "Fock 空间有两个模式，使用标准占据基。",
+      "湮灭算符使用费米子符号约定。"
+    ],
+    "thm-fock-vacuum": [
+      "Fock 真空为 $|00\\rangle$。",
+      "湮灭算符使用费米子符号约定。"
+    ],
+    "thm-fock-number": [
+      "占据基为 $|00\\rangle,|10\\rangle,|01\\rangle,|11\\rangle$。",
+      "数算符为 $n_i=a_i^\\dagger a_i$。"
+    ]
+  },
+  "exercises": {
+    "ex-fock-01": "写出四个占据态以及 $a_1^\\dagger$ 对每个态的作用。",
+    "ex-fock-02": "通过把两边作用在 $|10\\rangle$ 上，验证 $\\{a_0,a_1^\\dagger\\}=0$。",
+    "ex-fock-03": "解释为什么模式 1 的产生算符在 $|10\\rangle$ 上有负号，而在 $|00\\rangle$ 上没有。"
+  },
+  "answers": {
+    "ex-fock-01": "$a_1^\\dagger|00\\rangle=|01\\rangle$，$a_1^\\dagger|10\\rangle=-|11\\rangle$，而 $a_1^\\dagger|01\\rangle=a_1^\\dagger|11\\rangle=0$。",
+    "ex-fock-02": "$a_0 a_1^\\dagger|10\\rangle=a_0(-|11\\rangle)=-|01\\rangle$，而 $a_1^\\dagger a_0|10\\rangle=a_1^\\dagger|00\\rangle=|01\\rangle$。两者相加为零。",
+    "ex-fock-03": "在模式 0 已占据时产生模式 1，新粒子要越过一个已占据模式，产生费米子负号；对 $|00\\rangle$ 没有已占据模式需要越过。"
+  },
+  "mechanism_title": "两模 Fock 空间与 CAR 机制",
+  "mechanism_conditions": [
+    "Fock 空间有限，只有两个模式。",
+    "算符使用标准费米子符号约定。",
+    "不包含热力学极限或连续场。"
+  ],
+  "mechanism_object_domains": {
+    "FockSpace": "两个无自旋费米子模式。",
+    "CreationAnnihilation": "使用费米子符号约定的占据基。",
+    "FockVacuum": "空的两模 Fock 态。",
+    "NumberOperators": "对角占据数算符。"
+  }
+}

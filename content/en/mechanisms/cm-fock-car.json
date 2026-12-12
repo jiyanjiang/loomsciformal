@@ -1,0 +1,111 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-fock-car",
+  "title": "Two-mode Fock space and CAR",
+  "representation": "finite_dimensional_fermionic_fock_space",
+  "objects": [
+    {
+      "id": "FockSpace",
+      "fields": {
+        "state": "vector in C^4",
+        "basis": "|00>, |10>, |01>, |11>"
+      },
+      "domain": "Two spinless fermionic modes."
+    },
+    {
+      "id": "CreationAnnihilation",
+      "fields": {
+        "a0": "annihilate mode 0",
+        "a1": "annihilate mode 1",
+        "a0dag": "create mode 0",
+        "a1dag": "create mode 1"
+      },
+      "domain": "Occupation basis with the fermionic sign convention."
+    },
+    {
+      "id": "FockVacuum",
+      "fields": {
+        "vacuum": "|00>"
+      },
+      "domain": "Empty two-mode Fock state."
+    },
+    {
+      "id": "NumberOperators",
+      "fields": {
+        "n0": "a0dag a0",
+        "n1": "a1dag a1"
+      },
+      "domain": "Diagonal occupation-number operators."
+    }
+  ],
+  "params": {
+    "modes": "2",
+    "statistics": "fermionic",
+    "occupation": "0 or 1"
+  },
+  "conditions": [
+    "The Fock space is finite-dimensional with two modes.",
+    "The operators use the standard fermionic sign convention.",
+    "No thermodynamic limit or continuum field is included."
+  ],
+  "laws": [
+    {
+      "id": "thm-fock-car-creation-annihilation",
+      "src": "CreationAnnihilation",
+      "dst": "CreationAnnihilation",
+      "domain": "Two-mode creation and annihilation operators.",
+      "lean_declarations": [
+        "LoomSciPhys.car_creation_annihilation"
+      ]
+    },
+    {
+      "id": "thm-fock-car-creation-creation",
+      "src": "CreationAnnihilation",
+      "dst": "CreationAnnihilation",
+      "domain": "Creation operators in the two-mode Fock space.",
+      "lean_declarations": [
+        "LoomSciPhys.car_creation_creation"
+      ]
+    },
+    {
+      "id": "thm-fock-car-annihilation-annihilation",
+      "src": "CreationAnnihilation",
+      "dst": "CreationAnnihilation",
+      "domain": "Annihilation operators in the two-mode Fock space.",
+      "lean_declarations": [
+        "LoomSciPhys.car_annihilation_annihilation"
+      ]
+    },
+    {
+      "id": "thm-fock-vacuum",
+      "src": "FockVacuum",
+      "dst": "CreationAnnihilation",
+      "domain": "Empty occupation state and annihilation operators.",
+      "lean_declarations": [
+        "LoomSciPhys.vacuum_annihilated"
+      ]
+    },
+    {
+      "id": "thm-fock-number",
+      "src": "NumberOperators",
+      "dst": "FockSpace",
+      "domain": "Occupation basis and number operators.",
+      "lean_declarations": [
+        "LoomSciPhys.number_operators"
+      ]
+    }
+  ],
+  "outputs": [
+    "Creation-annihilation CAR",
+    "Creation-creation CAR",
+    "Annihilation-annihilation CAR",
+    "Vacuum annihilation",
+    "Diagonal number operators"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md"
+}

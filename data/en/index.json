@@ -60,7 +60,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-ssh.json",
       "theorem_count": 5,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-fock-car",
+      "title": "Two-mode Fock space and CAR",
+      "subtitle": "Finite occupation basis, creation/annihilation operators, and canonical anticommutation",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 5,
+      "reading_minutes": 14,
+      "url": "/formal/data/en/condensed-matter/fock-car.json",
+      "markdown": "/formal/data/en/condensed-matter/fock-car.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-fock-car.json",
+      "theorem_count": 5,
+      "status": "source"
     }
   ],
-  "mechanism_count": 4
+  "mechanism_count": 5
 }

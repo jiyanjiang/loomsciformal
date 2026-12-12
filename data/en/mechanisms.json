@@ -5,6 +5,203 @@
   "mechanisms": [
     {
       "schema": "loomsci.formal.mechanism.v1",
+      "mechanism_id": "cm-fock-car",
+      "title": "Two-mode Fock space and CAR",
+      "representation": "finite_dimensional_fermionic_fock_space",
+      "objects": [
+        {
+          "id": "FockSpace",
+          "fields": {
+            "state": "vector in C^4",
+            "basis": "|00>, |10>, |01>, |11>"
+          },
+          "domain": "Two spinless fermionic modes."
+        },
+        {
+          "id": "CreationAnnihilation",
+          "fields": {
+            "a0": "annihilate mode 0",
+            "a1": "annihilate mode 1",
+            "a0dag": "create mode 0",
+            "a1dag": "create mode 1"
+          },
+          "domain": "Occupation basis with the fermionic sign convention."
+        },
+        {
+          "id": "FockVacuum",
+          "fields": {
+            "vacuum": "|00>"
+          },
+          "domain": "Empty two-mode Fock state."
+        },
+        {
+          "id": "NumberOperators",
+          "fields": {
+            "n0": "a0dag a0",
+            "n1": "a1dag a1"
+          },
+          "domain": "Diagonal occupation-number operators."
+        }
+      ],
+      "params": {
+        "modes": "2",
+        "statistics": "fermionic",
+        "occupation": "0 or 1"
+      },
+      "conditions": [
+        "The Fock space is finite-dimensional with two modes.",
+        "The operators use the standard fermionic sign convention.",
+        "No thermodynamic limit or continuum field is included."
+      ],
+      "laws": [
+        {
+          "id": "thm-fock-car-creation-annihilation",
+          "src": "CreationAnnihilation",
+          "dst": "CreationAnnihilation",
+          "domain": "Two-mode creation and annihilation operators.",
+          "lean_declarations": [
+            "LoomSciPhys.car_creation_annihilation"
+          ],
+          "assumptions": [
+            "The Fock space has two modes and basis |00>, |10>, |01>, |11>.",
+            "Creation and annihilation matrices use the fermionic sign convention."
+          ],
+          "dependencies": [
+            "def-fock-state-space",
+            "def-creation-annihilation"
+          ],
+          "source_refs": [
+            "negele-ormsby-1988",
+            "fetter-walecka-2003"
+          ],
+          "formal_status": "proved",
+          "statement_audit": "passed",
+          "lean_target": "LoomSciPhys/FockCAR.lean",
+          "lean_file": "LoomSciPhys/FockCAR.lean",
+          "statement_markdown": "**Statement.** The creation–annihilation anticommutators hold:\n\n`{a_0, a_0^dagger} = 1`, `{a_1, a_1^dagger} = 1`,\n\n`{a_0, a_1^dagger} = 0`, `{a_1, a_0^dagger} = 0`."
+        },
+        {
+          "id": "thm-fock-car-creation-creation",
+          "src": "CreationAnnihilation",
+          "dst": "CreationAnnihilation",
+          "domain": "Creation operators in the two-mode Fock space.",
+          "lean_declarations": [
+            "LoomSciPhys.car_creation_creation"
+          ],
+          "assumptions": [
+            "The Fock space has two modes and the standard occupation basis.",
+            "Creation operators use the fermionic sign convention."
+          ],
+          "dependencies": [
+            "def-fock-state-space",
+            "def-creation-annihilation"
+          ],
+          "source_refs": [
+            "negele-ormsby-1988",
+            "fetter-walecka-2003"
+          ],
+          "formal_status": "proved",
+          "statement_audit": "passed",
+          "lean_target": "LoomSciPhys/FockCAR.lean",
+          "lean_file": "LoomSciPhys/FockCAR.lean",
+          "statement_markdown": "**Statement.** Creation operators anticommute:\n\n`{a_0^dagger, a_1^dagger} = 0`,\n\nand `{a_i^dagger, a_i^dagger} = 0` for each mode."
+        },
+        {
+          "id": "thm-fock-car-annihilation-annihilation",
+          "src": "CreationAnnihilation",
+          "dst": "CreationAnnihilation",
+          "domain": "Annihilation operators in the two-mode Fock space.",
+          "lean_declarations": [
+            "LoomSciPhys.car_annihilation_annihilation"
+          ],
+          "assumptions": [
+            "The Fock space has two modes and the standard occupation basis.",
+            "Annihilation operators use the fermionic sign convention."
+          ],
+          "dependencies": [
+            "def-fock-state-space",
+            "def-creation-annihilation"
+          ],
+          "source_refs": [
+            "negele-ormsby-1988",
+            "fetter-walecka-2003"
+          ],
+          "formal_status": "proved",
+          "statement_audit": "passed",
+          "lean_target": "LoomSciPhys/FockCAR.lean",
+          "lean_file": "LoomSciPhys/FockCAR.lean",
+          "statement_markdown": "**Statement.** Annihilation operators anticommute:\n\n`{a_0, a_1} = 0`,\n\nand `{a_i, a_i} = 0` for each mode."
+        },
+        {
+          "id": "thm-fock-vacuum",
+          "src": "FockVacuum",
+          "dst": "CreationAnnihilation",
+          "domain": "Empty occupation state and annihilation operators.",
+          "lean_declarations": [
+            "LoomSciPhys.vacuum_annihilated"
+          ],
+          "assumptions": [
+            "The Fock vacuum is |00>.",
+            "Annihilation operators use the fermionic sign convention."
+          ],
+          "dependencies": [
+            "def-fock-vacuum-number"
+          ],
+          "source_refs": [
+            "negele-ormsby-1988"
+          ],
+          "formal_status": "proved",
+          "statement_audit": "passed",
+          "lean_target": "LoomSciPhys/FockCAR.lean",
+          "lean_file": "LoomSciPhys/FockCAR.lean",
+          "statement_markdown": "**Statement.** Both annihilation operators annihilate the vacuum:\n\n`a_0 |00> = 0`, `a_1 |00> = 0`."
+        },
+        {
+          "id": "thm-fock-number",
+          "src": "NumberOperators",
+          "dst": "FockSpace",
+          "domain": "Occupation basis and number operators.",
+          "lean_declarations": [
+            "LoomSciPhys.number_operators"
+          ],
+          "assumptions": [
+            "The occupation basis is |00>, |10>, |01>, |11>.",
+            "Number operators are n_i = a_i^dagger a_i."
+          ],
+          "dependencies": [
+            "def-fock-vacuum-number"
+          ],
+          "source_refs": [
+            "negele-ormsby-1988"
+          ],
+          "formal_status": "proved",
+          "statement_audit": "passed",
+          "lean_target": "LoomSciPhys/FockCAR.lean",
+          "lean_file": "LoomSciPhys/FockCAR.lean",
+          "statement_markdown": "**Statement.** The number operators are diagonal in the occupation basis:\n\n`n_0 = diag(0,1,0,1)`, `n_1 = diag(0,0,1,1)`."
+        }
+      ],
+      "outputs": [
+        "Creation-annihilation CAR",
+        "Creation-creation CAR",
+        "Annihilation-annihilation CAR",
+        "Vacuum annihilation",
+        "Diagonal number operators"
+      ],
+      "composition_edges": [],
+      "source_review_status": "pending",
+      "numerical_status": "not_run",
+      "evidence_status": "open",
+      "composition_status": "none",
+      "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+      "hashes": {
+        "chapter_markdown_sha256": "49d14eaeaefbc3e881eedb189c5c3a85913fc01fd85f0fb9cbe12db9879a9d41",
+        "mechanism_card_sha256": "af324968a5449dade6a348227f4cc9c4471596224116a3164da5dd81c5012042",
+        "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+      }
+    },
+    {
+      "schema": "loomsci.formal.mechanism.v1",
       "mechanism_id": "cm-heisenberg-dimer",
       "title": "Heisenberg dimer",
       "representation": "finite_dimensional_hamiltonian",
@@ -148,7 +345,7 @@
       "hashes": {
         "chapter_markdown_sha256": "bc2e43e0623ae08d974e737c3f84c4110f01f6b727f92780cf279149b10af4a5",
         "mechanism_card_sha256": "75071223ad28dd9f2d824f8f7e96bee4b0058c4388711fdb5b68f231967336f2",
-        "references_sha256": "1e4efc2a39d1887f2c4c026c938b1ae42a1e07fce02bc863cd36eeee5a6eac74"
+        "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
       }
     },
     {
@@ -437,7 +634,7 @@
       "hashes": {
         "chapter_markdown_sha256": "a8a383296e9f7fee631420cb193a2fcea89e20d9098924468569e0b749d8a32a",
         "mechanism_card_sha256": "60ae8e98e9079db319633fc247ae924a752feaca4aa906a37293f5197a0be062",
-        "references_sha256": "1e4efc2a39d1887f2c4c026c938b1ae42a1e07fce02bc863cd36eeee5a6eac74"
+        "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
       }
     },
     {
@@ -642,7 +839,7 @@
       "hashes": {
         "chapter_markdown_sha256": "851437a2ad44268be57f438f47b1c51999428fb9bb0086f5ffeed8ea5df2497b",
         "mechanism_card_sha256": "d8be7800d3658a8b5d6c6cb73dd37c7f93545a7ec5c2d8284f66a7e5ab631b6d",
-        "references_sha256": "1e4efc2a39d1887f2c4c026c938b1ae42a1e07fce02bc863cd36eeee5a6eac74"
+        "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
       }
     },
     {
@@ -846,7 +1043,7 @@
       "hashes": {
         "chapter_markdown_sha256": "425804153339b9a2db5fd37389d7e47755c893b680792827770744b79b727309",
         "mechanism_card_sha256": "69c59fcaa64e0805c2161c5c063adc174d41c79fef5d7eab75aa1548ee484f99",
-        "references_sha256": "1e4efc2a39d1887f2c4c026c938b1ae42a1e07fce02bc863cd36eeee5a6eac74"
+        "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
       }
     }
   ]

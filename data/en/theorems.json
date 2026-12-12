@@ -4,6 +4,122 @@
   "updated_at": "2026-12-12",
   "theorems": [
     {
+      "id": "thm-fock-car-annihilation-annihilation",
+      "type": "theorem",
+      "chapter_id": "cm-fock-car",
+      "mechanism_id": "cm-fock-car",
+      "chapter_title": "Two-mode Fock space and CAR",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/FockCAR.lean",
+      "lean_target": "LoomSciPhys/FockCAR.lean",
+      "assumptions": [
+        "The Fock space has two modes and the standard occupation basis.",
+        "Annihilation operators use the fermionic sign convention."
+      ],
+      "dependencies": [
+        "def-fock-state-space",
+        "def-creation-annihilation"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988",
+        "fetter-walecka-2003"
+      ],
+      "statement_markdown": "**Statement.** Annihilation operators anticommute:\n\n`{a_0, a_1} = 0`,\n\nand `{a_i, a_i} = 0` for each mode."
+    },
+    {
+      "id": "thm-fock-car-creation-annihilation",
+      "type": "theorem",
+      "chapter_id": "cm-fock-car",
+      "mechanism_id": "cm-fock-car",
+      "chapter_title": "Two-mode Fock space and CAR",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/FockCAR.lean",
+      "lean_target": "LoomSciPhys/FockCAR.lean",
+      "assumptions": [
+        "The Fock space has two modes and basis |00>, |10>, |01>, |11>.",
+        "Creation and annihilation matrices use the fermionic sign convention."
+      ],
+      "dependencies": [
+        "def-fock-state-space",
+        "def-creation-annihilation"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988",
+        "fetter-walecka-2003"
+      ],
+      "statement_markdown": "**Statement.** The creation–annihilation anticommutators hold:\n\n`{a_0, a_0^dagger} = 1`, `{a_1, a_1^dagger} = 1`,\n\n`{a_0, a_1^dagger} = 0`, `{a_1, a_0^dagger} = 0`."
+    },
+    {
+      "id": "thm-fock-car-creation-creation",
+      "type": "theorem",
+      "chapter_id": "cm-fock-car",
+      "mechanism_id": "cm-fock-car",
+      "chapter_title": "Two-mode Fock space and CAR",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/FockCAR.lean",
+      "lean_target": "LoomSciPhys/FockCAR.lean",
+      "assumptions": [
+        "The Fock space has two modes and the standard occupation basis.",
+        "Creation operators use the fermionic sign convention."
+      ],
+      "dependencies": [
+        "def-fock-state-space",
+        "def-creation-annihilation"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988",
+        "fetter-walecka-2003"
+      ],
+      "statement_markdown": "**Statement.** Creation operators anticommute:\n\n`{a_0^dagger, a_1^dagger} = 0`,\n\nand `{a_i^dagger, a_i^dagger} = 0` for each mode."
+    },
+    {
+      "id": "thm-fock-number",
+      "type": "theorem",
+      "chapter_id": "cm-fock-car",
+      "mechanism_id": "cm-fock-car",
+      "chapter_title": "Two-mode Fock space and CAR",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/FockCAR.lean",
+      "lean_target": "LoomSciPhys/FockCAR.lean",
+      "assumptions": [
+        "The occupation basis is |00>, |10>, |01>, |11>.",
+        "Number operators are n_i = a_i^dagger a_i."
+      ],
+      "dependencies": [
+        "def-fock-vacuum-number"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988"
+      ],
+      "statement_markdown": "**Statement.** The number operators are diagonal in the occupation basis:\n\n`n_0 = diag(0,1,0,1)`, `n_1 = diag(0,0,1,1)`."
+    },
+    {
+      "id": "thm-fock-vacuum",
+      "type": "theorem",
+      "chapter_id": "cm-fock-car",
+      "mechanism_id": "cm-fock-car",
+      "chapter_title": "Two-mode Fock space and CAR",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/FockCAR.lean",
+      "lean_target": "LoomSciPhys/FockCAR.lean",
+      "assumptions": [
+        "The Fock vacuum is |00>.",
+        "Annihilation operators use the fermionic sign convention."
+      ],
+      "dependencies": [
+        "def-fock-vacuum-number"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988"
+      ],
+      "statement_markdown": "**Statement.** Both annihilation operators annihilate the vacuum:\n\n`a_0 |00> = 0`, `a_1 |00> = 0`."
+    },
+    {
       "id": "thm-dimer-gap",
       "type": "theorem",
       "chapter_id": "cm-heisenberg-dimer",
