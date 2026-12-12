@@ -899,6 +899,120 @@
       "statement_markdown": "**Statement.** If `H_F ψ = E ψ`, then\n\n`H_F (Uψ) = (-E)(Uψ)`.\n\nThus the many-body spectrum is symmetric about zero for every `M`."
     },
     {
+      "id": "thm-ssh-chain-fock-edge-subspace-zero",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-spectrum",
+      "mechanism_id": "cm-ssh-chain-spectrum",
+      "chapter_title": "Unified block spectrum and zero-mode counting",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainSpectrum.lean",
+      "lean_target": "LoomSciPhys/SSHChainSpectrum.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "S is supported only on the edge sites."
+      ],
+      "dependencies": [
+        "def-ssh-chain-edge-subspace"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** At `v = 0`, every occupation basis state supported only on\n`{0, 2M+1}` is annihilated:\n\n`S ⊆ {0,2M+1}  →  H_F(0,w) |S> = 0`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-edge-zero-modes",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-spectrum",
+      "mechanism_id": "cm-ssh-chain-spectrum",
+      "chapter_title": "Unified block spectrum and zero-mode counting",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainSpectrum.lean",
+      "lean_target": "LoomSciPhys/SSHChainSpectrum.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero."
+      ],
+      "dependencies": [
+        "thm-ssh-chain-fock-edge-subspace-zero"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The four edge-supported basis states are exact zero modes:\n\n`H_F(0,w) |∅> = 0`, `H_F(0,w) |{0}> = 0`,\n\n`H_F(0,w) |{2M+1}> = 0`, `H_F(0,w) |{0,2M+1}> = 0`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-full-zero",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-spectrum",
+      "mechanism_id": "cm-ssh-chain-spectrum",
+      "chapter_title": "Unified block spectrum and zero-mode counting",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainSpectrum.lean",
+      "lean_target": "LoomSciPhys/SSHChainSpectrum.lean",
+      "assumptions": [
+        "The unified chain has 2M+2 sites.",
+        "The single-particle SSH matrix has zero diagonal."
+      ],
+      "dependencies": [
+        "def-ssh-chain-number-sector"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979"
+      ],
+      "statement_markdown": "**Statement.** The fully occupied state is an exact zero mode:\n\n`H_F(v,w) |full> = 0`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-number-sector",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-spectrum",
+      "mechanism_id": "cm-ssh-chain-spectrum",
+      "chapter_title": "Unified block spectrum and zero-mode counting",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainSpectrum.lean",
+      "lean_target": "LoomSciPhys/SSHChainSpectrum.lean",
+      "assumptions": [
+        "The unified chain has 2M+2 sites.",
+        "N is the total occupation number operator.",
+        "N ψ = k ψ."
+      ],
+      "dependencies": [
+        "def-ssh-chain-number-sector"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988"
+      ],
+      "statement_markdown": "**Statement.** The unified Fock Hamiltonian preserves every number sector:\n\n`N ψ = k ψ  →  N (H_F ψ) = k (H_F ψ)`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-vacuum-zero",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-spectrum",
+      "mechanism_id": "cm-ssh-chain-spectrum",
+      "chapter_title": "Unified block spectrum and zero-mode counting",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainSpectrum.lean",
+      "lean_target": "LoomSciPhys/SSHChainSpectrum.lean",
+      "assumptions": [
+        "The unified chain has 2M+2 sites.",
+        "The vacuum is the empty occupation state."
+      ],
+      "dependencies": [
+        "def-ssh-chain-number-sector"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979"
+      ],
+      "statement_markdown": "**Statement.** The vacuum is an exact zero mode:\n\n`H_F(v,w) |∅> = 0`."
+    },
+    {
       "id": "thm-ssh-fock-chiral-anticommute",
       "type": "theorem",
       "chapter_id": "cm-ssh-chiral",

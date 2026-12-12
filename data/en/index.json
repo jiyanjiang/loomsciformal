@@ -186,7 +186,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-chiral.json",
       "theorem_count": 5,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-ssh-chain-spectrum",
+      "title": "Unified block spectrum and zero-mode counting",
+      "subtitle": "Number sectors, vacuum/full modes, and the edge zero subspace at v = 0",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 14,
+      "reading_minutes": 17,
+      "url": "/formal/data/en/condensed-matter/ssh-chain-spectrum.json",
+      "markdown": "/formal/data/en/condensed-matter/ssh-chain-spectrum.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-spectrum.json",
+      "theorem_count": 5,
+      "status": "source"
     }
   ],
-  "mechanism_count": 13
+  "mechanism_count": 14
 }

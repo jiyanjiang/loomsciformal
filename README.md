@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All sixty-four theorem statements in the thirteen chapters are currently `proved` and
+All sixty-nine theorem statements in the fourteen chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -300,3 +300,10 @@ modes, particle-number conservation, Fock Hermiticity, and sector dimensions.
 the `2M+2`-site chain. It proves the chiral involution, uniform sign reversal,
 spectral pairing `E ↔ -E`, and the antiunitary particle-hole relation for real
 hoppings.
+
+
+## Fourteenth chapter and unified block/zero-mode structure
+
+`cm-ssh-chain-spectrum` — number-block preservation, vacuum and full-state zero
+modes, and the four-dimensional edge zero subspace at `v = 0` for the unified
+`2M+2`-site chain.

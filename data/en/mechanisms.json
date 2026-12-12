@@ -1532,6 +1532,195 @@
     },
     {
       "schema": "loomsci.formal.mechanism.v1",
+      "mechanism_id": "cm-ssh-chain-spectrum",
+      "title": "Unified block spectrum and zero-mode counting",
+      "representation": "finite_dimensional_uniform_ssh_blocks",
+      "objects": [
+        {
+          "id": "ChainFock",
+          "fields": {
+            "HF": "sum H_ij c_i† c_j",
+            "modes": "2M+2"
+          },
+          "domain": "Finite Fock lift of the unified chain."
+        },
+        {
+          "id": "NumberSectors",
+          "fields": {
+            "N": "sum_i c_i† c_i",
+            "block_dimensions": "Nat.choose (2M+2) k"
+          },
+          "domain": "Particle-number block decomposition."
+        },
+        {
+          "id": "EdgeSubspace",
+          "fields": {
+            "sites": "{0, 2M+1}",
+            "basis": "|empty>, |0>, |2M+1>, |0,2M+1>"
+          },
+          "domain": "Edge-supported Fock subspace at v = 0."
+        }
+      ],
+      "params": {
+        "sites": "2M+2",
+        "statistics": "fermionic",
+        "interaction": "none",
+        "boundary": "open"
+      },
+      "conditions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The hopping pattern is v,w,...,v.",
+        "The Fock Hamiltonian is the non-interacting lift of the single-particle chain.",
+        "The edge-subspace zero theorem assumes v = 0.",
+        "No thermodynamic limit, interaction, or full block spectrum is included."
+      ],
+      "laws": [
+        {
+          "id": "thm-ssh-chain-fock-number-sector",
+          "src": "NumberSectors",
+          "dst": "ChainFock",
+          "domain": "Eigenspaces of the total number operator.",
+          "lean_declarations": [
+            "LoomSciPhys.sshChain_fock_preserves_number_sector"
+          ],
+          "assumptions": [
+            "The unified chain has 2M+2 sites.",
+            "N is the total occupation number operator.",
+            "N ψ = k ψ."
+          ],
+          "dependencies": [
+            "def-ssh-chain-number-sector"
+          ],
+          "source_refs": [
+            "negele-ormsby-1988"
+          ],
+          "formal_status": "proved",
+          "statement_audit": "passed",
+          "lean_target": "LoomSciPhys/SSHChainSpectrum.lean",
+          "lean_file": "LoomSciPhys/SSHChainSpectrum.lean",
+          "statement_markdown": "**Statement.** The unified Fock Hamiltonian preserves every number sector:\n\n`N ψ = k ψ  →  N (H_F ψ) = k (H_F ψ)`."
+        },
+        {
+          "id": "thm-ssh-chain-fock-vacuum-zero",
+          "src": "ChainFock",
+          "dst": "ChainFock",
+          "domain": "Empty occupation state.",
+          "lean_declarations": [
+            "LoomSciPhys.sshChain_fock_vacuum_zero"
+          ],
+          "assumptions": [
+            "The unified chain has 2M+2 sites.",
+            "The vacuum is the empty occupation state."
+          ],
+          "dependencies": [
+            "def-ssh-chain-number-sector"
+          ],
+          "source_refs": [
+            "su-schrieffer-heeger-1979"
+          ],
+          "formal_status": "proved",
+          "statement_audit": "passed",
+          "lean_target": "LoomSciPhys/SSHChainSpectrum.lean",
+          "lean_file": "LoomSciPhys/SSHChainSpectrum.lean",
+          "statement_markdown": "**Statement.** The vacuum is an exact zero mode:\n\n`H_F(v,w) |∅> = 0`."
+        },
+        {
+          "id": "thm-ssh-chain-fock-full-zero",
+          "src": "ChainFock",
+          "dst": "ChainFock",
+          "domain": "Fully occupied state.",
+          "lean_declarations": [
+            "LoomSciPhys.sshChain_fock_full_zero"
+          ],
+          "assumptions": [
+            "The unified chain has 2M+2 sites.",
+            "The single-particle SSH matrix has zero diagonal."
+          ],
+          "dependencies": [
+            "def-ssh-chain-number-sector"
+          ],
+          "source_refs": [
+            "su-schrieffer-heeger-1979"
+          ],
+          "formal_status": "proved",
+          "statement_audit": "passed",
+          "lean_target": "LoomSciPhys/SSHChainSpectrum.lean",
+          "lean_file": "LoomSciPhys/SSHChainSpectrum.lean",
+          "statement_markdown": "**Statement.** The fully occupied state is an exact zero mode:\n\n`H_F(v,w) |full> = 0`."
+        },
+        {
+          "id": "thm-ssh-chain-fock-edge-subspace-zero",
+          "src": "EdgeSubspace",
+          "dst": "ChainFock",
+          "domain": "Edge-supported states at v = 0.",
+          "lean_declarations": [
+            "LoomSciPhys.sshChain_fock_edge_subspace_zero"
+          ],
+          "assumptions": [
+            "The chain has 2M+2 sites with open boundary conditions.",
+            "The outer hopping v is zero.",
+            "S is supported only on the edge sites."
+          ],
+          "dependencies": [
+            "def-ssh-chain-edge-subspace"
+          ],
+          "source_refs": [
+            "su-schrieffer-heeger-1979",
+            "asboth-2016"
+          ],
+          "formal_status": "proved",
+          "statement_audit": "passed",
+          "lean_target": "LoomSciPhys/SSHChainSpectrum.lean",
+          "lean_file": "LoomSciPhys/SSHChainSpectrum.lean",
+          "statement_markdown": "**Statement.** At `v = 0`, every occupation basis state supported only on\n`{0, 2M+1}` is annihilated:\n\n`S ⊆ {0,2M+1}  →  H_F(0,w) |S> = 0`."
+        },
+        {
+          "id": "thm-ssh-chain-fock-edge-zero-modes",
+          "src": "EdgeSubspace",
+          "dst": "ChainFock",
+          "domain": "Four edge-supported basis states at v = 0.",
+          "lean_declarations": [
+            "LoomSciPhys.sshChain_fock_edge_zero_modes"
+          ],
+          "assumptions": [
+            "The chain has 2M+2 sites with open boundary conditions.",
+            "The outer hopping v is zero."
+          ],
+          "dependencies": [
+            "thm-ssh-chain-fock-edge-subspace-zero"
+          ],
+          "source_refs": [
+            "su-schrieffer-heeger-1979",
+            "asboth-2016"
+          ],
+          "formal_status": "proved",
+          "statement_audit": "passed",
+          "lean_target": "LoomSciPhys/SSHChainSpectrum.lean",
+          "lean_file": "LoomSciPhys/SSHChainSpectrum.lean",
+          "statement_markdown": "**Statement.** The four edge-supported basis states are exact zero modes:\n\n`H_F(0,w) |∅> = 0`, `H_F(0,w) |{0}> = 0`,\n\n`H_F(0,w) |{2M+1}> = 0`, `H_F(0,w) |{0,2M+1}> = 0`."
+        }
+      ],
+      "outputs": [
+        "Number-sector block preservation",
+        "Vacuum zero mode",
+        "Full-state zero mode",
+        "Four-dimensional edge zero subspace",
+        "Four explicit edge zero modes"
+      ],
+      "composition_edges": [],
+      "source_review_status": "pending",
+      "numerical_status": "not_run",
+      "evidence_status": "open",
+      "composition_status": "none",
+      "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+      "hashes": {
+        "chapter_markdown_sha256": "3783c6032da40970a0e70aae264db77ca69584a952cc098cd35cf2a05120f43f",
+        "mechanism_card_sha256": "303c768f6ce0e8f3eb87984e1d4c67bbca3881d11ec40f0442c0a61afcae41b8",
+        "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+      }
+    },
+    {
+      "schema": "loomsci.formal.mechanism.v1",
       "mechanism_id": "cm-ssh-chiral",
       "title": "SSH many-body chiral and particle-hole symmetry",
       "representation": "finite_dimensional_ssh_chiral_particle_hole",

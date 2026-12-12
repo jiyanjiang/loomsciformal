@@ -63,3 +63,6 @@ A proved formal statement is not a physical confirmation.
 - /formal/data/en/condensed-matter/ssh-chain-chiral.json
 - /formal/data/en/condensed-matter/ssh-chain-chiral.md
 - /formal/data/en/mechanisms/cm-ssh-chain-chiral.json
+- /formal/data/en/condensed-matter/ssh-chain-spectrum.json
+- /formal/data/en/condensed-matter/ssh-chain-spectrum.md
+- /formal/data/en/mechanisms/cm-ssh-chain-spectrum.json

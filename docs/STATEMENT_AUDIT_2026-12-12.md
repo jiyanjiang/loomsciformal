@@ -181,3 +181,21 @@ correspondence or a literature source review.
 - Only algebraic and spectral-pairing statements are formalized.
 - No full many-body spectrum, interaction, or thermodynamic limit.
 - Source review remains `pending`.
+
+## cm-ssh-chain-spectrum
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-ssh-chain-fock-number-sector` | `H_F` preserves every total-number eigenspace | `LoomSciPhys.sshChain_fock_preserves_number_sector` | passed |
+| `thm-ssh-chain-fock-vacuum-zero` | the vacuum is a zero mode | `LoomSciPhys.sshChain_fock_vacuum_zero` | passed |
+| `thm-ssh-chain-fock-full-zero` | the fully occupied state is a zero mode | `LoomSciPhys.sshChain_fock_full_zero` | passed |
+| `thm-ssh-chain-fock-edge-subspace-zero` | edge-supported basis states are zero at `v = 0` | `LoomSciPhys.sshChain_fock_edge_subspace_zero` | passed |
+| `thm-ssh-chain-fock-edge-zero-modes` | four edge-supported basis states are zero modes | `LoomSciPhys.sshChain_fock_edge_zero_modes` | passed |
+
+### Boundary
+
+- Unified even-length open chain with `2M+2` sites.
+- Number-sector preservation and zero-mode statements only.
+- The edge subspace is the four-dimensional span of `|∅>`, `|{0}>`, `|{2M+1}>`, `|{0,2M+1}>`.
+- No full block spectra, interaction, or thermodynamic limit.
+- Source review remains `pending`.

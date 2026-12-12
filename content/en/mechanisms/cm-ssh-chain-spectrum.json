@@ -1,0 +1,105 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-ssh-chain-spectrum",
+  "title": "Unified block spectrum and zero-mode counting",
+  "representation": "finite_dimensional_uniform_ssh_blocks",
+  "objects": [
+    {
+      "id": "ChainFock",
+      "fields": {
+        "HF": "sum H_ij c_i† c_j",
+        "modes": "2M+2"
+      },
+      "domain": "Finite Fock lift of the unified chain."
+    },
+    {
+      "id": "NumberSectors",
+      "fields": {
+        "N": "sum_i c_i† c_i",
+        "block_dimensions": "Nat.choose (2M+2) k"
+      },
+      "domain": "Particle-number block decomposition."
+    },
+    {
+      "id": "EdgeSubspace",
+      "fields": {
+        "sites": "{0, 2M+1}",
+        "basis": "|empty>, |0>, |2M+1>, |0,2M+1>"
+      },
+      "domain": "Edge-supported Fock subspace at v = 0."
+    }
+  ],
+  "params": {
+    "sites": "2M+2",
+    "statistics": "fermionic",
+    "interaction": "none",
+    "boundary": "open"
+  },
+  "conditions": [
+    "The chain has 2M+2 sites with open boundary conditions.",
+    "The hopping pattern is v,w,...,v.",
+    "The Fock Hamiltonian is the non-interacting lift of the single-particle chain.",
+    "The edge-subspace zero theorem assumes v = 0.",
+    "No thermodynamic limit, interaction, or full block spectrum is included."
+  ],
+  "laws": [
+    {
+      "id": "thm-ssh-chain-fock-number-sector",
+      "src": "NumberSectors",
+      "dst": "ChainFock",
+      "domain": "Eigenspaces of the total number operator.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_preserves_number_sector"
+      ]
+    },
+    {
+      "id": "thm-ssh-chain-fock-vacuum-zero",
+      "src": "ChainFock",
+      "dst": "ChainFock",
+      "domain": "Empty occupation state.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_vacuum_zero"
+      ]
+    },
+    {
+      "id": "thm-ssh-chain-fock-full-zero",
+      "src": "ChainFock",
+      "dst": "ChainFock",
+      "domain": "Fully occupied state.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_full_zero"
+      ]
+    },
+    {
+      "id": "thm-ssh-chain-fock-edge-subspace-zero",
+      "src": "EdgeSubspace",
+      "dst": "ChainFock",
+      "domain": "Edge-supported states at v = 0.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_edge_subspace_zero"
+      ]
+    },
+    {
+      "id": "thm-ssh-chain-fock-edge-zero-modes",
+      "src": "EdgeSubspace",
+      "dst": "ChainFock",
+      "domain": "Four edge-supported basis states at v = 0.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_edge_zero_modes"
+      ]
+    }
+  ],
+  "outputs": [
+    "Number-sector block preservation",
+    "Vacuum zero mode",
+    "Full-state zero mode",
+    "Four-dimensional edge zero subspace",
+    "Four explicit edge zero modes"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md"
+}

@@ -21,10 +21,10 @@ class AgentDataTest(unittest.TestCase):
         theorems = json.loads((DATA / "theorems.json").read_text(encoding="utf-8"))
         self.assertEqual(index["language"], "en")
         self.assertEqual(theorems["language"], "en")
-        self.assertEqual(len(index["chapters"]), 13)
-        self.assertEqual(len(theorems["theorems"]), 64)
+        self.assertEqual(len(index["chapters"]), 14)
+        self.assertEqual(len(theorems["theorems"]), 69)
         self.assertEqual({c["chapter_id"] for c in index["chapters"]},
-                         {"cm-spin", "cm-heisenberg-dimer", "cm-three-spin-heisenberg", "cm-ssh", "cm-fock-car", "cm-fock-n", "cm-ssh-second-quantized", "cm-ssh-many-body", "cm-ssh-chiral", "cm-ssh-spectrum", "cm-ssh-six", "cm-ssh-chain", "cm-ssh-chain-chiral"})
+                         {"cm-spin", "cm-heisenberg-dimer", "cm-three-spin-heisenberg", "cm-ssh", "cm-fock-car", "cm-fock-n", "cm-ssh-second-quantized", "cm-ssh-many-body", "cm-ssh-chiral", "cm-ssh-spectrum", "cm-ssh-six", "cm-ssh-chain", "cm-ssh-chain-chiral", "cm-ssh-chain-spectrum"})
 
     def test_ids_are_unique_and_chapter_matches(self):
         chapters = [
@@ -78,7 +78,7 @@ class AgentDataTest(unittest.TestCase):
             )
         }
         self.assertEqual(registry["schema"], "loomsci.formal.mechanisms.v1")
-        self.assertEqual(len(registry["mechanisms"]), 13)
+        self.assertEqual(len(registry["mechanisms"]), 14)
         for mechanism in registry["mechanisms"]:
             chapter = chapters[mechanism["mechanism_id"]]
             self.assertEqual(
