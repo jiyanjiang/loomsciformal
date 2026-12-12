@@ -899,6 +899,53 @@
       "statement_markdown": "**Statement.** If `H_F ψ = E ψ`, then\n\n`H_F (Uψ) = (-E)(Uψ)`.\n\nThus the many-body spectrum is symmetric about zero for every `M`."
     },
     {
+      "id": "thm-ssh-chain-fock-hamiltonian-v0-decomposition",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-decomposition",
+      "mechanism_id": "cm-ssh-chain-decomposition",
+      "chapter_title": "Local dimer operator decomposition",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainDecomposition.lean",
+      "lean_target": "LoomSciPhys/SSHChainDecomposition.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "Second quantization is linear in the single-particle matrix."
+      ],
+      "dependencies": [
+        "thm-ssh-chain-hamiltonian-v0-decomposition"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The Fock Hamiltonian decomposes as\n\n`H_F(0,w) = ∑_m secondQuantized(H_m)`."
+    },
+    {
+      "id": "thm-ssh-chain-hamiltonian-v0-decomposition",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-decomposition",
+      "mechanism_id": "cm-ssh-chain-decomposition",
+      "chapter_title": "Local dimer operator decomposition",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainDecomposition.lean",
+      "lean_target": "LoomSciPhys/SSHChainDecomposition.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero."
+      ],
+      "dependencies": [
+        "def-ssh-chain-local-dimer-operator"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The single-particle Hamiltonian decomposes as\n\n`H(0,w) = ∑_m H_m`."
+    },
+    {
       "id": "thm-ssh-chain-dimer-minus",
       "type": "theorem",
       "chapter_id": "cm-ssh-chain-dimer-spectrum",

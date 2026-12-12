@@ -1532,6 +1532,116 @@
     },
     {
       "schema": "loomsci.formal.mechanism.v1",
+      "mechanism_id": "cm-ssh-chain-decomposition",
+      "title": "Local dimer operator decomposition",
+      "representation": "finite_dimensional_uniform_ssh_operator_decomposition",
+      "objects": [
+        {
+          "id": "LocalDimerOperator",
+          "fields": {
+            "Hm": "w on the two dimer bonds"
+          },
+          "domain": "Local two-site dimer block at v = 0."
+        },
+        {
+          "id": "ChainHamiltonian",
+          "fields": {
+            "H": "sum of local dimer matrices"
+          },
+          "domain": "Single-particle unified chain at v = 0."
+        },
+        {
+          "id": "ChainFockHamiltonian",
+          "fields": {
+            "HF": "sum of secondQuantized local dimers"
+          },
+          "domain": "Fock lift of the unified chain at v = 0."
+        }
+      ],
+      "params": {
+        "sites": "2M+2",
+        "dimer_pairs": "M",
+        "statistics": "fermionic",
+        "interaction": "none",
+        "boundary": "open"
+      },
+      "conditions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "Second quantization is linear in the single-particle matrix.",
+        "No global product states or energy additivity are included yet."
+      ],
+      "laws": [
+        {
+          "id": "thm-ssh-chain-hamiltonian-v0-decomposition",
+          "src": "ChainHamiltonian",
+          "dst": "LocalDimerOperator",
+          "domain": "Single-particle v = 0 chain.",
+          "lean_declarations": [
+            "LoomSciPhys.sshChain_hamiltonian_v0_decomp"
+          ],
+          "assumptions": [
+            "The chain has 2M+2 sites with open boundary conditions.",
+            "The outer hopping v is zero."
+          ],
+          "dependencies": [
+            "def-ssh-chain-local-dimer-operator"
+          ],
+          "source_refs": [
+            "su-schrieffer-heeger-1979",
+            "asboth-2016"
+          ],
+          "formal_status": "proved",
+          "statement_audit": "passed",
+          "lean_target": "LoomSciPhys/SSHChainDecomposition.lean",
+          "lean_file": "LoomSciPhys/SSHChainDecomposition.lean",
+          "statement_markdown": "**Statement.** The single-particle Hamiltonian decomposes as\n\n`H(0,w) = ∑_m H_m`."
+        },
+        {
+          "id": "thm-ssh-chain-fock-hamiltonian-v0-decomposition",
+          "src": "ChainFockHamiltonian",
+          "dst": "LocalDimerOperator",
+          "domain": "Fock lift at v = 0.",
+          "lean_declarations": [
+            "LoomSciPhys.sshChain_fock_hamiltonian_v0_decomp"
+          ],
+          "assumptions": [
+            "The chain has 2M+2 sites with open boundary conditions.",
+            "The outer hopping v is zero.",
+            "Second quantization is linear in the single-particle matrix."
+          ],
+          "dependencies": [
+            "thm-ssh-chain-hamiltonian-v0-decomposition"
+          ],
+          "source_refs": [
+            "su-schrieffer-heeger-1979",
+            "asboth-2016"
+          ],
+          "formal_status": "proved",
+          "statement_audit": "passed",
+          "lean_target": "LoomSciPhys/SSHChainDecomposition.lean",
+          "lean_file": "LoomSciPhys/SSHChainDecomposition.lean",
+          "statement_markdown": "**Statement.** The Fock Hamiltonian decomposes as\n\n`H_F(0,w) = ∑_m secondQuantized(H_m)`."
+        }
+      ],
+      "outputs": [
+        "Single-particle local dimer decomposition",
+        "Fock-space local dimer decomposition"
+      ],
+      "composition_edges": [],
+      "source_review_status": "pending",
+      "numerical_status": "not_run",
+      "evidence_status": "open",
+      "composition_status": "none",
+      "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+      "hashes": {
+        "chapter_markdown_sha256": "dd390adb8c2562964dcfea379aa8e4016d879be0dfe41e0adbeaad3d8b978af1",
+        "mechanism_card_sha256": "aca658754aa9a785dee27756d716973952272922ee423df8815d56a1b9d4c4e0",
+        "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+      }
+    },
+    {
+      "schema": "loomsci.formal.mechanism.v1",
       "mechanism_id": "cm-ssh-chain-dimer-spectrum",
       "title": "Nonzero dimer spectrum of the unified SSH chain",
       "representation": "finite_dimensional_uniform_ssh_dimer_spectrum",

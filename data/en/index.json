@@ -284,7 +284,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-local-block.json",
       "theorem_count": 1,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-ssh-chain-decomposition",
+      "title": "Local dimer operator decomposition",
+      "subtitle": "Writing the v = 0 Hamiltonian as a sum of independent dimer blocks",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 21,
+      "reading_minutes": 14,
+      "url": "/formal/data/en/condensed-matter/ssh-chain-decomposition.json",
+      "markdown": "/formal/data/en/condensed-matter/ssh-chain-decomposition.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-decomposition.json",
+      "theorem_count": 2,
+      "status": "source"
     }
   ],
-  "mechanism_count": 20
+  "mechanism_count": 21
 }

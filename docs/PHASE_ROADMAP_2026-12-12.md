@@ -51,7 +51,7 @@ remains future work.
 
 ## Milestone M2 — tensor-product many-body spectrum
 
-Status: M2a complete, M2b not started.
+Status: M2a complete, M2b.1 complete, M2b.2 not started.
 
 ### M2a — local block and zero-energy tensor sector (complete)
 
@@ -59,7 +59,13 @@ Status: M2a complete, M2b not started.
 - global `2^(M+2)` dimer-closed zero-energy tensor family;
 - local energy additivity `w + (-w) = 0` on a single block.
 
-### M2b — full cross-dimer tensor decomposition (remaining)
+### M2b.1 — local dimer operator decomposition (complete)
+
+- single-particle decomposition `H(0,w) = Σ_m H_m`;
+- Fock decomposition `H_F(0,w) = Σ_m secondQuantized(H_m)`;
+- linearity of `secondQuantized` in finite matrix sums.
+
+### M2b.2 — global product states and energy additivity (remaining)
 
 Targets:
 
@@ -71,7 +77,7 @@ Targets:
 5. if desired, formalize the exact zero-mode dimension, not only the
    `2^(M+2)` lower-dimensional family.
 
-Entry condition: explicit decision to continue M2b before moving to
+Entry condition: explicit decision to continue M2b.2 before moving to
 interacting or longer-range models.
 
 ## Milestone M3 — beyond the non-interacting finite chain

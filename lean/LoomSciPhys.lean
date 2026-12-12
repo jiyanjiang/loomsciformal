@@ -20,3 +20,4 @@ import LoomSciPhys.SSHChainZeroModes
 import LoomSciPhys.SSHChainDimerSpectrum
 import LoomSciPhys.SSHChainFockDimer
 import LoomSciPhys.SSHChainGlobalZero
+import LoomSciPhys.SSHChainDecomposition

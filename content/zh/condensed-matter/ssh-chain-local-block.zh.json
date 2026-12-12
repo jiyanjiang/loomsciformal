@@ -23,7 +23,7 @@
     "sec-what-this-chapter-asks": "当 $v=0$ 时，单个二聚体的完整 Fock 块谱是什么？真空、一粒子与两粒子态如何组合？块内能量可加性规则是什么？\n\n本章把局部块合并成一条谱陈述：$0,w,-w,0$。",
     "sec-learning-objectives": "读完本章，读者应能：\n\n1. 列出四个局部二聚体 Fock 态；\n2. 陈述完整局部谱 $0,w,-w,0$；\n3. 解释能量配对 $w+(-w)=0$；\n4. 区分局部块与全局张量积谱。",
     "sec-prerequisites": "- `cm-ssh-chain-fock-dimer` 的 Fock 一粒子二聚体态；\n- `cm-ssh-chain-fock-dimer-block` 的两粒子二聚体零模；\n- `cm-ssh-chain-global-zero` 的全局零模族。",
-    "sec-physical-picture": "当 $v=0$ 时，一个二聚体贡献四个 Fock 态：\n\n$|0\\rangle$，$d_+$，$d_-$，$|2m+1,2m+2\\rangle$。\n\n它们的能量为：\n\n$|0\\rangle$ 为 $0$；$d_+$ 为 $w$；$d_-$ 为 $-w$；$|2m+1,2m+2\\rangle$ 为 $0$。\n\n因此局部块谱为\n\n$0,w,-w,0$。\n\n两个一粒子能量相加为零，两个零能态是局部真空与全占据二聚体。全局零模族通过让每个二聚体独立选择局部零能态，并任意选择边缘占据得到。\n\n本章形式化完整局部块谱。完整的 $\\\\pm w$ 跨二聚体张量分解仍属于 M2 剩余工作。",
+    "sec-physical-picture": "当 $v=0$ 时，一个二聚体贡献四个 Fock 态：\n\n$|0\\rangle$，$d_+$，$d_-$，$|2m+1,2m+2\\rangle$。\n\n它们的能量为：\n\n$|0\\rangle$ 为 $0$；$d_+$ 为 $w$；$d_-$ 为 $-w$；$|2m+1,2m+2\\rangle$ 为 $0$。\n\n因此局部块谱为\n\n$0,w,-w,0$。\n\n两个一粒子能量相加为零，两个零能态是局部真空与全占据二聚体。全局零模族通过让每个二聚体独立选择局部零能态，并任意选择边缘占据得到。\n\n本章形式化完整局部块谱。完整的 $\\pm w$ 跨二聚体张量分解仍属于 M2 剩余工作。",
     "sec-proof-sketches": "组合以下四条：\n\n- 真空零模定理；\n- Fock 对称二聚体本征值 $w$；\n- Fock 反对称二聚体本征值 $-w$；\n- 全占据二聚体零模定理。\n\n这四条覆盖局部块的四个态。",
     "sec-formalization-notes": "Lean 文件为 `LoomSciPhys/SSHChainFockDimer.lean`。定理 `sshChain_fock_dimer_block_spectrum` 把四条局部谱陈述合并为一个合取。\n\n全局零能张量积族在 `cm-ssh-chain-global-zero` 中单独处理。",
     "sec-common-misconceptions": "- **局部块不是四重简并。** 谱为 $0,w,-w,0$。\n- **局部块不是整个 Fock 空间。** 它只是一个张量因子。\n- **全局 $\\pm w$ 张量分解尚未形式化。** 本章完成局部因子。\n- **没有取热力学极限。**",

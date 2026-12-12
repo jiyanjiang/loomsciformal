@@ -1,9 +1,9 @@
 # Statement audit — 2026-12-12
 
-Scope: formal-statement mapping for `cm-ssh`, the four-site open SSH chain.
+Scope: formal-statement mapping for all formal chapters in this release.
 
-This is a finite single-particle matrix audit, not a bulk-boundary
-correspondence or a literature source review.
+These are finite-dimensional matrix and operator audits, not bulk-boundary
+correspondence or literature source reviews.
 
 ## cm-ssh
 
@@ -285,4 +285,19 @@ correspondence or a literature source review.
 - The local four-state dimer block is complete.
 - Global zero-energy tensor family is handled separately in `cm-ssh-chain-global-zero`.
 - Full `±w` cross-dimer tensor decomposition remains future work.
+- Source review remains `pending`.
+
+## cm-ssh-chain-decomposition
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-ssh-chain-hamiltonian-v0-decomposition` | `H(0,w)` is the sum of local dimer matrices | `LoomSciPhys.sshChain_hamiltonian_v0_decomp` | passed |
+| `thm-ssh-chain-fock-hamiltonian-v0-decomposition` | `H_F(0,w)` is the sum of local dimer Fock lifts | `LoomSciPhys.sshChain_fock_hamiltonian_v0_decomp` | passed |
+
+### Boundary
+
+- Unified even-length open chain with `v = 0`.
+- Operator-level decomposition only.
+- Global product states and energy additivity are not yet formalized.
+- No full `±w` tensor decomposition, interaction, or thermodynamic limit.
 - Source review remains `pending`.

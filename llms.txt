@@ -84,3 +84,6 @@ A proved formal statement is not a physical confirmation.
 - /formal/data/en/condensed-matter/ssh-chain-local-block.json
 - /formal/data/en/condensed-matter/ssh-chain-local-block.md
 - /formal/data/en/mechanisms/cm-ssh-chain-local-block.json
+- /formal/data/en/condensed-matter/ssh-chain-decomposition.json
+- /formal/data/en/condensed-matter/ssh-chain-decomposition.md
+- /formal/data/en/mechanisms/cm-ssh-chain-decomposition.json

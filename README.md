@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All seventy-eight theorem statements in the twenty chapters are currently `proved` and
+All eighty theorem statements in the twenty-one chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -346,8 +346,9 @@ mode at `v = 0`, giving a global `2^(M+2)` zero-energy tensor-product family.
 ## Milestone M1
 
 Milestone M1 is frozen, and M2a (local Fock block spectrum plus global
-zero-energy tensor family) is complete. M2b (full ±w cross-dimer tensor
-decomposition) is not started. See `docs/PHASE_ROADMAP_2026-12-12.md`.
+zero-energy tensor family) is complete. M2b.1 (local dimer operator
+decomposition) is complete; the full M2b.2 cross-dimer tensor decomposition is
+not started. See `docs/PHASE_ROADMAP_2026-12-12.md`.
 
 
 ## Twentieth chapter and local Fock block spectrum
@@ -355,3 +356,10 @@ decomposition) is not started. See `docs/PHASE_ROADMAP_2026-12-12.md`.
 `cm-ssh-chain-local-block` — the complete local dimer Fock block spectrum
 `0,w,-w,0`, combining the vacuum, one-particle dimer modes, and the two-particle
 dimer zero mode.
+
+
+## Twenty-first chapter and local dimer operator decomposition
+
+`cm-ssh-chain-decomposition` — at `v = 0`, both the single-particle
+Hamiltonian and its Fock lift decompose into independent local dimer blocks.
+This is the operator-level prerequisite for global energy additivity.

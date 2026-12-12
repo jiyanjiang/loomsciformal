@@ -1,0 +1,75 @@
+{
+  "chapter_id": "cm-ssh-chain-decomposition",
+  "title": "局部二聚体算子分解",
+  "subtitle": "把 $v=0$ Hamiltonian 写成独立二聚体块之和",
+  "part_title": "多体基础",
+  "lead": "本章证明 $v=0$ 时统一链的单粒子 Hamiltonian 是局部二聚体矩阵之和，并证明二次量子化保持有限和，从而得到 Fock Hamiltonian 的局部二聚体分解。",
+  "section_titles": {
+    "sec-what-this-chapter-asks": "本章要回答什么",
+    "sec-learning-objectives": "学习目标",
+    "sec-prerequisites": "预备知识",
+    "sec-physical-picture": "物理图像",
+    "sec-definitions": "定义",
+    "sec-theorems": "定理",
+    "sec-proof-sketches": "证明思路",
+    "sec-formalization-notes": "形式化说明",
+    "sec-exercises": "习题",
+    "sec-answers": "参考答案",
+    "sec-common-misconceptions": "常见误解",
+    "sec-references": "参考文献",
+    "sec-related-nodes": "相关节点"
+  },
+  "sections": {
+    "sec-what-this-chapter-asks": "$v=0$ 时统一链 Hamiltonian 能否写成独立局部二聚体算子之和？二次量子化后同一分解是否成立？这是全局能量加法的算子层前提。\n\n本章证明单粒子与 Fock 两层分解。",
+    "sec-learning-objectives": "读完本章，读者应能：\n\n1. 写出局部二聚体矩阵；\n2. 陈述单粒子分解；\n3. 解释二次量子化保持有限和；\n4. 陈述 Fock 空间分解；\n5. 识别剩余的张量积步骤。",
+    "sec-prerequisites": "- `cm-ssh-chain` 的统一链；\n- $v=0$ 时 Hamiltonian 在二聚体对上的支撑；\n- 有限二次量子化构造。",
+    "sec-physical-picture": "当 $v=0$ 时，唯一非零 hopping 在二聚体\n\n$(2m+1,2m+2)$\n\n内部。因此单粒子 Hamiltonian 是局部二乘二二聚体块之和：\n\n$H(0,w)=\\sum_m H_m$。\n\n二次量子化对单粒子矩阵是线性的，所以 Fock Hamiltonian 是局部 Fock 提升之和：\n\n$H_F(0,w)=\\sum_m H_{F,m}$。\n\n这仍是算子层陈述。下一步 M2b 是定义全局乘积态并证明乘积态能量等于局部块能量之和。",
+    "sec-proof-sketches": "**单粒子分解。** $H(0,w)$ 的矩阵元只在行、列属于同一二聚体对时非零；局部二聚体矩阵之和具有完全相同的矩阵元。\n\n**Fock 分解。** 映射 $h\\mapsto\\operatorname{secondQuantized}h$ 对单粒子矩阵线性；把它作用于局部二聚体矩阵的有限和即得局部 Fock 提升之和。",
+    "sec-formalization-notes": "Lean 文件为 `LoomSciPhys/SSHChainDecomposition.lean`。它定义 `sshChainLocalDimer`，证明单粒子分解，证明 `secondQuantized` 对有限矩阵和的线性，并推出 Fock 分解。\n\n本章尚未定义全局乘积态；那是下一步 M2b。",
+    "sec-common-misconceptions": "- **算子分解还不是态能量加法。** 仍需定义乘积态。\n- **$v=0$ 时局部块不耦合。** 它们相互独立。\n- **没有取热力学极限。**\n- **$\\pm w$ 张量积尚未形式化。** 本章提供算子层前提。",
+    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\n\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.",
+    "sec-related-nodes": "本章为 M2b.2 提供算子层分解；M2b.2 将定义全局乘积态并证明能量加法。"
+  },
+  "definitions": {
+    "def-ssh-chain-local-dimer-operator": "对 $m:\\mathrm{Fin}\\,M$，局部二聚体矩阵 $H_m$ 在\n\n$(2m+1,2m+2)$ 与 $(2m+2,2m+1)$\n\n处为 $w$，其余为零。"
+  },
+  "theorems": {
+    "thm-ssh-chain-hamiltonian-v0-decomposition": "**陈述。** 单粒子 Hamiltonian 分解为\n\n$H(0,w)=\\sum_m H_m$。",
+    "thm-ssh-chain-fock-hamiltonian-v0-decomposition": "**陈述。** Fock Hamiltonian 分解为\n\n$H_F(0,w)=\\sum_m\\operatorname{secondQuantized}(H_m)$。"
+  },
+  "theorem_assumptions": {
+    "thm-ssh-chain-hamiltonian-v0-decomposition": [
+      "链有 $2M+2$ 格点，开边界条件。",
+      "外部跃迁 $v=0$。"
+    ],
+    "thm-ssh-chain-fock-hamiltonian-v0-decomposition": [
+      "链有 $2M+2$ 格点，开边界条件。",
+      "外部跃迁 $v=0$。",
+      "二次量子化对单粒子矩阵线性。"
+    ]
+  },
+  "exercises": {
+    "ex-ssh-chain-decomp-01": "写出局部二聚体矩阵 $H_m$。",
+    "ex-ssh-chain-decomp-02": "共有多少个局部二聚体块？",
+    "ex-ssh-chain-decomp-03": "为什么 $v=0$ 时单粒子 Hamiltonian 是局部块之和？",
+    "ex-ssh-chain-decomp-04": "为什么二次量子化保持该求和？"
+  },
+  "answers": {
+    "ex-ssh-chain-decomp-01": "$H_m$ 在 $(2m+1,2m+2)$ 与 $(2m+2,2m+1)$ 处为 $w$，其余为零。",
+    "ex-ssh-chain-decomp-02": "共有 $M$ 个局部二聚体块。",
+    "ex-ssh-chain-decomp-03": "$v=0$ 时每个非零 hopping 都在一个二聚体内部，不同二聚体互不相交。",
+    "ex-ssh-chain-decomp-04": "`secondQuantized` 对单粒子矩阵系数是线性的。"
+  },
+  "mechanism_title": "局部二聚体算子分解机制",
+  "mechanism_conditions": [
+    "链有 $2M+2$ 格点，开边界条件。",
+    "外部跃迁 $v=0$。",
+    "二次量子化对单粒子矩阵线性。",
+    "尚未包含全局乘积态或能量加法。"
+  ],
+  "mechanism_object_domains": {
+    "LocalDimerOperator": "$v=0$ 时的局部二格点二聚体块。",
+    "ChainHamiltonian": "$v=0$ 时的单粒子统一链。",
+    "ChainFockHamiltonian": "$v=0$ 时的统一链 Fock 提升。"
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "schema": "loomsci.formal.chapter.v1",
+  "language": "en",
+  "chapter_id": "cm-ssh-chain-decomposition",
+  "slug": "ssh-chain-decomposition",
+  "mechanism_ref": "mechanisms/cm-ssh-chain-decomposition.json",
+  "title": "Local dimer operator decomposition",
+  "subtitle": "Writing the v = 0 Hamiltonian as a sum of independent dimer blocks",
+  "part": 3,
+  "part_title": "Many-body foundations",
+  "order": 21,
+  "reading_minutes": 14,
+  "prerequisites": [
+    "cm-ssh-chain",
+    "cm-ssh-chain-global-zero"
+  ],
+  "translation_status": "source",
+  "updated_at": "2026-12-12",
+  "node_refs": [
+    "cm-ssh-chain",
+    "cm-ssh-chain-global-zero"
+  ],
+  "sections": [
+    {
+      "id": "sec-what-this-chapter-asks",
+      "heading": "What this chapter asks",
+      "body_markdown": "Can the unified SSH Hamiltonian at `v = 0` be written as a sum of independent\nlocal dimer operators? Does the same decomposition hold after second\nquantization? This is the operator-level prerequisite for global energy\nadditivity.\n\nThis chapter proves both decompositions."
+    },
+    {
+      "id": "sec-learning-objectives",
+      "heading": "Learning objectives",
+      "body_markdown": "After this chapter, a reader should be able to:\n\n1. write a local dimer matrix;\n2. state the single-particle decomposition;\n3. explain why second quantization preserves finite sums;\n4. state the Fock-space decomposition;\n5. identify the remaining tensor-product step."
+    },
+    {
+      "id": "sec-prerequisites",
+      "heading": "Prerequisites",
+      "body_markdown": "- the unified chain from `cm-ssh-chain`;\n- the support of the `v = 0` Hamiltonian on dimer pairs;\n- the finite second-quantization construction."
+    },
+    {
+      "id": "sec-physical-picture",
+      "heading": "Physical picture",
+      "body_markdown": "At `v = 0`, the only nonzero hoppings are inside the dimers\n\n`(2m+1, 2m+2)`.\n\nTherefore the single-particle Hamiltonian is the sum of local two-by-two dimer\nblocks:\n\n`H(0,w) = ∑_m H_m`.\n\nSecond quantization is linear in the single-particle matrix, so the Fock\nHamiltonian is the sum of local Fock lifts:\n\n`H_F(0,w) = ∑_m H_F,m`.\n\nThis is still an operator-level statement. The next M2b step is to define\nglobal product states and prove that the energy of a product is the sum of the\nlocal block energies."
+    },
+    {
+      "id": "sec-definitions",
+      "heading": "Definitions"
+    },
+    {
+      "id": "sec-theorems",
+      "heading": "Theorems"
+    },
+    {
+      "id": "sec-proof-sketches",
+      "heading": "Proof sketches",
+      "body_markdown": "**Single-particle decomposition.** A matrix entry of `H(0,w)` is nonzero only\nwhen the row and column are the two sites of one dimer. The sum of the local\ndimer matrices then has exactly the same entry.\n\n**Fock decomposition.** The map `h ↦ secondQuantized h` is linear in the\nsingle-particle matrix. Applying it to the finite sum of local dimer matrices\ngives the sum of local Fock lifts."
+    },
+    {
+      "id": "sec-formalization-notes",
+      "heading": "Formalization notes",
+      "body_markdown": "The Lean file is `LoomSciPhys/SSHChainDecomposition.lean`. It defines\n`sshChainLocalDimer`, proves the single-particle decomposition, proves\nlinearity of `secondQuantized` in a finite matrix sum, and derives the Fock\ndecomposition.\n\nThis chapter does not yet define global product states. That is the next M2b\nstep."
+    },
+    {
+      "id": "sec-exercises",
+      "heading": "Exercises"
+    },
+    {
+      "id": "sec-answers",
+      "heading": "Answers"
+    },
+    {
+      "id": "sec-common-misconceptions",
+      "heading": "Common misconceptions",
+      "body_markdown": "- **Operator decomposition is not yet state additivity.** Product states must\n  still be defined.\n- **The local blocks are not coupled at `v = 0`.** They are independent.\n- **No thermodynamic limit is taken.**\n- **The `±w` tensor product is not yet formalized.** This chapter supplies the\n  operator-level prerequisite."
+    },
+    {
+      "id": "sec-references",
+      "heading": "References",
+      "body_markdown": "- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger,\n  “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on\n  Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016."
+    },
+    {
+      "id": "sec-related-nodes",
+      "heading": "Related nodes",
+      "body_markdown": "This chapter supplies the operator-level decomposition for M2b.2, where global\nproduct states and energy additivity will be formalized."
+    }
+  ],
+  "definitions": [
+    {
+      "id": "def-ssh-chain-local-dimer-operator",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHChainDecomposition.lean",
+      "body_markdown": "For `m : Fin M`, the local dimer matrix `H_m` has entries `w` at\n\n`(2m+1, 2m+2)` and `(2m+2, 2m+1)`,\n\nand zero elsewhere."
+    }
+  ],
+  "theorems": [
+    {
+      "id": "thm-ssh-chain-hamiltonian-v0-decomposition",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-decomposition",
+      "mechanism_id": "cm-ssh-chain-decomposition",
+      "chapter_title": "Local dimer operator decomposition",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainDecomposition.lean",
+      "lean_target": "LoomSciPhys/SSHChainDecomposition.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero."
+      ],
+      "dependencies": [
+        "def-ssh-chain-local-dimer-operator"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The single-particle Hamiltonian decomposes as\n\n`H(0,w) = ∑_m H_m`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-hamiltonian-v0-decomposition",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-decomposition",
+      "mechanism_id": "cm-ssh-chain-decomposition",
+      "chapter_title": "Local dimer operator decomposition",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainDecomposition.lean",
+      "lean_target": "LoomSciPhys/SSHChainDecomposition.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "Second quantization is linear in the single-particle matrix."
+      ],
+      "dependencies": [
+        "thm-ssh-chain-hamiltonian-v0-decomposition"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The Fock Hamiltonian decomposes as\n\n`H_F(0,w) = ∑_m secondQuantized(H_m)`."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-ssh-chain-decomp-01",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "Write the local dimer matrix `H_m`."
+    },
+    {
+      "id": "ex-ssh-chain-decomp-02",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "How many local dimer blocks are there?"
+    },
+    {
+      "id": "ex-ssh-chain-decomp-03",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "Why is the single-particle Hamiltonian a sum of local blocks at `v = 0`?"
+    },
+    {
+      "id": "ex-ssh-chain-decomp-04",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "Why does second quantization preserve the sum?"
+    }
+  ],
+  "answers": [
+    {
+      "for": "ex-ssh-chain-decomp-01",
+      "body_markdown": "`H_m` has entries `w` at `(2m+1,2m+2)` and `(2m+2,2m+1)`, zero elsewhere."
+    },
+    {
+      "for": "ex-ssh-chain-decomp-02",
+      "body_markdown": "There are `M` local dimer blocks."
+    },
+    {
+      "for": "ex-ssh-chain-decomp-03",
+      "body_markdown": "At `v = 0`, every nonzero hopping is inside one dimer, and different dimers are\ndisjoint."
+    },
+    {
+      "for": "ex-ssh-chain-decomp-04",
+      "body_markdown": "`secondQuantized` is linear in the single-particle matrix coefficients."
+    }
+  ],
+  "mechanism": {
+    "schema": "loomsci.formal.mechanism.v1",
+    "mechanism_id": "cm-ssh-chain-decomposition",
+    "title": "Local dimer operator decomposition",
+    "representation": "finite_dimensional_uniform_ssh_operator_decomposition",
+    "objects": [
+      {
+        "id": "LocalDimerOperator",
+        "fields": {
+          "Hm": "w on the two dimer bonds"
+        },
+        "domain": "Local two-site dimer block at v = 0."
+      },
+      {
+        "id": "ChainHamiltonian",
+        "fields": {
+          "H": "sum of local dimer matrices"
+        },
+        "domain": "Single-particle unified chain at v = 0."
+      },
+      {
+        "id": "ChainFockHamiltonian",
+        "fields": {
+          "HF": "sum of secondQuantized local dimers"
+        },
+        "domain": "Fock lift of the unified chain at v = 0."
+      }
+    ],
+    "params": {
+      "sites": "2M+2",
+      "dimer_pairs": "M",
+      "statistics": "fermionic",
+      "interaction": "none",
+      "boundary": "open"
+    },
+    "conditions": [
+      "The chain has 2M+2 sites with open boundary conditions.",
+      "The outer hopping v is zero.",
+      "Second quantization is linear in the single-particle matrix.",
+      "No global product states or energy additivity are included yet."
+    ],
+    "laws": [
+      {
+        "id": "thm-ssh-chain-hamiltonian-v0-decomposition",
+        "src": "ChainHamiltonian",
+        "dst": "LocalDimerOperator",
+        "domain": "Single-particle v = 0 chain.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_hamiltonian_v0_decomp"
+        ],
+        "assumptions": [
+          "The chain has 2M+2 sites with open boundary conditions.",
+          "The outer hopping v is zero."
+        ],
+        "dependencies": [
+          "def-ssh-chain-local-dimer-operator"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChainDecomposition.lean",
+        "lean_file": "LoomSciPhys/SSHChainDecomposition.lean",
+        "statement_markdown": "**Statement.** The single-particle Hamiltonian decomposes as\n\n`H(0,w) = ∑_m H_m`."
+      },
+      {
+        "id": "thm-ssh-chain-fock-hamiltonian-v0-decomposition",
+        "src": "ChainFockHamiltonian",
+        "dst": "LocalDimerOperator",
+        "domain": "Fock lift at v = 0.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_fock_hamiltonian_v0_decomp"
+        ],
+        "assumptions": [
+          "The chain has 2M+2 sites with open boundary conditions.",
+          "The outer hopping v is zero.",
+          "Second quantization is linear in the single-particle matrix."
+        ],
+        "dependencies": [
+          "thm-ssh-chain-hamiltonian-v0-decomposition"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChainDecomposition.lean",
+        "lean_file": "LoomSciPhys/SSHChainDecomposition.lean",
+        "statement_markdown": "**Statement.** The Fock Hamiltonian decomposes as\n\n`H_F(0,w) = ∑_m secondQuantized(H_m)`."
+      }
+    ],
+    "outputs": [
+      "Single-particle local dimer decomposition",
+      "Fock-space local dimer decomposition"
+    ],
+    "composition_edges": [],
+    "source_review_status": "pending",
+    "numerical_status": "not_run",
+    "evidence_status": "open",
+    "composition_status": "none",
+    "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+    "hashes": {
+      "chapter_markdown_sha256": "dd390adb8c2562964dcfea379aa8e4016d879be0dfe41e0adbeaad3d8b978af1",
+      "mechanism_card_sha256": "aca658754aa9a785dee27756d716973952272922ee423df8815d56a1b9d4c4e0",
+      "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+    }
+  }
+}

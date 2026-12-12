@@ -101,6 +101,9 @@
   border: 1px solid var(--formal-line);
   background: #fff;
   padding: 3px 7px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .formal-main {
