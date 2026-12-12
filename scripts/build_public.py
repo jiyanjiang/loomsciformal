@@ -31,6 +31,7 @@ ZH_NUMERICS = ZH / "numerics"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
 SITE_VERSION = "v0.23.0"
+RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
 
@@ -564,7 +565,7 @@ def render_numerics_index(library: dict[str, Any]) -> str:
   <div class="formal-chapter-grid">{''.join(cards)}</div>
   <section class="formal-section">
     <div class="formal-section-head"><h2>Artifacts</h2><span>reproducible bundle</span></div>
-    <p><a class="formal-button" href="/formal/artifacts/loomsciformal-numerics-{SITE_VERSION}.tar.gz">numerical artifact →</a> schemas, library records, numerical code, run outputs, and the numerical specification.</p>
+    <p><a class="formal-button" href="{RELEASE_BASE}/loomsciformal-numerics-{SITE_VERSION}.tar.gz">numerical artifact →</a> schemas, library records, numerical code, run outputs, and the numerical specification.</p>
   </section>
   <section class="formal-section">
     <div class="formal-section-head"><h2>Agent data</h2><span>machine-readable</span></div>
@@ -823,7 +824,7 @@ def render_zh_numerics_index(library: dict[str, Any], overlays: dict[str, dict[s
   <div class="formal-chapter-grid">{''.join(cards)}</div>
   <section class="formal-section">
     <div class="formal-section-head"><h2>交付包</h2><span>可复现</span></div>
-    <p><a class="formal-button" href="/formal/artifacts/loomsciformal-numerics-{SITE_VERSION}.tar.gz">numerical artifact →</a> 包含 schema、library 记录、数值代码、run 输出和数值规范。</p>
+    <p><a class="formal-button" href="{RELEASE_BASE}/loomsciformal-numerics-{SITE_VERSION}.tar.gz">numerical artifact →</a> 包含 schema、library 记录、数值代码、run 输出和数值规范。</p>
   </section>
   <section class="formal-section">
     <div class="formal-section-head"><h2>Agent 数据</h2><span>机器可读</span></div>
@@ -2026,6 +2027,11 @@ Two archives are published:
 - `loomsciformal-numerics-{SITE_VERSION}.tar.gz` — numerical schemas,
   `library` records, executable numerical code, and run outputs.
 
+Canonical downloads are GitHub Release assets:
+
+https://github.com/jiyanjiang/loomsciformal/releases/tag/{SITE_VERSION}
+
+
 Build the Lean archive from its root:
 
 ```bash
@@ -2118,7 +2124,9 @@ def build_info(
         "axioms": list(AXIOMS),
         "source_review_status": "pending",
         "artifact": artifact.name if artifact else None,
+        "artifact_url": f"{RELEASE_BASE}/{artifact.name}" if artifact else None,
         "numerical_artifact": numerical_artifact.name if numerical_artifact else None,
+        "numerical_artifact_url": f"{RELEASE_BASE}/{numerical_artifact.name}" if numerical_artifact else None,
     }
 
 
