@@ -41,6 +41,14 @@ jobs:
           scripts/verify.sh 2>&1 | tee verify.log
       - name: Numerical verification
         run: scripts/verify_numerics.sh
+      - name: Close stale CI failure issues
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue list --state open --limit 100             --search 'CI verify failure in:title' --json number --jq '.[].number'             | while read -r number; do
+                gh issue close "$number" --comment "Verification now passes on main."
+              done
       - name: Report CI failure
         if: failure()
         env:
