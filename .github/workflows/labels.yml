@@ -20,6 +20,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           while IFS='|' read -r name color description; do
-            [ -z "$name" ] && continue
+            case "$name" in
+              ''|'#'*) continue ;;
+            esac
             gh label create "$name" --color "$color" --description "$description" --force
           done < .github/labels.yml
