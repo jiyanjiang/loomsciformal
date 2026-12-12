@@ -1,0 +1,120 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-fock-n",
+  "title": "N-mode Fock space and CAR",
+  "representation": "finite_dimensional_fermionic_fock_space_arbitrary_N",
+  "objects": [
+    {
+      "id": "FockSpaceN",
+      "fields": {
+        "state": "vector in C^(2^N)",
+        "basis": "|S>, S a finite subset of Fin N"
+      },
+      "domain": "N spinless fermionic modes."
+    },
+    {
+      "id": "CreationAnnihilationN",
+      "fields": {
+        "ai": "annihilate mode i",
+        "aidag": "create mode i",
+        "sign": "(-1)^(number of occupied modes below i)"
+      },
+      "domain": "Occupation basis with the fermionic sign rule."
+    },
+    {
+      "id": "FockVacuumN",
+      "fields": {
+        "vacuum": "|empty set>"
+      },
+      "domain": "Empty N-mode Fock state."
+    },
+    {
+      "id": "NumberOperatorsN",
+      "fields": {
+        "ni": "aidag ai"
+      },
+      "domain": "Diagonal occupation-number operators."
+    }
+  ],
+  "params": {
+    "modes": "N",
+    "statistics": "fermionic",
+    "occupation": "0 or 1",
+    "dimension": "2^N"
+  },
+  "conditions": [
+    "The Fock space is finite-dimensional with N modes.",
+    "The operators use the standard fermionic sign rule.",
+    "No thermodynamic limit or continuum field is included."
+  ],
+  "laws": [
+    {
+      "id": "thm-fock-n-dimension",
+      "src": "FockSpaceN",
+      "dst": "FockSpaceN",
+      "domain": "Occupation basis indexed by Finset (Fin N).",
+      "lean_declarations": [
+        "LoomSciPhys.fock_dimension_n"
+      ]
+    },
+    {
+      "id": "thm-fock-n-car-creation-annihilation",
+      "src": "CreationAnnihilationN",
+      "dst": "CreationAnnihilationN",
+      "domain": "Creation and annihilation operators for arbitrary N.",
+      "lean_declarations": [
+        "LoomSciPhys.car_creation_annihilation_n"
+      ]
+    },
+    {
+      "id": "thm-fock-n-car-creation-creation",
+      "src": "CreationAnnihilationN",
+      "dst": "CreationAnnihilationN",
+      "domain": "Creation operators for arbitrary N.",
+      "lean_declarations": [
+        "LoomSciPhys.car_creation_creation_n"
+      ]
+    },
+    {
+      "id": "thm-fock-n-car-annihilation-annihilation",
+      "src": "CreationAnnihilationN",
+      "dst": "CreationAnnihilationN",
+      "domain": "Annihilation operators for arbitrary N.",
+      "lean_declarations": [
+        "LoomSciPhys.car_annihilation_annihilation_n"
+      ]
+    },
+    {
+      "id": "thm-fock-n-vacuum",
+      "src": "FockVacuumN",
+      "dst": "CreationAnnihilationN",
+      "domain": "Empty occupation state and annihilation operators.",
+      "lean_declarations": [
+        "LoomSciPhys.vacuum_annihilated_n"
+      ]
+    },
+    {
+      "id": "thm-fock-n-number",
+      "src": "NumberOperatorsN",
+      "dst": "FockSpaceN",
+      "domain": "Occupation basis and number operators.",
+      "lean_declarations": [
+        "LoomSciPhys.number_operators_n"
+      ]
+    }
+  ],
+  "outputs": [
+    "Fock dimension 2^N",
+    "Creation-annihilation CAR",
+    "Creation-creation CAR",
+    "Annihilation-annihilation CAR",
+    "Vacuum annihilation",
+    "Diagonal number operators"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md"
+}

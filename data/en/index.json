@@ -74,7 +74,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-fock-car.json",
       "theorem_count": 5,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-fock-n",
+      "title": "N-mode Fock space and CAR",
+      "subtitle": "Occupation bases, fermionic signs, and canonical anticommutation for arbitrary finite N",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 6,
+      "reading_minutes": 16,
+      "url": "/formal/data/en/condensed-matter/fock-n.json",
+      "markdown": "/formal/data/en/condensed-matter/fock-n.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-fock-n.json",
+      "theorem_count": 6,
+      "status": "source"
     }
   ],
-  "mechanism_count": 5
+  "mechanism_count": 6
 }

@@ -28,7 +28,7 @@ DATA = ROOT / "data" / "en"
 ZH = ROOT / "content" / "zh"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.5.0"
+SITE_VERSION = "v0.6.0"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
 

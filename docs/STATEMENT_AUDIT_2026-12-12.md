@@ -38,3 +38,21 @@ correspondence or a literature source review.
 - The matrices are an explicit representation, not the abstract CAR algebra.
 - No thermodynamic limit or second-quantized Hamiltonian is included.
 - Source review remains `pending`.
+
+## cm-fock-n
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-fock-n-dimension` | Fock dimension is `2^N` | `LoomSciPhys.fock_dimension_n` | passed |
+| `thm-fock-n-car-creation-annihilation` | creation–annihilation CAR for arbitrary `N` | `LoomSciPhys.car_creation_annihilation_n` | passed |
+| `thm-fock-n-car-creation-creation` | creation–creation CAR for arbitrary `N` | `LoomSciPhys.car_creation_creation_n` | passed |
+| `thm-fock-n-car-annihilation-annihilation` | annihilation–annihilation CAR for arbitrary `N` | `LoomSciPhys.car_annihilation_annihilation_n` | passed |
+| `thm-fock-n-vacuum` | every annihilator kills the vacuum | `LoomSciPhys.vacuum_annihilated_n` | passed |
+| `thm-fock-n-number` | number operators are diagonal | `LoomSciPhys.number_operators_n` | passed |
+
+### Boundary
+
+- Arbitrary finite `N`, occupation basis `Finset (Fin N)`.
+- The fermionic sign is explicit in the matrices.
+- No thermodynamic limit, CAR C*-algebra, or second-quantized Hamiltonian.
+- Source review remains `pending`.

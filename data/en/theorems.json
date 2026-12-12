@@ -120,6 +120,144 @@
       "statement_markdown": "**Statement.** Both annihilation operators annihilate the vacuum:\n\n`a_0 |00> = 0`, `a_1 |00> = 0`."
     },
     {
+      "id": "thm-fock-n-car-annihilation-annihilation",
+      "type": "theorem",
+      "chapter_id": "cm-fock-n",
+      "mechanism_id": "cm-fock-n",
+      "chapter_title": "N-mode Fock space and CAR",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/FockN.lean",
+      "lean_target": "LoomSciPhys/FockN.lean",
+      "assumptions": [
+        "The Fock space has N modes with the standard occupation basis.",
+        "Annihilation operators use the fermionic sign rule."
+      ],
+      "dependencies": [
+        "def-fock-n-space",
+        "def-fock-n-operators"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988",
+        "fetter-walecka-2003"
+      ],
+      "statement_markdown": "**Statement.** For arbitrary `N` and modes `i, j`,\n\n`{a_i, a_j} = 0`."
+    },
+    {
+      "id": "thm-fock-n-car-creation-annihilation",
+      "type": "theorem",
+      "chapter_id": "cm-fock-n",
+      "mechanism_id": "cm-fock-n",
+      "chapter_title": "N-mode Fock space and CAR",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/FockN.lean",
+      "lean_target": "LoomSciPhys/FockN.lean",
+      "assumptions": [
+        "The Fock space has N modes with occupation basis indexed by Finset (Fin N).",
+        "Creation and annihilation operators use the fermionic sign rule."
+      ],
+      "dependencies": [
+        "def-fock-n-space",
+        "def-fock-n-operators"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988",
+        "fetter-walecka-2003"
+      ],
+      "statement_markdown": "**Statement.** For arbitrary `N` and modes `i, j`,\n\n`{a_i, a_j^dagger} = δ_{ij} 1`."
+    },
+    {
+      "id": "thm-fock-n-car-creation-creation",
+      "type": "theorem",
+      "chapter_id": "cm-fock-n",
+      "mechanism_id": "cm-fock-n",
+      "chapter_title": "N-mode Fock space and CAR",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/FockN.lean",
+      "lean_target": "LoomSciPhys/FockN.lean",
+      "assumptions": [
+        "The Fock space has N modes with the standard occupation basis.",
+        "Creation operators use the fermionic sign rule."
+      ],
+      "dependencies": [
+        "def-fock-n-space",
+        "def-fock-n-operators"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988",
+        "fetter-walecka-2003"
+      ],
+      "statement_markdown": "**Statement.** For arbitrary `N` and modes `i, j`,\n\n`{a_i^dagger, a_j^dagger} = 0`."
+    },
+    {
+      "id": "thm-fock-n-dimension",
+      "type": "theorem",
+      "chapter_id": "cm-fock-n",
+      "mechanism_id": "cm-fock-n",
+      "chapter_title": "N-mode Fock space and CAR",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/FockN.lean",
+      "lean_target": "LoomSciPhys/FockN.lean",
+      "assumptions": [
+        "The occupation basis is indexed by Finset (Fin N)."
+      ],
+      "dependencies": [
+        "def-fock-n-space"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988",
+        "fetter-walecka-2003"
+      ],
+      "statement_markdown": "**Statement.** The `N`-mode Fock space has dimension\n\n`dim F_N = 2^N`."
+    },
+    {
+      "id": "thm-fock-n-number",
+      "type": "theorem",
+      "chapter_id": "cm-fock-n",
+      "mechanism_id": "cm-fock-n",
+      "chapter_title": "N-mode Fock space and CAR",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/FockN.lean",
+      "lean_target": "LoomSciPhys/FockN.lean",
+      "assumptions": [
+        "The occupation basis is indexed by Finset (Fin N).",
+        "Number operators are n_i = a_i^dagger a_i."
+      ],
+      "dependencies": [
+        "def-fock-n-vacuum-number"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988"
+      ],
+      "statement_markdown": "**Statement.** For every mode `i`,\n\n`n_i = a_i^dagger a_i`\n\nis diagonal in the occupation basis, with eigenvalue `1` when `i` is occupied\nand `0` when it is empty."
+    },
+    {
+      "id": "thm-fock-n-vacuum",
+      "type": "theorem",
+      "chapter_id": "cm-fock-n",
+      "mechanism_id": "cm-fock-n",
+      "chapter_title": "N-mode Fock space and CAR",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/FockN.lean",
+      "lean_target": "LoomSciPhys/FockN.lean",
+      "assumptions": [
+        "The Fock vacuum is the empty occupation state.",
+        "Annihilation operators use the fermionic sign rule."
+      ],
+      "dependencies": [
+        "def-fock-n-vacuum-number"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988"
+      ],
+      "statement_markdown": "**Statement.** Every annihilation operator annihilates the vacuum:\n\n`a_i |∅> = 0`."
+    },
+    {
       "id": "thm-dimer-gap",
       "type": "theorem",
       "chapter_id": "cm-heisenberg-dimer",

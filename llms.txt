@@ -39,3 +39,6 @@ A proved formal statement is not a physical confirmation.
 - /formal/data/en/condensed-matter/fock-car.json
 - /formal/data/en/condensed-matter/fock-car.md
 - /formal/data/en/mechanisms/cm-fock-car.json
+- /formal/data/en/condensed-matter/fock-n.json
+- /formal/data/en/condensed-matter/fock-n.md
+- /formal/data/en/mechanisms/cm-fock-n.json

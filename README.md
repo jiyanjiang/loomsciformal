@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All twenty-four theorem statements in the five chapters are currently `proved` and
+All thirty theorem statements in the six chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -236,3 +236,11 @@ defines explicit creation/annihilation matrices, verifies all three CAR
 families, identifies the vacuum, and proves the number operators are diagonal.
 It is infrastructure for later second quantization, not a thermodynamic-limit
 construction.
+
+
+## Sixth chapter and N-mode Fock space
+
+`cm-fock-n` — arbitrary finite `N`-mode Fock space and CAR. Occupation states
+are finite subsets of `Fin N`; creation/annihilation matrices carry the
+fermionic sign; all three CAR families, vacuum annihilation, diagonal number
+operators, and the `2^N` dimension are proved for arbitrary `N`.
