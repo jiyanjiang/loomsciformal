@@ -136,4 +136,22 @@ theorem sshChain_fock_dimer_full_zero (M : ℕ) (w : ℂ) (m : ℕ) (hm : m < M)
   · rw [← Matrix.mulVec_mulVec, fockAnnihilate_basis]
     simp [hj]
 
+
+/-- `thm-ssh-chain-fock-dimer-block-spectrum`: the local dimer Fock block has
+the complete spectrum `0,w,-w,0`. -/
+theorem sshChain_fock_dimer_block_spectrum (M : ℕ) (w : ℂ) (m : ℕ) (hm : m < M) :
+    sshChainFockHamiltonian M 0 w *ᵥ fockVacuumN = 0 ∧
+      sshChainFockHamiltonian M 0 w *ᵥ sshChainFockDimerPlus M m hm =
+        w • sshChainFockDimerPlus M m hm ∧
+      sshChainFockHamiltonian M 0 w *ᵥ sshChainFockDimerMinus M m hm =
+        (-w) • sshChainFockDimerMinus M m hm ∧
+      sshChainFockHamiltonian M 0 w *ᵥ sshChainFockDimerFull M m hm = 0 := by
+  constructor
+  · exact sshChain_fock_vacuum_zero M 0 w
+  constructor
+  · exact sshChain_fock_dimer_plus_eigen M w m hm
+  constructor
+  · exact sshChain_fock_dimer_minus_eigen M w m hm
+  · exact sshChain_fock_dimer_full_zero M w m hm
+
 end LoomSciPhys

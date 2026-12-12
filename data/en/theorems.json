@@ -1043,6 +1043,30 @@
       "statement_markdown": "**Statement.** Every dimer-closed occupation basis state is a zero mode:\n\n`S dimer-closed  →  H_F(0,w) |S> = 0`."
     },
     {
+      "id": "thm-ssh-chain-fock-dimer-block-spectrum",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-local-block",
+      "mechanism_id": "cm-ssh-chain-local-block",
+      "chapter_title": "Local Fock block spectrum and energy additivity",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainFockDimer.lean",
+      "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "m < M."
+      ],
+      "dependencies": [
+        "def-ssh-chain-local-fock-block"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The local dimer Fock block has the complete spectrum\n\n`0, w, -w, 0`.\n\nExplicitly, the vacuum and the fully occupied dimer are zero modes, while\n`d_+(m)` and `d_-(m)` have energies `w` and `-w`."
+    },
+    {
       "id": "thm-ssh-chain-fock-edge-subspace-zero",
       "type": "theorem",
       "chapter_id": "cm-ssh-chain-spectrum",

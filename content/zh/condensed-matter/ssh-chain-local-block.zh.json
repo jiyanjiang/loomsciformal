@@ -1,0 +1,69 @@
+{
+  "chapter_id": "cm-ssh-chain-local-block",
+  "title": "局域 Fock 块谱与能量可加性",
+  "subtitle": "完整的 $0,w,-w,0$ 二聚体块",
+  "part_title": "多体基础",
+  "lead": "本章把局部二聚体 Fock 块的四个态合并成一条完整谱陈述：$0,w,-w,0$。真空与全占据态为零模，对称/反对称一粒子态能量为 $w$ 与 $-w$。",
+  "section_titles": {
+    "sec-what-this-chapter-asks": "本章要回答什么",
+    "sec-learning-objectives": "学习目标",
+    "sec-prerequisites": "预备知识",
+    "sec-physical-picture": "物理图像",
+    "sec-definitions": "定义",
+    "sec-theorems": "定理",
+    "sec-proof-sketches": "证明思路",
+    "sec-formalization-notes": "形式化说明",
+    "sec-exercises": "习题",
+    "sec-answers": "参考答案",
+    "sec-common-misconceptions": "常见误解",
+    "sec-references": "参考文献",
+    "sec-related-nodes": "相关节点"
+  },
+  "sections": {
+    "sec-what-this-chapter-asks": "当 $v=0$ 时，单个二聚体的完整 Fock 块谱是什么？真空、一粒子与两粒子态如何组合？块内能量可加性规则是什么？\n\n本章把局部块合并成一条谱陈述：$0,w,-w,0$。",
+    "sec-learning-objectives": "读完本章，读者应能：\n\n1. 列出四个局部二聚体 Fock 态；\n2. 陈述完整局部谱 $0,w,-w,0$；\n3. 解释能量配对 $w+(-w)=0$；\n4. 区分局部块与全局张量积谱。",
+    "sec-prerequisites": "- `cm-ssh-chain-fock-dimer` 的 Fock 一粒子二聚体态；\n- `cm-ssh-chain-fock-dimer-block` 的两粒子二聚体零模；\n- `cm-ssh-chain-global-zero` 的全局零模族。",
+    "sec-physical-picture": "当 $v=0$ 时，一个二聚体贡献四个 Fock 态：\n\n$|0\\rangle$，$d_+$，$d_-$，$|2m+1,2m+2\\rangle$。\n\n它们的能量为：\n\n$|0\\rangle$ 为 $0$；$d_+$ 为 $w$；$d_-$ 为 $-w$；$|2m+1,2m+2\\rangle$ 为 $0$。\n\n因此局部块谱为\n\n$0,w,-w,0$。\n\n两个一粒子能量相加为零，两个零能态是局部真空与全占据二聚体。全局零模族通过让每个二聚体独立选择局部零能态，并任意选择边缘占据得到。\n\n本章形式化完整局部块谱。完整的 $\\\\pm w$ 跨二聚体张量分解仍属于 M2 剩余工作。",
+    "sec-proof-sketches": "组合以下四条：\n\n- 真空零模定理；\n- Fock 对称二聚体本征值 $w$；\n- Fock 反对称二聚体本征值 $-w$；\n- 全占据二聚体零模定理。\n\n这四条覆盖局部块的四个态。",
+    "sec-formalization-notes": "Lean 文件为 `LoomSciPhys/SSHChainFockDimer.lean`。定理 `sshChain_fock_dimer_block_spectrum` 把四条局部谱陈述合并为一个合取。\n\n全局零能张量积族在 `cm-ssh-chain-global-zero` 中单独处理。",
+    "sec-common-misconceptions": "- **局部块不是四重简并。** 谱为 $0,w,-w,0$。\n- **局部块不是整个 Fock 空间。** 它只是一个张量因子。\n- **全局 $\\pm w$ 张量分解尚未形式化。** 本章完成局部因子。\n- **没有取热力学极限。**",
+    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\n\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.",
+    "sec-related-nodes": "本章完成局部 Fock 块因子。全局零能张量族在 `cm-ssh-chain-global-zero` 中；M2 剩余目标是完整的 $\\pm w$ 跨二聚体张量分解。"
+  },
+  "definitions": {
+    "def-ssh-chain-local-fock-block": "局部二聚体 Fock 块由\n\n$|0\\rangle$，$d_+(m)$，$d_-(m)$，$|2m+1,2m+2\\rangle$\n\n张成。其本征值为 $0,w,-w,0$。"
+  },
+  "theorems": {
+    "thm-ssh-chain-fock-dimer-block-spectrum": "**陈述。** 局部二聚体 Fock 块的完整谱为\n\n$0,w,-w,0$。\n\n具体地，真空与全占据二聚体是零模，而 $d_+(m)$ 与 $d_-(m)$ 的能量为 $w$ 与 $-w$。"
+  },
+  "theorem_assumptions": {
+    "thm-ssh-chain-fock-dimer-block-spectrum": [
+      "链有 $2M+2$ 格点，开边界条件。",
+      "外部跃迁 $v=0$。",
+      "$m<M$。"
+    ]
+  },
+  "exercises": {
+    "ex-ssh-chain-local-01": "列出四个局部二聚体 Fock 态。",
+    "ex-ssh-chain-local-02": "写出局部块谱。",
+    "ex-ssh-chain-local-03": "解释能量配对 $w+(-w)=0$。",
+    "ex-ssh-chain-local-04": "哪些局部态是零模？"
+  },
+  "answers": {
+    "ex-ssh-chain-local-01": "$|0\\rangle$，$d_+(m)$，$d_-(m)$，$|2m+1,2m+2\\rangle$。",
+    "ex-ssh-chain-local-02": "$0,w,-w,0$。",
+    "ex-ssh-chain-local-03": "两个一粒子二聚体本征态能量相反，所以相加为零。",
+    "ex-ssh-chain-local-04": "局部真空与全占据二聚体态。"
+  },
+  "mechanism_title": "局域 Fock 块谱与能量可加性机制",
+  "mechanism_conditions": [
+    "链有 $2M+2$ 格点，开边界条件。",
+    "外部跃迁 $v=0$。",
+    "二聚体指标 $m<M$。",
+    "只分析局部二聚体 Fock 块。",
+    "完整的 $\\pm w$ 跨二聚体张量分解仍是后续工作。"
+  ],
+  "mechanism_object_domains": {
+    "LocalFockBlock": "$v=0$ 时单个二聚体的四态 Fock 块。"
+  }
+}

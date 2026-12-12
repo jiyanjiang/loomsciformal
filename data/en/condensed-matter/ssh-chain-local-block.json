@@ -1,0 +1,238 @@
+{
+  "schema": "loomsci.formal.chapter.v1",
+  "language": "en",
+  "chapter_id": "cm-ssh-chain-local-block",
+  "slug": "ssh-chain-local-block",
+  "mechanism_ref": "mechanisms/cm-ssh-chain-local-block.json",
+  "title": "Local Fock block spectrum and energy additivity",
+  "subtitle": "The complete 0, w, -w, 0 dimer block",
+  "part": 3,
+  "part_title": "Many-body foundations",
+  "order": 20,
+  "reading_minutes": 13,
+  "prerequisites": [
+    "cm-ssh-chain-fock-dimer",
+    "cm-ssh-chain-fock-dimer-block",
+    "cm-ssh-chain-global-zero"
+  ],
+  "translation_status": "source",
+  "updated_at": "2026-12-12",
+  "node_refs": [
+    "cm-ssh-chain-fock-dimer",
+    "cm-ssh-chain-global-zero"
+  ],
+  "sections": [
+    {
+      "id": "sec-what-this-chapter-asks",
+      "heading": "What this chapter asks",
+      "body_markdown": "What is the complete local Fock block spectrum of one dimer at `v = 0`? How do\nthe vacuum, one-particle, and two-particle states fit together? What is the\nenergy additivity rule inside a block?\n\nThis chapter bundles the local block into a single spectral statement:\n\n`0, w, -w, 0`."
+    },
+    {
+      "id": "sec-learning-objectives",
+      "heading": "Learning objectives",
+      "body_markdown": "After this chapter, a reader should be able to:\n\n1. list the four local dimer Fock states;\n2. state the complete local spectrum `0,w,-w,0`;\n3. explain the energy pairing `w + (-w) = 0`;\n4. distinguish the local block from the global tensor-product spectrum."
+    },
+    {
+      "id": "sec-prerequisites",
+      "heading": "Prerequisites",
+      "body_markdown": "- the Fock one-particle dimer states from `cm-ssh-chain-fock-dimer`;\n- the two-particle dimer zero mode from `cm-ssh-chain-fock-dimer-block`;\n- the global zero-mode family from `cm-ssh-chain-global-zero`."
+    },
+    {
+      "id": "sec-physical-picture",
+      "heading": "Physical picture",
+      "body_markdown": "At `v = 0`, one dimer contributes four Fock states:\n\n`|0>`, `d_+`, `d_-`, `|2m+1,2m+2>`.\n\nTheir energies are:\n\n```text\n|0>                    0\nd_+                    w\nd_-                    -w\n|2m+1,2m+2>            0\n```\n\nThus the local block spectrum is\n\n`0, w, -w, 0`.\n\nThe two one-particle energies add to zero, and the two zero-energy states are\nthe local vacuum and the fully occupied dimer. The global zero-mode family is\nobtained by choosing each dimer independently in one of its local zero-energy\nstates and choosing the edge occupations freely.\n\nThis chapter formalizes the complete local block spectrum. The full `±w`\ncross-dimer tensor decomposition remains part of the remaining M2 work."
+    },
+    {
+      "id": "sec-definitions",
+      "heading": "Definitions"
+    },
+    {
+      "id": "sec-theorems",
+      "heading": "Theorems"
+    },
+    {
+      "id": "sec-proof-sketches",
+      "heading": "Proof sketches",
+      "body_markdown": "Combine:\n\n- the vacuum zero-mode theorem;\n- the Fock symmetric dimer eigenvalue `w`;\n- the Fock antisymmetric dimer eigenvalue `-w`;\n- the fully occupied dimer zero-mode theorem.\n\nThese four statements cover the four states of the local block."
+    },
+    {
+      "id": "sec-formalization-notes",
+      "heading": "Formalization notes",
+      "body_markdown": "The Lean file is `LoomSciPhys/SSHChainFockDimer.lean`. The theorem\n`sshChain_fock_dimer_block_spectrum` bundles the four local spectral\nstatements into one conjunction.\n\nThe global zero-energy tensor-product family is handled separately in\n`cm-ssh-chain-global-zero`."
+    },
+    {
+      "id": "sec-exercises",
+      "heading": "Exercises"
+    },
+    {
+      "id": "sec-answers",
+      "heading": "Answers"
+    },
+    {
+      "id": "sec-common-misconceptions",
+      "heading": "Common misconceptions",
+      "body_markdown": "- **The local block is not fourfold degenerate.** Its spectrum is `0,w,-w,0`.\n- **The local block is not the whole Fock space.** It is one tensor factor.\n- **The global `±w` tensor decomposition is not yet formalized.** This chapter\n  completes the local factor.\n- **No thermodynamic limit is taken.**"
+    },
+    {
+      "id": "sec-references",
+      "heading": "References",
+      "body_markdown": "- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger,\n  “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on\n  Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016."
+    },
+    {
+      "id": "sec-related-nodes",
+      "heading": "Related nodes",
+      "body_markdown": "This chapter completes the local Fock block factor. The global zero-energy\ntensor family is in `cm-ssh-chain-global-zero`; the remaining M2 target is the\nfull `±w` cross-dimer tensor decomposition."
+    }
+  ],
+  "definitions": [
+    {
+      "id": "def-ssh-chain-local-fock-block",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+      "body_markdown": "The local dimer Fock block is spanned by\n\n`|0>`, `d_+(m)`, `d_-(m)`, `|2m+1,2m+2>`.\n\nIts eigenvalues are `0, w, -w, 0`."
+    }
+  ],
+  "theorems": [
+    {
+      "id": "thm-ssh-chain-fock-dimer-block-spectrum",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-local-block",
+      "mechanism_id": "cm-ssh-chain-local-block",
+      "chapter_title": "Local Fock block spectrum and energy additivity",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainFockDimer.lean",
+      "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "m < M."
+      ],
+      "dependencies": [
+        "def-ssh-chain-local-fock-block"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The local dimer Fock block has the complete spectrum\n\n`0, w, -w, 0`.\n\nExplicitly, the vacuum and the fully occupied dimer are zero modes, while\n`d_+(m)` and `d_-(m)` have energies `w` and `-w`."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-ssh-chain-local-01",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "List the four local dimer Fock states."
+    },
+    {
+      "id": "ex-ssh-chain-local-02",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "Write the local block spectrum."
+    },
+    {
+      "id": "ex-ssh-chain-local-03",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "Explain the energy pairing `w + (-w) = 0`."
+    },
+    {
+      "id": "ex-ssh-chain-local-04",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "Which local states are zero modes?"
+    }
+  ],
+  "answers": [
+    {
+      "for": "ex-ssh-chain-local-01",
+      "body_markdown": "`|0>`, `d_+(m)`, `d_-(m)`, `|2m+1,2m+2>`."
+    },
+    {
+      "for": "ex-ssh-chain-local-02",
+      "body_markdown": "`0, w, -w, 0`."
+    },
+    {
+      "for": "ex-ssh-chain-local-03",
+      "body_markdown": "The two one-particle dimer eigenstates have opposite energies, so their sum is\nzero."
+    },
+    {
+      "for": "ex-ssh-chain-local-04",
+      "body_markdown": "The local vacuum and the fully occupied dimer state."
+    }
+  ],
+  "mechanism": {
+    "schema": "loomsci.formal.mechanism.v1",
+    "mechanism_id": "cm-ssh-chain-local-block",
+    "title": "Local Fock block spectrum and energy additivity",
+    "representation": "finite_dimensional_uniform_ssh_local_block_spectrum",
+    "objects": [
+      {
+        "id": "LocalFockBlock",
+        "fields": {
+          "states": "|0>, d_+, d_-, |2m+1,2m+2>",
+          "spectrum": "0,w,-w,0"
+        },
+        "domain": "One dimer Fock block at v = 0."
+      }
+    ],
+    "params": {
+      "sites": "2M+2",
+      "dimer_pairs": "M",
+      "statistics": "fermionic",
+      "interaction": "none",
+      "boundary": "open"
+    },
+    "conditions": [
+      "The chain has 2M+2 sites with open boundary conditions.",
+      "The outer hopping v is zero.",
+      "The dimer index satisfies m < M.",
+      "Only the local dimer Fock block is analyzed.",
+      "The full ±w cross-dimer tensor decomposition remains future work."
+    ],
+    "laws": [
+      {
+        "id": "thm-ssh-chain-fock-dimer-block-spectrum",
+        "src": "LocalFockBlock",
+        "dst": "LocalFockBlock",
+        "domain": "Four-state dimer Fock block.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_fock_dimer_block_spectrum"
+        ],
+        "assumptions": [
+          "The chain has 2M+2 sites with open boundary conditions.",
+          "The outer hopping v is zero.",
+          "m < M."
+        ],
+        "dependencies": [
+          "def-ssh-chain-local-fock-block"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+        "lean_file": "LoomSciPhys/SSHChainFockDimer.lean",
+        "statement_markdown": "**Statement.** The local dimer Fock block has the complete spectrum\n\n`0, w, -w, 0`.\n\nExplicitly, the vacuum and the fully occupied dimer are zero modes, while\n`d_+(m)` and `d_-(m)` have energies `w` and `-w`."
+      }
+    ],
+    "outputs": [
+      "Complete local Fock block spectrum 0,w,-w,0",
+      "Local energy pairing w + (-w) = 0"
+    ],
+    "composition_edges": [],
+    "source_review_status": "pending",
+    "numerical_status": "not_run",
+    "evidence_status": "open",
+    "composition_status": "none",
+    "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+    "hashes": {
+      "chapter_markdown_sha256": "01381723cf4a2f4c4c701730ed0fdde0eb63a8904cbaebc3f7a47c2958f49f05",
+      "mechanism_card_sha256": "7da0e0b8c3cb6c5ba8b4a80afa4312fa3532027470bf050a10e72ab42a0c5a0e",
+      "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+    }
+  }
+}

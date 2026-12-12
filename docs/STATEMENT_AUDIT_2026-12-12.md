@@ -272,3 +272,17 @@ correspondence or a literature source review.
 - It does not assert that this is the entire zero-mode space.
 - No full `±w` tensor decomposition, interaction, or thermodynamic limit.
 - Source review remains `pending`.
+
+## cm-ssh-chain-local-block
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-ssh-chain-fock-dimer-block-spectrum` | the local dimer Fock block has spectrum `0,w,-w,0` | `LoomSciPhys.sshChain_fock_dimer_block_spectrum` | passed |
+
+### Boundary
+
+- Unified even-length open chain with `v = 0`.
+- The local four-state dimer block is complete.
+- Global zero-energy tensor family is handled separately in `cm-ssh-chain-global-zero`.
+- Full `±w` cross-dimer tensor decomposition remains future work.
+- Source review remains `pending`.

@@ -1896,6 +1896,79 @@
     },
     {
       "schema": "loomsci.formal.mechanism.v1",
+      "mechanism_id": "cm-ssh-chain-local-block",
+      "title": "Local Fock block spectrum and energy additivity",
+      "representation": "finite_dimensional_uniform_ssh_local_block_spectrum",
+      "objects": [
+        {
+          "id": "LocalFockBlock",
+          "fields": {
+            "states": "|0>, d_+, d_-, |2m+1,2m+2>",
+            "spectrum": "0,w,-w,0"
+          },
+          "domain": "One dimer Fock block at v = 0."
+        }
+      ],
+      "params": {
+        "sites": "2M+2",
+        "dimer_pairs": "M",
+        "statistics": "fermionic",
+        "interaction": "none",
+        "boundary": "open"
+      },
+      "conditions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "The dimer index satisfies m < M.",
+        "Only the local dimer Fock block is analyzed.",
+        "The full ±w cross-dimer tensor decomposition remains future work."
+      ],
+      "laws": [
+        {
+          "id": "thm-ssh-chain-fock-dimer-block-spectrum",
+          "src": "LocalFockBlock",
+          "dst": "LocalFockBlock",
+          "domain": "Four-state dimer Fock block.",
+          "lean_declarations": [
+            "LoomSciPhys.sshChain_fock_dimer_block_spectrum"
+          ],
+          "assumptions": [
+            "The chain has 2M+2 sites with open boundary conditions.",
+            "The outer hopping v is zero.",
+            "m < M."
+          ],
+          "dependencies": [
+            "def-ssh-chain-local-fock-block"
+          ],
+          "source_refs": [
+            "su-schrieffer-heeger-1979",
+            "asboth-2016"
+          ],
+          "formal_status": "proved",
+          "statement_audit": "passed",
+          "lean_target": "LoomSciPhys/SSHChainFockDimer.lean",
+          "lean_file": "LoomSciPhys/SSHChainFockDimer.lean",
+          "statement_markdown": "**Statement.** The local dimer Fock block has the complete spectrum\n\n`0, w, -w, 0`.\n\nExplicitly, the vacuum and the fully occupied dimer are zero modes, while\n`d_+(m)` and `d_-(m)` have energies `w` and `-w`."
+        }
+      ],
+      "outputs": [
+        "Complete local Fock block spectrum 0,w,-w,0",
+        "Local energy pairing w + (-w) = 0"
+      ],
+      "composition_edges": [],
+      "source_review_status": "pending",
+      "numerical_status": "not_run",
+      "evidence_status": "open",
+      "composition_status": "none",
+      "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+      "hashes": {
+        "chapter_markdown_sha256": "01381723cf4a2f4c4c701730ed0fdde0eb63a8904cbaebc3f7a47c2958f49f05",
+        "mechanism_card_sha256": "7da0e0b8c3cb6c5ba8b4a80afa4312fa3532027470bf050a10e72ab42a0c5a0e",
+        "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+      }
+    },
+    {
+      "schema": "loomsci.formal.mechanism.v1",
       "mechanism_id": "cm-ssh-chain-spectrum",
       "title": "Unified block spectrum and zero-mode counting",
       "representation": "finite_dimensional_uniform_ssh_blocks",

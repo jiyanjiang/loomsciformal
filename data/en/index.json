@@ -270,7 +270,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-global-zero.json",
       "theorem_count": 1,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-ssh-chain-local-block",
+      "title": "Local Fock block spectrum and energy additivity",
+      "subtitle": "The complete 0, w, -w, 0 dimer block",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 20,
+      "reading_minutes": 13,
+      "url": "/formal/data/en/condensed-matter/ssh-chain-local-block.json",
+      "markdown": "/formal/data/en/condensed-matter/ssh-chain-local-block.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-local-block.json",
+      "theorem_count": 1,
+      "status": "source"
     }
   ],
-  "mechanism_count": 19
+  "mechanism_count": 20
 }

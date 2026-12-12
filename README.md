@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All seventy-seven theorem statements in the nineteen chapters are currently `proved` and
+All seventy-eight theorem statements in the twenty chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -345,6 +345,13 @@ mode at `v = 0`, giving a global `2^(M+2)` zero-energy tensor-product family.
 
 ## Milestone M1
 
-The current finite non-interacting SSH chain program is frozen at milestone M1.
-See `docs/PHASE_ROADMAP_2026-12-12.md` for the stop rule and the optional next
-milestones.
+Milestone M1 is frozen, and M2a (local Fock block spectrum plus global
+zero-energy tensor family) is complete. M2b (full ±w cross-dimer tensor
+decomposition) is not started. See `docs/PHASE_ROADMAP_2026-12-12.md`.
+
+
+## Twentieth chapter and local Fock block spectrum
+
+`cm-ssh-chain-local-block` — the complete local dimer Fock block spectrum
+`0,w,-w,0`, combining the vacuum, one-particle dimer modes, and the two-particle
+dimer zero mode.
