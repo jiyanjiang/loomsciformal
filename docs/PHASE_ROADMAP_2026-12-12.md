@@ -3,10 +3,13 @@
 Date: 2026-12-12
 
 This roadmap fixes the current stopping point and separates the completed
-finite-chain milestone from future work. The architecture itself remains frozen
+finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-## Milestone M1 — finite non-interacting SSH chain (current, frozen)
+Current release node: **M2b.1 local dimer operator decomposition, v0.21.1**.
+M1 remains a frozen historical baseline.
+
+## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
 
 Status: complete for this pass.
 
@@ -59,11 +62,26 @@ Status: M2a complete, M2b.1 complete, M2b.2 not started.
 - global `2^(M+2)` dimer-closed zero-energy tensor family;
 - local energy additivity `w + (-w) = 0` on a single block.
 
-### M2b.1 — local dimer operator decomposition (complete)
+### M2b.1 — local dimer operator decomposition (current node, v0.21.1)
 
 - single-particle decomposition `H(0,w) = Σ_m H_m`;
 - Fock decomposition `H_F(0,w) = Σ_m secondQuantized(H_m)`;
 - linearity of `secondQuantized` in finite matrix sums.
+
+Counts at the current M2b.1 node:
+
+```text
+21 chapters
+21 mechanisms
+80 theorem IDs
+104 Lean declarations
+80 proved
+80 statement_audit passed
+3 allowed axioms
+```
+
+The current node is a formal/technical checkpoint. It is not a source-review
+sign-off and it is not a physical-confirmation claim.
 
 ### M2b.2 — global product states and energy additivity (remaining)
 
@@ -107,11 +125,12 @@ The following are release blockers for any claim of physical confirmation:
 
 ## Current stop rule
 
-M1 is the current release milestone. Do not continue adding layers
+M2b.1 is the current release node. Do not continue adding theorem layers
 indefinitely. The next step requires an explicit scope choice among:
 
-1. M2 full tensor-product spectrum;
+1. M2b.2 global product states and energy additivity;
 2. M3 a new physical model;
 3. source review and E1 English human edition.
 
-Until such a choice, the M1 release remains frozen.
+Until such a choice, the M2b.1 release remains frozen. Source review remains
+`pending` and must not be inferred from `proved`.

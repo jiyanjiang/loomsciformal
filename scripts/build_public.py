@@ -28,7 +28,7 @@ DATA = ROOT / "data" / "en"
 ZH = ROOT / "content" / "zh"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.21.0"
+SITE_VERSION = "v0.21.1"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
 
@@ -374,10 +374,16 @@ def render_declarations(
     )
 
 
-def page_shell(title: str, description: str, body: str, body_class: str = "") -> str:
+def page_shell(
+    title: str,
+    description: str,
+    body: str,
+    body_class: str = "",
+    lang: str = "zh-CN",
+) -> str:
     extra_class = f" {body_class}" if body_class else ""
     return f"""<!doctype html>
-<html lang="zh-CN">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -541,6 +547,7 @@ def render_home(data: dict[str, Any]) -> str:
         "凝聚态与磁学形式化讲义",
         "LoomSci Formal 的人类预览与 agent 数据入口。",
         body,
+        lang="en",
     )
 
 
@@ -667,7 +674,7 @@ def render_chapter(chapter: dict[str, Any], data: dict[str, Any]) -> str:
   </section>
 </main>
 """
-    return page_shell(chapter["title"], chapter.get("subtitle", ""), body)
+    return page_shell(chapter["title"], chapter.get("subtitle", ""), body, lang="en")
 
 
 def stats_html_zh(data: dict[str, Any]) -> str:
@@ -1253,7 +1260,7 @@ def render_chapter_index(data: dict[str, Any]) -> str:
   </section>
 </main>
 """
-    return page_shell("章节目录", "LoomSci Formal 章节目录。", body)
+    return page_shell("章节目录", "LoomSci Formal 章节目录。", body, lang="en")
 
 
 def render_mech_index(data: dict[str, Any]) -> str:
@@ -1280,7 +1287,7 @@ def render_mech_index(data: dict[str, Any]) -> str:
   <div class="formal-chapter-grid">{''.join(cards)}</div>
 </main>
 """
-    return page_shell("机制卡", "LoomSci Formal 机制卡。", body)
+    return page_shell("机制卡", "LoomSci Formal 机制卡。", body, lang="en")
 
 
 def render_mechanism(mechanism: dict[str, Any], data: dict[str, Any]) -> str:
@@ -1354,7 +1361,7 @@ def render_mechanism(mechanism: dict[str, Any], data: dict[str, Any]) -> str:
   </section>
 </main>
 """
-    return page_shell(mechanism["mechanism_id"], "LoomSci Formal mechanism card.", body)
+    return page_shell(mechanism["mechanism_id"], "LoomSci Formal mechanism card.", body, lang="en")
 
 
 def render_status(data: dict[str, Any]) -> str:
@@ -1415,7 +1422,7 @@ def render_status(data: dict[str, Any]) -> str:
   </section>
 </main>
 """
-    return page_shell("形式化状态总览", "LoomSci Formal 形式化状态和审计结果。", body)
+    return page_shell("形式化状态总览", "LoomSci Formal 形式化状态和审计结果。", body, lang="en")
 
 
 def render_reference(data: dict[str, Any]) -> str:
@@ -1446,7 +1453,7 @@ def render_reference(data: dict[str, Any]) -> str:
   </section>
 </main>
 """
-    return page_shell("状态与阅读说明", "LoomSci Formal 状态语义。", body)
+    return page_shell("状态与阅读说明", "LoomSci Formal 状态语义。", body, lang="en")
 
 
 def write_page(path: Path, content: str) -> None:

@@ -3,7 +3,9 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current stage: **C1 + first multi-edge model (symmetric three-spin triangle)**.
+Current release node: **M2b.1 local dimer operator decomposition, v0.21.1**.
+This is a formal/technical checkpoint; source review remains pending and the
+English human edition remains future work.
 
 - English is the canonical content language.
 - The Chinese human edition is built under `/formal/zh/`.
@@ -54,6 +56,8 @@ scripts/verify.sh
 ```
 
 This runs the Python build, the `unittest` suite, and the Lean axiom audit.
+The same gate is defined in `.github/workflows/verify.yml` for any remote that
+hosts this repository.
 
 Content/agent data only:
 
