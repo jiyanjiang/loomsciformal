@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.loomsci.com/formal/schemas/numerical-run.schema.json",
+  "title": "LoomSci numerical run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "run_id",
+    "model_id",
+    "claim_ids",
+    "method",
+    "code",
+    "environment",
+    "parameters",
+    "units",
+    "seeds",
+    "convergence",
+    "outputs",
+    "validation",
+    "results",
+    "created_at",
+    "status"
+  ],
+  "properties": {
+    "schema": {
+      "const": "loomsci.numerical.run.v1"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "model_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "claim_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method_id", "method_family", "implementation"],
+      "properties": {
+        "method_id": {"type": "string", "minLength": 1},
+        "method_family": {
+          "enum": [
+            "exact_diagonalization",
+            "tensor_network",
+            "quantum_monte_carlo",
+            "classical_monte_carlo",
+            "spin_dynamics",
+            "micromagnetics",
+            "pde_fem",
+            "other"
+          ]
+        },
+        "implementation": {"type": "string", "minLength": 1}
+      }
+    },
+    "code": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "commit", "entrypoint"],
+      "properties": {
+        "repo": {"type": "string", "minLength": 1},
+        "commit": {"type": "string", "minLength": 1},
+        "entrypoint": {"type": "string", "minLength": 1}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["python", "platform", "dependency_lock_sha256"],
+      "properties": {
+        "python": {"type": "string", "minLength": 1},
+        "platform": {"type": "string", "minLength": 1},
+        "numpy": {"type": "string"},
+        "dependency_lock_sha256": {"type": "string", "minLength": 1},
+        "container_digest": {"type": "string"}
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "units": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "string"}
+    },
+    "seeds": {
+      "type": "array",
+      "items": {"type": "integer"}
+    },
+    "convergence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["criterion", "status"],
+      "properties": {
+        "criterion": {"type": "string", "minLength": 1},
+        "value": {"type": ["number", "null"]},
+        "status": {"enum": ["exact", "converged", "not_applicable", "failed"]}
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        }
+      }
+    },
+    "validation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["against", "metric", "value", "tolerance", "status"],
+        "properties": {
+          "against": {"type": "string", "minLength": 1},
+          "metric": {"type": "string", "minLength": 1},
+          "value": {"type": ["number", "null"]},
+          "tolerance": {"type": "number"},
+          "status": {"enum": ["passed", "failed", "not_applicable"]}
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": ["passed", "failed"]
+    }
+  }
+}

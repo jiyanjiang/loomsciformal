@@ -25,10 +25,11 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "en"
+LIBRARY = DATA / "library"
 ZH = ROOT / "content" / "zh"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.21.1"
+SITE_VERSION = "v0.22.0"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
 
@@ -214,6 +215,28 @@ def load_zh_overlays(data: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
 def zh_overlay(overlays: dict[str, dict[str, Any]], chapter_id: str) -> dict[str, Any]:
     return overlays.get(chapter_id, {})
+
+
+def load_library() -> dict[str, Any] | None:
+    index_path = LIBRARY / "index.json"
+    if not index_path.exists():
+        return None
+    index = load_json(index_path)
+    models = load_json(LIBRARY / "models.json")["models"]
+    claims = load_json(LIBRARY / "claims.json")["claims"]
+    runs = load_json(LIBRARY / "runs.json")["runs"]
+    reproductions = load_json(LIBRARY / "reproductions.json")["reproductions"]
+    return {
+        "index": index,
+        "models": models,
+        "claims": claims,
+        "runs": runs,
+        "reproductions": reproductions,
+        "model_by_id": {item["model_id"]: item for item in models},
+        "claim_by_id": {item["claim_id"]: item for item in claims},
+        "run_by_id": {item["run_id"]: item for item in runs},
+        "reproduction_by_id": {item["reproduction_id"]: item for item in reproductions},
+    }
 
 
 def inline(text: str) -> str:
@@ -485,6 +508,213 @@ def chapter_card(chapter: dict[str, Any], data: dict[str, Any]) -> str:
 """
 
 
+def numerical_axis_pills(claim: dict[str, Any]) -> str:
+    axes = claim.get("status_axes", {})
+    labels = [
+        ("formal", axes.get("formal_status")),
+        ("numerical", axes.get("numerical_status")),
+        ("reproduction", axes.get("reproduction_status")),
+        ("source review", axes.get("source_review_status")),
+        ("evidence", axes.get("evidence_status")),
+    ]
+    return '<div class="formal-pills">' + "".join(
+        f'<span class="formal-pill neutral">{html.escape(label)}: {html.escape(str(value or "unknown"))}</span>'
+        for label, value in labels
+    ) + "</div>"
+
+
+def render_numerics_index(library: dict[str, Any]) -> str:
+    index = library["index"]
+    cards = []
+    for claim in sorted(library["claims"], key=lambda item: item["claim_id"]):
+        axes = claim.get("status_axes", {})
+        cards.append(
+            f'<a class="formal-chapter-card" href="/formal/numerics/{html.escape(claim["page_slug"])}/">'
+            f'<div class="formal-card-top"><span>NUMERICAL MODULE</span><span>{pill(axes.get("numerical_status"))}</span></div>'
+            f'<h3>{html.escape(claim["title"])}</h3>'
+            f'<p>{html.escape(claim.get("model_title", claim["model_id"]))}</p>'
+            f'<div class="formal-card-stats"><span>{len(claim.get("run_refs", []))} run(s)</span>'
+            f'<span>{html.escape(axes.get("reproduction_status", "not_attempted"))}</span></div></a>'
+        )
+    body = f"""
+{page_header(
+    "NUMERICAL COMPANION · EVIDENCE LAYER",
+    "Numerical modules",
+    "Executable evidence for selected formal claims. Numerical results are not proofs and not physical confirmation.",
+    [f"{index['claim_count']} claims", f"{index['run_count']} runs", f"{index['model_count']} models"],
+)}
+<main class="formal-main">
+  <div class="formal-note">
+    <strong>Evidence boundary.</strong>
+    This layer records runs, validation, and reproduction status. The formal status
+    of each linked theorem remains separate, and source review remains pending.
+  </div>
+  <div class="formal-chapter-grid">{''.join(cards)}</div>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Agent data</h2><span>machine-readable</span></div>
+    <div class="formal-agent-grid">
+      <a href="/formal/data/en/library/index.json"><b>library/index.json</b><span>numerical index</span></a>
+      <a href="/formal/data/en/library/claims.json"><b>claims.json</b><span>claims and status axes</span></a>
+      <a href="/formal/data/en/library/runs.json"><b>runs.json</b><span>run manifests</span></a>
+      <a href="/formal/data/en/library/reproductions.json"><b>reproductions.json</b><span>paper comparisons</span></a>
+    </div>
+  </section>
+</main>
+"""
+    return page_shell("Numerical modules", "LoomSci Formal numerical evidence modules.", body, lang="en")
+
+
+def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str:
+    model = library["model_by_id"][claim["model_id"]]
+    runs = [library["run_by_id"][run_id] for run_id in claim.get("run_refs", [])]
+    reproductions = [
+        library["reproduction_by_id"][reproduction_id]
+        for reproduction_id in claim.get("reproduction_refs", [])
+    ]
+    axes = claim.get("status_axes", {})
+    parameter_rows = "".join(
+        f"<tr><td><code>{html.escape(str(item.get('symbol', item.get('name', ''))))}</code></td>"
+        f"<td>{html.escape(str(item.get('kind', '')))}</td>"
+        f"<td>{html.escape(str(item.get('unit', '')))}</td>"
+        f"<td>{html.escape(str(item.get('description', '')))}</td></tr>"
+        for item in model.get("parameters", [])
+    )
+    case_rows = []
+    validation_rows = []
+    output_rows = []
+    manifest_rows = []
+    for run in runs:
+        for case in run.get("results", []):
+            case_rows.append(
+                f"<tr><td>{case.get('M')}</td><td>{case.get('v')}</td><td>{case.get('w')}</td>"
+                f"<td>{case.get('zero_mode_count')}</td>"
+                f"<td>{case.get('min_abs_nonzero_eigenvalue')}</td>"
+                f"<td>{case.get('max_zero_mode_edge_weight')}</td>"
+                f"<td>{pill(case.get('status'))}</td></tr>"
+            )
+        for item in run.get("validation", []):
+            value = item.get("value")
+            value_text = f"{value:.3e}" if isinstance(value, (int, float)) else "n/a"
+            validation_rows.append(
+                f"<tr><td><code>{html.escape(run['run_id'])}</code></td>"
+                f"<td>{html.escape(str(item.get('against', '')))}</td>"
+                f"<td>{html.escape(str(item.get('metric', '')))}</td>"
+                f"<td>{value_text}</td><td>{item.get('tolerance')}</td>"
+                f"<td>{pill(item.get('status'))}</td></tr>"
+            )
+        for output in run.get("outputs", []):
+            output_rows.append(
+                f"<tr><td><code>{html.escape(output.get('path', ''))}</code></td>"
+                f"<td><code>{html.escape(str(output.get('sha256', ''))[:16])}…</code></td></tr>"
+            )
+        manifest_rows.append(
+            f"<tr><td><code>{html.escape(run['run_id'])}</code></td>"
+            f"<td>{html.escape(run['code']['commit'])}</td>"
+            f"<td>{pill(run.get('status'))}</td>"
+            f'<td><a href="/formal/data/en/library/runs/{html.escape(run["run_id"])}.json">JSON</a></td></tr>'
+        )
+
+    reproduction_html = ""
+    if reproductions:
+        reproduction_blocks = []
+        for reproduction in reproductions:
+            comparison = reproduction.get("comparison", {})
+            limitations = "".join(
+                f"<li>{html.escape(str(item))}</li>" for item in reproduction.get("limitations", [])
+            )
+            reproduction_blocks.append(
+                f"<div class=\"formal-edge-card\"><div class=\"formal-card-top\">"
+                f"<span>REPRODUCTION</span><span>{pill(reproduction.get('status'))}</span></div>"
+                f"<h3>{html.escape(reproduction['title'])}</h3>"
+                f"<p><b>Target:</b> {html.escape(reproduction.get('target', ''))}</p>"
+                f"<p><b>Comparison:</b> <code>{html.escape(str(comparison.get('kind', '')))}</code> · "
+                f"{html.escape(str(comparison.get('metric', '')))} · tolerance "
+                f"<code>{html.escape(str(comparison.get('tolerance', '')))}</code></p>"
+                f"<ul class=\"formal-list\">{limitations}</ul></div>"
+            )
+        reproduction_html = "".join(reproduction_blocks)
+    else:
+        reproduction_html = '<p class="formal-muted">No reproduction record yet.</p>'
+
+    formal_refs = "".join(
+        f"<li><code>{html.escape(item)}</code></li>"
+        for item in claim.get("formal_refs", {}).get("theorem_ids", [])
+    )
+    source_refs = "".join(
+        f"<li><code>{html.escape(item)}</code></li>" for item in claim.get("source_refs", [])
+    )
+    limitations = "".join(f"<li>{html.escape(item)}</li>" for item in claim.get("limitations", []))
+    body = f"""
+{page_header(
+    "NUMERICAL MODULE · EVIDENCE",
+    claim["title"],
+    f"{model['title']} · {claim['observable']}",
+    [claim["claim_id"], f"{len(runs)} run(s)", f"{len(reproductions)} reproduction(s)"],
+)}
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/numerics/">← numerical modules</a>
+    <a href="/formal/condensed-matter/">chapters</a>
+    <a href="/formal/data/en/library/claims/{html.escape(claim['claim_id'])}.json">agent JSON</a>
+  </div>
+  {numerical_axis_pills(claim)}
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Claim</h2><span>{html.escape(claim['regime'])}</span></div>
+    <div class="formal-prose">{render_markdown(claim['statement'])}</div>
+    <p class="formal-small">Formal theorem refs: {', '.join(f'<code>{html.escape(item)}</code>' for item in claim.get('formal_refs', {}).get('theorem_ids', []))}</p>
+    <p class="formal-small">Source refs: {', '.join(f'<code>{html.escape(item)}</code>' for item in claim.get('source_refs', []))}. Source review remains pending.</p>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Model</h2><span>{html.escape(model['system_type'])}</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><tbody>
+      <tr><th>Degrees of freedom</th><td>{html.escape(model['degrees_of_freedom'])}</td></tr>
+      <tr><th>Boundary</th><td>{html.escape(model['boundary_conditions'])}</td></tr>
+      <tr><th>Regime</th><td>{html.escape(model['regime'])}</td></tr>
+      <tr><th>Approximations</th><td>{'; '.join(html.escape(item) for item in model.get('approximations', []))}</td></tr>
+    </tbody></table></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>Symbol</th><th>Kind</th><th>Unit</th><th>Description</th></tr></thead><tbody>{parameter_rows}</tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Method and runs</h2><span>reproducible</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>Run</th><th>Commit</th><th>Status</th><th>Manifest</th></tr></thead><tbody>{''.join(manifest_rows)}</tbody></table></div>
+    <p class="formal-small">Entrypoint: <code>cd numerics &amp;&amp; python3 -m ssh_chain_ed.run --config ssh_chain_ed/configs/ssh_chain_ed.json</code></p>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Results</h2><span>sampled finite sizes</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>M</th><th>v</th><th>w</th><th>zero modes</th><th>min |E|</th><th>edge weight</th><th>status</th></tr></thead><tbody>{''.join(case_rows)}</tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Validation</h2><span>independent axes</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>Run</th><th>Against</th><th>Metric</th><th>Value</th><th>Tolerance</th><th>Status</th></tr></thead><tbody>{''.join(validation_rows)}</tbody></table></div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Reproduction</h2><span>analytic / formal comparison</span></div>
+    {reproduction_html}
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Outputs</h2><span>content-addressed</span></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>Path</th><th>SHA-256</th></tr></thead><tbody>{''.join(output_rows)}</tbody></table></div>
+  </section>
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>Limitations</h2>
+      <ul class="formal-list">{limitations}</ul>
+    </div>
+    <div class="formal-callout">
+      <b>What this page does not claim</b>
+      <p>Numerical agreement is not a Lean proof, source review is not complete, and no thermodynamic-limit or experimental claim is made.</p>
+    </div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Formal links</h2><span>separate layer</span></div>
+    <ul class="formal-list">{formal_refs}</ul>
+    <p><a class="formal-button" href="/formal/status/">formal status →</a></p>
+  </section>
+</main>
+"""
+    return page_shell(claim["title"], claim["statement"], body, lang="en")
+
+
 def render_home(data: dict[str, Any]) -> str:
     index = data["index"]
     _chapters, theorem_count, declaration_count = data_counts(data)
@@ -524,6 +754,10 @@ def render_home(data: dict[str, Any]) -> str:
       <a href="/formal/data/en/theorems.json"><b>theorems.json</b><span>{theorem_count} 个 theorem</span></a>
       <a href="/formal/data/en/mechanisms.json"><b>mechanisms.json</b><span>定律与 Lean 映射</span></a>
     </div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Numerical evidence</h2><span>N1 vertical slice</span></div>
+    <p><a class="formal-button" href="/formal/numerics/">SSH exact diagonalization →</a> 一个可运行的数值证据页：模型、run manifest、验证、复现命令和 agent JSON。</p>
   </section>
   <section class="formal-section formal-two-col">
     <div>
@@ -1226,6 +1460,12 @@ def render_language_relay(data: dict[str, Any]) -> str:
       <p>English canonical chapter bodies with theorem status and Lean mapping.</p>
       <div class="formal-card-stats"><span>{len(data['chapters'])} chapters</span><span>{len(data['theorems']['theorems'])} theorem IDs</span><span>{len({name for m in data['mechanisms']['mechanisms'] for law in m.get('laws', []) for name in law.get('lean_declarations', [])})} Lean declarations</span></div>
     </a>
+    <a class="formal-chapter-card" href="/formal/numerics/">
+      <div class="formal-card-top"><span>NUMERICAL</span><span>N1 evidence</span></div>
+      <h3>Numerical companion</h3>
+      <p>Executable evidence for selected formal claims: run manifests, validation, and reproduction status.</p>
+      <div class="formal-card-stats"><span>SSH exact diagonalization</span><span>run manifest</span><span>agent JSON</span></div>
+    </a>
   </div>
   <section class="formal-section">
     <div class="formal-section-head"><h2>Agent data</h2><span>machine-readable</span></div>
@@ -1529,14 +1769,20 @@ Quot.sound
 def build_info(data: dict[str, Any], artifact: Path | None) -> dict[str, Any]:
     laws = [law for m in data["mechanisms"]["mechanisms"] for law in m.get("laws", [])]
     declarations = {name for law in laws for name in law.get("lean_declarations", [])}
+    library = load_library()
+    library_index = library["index"] if library else {}
     return {
         "site": "LoomSci Formal",
-        "stage": "C1 Chinese human edition + E0 agent data",
+        "stage": "C1 Chinese human edition + E0 agent data + numerical evidence",
         "version": SITE_VERSION,
         "content_updated_at": data["index"]["updated_at"],
         "chapters": len(data["chapters"]),
         "theorems": len(data["theorems"]["theorems"]),
         "lean_declarations": len(declarations),
+        "numerical_models": library_index.get("model_count", 0),
+        "numerical_claims": library_index.get("claim_count", 0),
+        "numerical_runs": library_index.get("run_count", 0),
+        "reproductions": library_index.get("reproduction_count", 0),
         "axioms": list(AXIOMS),
         "source_review_status": "pending",
         "artifact": artifact.name if artifact else None,
@@ -1546,6 +1792,7 @@ def build_info(data: dict[str, Any], artifact: Path | None) -> dict[str, Any]:
 def build(out: Path) -> None:
     data = load_data()
     overlays = load_zh_overlays(data)
+    library = load_library()
     out.mkdir(parents=True, exist_ok=True)
     css = CSS_SOURCE.read_text(encoding="utf-8")
     (out / "formal.css").write_text(css, encoding="utf-8")
@@ -1570,6 +1817,14 @@ def build(out: Path) -> None:
         )
     write_page(out / "status" / "index.html", render_status(data))
     write_page(out / "reference" / "index.html", render_reference(data))
+
+    if library:
+        write_page(out / "numerics" / "index.html", render_numerics_index(library))
+        for claim in library["claims"]:
+            write_page(
+                out / "numerics" / claim["page_slug"] / "index.html",
+                render_numerical_page(claim, library),
+            )
 
     # C1 Chinese human edition.
     zh = out / "zh"
@@ -1600,6 +1855,9 @@ def build(out: Path) -> None:
     print(f"chapters: {len(data['chapters'])}")
     print(f"theorems: {len(data['theorems']['theorems'])}")
     print(f"zh overlays: {len(overlays)}")
+    if library:
+        print(f"numerical claims: {library['index']['claim_count']}")
+        print(f"numerical runs: {library['index']['run_count']}")
     print(f"artifact: {artifact}")
 
 

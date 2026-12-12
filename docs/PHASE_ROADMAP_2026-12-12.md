@@ -6,8 +6,8 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **M2b.1 local dimer operator decomposition, v0.21.1**.
-M1 remains a frozen historical baseline.
+Current release node: **N1 numerical vertical slice, v0.22.0**.
+The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
 
@@ -62,7 +62,7 @@ Status: M2a complete, M2b.1 complete, M2b.2 not started.
 - global `2^(M+2)` dimer-closed zero-energy tensor family;
 - local energy additivity `w + (-w) = 0` on a single block.
 
-### M2b.1 — local dimer operator decomposition (current node, v0.21.1)
+### M2b.1 — local dimer operator decomposition (formal node, v0.21.1)
 
 - single-particle decomposition `H(0,w) = Σ_m H_m`;
 - Fock decomposition `H_F(0,w) = Σ_m secondQuantized(H_m)`;
@@ -82,6 +82,18 @@ Counts at the current M2b.1 node:
 
 The current node is a formal/technical checkpoint. It is not a source-review
 sign-off and it is not a physical-confirmation claim.
+
+### N1 — numerical vertical slice (current node, v0.22.0)
+
+- first numerical schema layer: model, claim, run, reproduction;
+- finite SSH chain exact diagonalization;
+- analytic `v = 0` spectrum and edge zero modes;
+- deterministic run manifest with code commit, environment, parameters, seeds,
+  convergence, output hashes, and validation;
+- human page `/formal/numerics/ssh-chain-ed/` and agent JSON;
+- numerical status is derived from run records, not hand-written.
+
+This is a first vertical slice, not a general simulation platform.
 
 ### M2b.2 — global product states and energy additivity (remaining)
 
@@ -125,12 +137,15 @@ The following are release blockers for any claim of physical confirmation:
 
 ## Current stop rule
 
-M2b.1 is the current release node. Do not continue adding theorem layers
-indefinitely. The next step requires an explicit scope choice among:
+N1 is the current release node. Do not continue adding numerical methods
+indefinitely without a scope decision. The next step requires an explicit
+choice among:
 
-1. M2b.2 global product states and energy additivity;
-2. M3 a new physical model;
-3. source review and E1 English human edition.
+1. N2 DMRG/MPS for a small interacting chain;
+2. N3 classical Monte Carlo or micromagnetics;
+3. M2b.2 global product states and energy additivity;
+4. source review and E1 English human edition.
 
-Until such a choice, the M2b.1 release remains frozen. Source review remains
-`pending` and must not be inferred from `proved`.
+Until such a choice, the N1 release remains frozen. Source review remains
+`pending`; `proved`, numerical `passed`, and reproduction `quantitative` must
+not be promoted to `confirmed`.

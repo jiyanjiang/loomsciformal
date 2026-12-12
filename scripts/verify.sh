@@ -7,6 +7,9 @@ cd "$ROOT"
 echo "== Python build =="
 python3 scripts/build.py
 
+echo "== Numerical library build =="
+python3 scripts/build_library.py
+
 echo "== Python tests =="
 python3 -m unittest discover -s tests -p 'test_*.py'
 

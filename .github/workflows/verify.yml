@@ -31,9 +31,18 @@ jobs:
             lean/.lake
           key: lake-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
 
+      - name: Install numerical dependencies
+        run: python3 -m pip install -r numerics/requirements.txt
+
       - name: Fetch Mathlib cache
         working-directory: lean
         run: lake exe cache get
 
-      - name: Run verification gate
+      - name: Run formal verification gate
         run: scripts/verify.sh
+
+      - name: Run numerical verification
+        run: scripts/verify_numerics.sh
+
+      - name: Rebuild library after numerical run
+        run: python3 scripts/build_library.py

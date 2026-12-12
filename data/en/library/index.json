@@ -1,0 +1,14 @@
+{
+  "claim_count": 1,
+  "claims": "/formal/data/en/library/claims.json",
+  "html": "/formal/numerics/",
+  "language": "en",
+  "model_count": 1,
+  "models": "/formal/data/en/library/models.json",
+  "reproduction_count": 1,
+  "reproductions": "/formal/data/en/library/reproductions.json",
+  "run_count": 0,
+  "runs": "/formal/data/en/library/runs.json",
+  "schema": "loomsci.numerical.index.v1",
+  "updated_at": "2026-12-12"
+}

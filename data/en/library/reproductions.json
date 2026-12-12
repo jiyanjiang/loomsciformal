@@ -1,0 +1,33 @@
+{
+  "language": "en",
+  "reproductions": [
+    {
+      "claim_ids": [
+        "claim-ssh-chain-spectrum"
+      ],
+      "comparison": {
+        "kind": "analytic",
+        "metric": "max_abs_error",
+        "notes": "The v=0 spectrum is compared with the analytic multiset; nonzero-v cases are checked for chiral symmetry and absence of zero modes.",
+        "tolerance": 1e-10
+      },
+      "limitations": [
+        "not a digitized reproduction of a specific paper figure",
+        "finite-size only",
+        "source review remains pending"
+      ],
+      "reproduction_id": "rep-ssh-chain-spectrum",
+      "run_refs": [],
+      "schema": "loomsci.numerical.reproduction.v1",
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "status": "quantitative",
+      "target": "v=0 dimer spectrum, two edge zero modes, and the sampled nonzero-v chiral symmetry",
+      "title": "Finite SSH chain spectrum and zero modes"
+    }
+  ],
+  "schema": "loomsci.numerical.reproductions.v1",
+  "updated_at": "2026-12-12"
+}

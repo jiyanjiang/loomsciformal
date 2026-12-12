@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.loomsci.com/formal/schemas/model.schema.json",
+  "title": "LoomSci numerical model",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "model_id",
+    "title",
+    "system_type",
+    "degrees_of_freedom",
+    "parameters",
+    "boundary_conditions",
+    "regime",
+    "approximations",
+    "formal_refs",
+    "source_refs"
+  ],
+  "properties": {
+    "schema": {
+      "const": "loomsci.numerical.model.v1"
+    },
+    "model_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "system_type": {
+      "enum": ["quantum_lattice", "classical_spin", "continuum", "other"]
+    },
+    "degrees_of_freedom": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "symbol", "kind", "unit", "description"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "symbol": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["integer", "real", "complex", "string", "boolean"]},
+          "unit": {"type": "string"},
+          "description": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "boundary_conditions": {
+      "type": "string",
+      "minLength": 1
+    },
+    "regime": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approximations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "formal_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+# LoomSci numerical layer
+
+This directory contains executable numerical evidence for LoomSci Formal.
+It is deliberately separate from the Lean package and from the formal build
+dependency graph.
+
+## First slice: finite SSH chain exact diagonalization
+
+Install the numerical dependencies:
+
+```bash
+python3 -m pip install -r numerics/requirements.txt
+```
+
+Run from the `numerics` directory:
+
+```bash
+cd numerics
+python3 -m ssh_chain_ed.run --config ssh_chain_ed/configs/ssh_chain_ed.json
+```
+
+The runner writes:
+
+```text
+ssh_chain_ed/runs/<run_id>/cases.json
+ssh_chain_ed/runs/<run_id>/spectrum.csv
+ssh_chain_ed/runs/<run_id>/manifest.json
+library/runs/<run_id>.json
+```
+
+It computes a deterministic `run_id` from the canonical config and the current
+git commit, validates the `v = 0` spectrum against the analytic multiset, checks
+the two edge zero modes, and checks the chiral symmetry at sampled nonzero `v`.
+
+Run the numerical tests:
+
+```bash
+cd numerics
+PYTHONPATH=. python3 -m unittest discover -s tests -v
+```
+
+The formal verification gate (`scripts/verify.sh`) does not require NumPy; the
+numerical tests are a separate CI step.

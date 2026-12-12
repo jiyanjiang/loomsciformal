@@ -1,0 +1,38 @@
+{
+  "schema": "loomsci.numerical.claim.v1",
+  "claim_id": "claim-ssh-chain-spectrum",
+  "model_id": "ssh-chain",
+  "title": "Finite SSH chain spectrum and edge zero modes",
+  "page_slug": "ssh-chain-ed",
+  "statement": "For the open SSH chain with 2M+2 sites and hopping pattern v, w, v, ..., the v=0 spectrum is the multiset {0, 0} ∪ {w}^M ∪ {-w}^M, with two edge-localized zero modes. At sampled nonzero v, the spectrum is symmetric and the sampled gapped cases have no zero modes.",
+  "observable": "single-particle spectrum and zero-mode count",
+  "regime": "M = 1..4; v = 0 and sampled v ≠ 0; w = 1; open boundary conditions",
+  "formal_refs": {
+    "theorem_ids": [
+      "thm-ssh-chain-hamiltonian-hermitian",
+      "thm-ssh-chain-chiral-symmetry",
+      "thm-ssh-chain-zero-modes"
+    ],
+    "lean_declarations": [
+      "LoomSciPhys.sshChain_hamiltonian_hermitian",
+      "LoomSciPhys.sshChain_chiral_symmetry",
+      "LoomSciPhys.sshChain_zero_modes"
+    ]
+  },
+  "run_refs": [],
+  "reproduction_refs": [
+    "rep-ssh-chain-spectrum"
+  ],
+  "source_refs": [
+    "su-schrieffer-heeger-1979",
+    "asboth-2016"
+  ],
+  "limitations": [
+    "finite sizes only; no thermodynamic-limit claim",
+    "no disorder, interaction, or external field",
+    "the general nonzero-v gap is checked numerically, not proved in Lean",
+    "the reproduction is analytic/formal, not a digitized figure comparison"
+  ],
+  "source_review_status": "pending",
+  "evidence_status": "open"
+}

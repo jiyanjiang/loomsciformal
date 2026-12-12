@@ -87,3 +87,13 @@ A proved formal statement is not a physical confirmation.
 - /formal/data/en/condensed-matter/ssh-chain-decomposition.json
 - /formal/data/en/condensed-matter/ssh-chain-decomposition.md
 - /formal/data/en/mechanisms/cm-ssh-chain-decomposition.json
+
+
+## Numerical layer
+- /formal/numerics/
+- /formal/data/en/library/index.json
+- /formal/data/en/library/models.json
+- /formal/data/en/library/claims.json
+- /formal/data/en/library/runs.json
+- /formal/data/en/library/reproductions.json
+- /formal/data/en/library/claims/claim-ssh-chain-spectrum.json

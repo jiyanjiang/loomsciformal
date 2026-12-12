@@ -1,0 +1,48 @@
+{
+  "approximations": [
+    "single-particle tight-binding",
+    "nearest-neighbor hopping only",
+    "no disorder, interaction, or external field"
+  ],
+  "boundary_conditions": "open",
+  "degrees_of_freedom": "single-particle tight-binding on 2M+2 sites",
+  "formal_refs": [
+    "cm-ssh-chain",
+    "thm-ssh-chain-hamiltonian-hermitian",
+    "thm-ssh-chain-chiral-symmetry",
+    "thm-ssh-chain-zero-modes"
+  ],
+  "model_id": "ssh-chain",
+  "notes": "The numerical implementation uses the same hopping pattern as LoomSciPhys.sshChainHamiltonian: v, w, v, ... on the open chain.",
+  "parameters": [
+    {
+      "description": "number of dimers; the chain has 2M+2 sites",
+      "kind": "integer",
+      "name": "M",
+      "symbol": "M",
+      "unit": "1"
+    },
+    {
+      "description": "outer alternating hopping amplitude",
+      "kind": "real",
+      "name": "v",
+      "symbol": "v",
+      "unit": "energy"
+    },
+    {
+      "description": "inner alternating hopping amplitude",
+      "kind": "real",
+      "name": "w",
+      "symbol": "w",
+      "unit": "energy"
+    }
+  ],
+  "regime": "finite, non-interacting, nearest-neighbor, real hoppings",
+  "schema": "loomsci.numerical.model.v1",
+  "source_refs": [
+    "su-schrieffer-heeger-1979",
+    "asboth-2016"
+  ],
+  "system_type": "quantum_lattice",
+  "title": "Finite open SSH chain"
+}

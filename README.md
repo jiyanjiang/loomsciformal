@@ -3,8 +3,8 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **M2b.1 local dimer operator decomposition, v0.21.1**.
-This is a formal/technical checkpoint; source review remains pending and the
+Current release node: **N1 numerical vertical slice, v0.22.0**.
+The formal M2b.1 node remains v0.21.1; source review remains pending and the
 English human edition remains future work.
 
 - English is the canonical content language.
@@ -37,27 +37,41 @@ content/en/mechanisms/       Typed mechanism cards (English)
 content/en/references.json   Shared reference keys
 content/zh/condensed-matter/ C1 Chinese translation overlays by section/block ID
 data/en/                     Generated English agent data
+library/                     Numerical models, claims, runs, reproductions
+numerics/                    Executable numerical evidence (separate env)
+schemas/                     JSON Schemas for the numerical layer
 lean/                        Lean 4.12 package (LoomSciPhys)
 data/en/mechanisms/          Per-mechanism JSON
 scripts/build.py             Build and validation
 scripts/build_public.py      Public preview and agent data mirror
 scripts/check_lean.py        Lean declaration and axiom audit
-scripts/verify.sh            Full build, test, and Lean verification gate
+scripts/build_library.py     Numerical library validation and export
+scripts/verify.sh            Full formal build, test, and Lean verification gate
+scripts/verify_numerics.sh   Numerical smoke tests and SSH ED run
 site/formal.css              Public preview stylesheet
 llms.txt                     Agent navigation, English only
 ```
 
 ## Build and verify
 
-Full verification:
+Full formal verification:
 
 ```bash
 scripts/verify.sh
 ```
 
-This runs the Python build, the `unittest` suite, and the Lean axiom audit.
-The same gate is defined in `.github/workflows/verify.yml` for any remote that
-hosts this repository.
+This runs the Python build, the numerical-library export, the `unittest` suite,
+and the Lean axiom audit. The same gate is defined in
+`.github/workflows/verify.yml` for any remote that hosts this repository.
+
+Numerical verification (requires NumPy):
+
+```bash
+python3 -m pip install -r numerics/requirements.txt
+scripts/verify_numerics.sh
+```
+
+The numerical layer is deliberately separate from the Lean package.
 
 Content/agent data only:
 
@@ -367,3 +381,21 @@ dimer zero mode.
 `cm-ssh-chain-decomposition` — at `v = 0`, both the single-particle
 Hamiltonian and its Fock lift decompose into independent local dimer blocks.
 This is the operator-level prerequisite for global energy additivity.
+
+
+## Numerical vertical slice N1
+
+The first numerical evidence module is `ssh-chain-ed`: a finite open SSH chain
+exact-diagonalization run with a deterministic run manifest, analytic `v = 0`
+spectrum validation, edge-zero-mode checks, chiral-symmetry checks, and a human
+page at `/formal/numerics/ssh-chain-ed/`.
+
+```text
+1 model
+1 claim
+1 run
+1 reproduction record
+```
+
+The numerical layer keeps `proved`, `numerically supported`, `reproduced`, and
+`confirmed` as separate axes. It does not change the formal theorem structure.

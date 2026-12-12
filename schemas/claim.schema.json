@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.loomsci.com/formal/schemas/claim.schema.json",
+  "title": "LoomSci numerical claim",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "claim_id",
+    "model_id",
+    "title",
+    "page_slug",
+    "statement",
+    "observable",
+    "regime",
+    "formal_refs",
+    "run_refs",
+    "reproduction_refs",
+    "source_refs",
+    "limitations"
+  ],
+  "properties": {
+    "schema": {
+      "const": "loomsci.numerical.claim.v1"
+    },
+    "claim_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "model_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "page_slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observable": {
+      "type": "string",
+      "minLength": 1
+    },
+    "regime": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formal_refs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["theorem_ids", "lean_declarations"],
+      "properties": {
+        "theorem_ids": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "lean_declarations": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "run_refs": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "reproduction_refs": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "source_review_status": {
+      "enum": ["pending", "reviewed", "flagged"]
+    },
+    "evidence_status": {
+      "enum": ["open", "partial", "supported", "confirmed"]
+    }
+  }
+}
