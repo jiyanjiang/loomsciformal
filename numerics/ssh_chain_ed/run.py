@@ -89,6 +89,7 @@ def build_manifest(
     results: list[dict[str, Any]],
     outputs: list[dict[str, Any]],
     tolerance: float,
+    commit: str,
 ) -> dict[str, Any]:
     all_passed = all(case["status"] == "passed" for case in results)
     validation = []
@@ -126,7 +127,7 @@ def build_manifest(
         },
         "code": {
             "repo": "loomsciformal",
-            "commit": git_commit(),
+            "commit": commit,
             "entrypoint": "cd numerics && python3 -m ssh_chain_ed.run --config ssh_chain_ed/configs/ssh_chain_ed.json",
         },
         "environment": {
@@ -219,6 +220,7 @@ def main() -> int:
         results=results,
         outputs=outputs,
         tolerance=args.tolerance,
+        commit=commit,
     )
     write_json(run_dir / "manifest.json", manifest)
     write_json(LIBRARY_RUNS / f"{run_id}.json", manifest)
