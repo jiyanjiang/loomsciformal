@@ -6,7 +6,14 @@ dependency graph.
 
 ## First slice: finite SSH chain exact diagonalization
 
-Install the numerical dependencies:
+Bootstrap a local environment:
+
+```bash
+cd numerics
+./bootstrap.sh
+```
+
+Or manually:
 
 ```bash
 python3 -m pip install -r numerics/requirements.txt
@@ -36,7 +43,9 @@ Run the numerical tests:
 
 ```bash
 cd numerics
-PYTHONPATH=. python3 -m unittest discover -s tests -v
+make test
+# or
+PYTHONPATH=. .venv/bin/python -m unittest discover -s tests -v
 ```
 
 The formal verification gate (`scripts/verify.sh`) does not require NumPy; the

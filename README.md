@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **N1 numerical vertical slice, v0.22.0**.
+Current release node: **N1.1 numerical packaging and C1 page, v0.22.1**.
 The formal M2b.1 node remains v0.21.1; source review remains pending and the
 English human edition remains future work.
 
@@ -399,3 +399,19 @@ page at `/formal/numerics/ssh-chain-ed/`.
 
 The numerical layer keeps `proved`, `numerically supported`, `reproduced`, and
 `confirmed` as separate axes. It does not change the formal theorem structure.
+
+
+## N1.1 numerical packaging
+
+The numerical layer now has a Chinese companion page at `/formal/zh/numerics/`,
+a separate numerical artifact (`loomsciformal-numerics-<version>.tar.gz`), and a
+bootstrap entry point:
+
+```bash
+cd numerics
+./bootstrap.sh
+make test
+```
+
+The numerical artifact contains schemas, library records, executable code, run
+outputs, and the numerical framework specification.

@@ -78,6 +78,8 @@
         "python": {"type": "string", "minLength": 1},
         "platform": {"type": "string", "minLength": 1},
         "numpy": {"type": "string"},
+        "tenpy": {"type": "string"},
+        "scipy": {"type": "string"},
         "dependency_lock_sha256": {"type": "string", "minLength": 1},
         "container_digest": {"type": "string"}
       }

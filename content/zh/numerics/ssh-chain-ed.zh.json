@@ -1,0 +1,29 @@
+{
+  "claim_id": "claim-ssh-chain-spectrum",
+  "title": "有限 SSH 链谱与边缘零模",
+  "statement": "对于 $2M+2$ 个格点、跃迁模式为 $v,w,v,\\ldots$ 的开边界 SSH 链，$v=0$ 时谱为多重集 $\\{0,0\\}\\cup\\{w\\}^M\\cup\\{-w\\}^M$，并有两个边缘局域零模。在抽样的非零 $v$ 情形，谱保持对称，且抽样能隙情形没有零模。",
+  "limitations": [
+    "只覆盖有限尺寸，不声称热力学极限。",
+    "没有无序、相互作用或外场。",
+    "一般非零 $v$ 的能隙由数值检查，不是 Lean 证明。",
+    "复现对象是解析/形式比较，不是论文图的数字化比较。"
+  ],
+  "reproduction_title": "有限 SSH 链谱与零模",
+  "reproduction_target": "$v=0$ 二聚体谱、两个边缘零模，以及抽样非零 $v$ 的手征对称性。",
+  "labels": {
+    "status": "状态轴",
+    "claim": "主张",
+    "model": "模型",
+    "method": "方法与运行",
+    "results": "数值结果",
+    "validation": "验证",
+    "reproduction": "复现",
+    "outputs": "输出",
+    "limitations": "限制",
+    "formal_links": "形式化链接",
+    "what_not": "本页不声称什么",
+    "entrypoint": "复现入口",
+    "agent": "agent JSON",
+    "english": "英文 canonical 页"
+  }
+}

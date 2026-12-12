@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **N1 numerical vertical slice, v0.22.0**.
+Current release node: **N1.1 numerical packaging and C1 page, v0.22.1**.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -94,6 +94,9 @@ sign-off and it is not a physical-confirmation claim.
 - numerical status is derived from run records, not hand-written.
 
 This is a first vertical slice, not a general simulation platform.
+
+N1.1 adds a Chinese numerical companion page, a separate numerical artifact,
+and a reproducible bootstrap/Makefile entry point.
 
 Counts at N1:
 

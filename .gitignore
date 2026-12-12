@@ -6,3 +6,6 @@ dist/
 # Lean build artifacts
 lean/.lake/
 lean/build/
+
+# Numerical environment
+numerics/.venv/
