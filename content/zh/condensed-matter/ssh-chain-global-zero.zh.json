@@ -1,0 +1,70 @@
+{
+  "chapter_id": "cm-ssh-chain-global-zero",
+  "title": "全局张量积零模",
+  "subtitle": "二聚体封闭占据态与零能可加性",
+  "part_title": "多体基础",
+  "lead": "本章证明：当 $v=0$ 时，每个二聚体独立选择为空或全占据、边缘占据任意，所得的二聚体封闭态都是全局零模。该族给出 $2^{M+2}$ 个零能态，能量可加性为 $0+\\cdots+0=0$。",
+  "section_titles": {
+    "sec-what-this-chapter-asks": "本章要回答什么",
+    "sec-learning-objectives": "学习目标",
+    "sec-prerequisites": "预备知识",
+    "sec-physical-picture": "物理图像",
+    "sec-definitions": "定义",
+    "sec-theorems": "定理",
+    "sec-proof-sketches": "证明思路",
+    "sec-formalization-notes": "形式化说明",
+    "sec-exercises": "习题",
+    "sec-answers": "参考答案",
+    "sec-common-misconceptions": "常见误解",
+    "sec-references": "参考文献",
+    "sec-related-nodes": "相关节点"
+  },
+  "sections": {
+    "sec-what-this-chapter-asks": "当 $v=0$ 时，哪些全局 Fock 态是零模？能否让每个二聚体独立选择为空或全占据，同时边缘占据任意？这是否给出全局张量积零能扇区？\n\n本章证明每个二聚体封闭占据态都被统一 Fock Hamiltonian 湮灭。",
+    "sec-learning-objectives": "读完本章，读者应能：\n\n1. 定义二聚体封闭占据集；\n2. 解释为什么每个二聚体可独立选择空或全占据；\n3. 陈述全局零模定理；\n4. 数出零模族的 $2^{M+2}$ 个态；\n5. 说明零能可加性 $0+\\cdots+0=0$。",
+    "sec-prerequisites": "- `cm-ssh-chain-fock-dimer-block` 的两粒子二聚体零模；\n- `cm-ssh-chain-zero-modes` 的精确零模分析。",
+    "sec-physical-picture": "当 $v=0$ 时，每个二聚体 $(2m+1,2m+2)$ 有二维局域零能子空间：\n\n$|0\\rangle$，$|2m+1,2m+2\\rangle$。\n\n边缘格点 $0$ 与 $2M+1$ 也是零模，可自由占据。\n\n每个二聚体独立选择空或全占据，再任意选择两个边缘占据，得到\n\n$2^M\\cdot 2^2=2^{M+2}$\n\n个全局零模。每个这样的态都是局部零模的张量积，因此能量是局部零能之和：\n\n$0+\\cdots+0=0$。\n\n本章形式化该全局零模族。它不形式化 $\\\\pm w$ 扇区的完整张量积分解；那仍是后续工作。",
+    "sec-proof-sketches": "当 $v=0$ 时，每个非零 hopping 连接同一个二聚体的两个格点。逐项把 $H_F$ 作用于 $|S\\rangle$。\n\n- 若被湮灭的格点不在 $S$ 中，该项为零。\n- 若被湮灭的格点在 $S$ 中，二聚体封闭性推出其伙伴也在 $S$ 中；向伙伴产生粒子被费米统计阻塞。\n- 边缘项的 hopping 系数为零。\n\n因此所有项都为零，所以 $H_F(0,w)|S\\rangle=0$。",
+    "sec-formalization-notes": "Lean 文件为 `LoomSciPhys/SSHChainGlobalZero.lean`。它定义二聚体封闭谓词，并证明全局零模定理。\n\n证明使用支撑引理：当 $v=0$ 时，单粒子 Hamiltonian 的非零矩阵元只能出现在同一二聚体的两个格点之间。",
+    "sec-common-misconceptions": "- **不是所有零模都二聚体封闭。** 本章给出一个大的张量积族，不一定是完整零模空间。\n- **该族不止一个态。** 它有 $2^{M+2}$ 个态。\n- **$\\pm w$ 张量扇区未在本章形式化。** 只证明了零能张量扇区。\n- **没有取热力学极限。**",
+    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\n\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.",
+    "sec-related-nodes": "本章给出统一链的全局零能张量积扇区，完成有限链零模故事在张量积层面的最后一层。"
+  },
+  "definitions": {
+    "def-ssh-chain-dimer-closed": "占据集 $S$ 是**二聚体封闭**的，是指对每个 $m<M$，两个二聚体格点 $2m+1$ 与 $2m+2$ 要么都在 $S$ 中，要么都不在 $S$ 中。边缘格点不受约束。",
+    "def-ssh-chain-global-zero-family": "全局零模族由所有二聚体封闭的 Fock 基态 $|S\\rangle$ 组成。\n\n它有 $2^M$ 个二聚体选择和 $4$ 个边缘选择，因此共有 $2^{M+2}$ 个态。"
+  },
+  "theorems": {
+    "thm-ssh-chain-fock-dimer-closed-zero": "**陈述。** 每个二聚体封闭的占据基态都是零模：\n\n$S\\ \\text{二聚体封闭}\\ \\Rightarrow\\ H_F(0,w)|S\\rangle=0$。"
+  },
+  "theorem_assumptions": {
+    "thm-ssh-chain-fock-dimer-closed-zero": [
+      "链有 $2M+2$ 格点，开边界条件。",
+      "外部跃迁 $v=0$。",
+      "$S$ 是二聚体封闭的。"
+    ]
+  },
+  "exercises": {
+    "ex-ssh-chain-global-01": "当 $M=3$ 时，有多少个二聚体封闭占据态？",
+    "ex-ssh-chain-global-02": "为什么每个二聚体可以独立选择为空或全占据？",
+    "ex-ssh-chain-global-03": "解释为什么二聚体封闭态被每个非零 hopping 项湮灭。",
+    "ex-ssh-chain-global-04": "局部零模张量积的总零能量是多少？"
+  },
+  "answers": {
+    "ex-ssh-chain-global-01": "有 $2^M=2^3=8$ 个二聚体选择和 $4$ 个边缘选择，所以共有 $32$ 个态。",
+    "ex-ssh-chain-global-02": "当 $v=0$ 时，各二聚体互不相交，边缘格点也解耦。",
+    "ex-ssh-chain-global-03": "若被湮灭格点为空，该项为零；若已占据，则其二聚体伙伴也占据，产生被阻塞。",
+    "ex-ssh-chain-global-04": "总能量为 $0+\\cdots+0=0$。"
+  },
+  "mechanism_title": "全局张量积零模机制",
+  "mechanism_conditions": [
+    "链有 $2M+2$ 格点，开边界条件。",
+    "外部跃迁 $v=0$。",
+    "占据集是二聚体封闭的。",
+    "只形式化零能张量扇区。",
+    "不包含完整 $\\pm w$ 张量分解、相互作用或热力学极限。"
+  ],
+  "mechanism_object_domains": {
+    "DimerClosedStates": "$v=0$ 时的二聚体封闭 Fock 基态。"
+  }
+}

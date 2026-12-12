@@ -256,7 +256,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-fock-dimer-block.json",
       "theorem_count": 1,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-ssh-chain-global-zero",
+      "title": "Global tensor-product zero modes",
+      "subtitle": "Dimer-closed occupation states and zero-energy additivity",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 19,
+      "reading_minutes": 15,
+      "url": "/formal/data/en/condensed-matter/ssh-chain-global-zero.json",
+      "markdown": "/formal/data/en/condensed-matter/ssh-chain-global-zero.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-global-zero.json",
+      "theorem_count": 1,
+      "status": "source"
     }
   ],
-  "mechanism_count": 18
+  "mechanism_count": 19
 }

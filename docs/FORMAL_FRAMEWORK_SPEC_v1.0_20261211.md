@@ -593,7 +593,7 @@ Agent：
 工程：
 - verify.sh 通过；
 - 12+ tests 通过；
-- 当前 18 章 / 76 个定理编号 / 100 个 Lean 声明；
+- 当前 19 章 / 77 个定理编号 / 101 个 Lean 声明；
 - 3 条标准公理；
 - 站内链接 0 broken；
 - build-info.json 存在；
@@ -657,6 +657,7 @@ https://www.loomsci.com/formal/llms.txt
 - [x] Layer B11：`cm-ssh-chain-zero-modes` 精确一粒子零模维数。
 - [x] Layer B12：`cm-ssh-chain-dimer-spectrum` 非零二聚体谱。
 - [x] Layer B13：`cm-ssh-chain-fock-dimer` Fock 二聚体谱与张量积构件。
-- [x] Layer B14：`cm-ssh-chain-fock-dimer-block` 两粒子二聚体零模与局域 Fock 块（18 章 / 76 个定理编号 / 100 个 Lean 声明）。
+- [x] Layer B14：`cm-ssh-chain-fock-dimer-block` 两粒子二聚体零模与局域 Fock 块。
+- [x] Layer B15：`cm-ssh-chain-global-zero` 全局张量积零模（19 章 / 77 个定理编号 / 101 个 Lean 声明）。
 
 框架完成后，下一章继续复用本规范。

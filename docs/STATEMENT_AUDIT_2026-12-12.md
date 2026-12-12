@@ -258,3 +258,17 @@ correspondence or a literature source review.
 - Together with the one-particle dimer modes, the local Fock block spectrum is `0,w,-w,0`.
 - No global tensor-product decomposition, interaction, or thermodynamic limit.
 - Source review remains `pending`.
+
+## cm-ssh-chain-global-zero
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-ssh-chain-fock-dimer-closed-zero` | every dimer-closed occupation state is a zero mode | `LoomSciPhys.sshChain_fock_dimer_closed_zero` | passed |
+
+### Boundary
+
+- Unified even-length open chain with `v = 0`.
+- The theorem covers the global `2^(M+2)` zero-energy tensor-product family.
+- It does not assert that this is the entire zero-mode space.
+- No full `±w` tensor decomposition, interaction, or thermodynamic limit.
+- Source review remains `pending`.

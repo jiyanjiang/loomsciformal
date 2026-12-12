@@ -1,0 +1,244 @@
+{
+  "schema": "loomsci.formal.chapter.v1",
+  "language": "en",
+  "chapter_id": "cm-ssh-chain-global-zero",
+  "slug": "ssh-chain-global-zero",
+  "mechanism_ref": "mechanisms/cm-ssh-chain-global-zero.json",
+  "title": "Global tensor-product zero modes",
+  "subtitle": "Dimer-closed occupation states and zero-energy additivity",
+  "part": 3,
+  "part_title": "Many-body foundations",
+  "order": 19,
+  "reading_minutes": 15,
+  "prerequisites": [
+    "cm-ssh-chain-fock-dimer-block",
+    "cm-ssh-chain-zero-modes"
+  ],
+  "translation_status": "source",
+  "updated_at": "2026-12-12",
+  "node_refs": [
+    "cm-ssh-chain-fock-dimer-block",
+    "cm-ssh-chain-zero-modes"
+  ],
+  "sections": [
+    {
+      "id": "sec-what-this-chapter-asks",
+      "heading": "What this chapter asks",
+      "body_markdown": "Which global Fock states are zero modes at `v = 0`? Can we choose each dimer\nindependently to be empty or fully occupied, while the edge occupations are\narbitrary? Does this give a global tensor-product zero-energy sector?\n\nThis chapter proves that every **dimer-closed** occupation state is annihilated\nby the unified Fock Hamiltonian at `v = 0`."
+    },
+    {
+      "id": "sec-learning-objectives",
+      "heading": "Learning objectives",
+      "body_markdown": "After this chapter, a reader should be able to:\n\n1. define a dimer-closed occupation set;\n2. explain why each dimer may be independently empty or full;\n3. state the global zero-mode theorem;\n4. count the resulting zero-mode family `2^(M+2)`;\n5. explain the zero-energy additivity `0 + ... + 0 = 0`."
+    },
+    {
+      "id": "sec-prerequisites",
+      "heading": "Prerequisites",
+      "body_markdown": "- the two-particle dimer zero mode from `cm-ssh-chain-fock-dimer-block`;\n- the exact zero-mode analysis from `cm-ssh-chain-zero-modes`."
+    },
+    {
+      "id": "sec-physical-picture",
+      "heading": "Physical picture",
+      "body_markdown": "At `v = 0`, each dimer `(2m+1, 2m+2)` has a two-dimensional local zero-energy\nsubspace:\n\n`|0>`, `|2m+1,2m+2>`.\n\nThe edge sites `0` and `2M+1` are also zero modes and can be occupied freely.\n\nChoosing each dimer independently empty or full, and choosing the two edge\noccupations freely, gives\n\n`2^M · 2^2 = 2^(M+2)`\n\nglobal zero modes. Every such state is a tensor product of local zero modes, so\nthe energy is the sum of local zeros:\n\n`0 + ... + 0 = 0`.\n\nThis chapter formalizes the global zero-mode family. It does not formalize the\nfull tensor-product decomposition of the `±w` sectors; that remains future\nwork."
+    },
+    {
+      "id": "sec-definitions",
+      "heading": "Definitions"
+    },
+    {
+      "id": "sec-theorems",
+      "heading": "Theorems"
+    },
+    {
+      "id": "sec-proof-sketches",
+      "heading": "Proof sketches",
+      "body_markdown": "At `v = 0`, every nonzero hopping connects the two sites of one dimer. Apply\n`H_F` to `|S>` term by term.\n\n- If the annihilated site is not in `S`, the term vanishes.\n- If the annihilated site is in `S`, dimer-closure implies its partner is also\n  in `S`; creation into the partner is blocked by Fermi statistics.\n- Edge terms have zero hopping coefficient.\n\nTherefore every term vanishes, so `H_F(0,w)|S> = 0`."
+    },
+    {
+      "id": "sec-formalization-notes",
+      "heading": "Formalization notes",
+      "body_markdown": "The Lean file is `LoomSciPhys/SSHChainGlobalZero.lean`. It defines the\ndimer-closed predicate and proves the global zero-mode theorem.\n\nThe proof uses a support lemma: at `v = 0`, a nonzero matrix element of the\nsingle-particle Hamiltonian can only occur between the two sites of a dimer."
+    },
+    {
+      "id": "sec-exercises",
+      "heading": "Exercises"
+    },
+    {
+      "id": "sec-answers",
+      "heading": "Answers"
+    },
+    {
+      "id": "sec-common-misconceptions",
+      "heading": "Common misconceptions",
+      "body_markdown": "- **Not every zero mode is dimer-closed.** This chapter gives a large\n  tensor-product family, not necessarily the full zero-mode space.\n- **The family is not one state.** It has `2^(M+2)` states.\n- **The `±w` tensor sectors are not formalized here.** Only the zero-energy\n  tensor sector is proved.\n- **No thermodynamic limit is taken.**"
+    },
+    {
+      "id": "sec-references",
+      "heading": "References",
+      "body_markdown": "- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger,\n  “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on\n  Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016."
+    },
+    {
+      "id": "sec-related-nodes",
+      "heading": "Related nodes",
+      "body_markdown": "This chapter supplies the global zero-energy tensor-product sector of the\nunified chain. It completes the finite-chain zero-mode story at the level of\ntensor products."
+    }
+  ],
+  "definitions": [
+    {
+      "id": "def-ssh-chain-dimer-closed",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHChainGlobalZero.lean",
+      "body_markdown": "An occupation set `S` is **dimer-closed** when, for every `m < M`, the two\ndimer sites `2m+1` and `2m+2` are either both in `S` or both outside `S`.\nEdge sites are unconstrained."
+    },
+    {
+      "id": "def-ssh-chain-global-zero-family",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHChainGlobalZero.lean",
+      "body_markdown": "The global zero-mode family consists of all Fock basis states `|S>` with `S`\ndimer-closed.\n\nIt has `2^M` dimer choices and `4` edge choices, hence `2^(M+2)` states."
+    }
+  ],
+  "theorems": [
+    {
+      "id": "thm-ssh-chain-fock-dimer-closed-zero",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-global-zero",
+      "mechanism_id": "cm-ssh-chain-global-zero",
+      "chapter_title": "Global tensor-product zero modes",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainGlobalZero.lean",
+      "lean_target": "LoomSciPhys/SSHChainGlobalZero.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "S is dimer-closed."
+      ],
+      "dependencies": [
+        "def-ssh-chain-dimer-closed"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** Every dimer-closed occupation basis state is a zero mode:\n\n`S dimer-closed  →  H_F(0,w) |S> = 0`."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-ssh-chain-global-01",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "How many dimer-closed occupation states are there for `M = 3`?"
+    },
+    {
+      "id": "ex-ssh-chain-global-02",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "Why can each dimer be chosen independently as empty or full?"
+    },
+    {
+      "id": "ex-ssh-chain-global-03",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "Explain why a dimer-closed state is annihilated by every nonzero hopping term."
+    },
+    {
+      "id": "ex-ssh-chain-global-04",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "What is the total zero energy of a tensor product of local zero modes?"
+    }
+  ],
+  "answers": [
+    {
+      "for": "ex-ssh-chain-global-01",
+      "body_markdown": "There are `2^M = 2^3 = 8` dimer choices and `4` edge choices, so `32` states."
+    },
+    {
+      "for": "ex-ssh-chain-global-02",
+      "body_markdown": "The dimers are disjoint and the edge sites decouple at `v = 0`."
+    },
+    {
+      "for": "ex-ssh-chain-global-03",
+      "body_markdown": "If the annihilated site is empty, the term is zero; if it is occupied, its\ndimer partner is also occupied, so creation is blocked."
+    },
+    {
+      "for": "ex-ssh-chain-global-04",
+      "body_markdown": "The energy is `0 + ... + 0 = 0`."
+    }
+  ],
+  "mechanism": {
+    "schema": "loomsci.formal.mechanism.v1",
+    "mechanism_id": "cm-ssh-chain-global-zero",
+    "title": "Global tensor-product zero modes",
+    "representation": "finite_dimensional_uniform_ssh_global_zero",
+    "objects": [
+      {
+        "id": "DimerClosedStates",
+        "fields": {
+          "condition": "each dimer both occupied or both empty",
+          "edge_occupation": "arbitrary",
+          "count": "2^(M+2)"
+        },
+        "domain": "Dimer-closed Fock basis states at v = 0."
+      }
+    ],
+    "params": {
+      "sites": "2M+2",
+      "dimer_pairs": "M",
+      "statistics": "fermionic",
+      "interaction": "none",
+      "boundary": "open"
+    },
+    "conditions": [
+      "The chain has 2M+2 sites with open boundary conditions.",
+      "The outer hopping v is zero.",
+      "The occupation set is dimer-closed.",
+      "Only the zero-energy tensor sector is formalized.",
+      "No full ±w tensor decomposition, interaction, or thermodynamic limit."
+    ],
+    "laws": [
+      {
+        "id": "thm-ssh-chain-fock-dimer-closed-zero",
+        "src": "DimerClosedStates",
+        "dst": "DimerClosedStates",
+        "domain": "Dimer-closed Fock basis states.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_fock_dimer_closed_zero"
+        ],
+        "assumptions": [
+          "The chain has 2M+2 sites with open boundary conditions.",
+          "The outer hopping v is zero.",
+          "S is dimer-closed."
+        ],
+        "dependencies": [
+          "def-ssh-chain-dimer-closed"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChainGlobalZero.lean",
+        "lean_file": "LoomSciPhys/SSHChainGlobalZero.lean",
+        "statement_markdown": "**Statement.** Every dimer-closed occupation basis state is a zero mode:\n\n`S dimer-closed  →  H_F(0,w) |S> = 0`."
+      }
+    ],
+    "outputs": [
+      "Global 2^(M+2) zero-mode family",
+      "Zero-energy tensor-product sector"
+    ],
+    "composition_edges": [],
+    "source_review_status": "pending",
+    "numerical_status": "not_run",
+    "evidence_status": "open",
+    "composition_status": "none",
+    "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+    "hashes": {
+      "chapter_markdown_sha256": "0ed118e0875f7580fb90ca6c268f340057d6ea504095ac619f5a87c7a1b617c3",
+      "mechanism_card_sha256": "da30fe55194c62c7135183725d71f8361b07ba1c67fc55e9b609d68011c541e2",
+      "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+    }
+  }
+}

@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All seventy-six theorem statements in the eighteen chapters are currently `proved` and
+All seventy-seven theorem statements in the nineteen chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -335,3 +335,16 @@ one-particle tensor-product factors of the `v = 0` many-body spectrum.
 `cm-ssh-chain-fock-dimer-block` — the fully occupied dimer state is a zero
 mode at `v = 0`, completing the local dimer Fock block spectrum
 `0,w,-w,0`. It also records the LaTeX overlay repair for C1 pages.
+
+
+## Nineteenth chapter and global tensor-product zero modes
+
+`cm-ssh-chain-global-zero` — every dimer-closed occupation state is a zero
+mode at `v = 0`, giving a global `2^(M+2)` zero-energy tensor-product family.
+
+
+## Milestone M1
+
+The current finite non-interacting SSH chain program is frozen at milestone M1.
+See `docs/PHASE_ROADMAP_2026-12-12.md` for the stop rule and the optional next
+milestones.

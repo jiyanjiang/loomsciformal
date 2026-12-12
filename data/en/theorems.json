@@ -1019,6 +1019,30 @@
       "statement_markdown": "**Statement.** The fully occupied dimer state is an exact zero mode:\n\n`H_F(0,w) |2m+1,2m+2> = 0`."
     },
     {
+      "id": "thm-ssh-chain-fock-dimer-closed-zero",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-global-zero",
+      "mechanism_id": "cm-ssh-chain-global-zero",
+      "chapter_title": "Global tensor-product zero modes",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainGlobalZero.lean",
+      "lean_target": "LoomSciPhys/SSHChainGlobalZero.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "S is dimer-closed."
+      ],
+      "dependencies": [
+        "def-ssh-chain-dimer-closed"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** Every dimer-closed occupation basis state is a zero mode:\n\n`S dimer-closed  →  H_F(0,w) |S> = 0`."
+    },
+    {
       "id": "thm-ssh-chain-fock-edge-subspace-zero",
       "type": "theorem",
       "chapter_id": "cm-ssh-chain-spectrum",

@@ -1,0 +1,52 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-ssh-chain-global-zero",
+  "title": "Global tensor-product zero modes",
+  "representation": "finite_dimensional_uniform_ssh_global_zero",
+  "objects": [
+    {
+      "id": "DimerClosedStates",
+      "fields": {
+        "condition": "each dimer both occupied or both empty",
+        "edge_occupation": "arbitrary",
+        "count": "2^(M+2)"
+      },
+      "domain": "Dimer-closed Fock basis states at v = 0."
+    }
+  ],
+  "params": {
+    "sites": "2M+2",
+    "dimer_pairs": "M",
+    "statistics": "fermionic",
+    "interaction": "none",
+    "boundary": "open"
+  },
+  "conditions": [
+    "The chain has 2M+2 sites with open boundary conditions.",
+    "The outer hopping v is zero.",
+    "The occupation set is dimer-closed.",
+    "Only the zero-energy tensor sector is formalized.",
+    "No full ±w tensor decomposition, interaction, or thermodynamic limit."
+  ],
+  "laws": [
+    {
+      "id": "thm-ssh-chain-fock-dimer-closed-zero",
+      "src": "DimerClosedStates",
+      "dst": "DimerClosedStates",
+      "domain": "Dimer-closed Fock basis states.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_dimer_closed_zero"
+      ]
+    }
+  ],
+  "outputs": [
+    "Global 2^(M+2) zero-mode family",
+    "Zero-energy tensor-product sector"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md"
+}
