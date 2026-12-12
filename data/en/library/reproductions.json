@@ -17,7 +17,9 @@
         "source review remains pending"
       ],
       "reproduction_id": "rep-ssh-chain-spectrum",
-      "run_refs": [],
+      "run_refs": [
+        "ssh-chain-ed-731e674d7adc"
+      ],
       "schema": "loomsci.numerical.reproduction.v1",
       "source_refs": [
         "su-schrieffer-heeger-1979",

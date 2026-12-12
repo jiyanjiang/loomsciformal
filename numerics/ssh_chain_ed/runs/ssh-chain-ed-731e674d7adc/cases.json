@@ -1,0 +1,276 @@
+[
+  {
+    "M": 1,
+    "eigenvalues": [
+      -1.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "expected_zero_mode_count": 2,
+    "max_zero_mode_edge_weight": 1.0,
+    "min_abs_nonzero_eigenvalue": 0.0,
+    "n_sites": 4,
+    "status": "passed",
+    "v": 0.0,
+    "validations": [
+      {
+        "against": "Hermitian matrix",
+        "metric": "max_abs_asymmetry",
+        "status": "passed",
+        "tolerance": 1e-10,
+        "value": 0.0
+      },
+      {
+        "against": "chiral symmetry Gamma H Gamma = -H",
+        "metric": "max_abs_residual",
+        "status": "passed",
+        "tolerance": 1e-10,
+        "value": 0.0
+      },
+      {
+        "against": "expected zero-mode count",
+        "metric": "absolute_count_error",
+        "status": "passed",
+        "tolerance": 0.0,
+        "value": 0
+      },
+      {
+        "against": "analytic v=0 spectrum",
+        "metric": "max_abs_eigenvalue_error",
+        "status": "passed",
+        "tolerance": 1e-10,
+        "value": 0.0
+      },
+      {
+        "against": "edge localization of zero modes",
+        "metric": "max_zero_mode_edge_weight",
+        "status": "passed",
+        "tolerance": 0.0,
+        "value": 1.0
+      }
+    ],
+    "w": 1.0,
+    "zero_mode_count": 2
+  },
+  {
+    "M": 2,
+    "eigenvalues": [
+      -1.0,
+      -1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "expected_zero_mode_count": 2,
+    "max_zero_mode_edge_weight": 1.0,
+    "min_abs_nonzero_eigenvalue": 0.0,
+    "n_sites": 6,
+    "status": "passed",
+    "v": 0.0,
+    "validations": [
+      {
+        "against": "Hermitian matrix",
+        "metric": "max_abs_asymmetry",
+        "status": "passed",
+        "tolerance": 1e-10,
+        "value": 0.0
+      },
+      {
+        "against": "chiral symmetry Gamma H Gamma = -H",
+        "metric": "max_abs_residual",
+        "status": "passed",
+        "tolerance": 1e-10,
+        "value": 0.0
+      },
+      {
+        "against": "expected zero-mode count",
+        "metric": "absolute_count_error",
+        "status": "passed",
+        "tolerance": 0.0,
+        "value": 0
+      },
+      {
+        "against": "analytic v=0 spectrum",
+        "metric": "max_abs_eigenvalue_error",
+        "status": "passed",
+        "tolerance": 1e-10,
+        "value": 0.0
+      },
+      {
+        "against": "edge localization of zero modes",
+        "metric": "max_zero_mode_edge_weight",
+        "status": "passed",
+        "tolerance": 0.0,
+        "value": 1.0
+      }
+    ],
+    "w": 1.0,
+    "zero_mode_count": 2
+  },
+  {
+    "M": 3,
+    "eigenvalues": [
+      -1.0,
+      -1.0,
+      -1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "expected_zero_mode_count": 2,
+    "max_zero_mode_edge_weight": 1.0,
+    "min_abs_nonzero_eigenvalue": 0.0,
+    "n_sites": 8,
+    "status": "passed",
+    "v": 0.0,
+    "validations": [
+      {
+        "against": "Hermitian matrix",
+        "metric": "max_abs_asymmetry",
+        "status": "passed",
+        "tolerance": 1e-10,
+        "value": 0.0
+      },
+      {
+        "against": "chiral symmetry Gamma H Gamma = -H",
+        "metric": "max_abs_residual",
+        "status": "passed",
+        "tolerance": 1e-10,
+        "value": 0.0
+      },
+      {
+        "against": "expected zero-mode count",
+        "metric": "absolute_count_error",
+        "status": "passed",
+        "tolerance": 0.0,
+        "value": 0
+      },
+      {
+        "against": "analytic v=0 spectrum",
+        "metric": "max_abs_eigenvalue_error",
+        "status": "passed",
+        "tolerance": 1e-10,
+        "value": 0.0
+      },
+      {
+        "against": "edge localization of zero modes",
+        "metric": "max_zero_mode_edge_weight",
+        "status": "passed",
+        "tolerance": 0.0,
+        "value": 1.0
+      }
+    ],
+    "w": 1.0,
+    "zero_mode_count": 2
+  },
+  {
+    "M": 4,
+    "eigenvalues": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "expected_zero_mode_count": 2,
+    "max_zero_mode_edge_weight": 1.0,
+    "min_abs_nonzero_eigenvalue": 0.0,
+    "n_sites": 10,
+    "status": "passed",
+    "v": 0.0,
+    "validations": [
+      {
+        "against": "Hermitian matrix",
+        "metric": "max_abs_asymmetry",
+        "status": "passed",
+        "tolerance": 1e-10,
+        "value": 0.0
+      },
+      {
+        "against": "chiral symmetry Gamma H Gamma = -H",
+        "metric": "max_abs_residual",
+        "status": "passed",
+        "tolerance": 1e-10,
+        "value": 0.0
+      },
+      {
+        "against": "expected zero-mode count",
+        "metric": "absolute_count_error",
+        "status": "passed",
+        "tolerance": 0.0,
+        "value": 0
+      },
+      {
+        "against": "analytic v=0 spectrum",
+        "metric": "max_abs_eigenvalue_error",
+        "status": "passed",
+        "tolerance": 1e-10,
+        "value": 0.0
+      },
+      {
+        "against": "edge localization of zero modes",
+        "metric": "max_zero_mode_edge_weight",
+        "status": "passed",
+        "tolerance": 0.0,
+        "value": 1.0
+      }
+    ],
+    "w": 1.0,
+    "zero_mode_count": 2
+  },
+  {
+    "M": 4,
+    "eigenvalues": [
+      -1.258876180517,
+      -1.141703126822,
+      -0.96934955837,
+      -0.788733970305,
+      -0.00221135824,
+      0.00221135824,
+      0.788733970305,
+      0.96934955837,
+      1.141703126822,
+      1.258876180517
+    ],
+    "expected_zero_mode_count": 0,
+    "max_zero_mode_edge_weight": 0.0,
+    "min_abs_nonzero_eigenvalue": 0.00221135824,
+    "n_sites": 10,
+    "status": "passed",
+    "v": 0.3,
+    "validations": [
+      {
+        "against": "Hermitian matrix",
+        "metric": "max_abs_asymmetry",
+        "status": "passed",
+        "tolerance": 1e-10,
+        "value": 0.0
+      },
+      {
+        "against": "chiral symmetry Gamma H Gamma = -H",
+        "metric": "max_abs_residual",
+        "status": "passed",
+        "tolerance": 1e-10,
+        "value": 0.0
+      },
+      {
+        "against": "expected zero-mode count",
+        "metric": "absolute_count_error",
+        "status": "passed",
+        "tolerance": 0.0,
+        "value": 0
+      }
+    ],
+    "w": 1.0,
+    "zero_mode_count": 0
+  }
+]

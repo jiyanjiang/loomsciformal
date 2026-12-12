@@ -27,7 +27,9 @@
   "reproduction_refs": [
     "rep-ssh-chain-spectrum"
   ],
-  "run_refs": [],
+  "run_refs": [
+    "ssh-chain-ed-731e674d7adc"
+  ],
   "schema": "loomsci.numerical.claim.v1",
   "source_refs": [
     "su-schrieffer-heeger-1979",
@@ -38,7 +40,7 @@
   "status_axes": {
     "evidence_status": "open",
     "formal_status": "proved",
-    "numerical_status": "not_run",
+    "numerical_status": "passed",
     "reproduction_status": "quantitative",
     "source_review_status": "pending"
   },
