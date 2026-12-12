@@ -122,3 +122,23 @@ correspondence or a literature source review.
 - Vacuum and full-state zero modes are exact finite-dimensional identities.
 - No full spectra of the four blocks, interaction, or thermodynamic limit.
 - Source review remains `pending`.
+
+## cm-ssh-six
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-ssh-six-hamiltonian-hermitian` | six-site SSH matrix is Hermitian for real hoppings | `LoomSciPhys.sshSix_hamiltonian_hermitian` | passed |
+| `thm-ssh-six-chiral-symmetry` | six-site chiral conjugation reverses `H_6` | `LoomSciPhys.sshSix_chiral_symmetry` | passed |
+| `thm-ssh-six-fock-one-particle` | one-particle sector is the six-site matrix | `LoomSciPhys.sshSix_fock_one_particle` | passed |
+| `thm-ssh-six-fock-zero-modes` | left/right edge Fock states are zero at `v = 0` | `LoomSciPhys.sshSix_fock_zero_modes` | passed |
+| `thm-ssh-six-fock-number-conservation` | total number commutes with the six-site `H_F` | `LoomSciPhys.sshSix_fock_number_conservation` | passed |
+| `thm-ssh-six-fock-hermitian` | six-site `H_F` is Hermitian for real hoppings | `LoomSciPhys.sshSix_fock_hermitian` | passed |
+| `thm-ssh-six-fock-sector-dimensions` | six-mode sector dimension is `Nat.choose 6 k` | `LoomSciPhys.sshSix_fock_sector_dimensions` | passed |
+
+### Boundary
+
+- Six sites, six spinless fermionic modes, open boundary, hopping pattern `v,w,v,w,v`.
+- Single-particle matrix, chiral symmetry, and non-interacting Fock lift only.
+- Edge zero modes are one-particle statements.
+- No full many-body spectrum, interaction, or thermodynamic limit.
+- Source review remains `pending`.

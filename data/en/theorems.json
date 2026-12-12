@@ -838,6 +838,166 @@
       "statement_markdown": "**Statement.** At `v = 0`, the Fock state `|{3}>` is an exact zero mode:\n\n`H_F(0,w) |{3}> = 0`."
     },
     {
+      "id": "thm-ssh-six-chiral-symmetry",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-six",
+      "mechanism_id": "cm-ssh-six",
+      "chapter_title": "Six-site SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSix.lean",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "assumptions": [
+        "The chain has six sites with open boundary conditions.",
+        "The chiral operator is diag(1,-1,1,-1,1,-1)."
+      ],
+      "dependencies": [
+        "def-ssh-six-chiral"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The six-site chiral operator satisfies\n\n`Γ_6 H_6(v,w) Γ_6 = -H_6(v,w)`."
+    },
+    {
+      "id": "thm-ssh-six-fock-hermitian",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-six",
+      "mechanism_id": "cm-ssh-six",
+      "chapter_title": "Six-site SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSix.lean",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "assumptions": [
+        "The six-site Fock Hamiltonian is the non-interacting lift of H_6.",
+        "The hoppings v and w are real."
+      ],
+      "dependencies": [
+        "thm-ssh-six-hamiltonian-hermitian",
+        "def-ssh-six-fock-hamiltonian"
+      ],
+      "source_refs": [
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** For real `v` and `w`, the six-site Fock Hamiltonian is\nHermitian."
+    },
+    {
+      "id": "thm-ssh-six-fock-number-conservation",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-six",
+      "mechanism_id": "cm-ssh-six",
+      "chapter_title": "Six-site SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSix.lean",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "assumptions": [
+        "The six-site Fock Hamiltonian is the non-interacting lift of H_6.",
+        "N is the total occupation number operator."
+      ],
+      "dependencies": [
+        "def-ssh-six-fock-hamiltonian"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988"
+      ],
+      "statement_markdown": "**Statement.** The total number operator commutes with the six-site Fock\nHamiltonian:\n\n`N H_F,6(v,w) = H_F,6(v,w) N`."
+    },
+    {
+      "id": "thm-ssh-six-fock-one-particle",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-six",
+      "mechanism_id": "cm-ssh-six",
+      "chapter_title": "Six-site SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSix.lean",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "assumptions": [
+        "The second-quantized Hamiltonian is H_F,6 = sum H_6,ij c_i† c_j.",
+        "The one-particle embedding is ψ ↦ sum ψ_i |{i}>."
+      ],
+      "dependencies": [
+        "def-ssh-six-fock-hamiltonian"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** For every single-particle vector `ψ ∈ C^6`,\n\n`H_F,6(v,w) ι(ψ) = ι(H_6(v,w) ψ)`.\n\nThus the one-particle sector is exactly the six-site SSH matrix."
+    },
+    {
+      "id": "thm-ssh-six-fock-sector-dimensions",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-six",
+      "mechanism_id": "cm-ssh-six",
+      "chapter_title": "Six-site SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSix.lean",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "assumptions": [
+        "The Fock space has six modes.",
+        "The k-particle sector is indexed by Finset (Fin 6) with cardinality k."
+      ],
+      "dependencies": [
+        "def-ssh-six-fock-hamiltonian"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988"
+      ],
+      "statement_markdown": "**Statement.** The `k`-particle sector has dimension\n\n`dim F_6^(k) = Nat.choose 6 k`.\n\nIn particular, the dimensions are `1, 6, 15, 20, 15, 6, 1`."
+    },
+    {
+      "id": "thm-ssh-six-fock-zero-modes",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-six",
+      "mechanism_id": "cm-ssh-six",
+      "chapter_title": "Six-site SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSix.lean",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "assumptions": [
+        "The chain has six sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "The left and right edge states are sites 0 and 5."
+      ],
+      "dependencies": [
+        "thm-ssh-six-fock-one-particle"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** At `v = 0`, the Fock states `|{0}>` and `|{5}>` are exact zero\nmodes:\n\n`H_F,6(0,w) |{0}> = 0`, `H_F,6(0,w) |{5}> = 0`."
+    },
+    {
+      "id": "thm-ssh-six-hamiltonian-hermitian",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-six",
+      "mechanism_id": "cm-ssh-six",
+      "chapter_title": "Six-site SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSix.lean",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "assumptions": [
+        "The chain has six sites with open boundary conditions.",
+        "The hopping amplitudes v and w are real."
+      ],
+      "dependencies": [
+        "def-ssh-six-hamiltonian"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** For real `v` and `w`, the six-site SSH Hamiltonian is Hermitian."
+    },
+    {
       "id": "thm-ssh-fock-full-zero",
       "type": "theorem",
       "chapter_id": "cm-ssh-spectrum",

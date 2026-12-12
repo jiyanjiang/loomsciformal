@@ -12,3 +12,4 @@ import LoomSciPhys.SSHManyBody
 import LoomSciPhys.SSHChiral
 import LoomSciPhys.SSHParticleHole
 import LoomSciPhys.SSHSpectrum
+import LoomSciPhys.SSHSix

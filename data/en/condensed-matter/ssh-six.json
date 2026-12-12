@@ -1,0 +1,562 @@
+{
+  "schema": "loomsci.formal.chapter.v1",
+  "language": "en",
+  "chapter_id": "cm-ssh-six",
+  "slug": "ssh-six",
+  "mechanism_ref": "mechanisms/cm-ssh-six.json",
+  "title": "Six-site SSH open chain",
+  "subtitle": "Extending the finite chain, its Fock lift, and its edge modes",
+  "part": 3,
+  "part_title": "Many-body foundations",
+  "order": 11,
+  "reading_minutes": 18,
+  "prerequisites": [
+    "cm-ssh",
+    "cm-ssh-second-quantized",
+    "cm-ssh-spectrum"
+  ],
+  "translation_status": "source",
+  "updated_at": "2026-12-12",
+  "node_refs": [
+    "cm-ssh",
+    "cm-ssh-second-quantized"
+  ],
+  "sections": [
+    {
+      "id": "sec-what-this-chapter-asks",
+      "heading": "What this chapter asks",
+      "body_markdown": "How does the four-site SSH construction extend to a six-site open chain? Does\nthe alternating hopping pattern still have chiral symmetry? Does the Fock lift\nstill remember the single-particle matrix, conserve particle number, and\nproduce edge zero modes at `v = 0`?\n\nThis chapter answers those questions for the six-site chain with hoppings\n`v, w, v, w, v`."
+    },
+    {
+      "id": "sec-learning-objectives",
+      "heading": "Learning objectives",
+      "body_markdown": "After this chapter, a reader should be able to:\n\n1. write the six-site SSH Hamiltonian;\n2. identify the six-site chiral operator;\n3. state the chiral symmetry `Γ H Γ = -H`;\n4. lift the Hamiltonian to the 64-dimensional Fock space;\n5. state the one-particle-sector equivalence;\n6. identify the left and right edge zero modes at `v = 0`;\n7. state the six-mode sector dimensions `1,6,15,20,15,6,1`."
+    },
+    {
+      "id": "sec-prerequisites",
+      "heading": "Prerequisites",
+      "body_markdown": "- the four-site SSH chain from `cm-ssh`;\n- the second-quantized SSH construction from `cm-ssh-second-quantized`;\n- the number-sector structure from `cm-ssh-spectrum`."
+    },
+    {
+      "id": "sec-physical-picture",
+      "heading": "Physical picture",
+      "body_markdown": "The six-site open SSH chain has alternating hoppings\n\n`v, w, v, w, v`.\n\nIts single-particle Hamiltonian is a six-by-six matrix with nonzero entries only\non the five nearest-neighbor bonds. The chiral operator is\n\n`Γ = diag(1, -1, 1, -1, 1, -1)`.\n\nBecause every bond connects sites of opposite parity, conjugation by `Γ`\nchanges the sign of every hopping:\n\n`Γ H Γ = -H`.\n\nAt `v = 0`, the chain decouples into three dimers plus two isolated edge\nsites. The edge states at sites `0` and `5` are exact single-particle zero\nmodes. Their one-particle Fock images are exact zero modes of the\nsecond-quantized Hamiltonian.\n\nThe six-mode Fock space has dimension `2^6 = 64`. The particle-number sectors\nhave dimensions\n\n`1, 6, 15, 20, 15, 6, 1`.\n\nThe Fock Hamiltonian is Hermitian for real hoppings and commutes with the total\nnumber operator, just as in the four-site case.\n\nThis chapter does not compute the full many-body spectrum and does not take a\nthermodynamic limit."
+    },
+    {
+      "id": "sec-definitions",
+      "heading": "Definitions"
+    },
+    {
+      "id": "sec-theorems",
+      "heading": "Theorems"
+    },
+    {
+      "id": "sec-proof-sketches",
+      "heading": "Proof sketches",
+      "body_markdown": "**Hermiticity.** The matrix has real symmetric hopping entries. Checking the\nsix-by-six entries proves `H_6† = H_6` for real `v,w`.\n\n**Chiral symmetry.** Every nonzero entry connects an even site to an odd site.\nConjugating by `diag(1,-1,1,-1,1,-1)` changes the sign of each hopping.\n\n**One-particle sector.** The general second-quantization theorem applies:\n`c_i† c_j |{j}> = |{i}>`, so `H_F,6` acts on the one-particle sector exactly\nlike `H_6`.\n\n**Edge zero modes.** At `v = 0`, the first and last rows of `H_6 ψ = 0` impose\n`ψ_1 = 0` and `ψ_4 = 0`. The edge vectors `|0>` and `|5>` are therefore exact\nzero modes. The Fock images follow from the one-particle equivalence.\n\n**Number conservation.** Every bilinear `c_i† c_j` removes one particle and\ncreates one, so it preserves occupation cardinality. The total number operator\nis diagonal, hence commutes with the sum.\n\n**Sector dimensions.** Choosing `k` occupied modes out of six gives\n`Nat.choose 6 k`."
+    },
+    {
+      "id": "sec-formalization-notes",
+      "heading": "Formalization notes",
+      "body_markdown": "The Lean file is `LoomSciPhys/SSHSix.lean`. It defines the six-site matrix,\nthe chiral operator, the edge zero-mode vectors, and the Fock lift. It proves\nHermiticity, chiral symmetry, the one-particle-sector theorem, the edge zero\nmodes, number conservation, Fock Hermiticity, and the sector dimensions.\n\nThe proofs are finite-dimensional. The Fock lift uses the generic\n`secondQuantized` construction; the six-site-specific work is in the explicit\nmatrix and zero-mode computations."
+    },
+    {
+      "id": "sec-exercises",
+      "heading": "Exercises"
+    },
+    {
+      "id": "sec-answers",
+      "heading": "Answers"
+    },
+    {
+      "id": "sec-common-misconceptions",
+      "heading": "Common misconceptions",
+      "body_markdown": "- **The six-site chain is not two copies of the four-site chain.** It is a\n  single open chain with five bonds.\n- **The Fock space is 64-dimensional.** It is not 6-dimensional.\n- **The edge zero modes are one-particle states.** They are not a full\n  many-body degeneracy theorem.\n- **No thermodynamic limit is taken.** The chain still has six sites."
+    },
+    {
+      "id": "sec-references",
+      "heading": "References",
+      "body_markdown": "- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger,\n  “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on\n  Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.\n- `negele-ormsby-1988` — J. W. Negele and H. Orland, *Quantum Many-Particle\n  Systems*, Addison-Wesley, 1988, Ch. 1."
+    },
+    {
+      "id": "sec-related-nodes",
+      "heading": "Related nodes",
+      "body_markdown": "This chapter extends `cm-ssh` and `cm-ssh-second-quantized` to six sites. It\nshows that the four-site construction is not accidental: the chiral symmetry,\none-particle sector, edge zero modes, number conservation, Hermiticity, and\nsector dimensions all persist."
+    }
+  ],
+  "definitions": [
+    {
+      "id": "def-ssh-six-hamiltonian",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "body_markdown": "The six-site open SSH Hamiltonian is\n\n`H_6(v,w) = v(|0><1| + |1><0|) + w(|1><2| + |2><1|)\n+ v(|2><3| + |3><2|) + w(|3><4| + |4><3|)\n+ v(|4><5| + |5><4|)`.\n\nIt is a six-by-six matrix acting on `C^6`."
+    },
+    {
+      "id": "def-ssh-six-chiral",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "body_markdown": "The six-site chiral operator is\n\n`Γ_6 = diag(1, -1, 1, -1, 1, -1)`.\n\nIt satisfies `Γ_6^2 = I` and anticommutes with the six-site SSH Hamiltonian."
+    },
+    {
+      "id": "def-ssh-six-fock-hamiltonian",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "body_markdown": "The second-quantized six-site Hamiltonian is\n\n`H_F,6(v,w) = ∑_{i,j} H_6(v,w)_ij c_i† c_j`\n\non the six-mode Fock space of dimension 64."
+    }
+  ],
+  "theorems": [
+    {
+      "id": "thm-ssh-six-hamiltonian-hermitian",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-six",
+      "mechanism_id": "cm-ssh-six",
+      "chapter_title": "Six-site SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSix.lean",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "assumptions": [
+        "The chain has six sites with open boundary conditions.",
+        "The hopping amplitudes v and w are real."
+      ],
+      "dependencies": [
+        "def-ssh-six-hamiltonian"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** For real `v` and `w`, the six-site SSH Hamiltonian is Hermitian."
+    },
+    {
+      "id": "thm-ssh-six-chiral-symmetry",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-six",
+      "mechanism_id": "cm-ssh-six",
+      "chapter_title": "Six-site SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSix.lean",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "assumptions": [
+        "The chain has six sites with open boundary conditions.",
+        "The chiral operator is diag(1,-1,1,-1,1,-1)."
+      ],
+      "dependencies": [
+        "def-ssh-six-chiral"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The six-site chiral operator satisfies\n\n`Γ_6 H_6(v,w) Γ_6 = -H_6(v,w)`."
+    },
+    {
+      "id": "thm-ssh-six-fock-one-particle",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-six",
+      "mechanism_id": "cm-ssh-six",
+      "chapter_title": "Six-site SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSix.lean",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "assumptions": [
+        "The second-quantized Hamiltonian is H_F,6 = sum H_6,ij c_i† c_j.",
+        "The one-particle embedding is ψ ↦ sum ψ_i |{i}>."
+      ],
+      "dependencies": [
+        "def-ssh-six-fock-hamiltonian"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** For every single-particle vector `ψ ∈ C^6`,\n\n`H_F,6(v,w) ι(ψ) = ι(H_6(v,w) ψ)`.\n\nThus the one-particle sector is exactly the six-site SSH matrix."
+    },
+    {
+      "id": "thm-ssh-six-fock-zero-modes",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-six",
+      "mechanism_id": "cm-ssh-six",
+      "chapter_title": "Six-site SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSix.lean",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "assumptions": [
+        "The chain has six sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "The left and right edge states are sites 0 and 5."
+      ],
+      "dependencies": [
+        "thm-ssh-six-fock-one-particle"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** At `v = 0`, the Fock states `|{0}>` and `|{5}>` are exact zero\nmodes:\n\n`H_F,6(0,w) |{0}> = 0`, `H_F,6(0,w) |{5}> = 0`."
+    },
+    {
+      "id": "thm-ssh-six-fock-number-conservation",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-six",
+      "mechanism_id": "cm-ssh-six",
+      "chapter_title": "Six-site SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSix.lean",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "assumptions": [
+        "The six-site Fock Hamiltonian is the non-interacting lift of H_6.",
+        "N is the total occupation number operator."
+      ],
+      "dependencies": [
+        "def-ssh-six-fock-hamiltonian"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988"
+      ],
+      "statement_markdown": "**Statement.** The total number operator commutes with the six-site Fock\nHamiltonian:\n\n`N H_F,6(v,w) = H_F,6(v,w) N`."
+    },
+    {
+      "id": "thm-ssh-six-fock-hermitian",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-six",
+      "mechanism_id": "cm-ssh-six",
+      "chapter_title": "Six-site SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSix.lean",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "assumptions": [
+        "The six-site Fock Hamiltonian is the non-interacting lift of H_6.",
+        "The hoppings v and w are real."
+      ],
+      "dependencies": [
+        "thm-ssh-six-hamiltonian-hermitian",
+        "def-ssh-six-fock-hamiltonian"
+      ],
+      "source_refs": [
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** For real `v` and `w`, the six-site Fock Hamiltonian is\nHermitian."
+    },
+    {
+      "id": "thm-ssh-six-fock-sector-dimensions",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-six",
+      "mechanism_id": "cm-ssh-six",
+      "chapter_title": "Six-site SSH open chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSix.lean",
+      "lean_target": "LoomSciPhys/SSHSix.lean",
+      "assumptions": [
+        "The Fock space has six modes.",
+        "The k-particle sector is indexed by Finset (Fin 6) with cardinality k."
+      ],
+      "dependencies": [
+        "def-ssh-six-fock-hamiltonian"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988"
+      ],
+      "statement_markdown": "**Statement.** The `k`-particle sector has dimension\n\n`dim F_6^(k) = Nat.choose 6 k`.\n\nIn particular, the dimensions are `1, 6, 15, 20, 15, 6, 1`."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-ssh-six-01",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "Write the six-site hopping pattern and the dimension of the Fock space."
+    },
+    {
+      "id": "ex-ssh-six-02",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "What is the chiral operator for the six-site chain?"
+    },
+    {
+      "id": "ex-ssh-six-03",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "At `v = 0`, why are sites `0` and `5` decoupled from the rest of the chain?"
+    },
+    {
+      "id": "ex-ssh-six-04",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "List the dimensions of the seven particle-number sectors."
+    }
+  ],
+  "answers": [
+    {
+      "for": "ex-ssh-six-01",
+      "body_markdown": "The hoppings are `v,w,v,w,v`. The Fock space has `2^6 = 64` states."
+    },
+    {
+      "for": "ex-ssh-six-02",
+      "body_markdown": "`Γ_6 = diag(1,-1,1,-1,1,-1)`."
+    },
+    {
+      "for": "ex-ssh-six-03",
+      "body_markdown": "The bond `0–1` has hopping `v = 0`, and the bond `4–5` has hopping `v = 0`.\nThus site `0` and site `5` have no coupling to their neighbors."
+    },
+    {
+      "for": "ex-ssh-six-04",
+      "body_markdown": "The dimensions are `1, 6, 15, 20, 15, 6, 1` for particle numbers\n`0,1,2,3,4,5,6`."
+    }
+  ],
+  "mechanism": {
+    "schema": "loomsci.formal.mechanism.v1",
+    "mechanism_id": "cm-ssh-six",
+    "title": "Six-site SSH open chain",
+    "representation": "finite_dimensional_six_site_ssh",
+    "objects": [
+      {
+        "id": "SixSiteSpace",
+        "fields": {
+          "state": "vector in C^6",
+          "basis": "|0>, ..., |5>"
+        },
+        "domain": "Six-site single-particle SSH space."
+      },
+      {
+        "id": "SixSiteHamiltonian",
+        "fields": {
+          "H6": "v,w,v,w,v nearest-neighbor hoppings"
+        },
+        "domain": "Six-site open SSH matrix."
+      },
+      {
+        "id": "SixSiteChiral",
+        "fields": {
+          "Gamma6": "diag(1,-1,1,-1,1,-1)"
+        },
+        "domain": "Six-site chiral operator."
+      },
+      {
+        "id": "SixModeFock",
+        "fields": {
+          "HF6": "sum H6_ij c_i† c_j",
+          "dimension": "64"
+        },
+        "domain": "Six-mode spinless fermionic Fock space."
+      }
+    ],
+    "params": {
+      "sites": "6",
+      "modes": "6",
+      "statistics": "fermionic",
+      "interaction": "none",
+      "boundary": "open",
+      "sector_dimensions": "1,6,15,20,15,6,1"
+    },
+    "conditions": [
+      "The chain has six sites with open boundary conditions.",
+      "The hopping pattern is v,w,v,w,v.",
+      "The Fock space uses six spinless fermionic modes and the CAR convention from cm-fock-n.",
+      "Hermiticity and particle-hole-type statements assume real hoppings.",
+      "No thermodynamic limit, interaction, or full many-body spectrum is included."
+    ],
+    "laws": [
+      {
+        "id": "thm-ssh-six-hamiltonian-hermitian",
+        "src": "SixSiteHamiltonian",
+        "dst": "SixSiteSpace",
+        "domain": "Real hoppings on six sites.",
+        "lean_declarations": [
+          "LoomSciPhys.sshSix_hamiltonian_hermitian"
+        ],
+        "assumptions": [
+          "The chain has six sites with open boundary conditions.",
+          "The hopping amplitudes v and w are real."
+        ],
+        "dependencies": [
+          "def-ssh-six-hamiltonian"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHSix.lean",
+        "lean_file": "LoomSciPhys/SSHSix.lean",
+        "statement_markdown": "**Statement.** For real `v` and `w`, the six-site SSH Hamiltonian is Hermitian."
+      },
+      {
+        "id": "thm-ssh-six-chiral-symmetry",
+        "src": "SixSiteChiral",
+        "dst": "SixSiteHamiltonian",
+        "domain": "Six-site alternating chain.",
+        "lean_declarations": [
+          "LoomSciPhys.sshSix_chiral_symmetry"
+        ],
+        "assumptions": [
+          "The chain has six sites with open boundary conditions.",
+          "The chiral operator is diag(1,-1,1,-1,1,-1)."
+        ],
+        "dependencies": [
+          "def-ssh-six-chiral"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHSix.lean",
+        "lean_file": "LoomSciPhys/SSHSix.lean",
+        "statement_markdown": "**Statement.** The six-site chiral operator satisfies\n\n`Γ_6 H_6(v,w) Γ_6 = -H_6(v,w)`."
+      },
+      {
+        "id": "thm-ssh-six-fock-one-particle",
+        "src": "SixModeFock",
+        "dst": "SixSiteSpace",
+        "domain": "One-particle sector of the six-mode Fock space.",
+        "lean_declarations": [
+          "LoomSciPhys.sshSix_fock_one_particle"
+        ],
+        "assumptions": [
+          "The second-quantized Hamiltonian is H_F,6 = sum H_6,ij c_i† c_j.",
+          "The one-particle embedding is ψ ↦ sum ψ_i |{i}>."
+        ],
+        "dependencies": [
+          "def-ssh-six-fock-hamiltonian"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHSix.lean",
+        "lean_file": "LoomSciPhys/SSHSix.lean",
+        "statement_markdown": "**Statement.** For every single-particle vector `ψ ∈ C^6`,\n\n`H_F,6(v,w) ι(ψ) = ι(H_6(v,w) ψ)`.\n\nThus the one-particle sector is exactly the six-site SSH matrix."
+      },
+      {
+        "id": "thm-ssh-six-fock-zero-modes",
+        "src": "SixModeFock",
+        "dst": "SixModeFock",
+        "domain": "Edge one-particle states at v = 0.",
+        "lean_declarations": [
+          "LoomSciPhys.sshSix_fock_zero_modes"
+        ],
+        "assumptions": [
+          "The chain has six sites with open boundary conditions.",
+          "The outer hopping v is zero.",
+          "The left and right edge states are sites 0 and 5."
+        ],
+        "dependencies": [
+          "thm-ssh-six-fock-one-particle"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHSix.lean",
+        "lean_file": "LoomSciPhys/SSHSix.lean",
+        "statement_markdown": "**Statement.** At `v = 0`, the Fock states `|{0}>` and `|{5}>` are exact zero\nmodes:\n\n`H_F,6(0,w) |{0}> = 0`, `H_F,6(0,w) |{5}> = 0`."
+      },
+      {
+        "id": "thm-ssh-six-fock-number-conservation",
+        "src": "SixModeFock",
+        "dst": "SixModeFock",
+        "domain": "Total occupation number in the six-mode Fock space.",
+        "lean_declarations": [
+          "LoomSciPhys.sshSix_fock_number_conservation"
+        ],
+        "assumptions": [
+          "The six-site Fock Hamiltonian is the non-interacting lift of H_6.",
+          "N is the total occupation number operator."
+        ],
+        "dependencies": [
+          "def-ssh-six-fock-hamiltonian"
+        ],
+        "source_refs": [
+          "negele-ormsby-1988"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHSix.lean",
+        "lean_file": "LoomSciPhys/SSHSix.lean",
+        "statement_markdown": "**Statement.** The total number operator commutes with the six-site Fock\nHamiltonian:\n\n`N H_F,6(v,w) = H_F,6(v,w) N`."
+      },
+      {
+        "id": "thm-ssh-six-fock-hermitian",
+        "src": "SixModeFock",
+        "dst": "SixModeFock",
+        "domain": "Real hoppings on the six-mode Fock space.",
+        "lean_declarations": [
+          "LoomSciPhys.sshSix_fock_hermitian"
+        ],
+        "assumptions": [
+          "The six-site Fock Hamiltonian is the non-interacting lift of H_6.",
+          "The hoppings v and w are real."
+        ],
+        "dependencies": [
+          "thm-ssh-six-hamiltonian-hermitian",
+          "def-ssh-six-fock-hamiltonian"
+        ],
+        "source_refs": [
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHSix.lean",
+        "lean_file": "LoomSciPhys/SSHSix.lean",
+        "statement_markdown": "**Statement.** For real `v` and `w`, the six-site Fock Hamiltonian is\nHermitian."
+      },
+      {
+        "id": "thm-ssh-six-fock-sector-dimensions",
+        "src": "SixModeFock",
+        "dst": "SixModeFock",
+        "domain": "k-particle sectors of the six-mode Fock space.",
+        "lean_declarations": [
+          "LoomSciPhys.sshSix_fock_sector_dimensions"
+        ],
+        "assumptions": [
+          "The Fock space has six modes.",
+          "The k-particle sector is indexed by Finset (Fin 6) with cardinality k."
+        ],
+        "dependencies": [
+          "def-ssh-six-fock-hamiltonian"
+        ],
+        "source_refs": [
+          "negele-ormsby-1988"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHSix.lean",
+        "lean_file": "LoomSciPhys/SSHSix.lean",
+        "statement_markdown": "**Statement.** The `k`-particle sector has dimension\n\n`dim F_6^(k) = Nat.choose 6 k`.\n\nIn particular, the dimensions are `1, 6, 15, 20, 15, 6, 1`."
+      }
+    ],
+    "outputs": [
+      "Six-site Hermitian SSH matrix",
+      "Six-site chiral symmetry",
+      "One-particle-sector equivalence",
+      "Left and right Fock zero modes at v = 0",
+      "Particle-number conservation",
+      "Fock-space Hermiticity",
+      "Sector dimensions 1,6,15,20,15,6,1"
+    ],
+    "composition_edges": [],
+    "source_review_status": "pending",
+    "numerical_status": "not_run",
+    "evidence_status": "open",
+    "composition_status": "none",
+    "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+    "hashes": {
+      "chapter_markdown_sha256": "bc8018f99a96e5620f3cc258a2b9ef2a1ea9f17cd2d28de9b17778dc5c3b66d8",
+      "mechanism_card_sha256": "026ce03426ebef5183401f66fa5fa9caca93db4ea57d2b4b89707a84033e03ed",
+      "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+    }
+  }
+}

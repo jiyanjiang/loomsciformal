@@ -144,7 +144,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-ssh-spectrum.json",
       "theorem_count": 4,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-ssh-six",
+      "title": "Six-site SSH open chain",
+      "subtitle": "Extending the finite chain, its Fock lift, and its edge modes",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 11,
+      "reading_minutes": 18,
+      "url": "/formal/data/en/condensed-matter/ssh-six.json",
+      "markdown": "/formal/data/en/condensed-matter/ssh-six.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-ssh-six.json",
+      "theorem_count": 7,
+      "status": "source"
     }
   ],
-  "mechanism_count": 10
+  "mechanism_count": 11
 }

@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All forty-four theorem statements in the ten chapters are currently `proved` and
+All fifty-one theorem statements in the eleven chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -275,3 +275,12 @@ antiunitary particle-hole map for real hoppings.
 It proves that `H_F` preserves every total-number eigenspace, that the vacuum
 and fully occupied states are zero modes, and that the sector dimensions are
 `1, 4, 6, 4, 1`.
+
+
+## Eleventh chapter and six-site SSH extension
+
+`cm-ssh-six` — six-site open SSH chain with hoppings `v,w,v,w,v`. It proves
+single-particle Hermiticity, chiral symmetry, the one-particle-sector
+equivalence, edge zero modes at `v = 0`, particle-number conservation,
+Fock-space Hermiticity, and the six-mode sector dimensions
+`1,6,15,20,15,6,1`.
