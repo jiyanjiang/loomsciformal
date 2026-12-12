@@ -593,7 +593,7 @@ Agent：
 工程：
 - verify.sh 通过；
 - 12+ tests 通过；
-- 当前 9 章 / 40 个定理编号 / 60 个 Lean 声明；
+- 当前 10 章 / 44 个定理编号 / 67 个 Lean 声明；
 - 3 条标准公理；
 - 站内链接 0 broken；
 - build-info.json 存在；
@@ -648,6 +648,7 @@ https://www.loomsci.com/formal/llms.txt
 - [x] Layer B2：`cm-fock-n` 任意 N 模 Fock 空间与 CAR。
 - [x] Layer B3：`cm-ssh-second-quantized` 四格点 SSH 二次量子化与边缘零模提升。
 - [x] Layer B4：`cm-ssh-many-body` 粒子数守恒与 Fock 空间 Hermiticity。
-- [x] Layer B5：`cm-ssh-chiral` 多体手征与粒子-空穴对称（9 章 / 40 个定理编号 / 60 个 Lean 声明）。
+- [x] Layer B5：`cm-ssh-chiral` 多体手征与粒子-空穴对称。
+- [x] Layer B6：`cm-ssh-spectrum` 多体谱块结构、扇区维数与基本零模（10 章 / 44 个定理编号 / 67 个 Lean 声明）。
 
 框架完成后，下一章继续复用本规范。

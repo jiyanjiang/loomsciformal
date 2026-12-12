@@ -11,3 +11,4 @@ import LoomSciPhys.SSHSecondQuantized
 import LoomSciPhys.SSHManyBody
 import LoomSciPhys.SSHChiral
 import LoomSciPhys.SSHParticleHole
+import LoomSciPhys.SSHSpectrum

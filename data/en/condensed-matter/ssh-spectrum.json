@@ -1,0 +1,403 @@
+{
+  "schema": "loomsci.formal.chapter.v1",
+  "language": "en",
+  "chapter_id": "cm-ssh-spectrum",
+  "slug": "ssh-spectrum",
+  "mechanism_ref": "mechanisms/cm-ssh-spectrum.json",
+  "title": "SSH many-body spectrum structure",
+  "subtitle": "Particle-number sectors, sector dimensions, and elementary zero modes",
+  "part": 3,
+  "part_title": "Many-body foundations",
+  "order": 10,
+  "reading_minutes": 15,
+  "prerequisites": [
+    "cm-ssh-many-body",
+    "cm-ssh-chiral"
+  ],
+  "translation_status": "source",
+  "updated_at": "2026-12-12",
+  "node_refs": [
+    "cm-ssh-many-body",
+    "cm-ssh-chiral"
+  ],
+  "sections": [
+    {
+      "id": "sec-what-this-chapter-asks",
+      "heading": "What this chapter asks",
+      "body_markdown": "How does the 16-dimensional SSH Fock space split into particle-number sectors?\nWhat are the dimensions of those sectors? Which many-body states are exact\nzero modes without diagonalizing the Hamiltonian?\n\nThis chapter proves the block decomposition by particle number and identifies\nthe vacuum and fully occupied states as exact zero modes. It also proves the\nsector dimensions `1, 4, 6, 4, 1`."
+    },
+    {
+      "id": "sec-learning-objectives",
+      "heading": "Learning objectives",
+      "body_markdown": "After this chapter, a reader should be able to:\n\n1. define the `k`-particle sector of the four-mode Fock space;\n2. explain why `H_F` preserves each number sector;\n3. state the sector dimensions;\n4. prove that the vacuum is a zero mode;\n5. prove that the fully occupied state is a zero mode."
+    },
+    {
+      "id": "sec-prerequisites",
+      "heading": "Prerequisites",
+      "body_markdown": "- the second-quantized SSH Hamiltonian from `cm-ssh-second-quantized`;\n- particle-number conservation from `cm-ssh-many-body`;\n- the chiral/particle-hole layer from `cm-ssh-chiral`."
+    },
+    {
+      "id": "sec-physical-picture",
+      "heading": "Physical picture",
+      "body_markdown": "The four-mode Fock space has 16 states. The total number operator is diagonal:\n\n`N |S> = |S| |S>`.\n\nSince `H_F` commutes with `N`, it cannot mix states with different occupation\nnumbers. Therefore the 16-dimensional matrix is block diagonal with blocks\n\n`1, 4, 6, 4, 1`\n\nfor particle numbers `0,1,2,3,4`.\n\nThe vacuum `|∅>` is annihilated by every term `c_i† c_j`, because every\nannihilator kills the empty state. Thus the vacuum is always a zero mode.\n\nThe fully occupied state `|full>` is also a zero mode for SSH, because the\nsingle-particle SSH matrix has zero diagonal. Creating a particle is impossible\nwhen all modes are occupied, and the only surviving term would be\n`h_ii c_i† c_i`, whose coefficient is zero. Hence\n\n`H_F |full> = 0`.\n\nThis chapter does not compute the full spectra of the four blocks. It gives the\nblock decomposition, the sector dimensions, and two exact zero modes."
+    },
+    {
+      "id": "sec-definitions",
+      "heading": "Definitions"
+    },
+    {
+      "id": "sec-theorems",
+      "heading": "Theorems"
+    },
+    {
+      "id": "sec-proof-sketches",
+      "heading": "Proof sketches",
+      "body_markdown": "**Number sectors.** Since `N H_F = H_F N`, applying both sides to an\neigenvector `ψ` of `N` with eigenvalue `k` gives\n\n`N(H_F ψ) = H_F(Nψ) = k(H_F ψ)`.\n\nThus `H_F ψ` remains in the same eigenspace.\n\n**Vacuum.** Every term in `H_F` contains an annihilation operator. All\nannihilation operators kill `|∅>`, so every term vanishes.\n\n**Full state.** On `|full>`, a term `c_i† c_j` vanishes when `i ≠ j`, because\nremoving `j` still leaves `i` occupied and creation is blocked. When `i = j`,\nthe term is `h_ii c_i† c_i`, and `h_ii = 0` for SSH. Hence the whole sum\nvanishes.\n\n**Sector dimensions.** Choosing `k` occupied modes out of four gives\n`Nat.choose 4 k`. The standard finite-set count proves this."
+    },
+    {
+      "id": "sec-formalization-notes",
+      "heading": "Formalization notes",
+      "body_markdown": "The Lean file is `LoomSciPhys/SSHSpectrum.lean`. It contains:\n\n- `secondQuantized_preserves_number_sector` and the SSH wrapper;\n- `secondQuantized_vacuum` and `ssh_fock_vacuum_zero`;\n- `secondQuantized_full` and `ssh_fock_full_zero`;\n- `ssh_fock_sector_dimensions`.\n\nThe block decomposition is expressed through the total number operator, not by\nconstructing explicit block matrices. The zero-mode statements are exact\nfinite-dimensional identities."
+    },
+    {
+      "id": "sec-exercises",
+      "heading": "Exercises"
+    },
+    {
+      "id": "sec-answers",
+      "heading": "Answers"
+    },
+    {
+      "id": "sec-common-misconceptions",
+      "heading": "Common misconceptions",
+      "body_markdown": "- **The Fock-space blocks are not all the same size.** They have dimensions\n  `1,4,6,4,1`.\n- **The vacuum is not the only zero mode.** The full state is also a zero mode\n  for SSH.\n- **Zero modes do not imply a nontrivial topological phase.** This is a finite\n  spectral statement.\n- **Block decomposition is not full diagonalization.** The four blocks still\n  require their own spectra."
+    },
+    {
+      "id": "sec-references",
+      "heading": "References",
+      "body_markdown": "- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger,\n  “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on\n  Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.\n- `negele-ormsby-1988` — J. W. Negele and H. Orland, *Quantum Many-Particle\n  Systems*, Addison-Wesley, 1988, Ch. 1."
+    },
+    {
+      "id": "sec-related-nodes",
+      "heading": "Related nodes",
+      "body_markdown": "This chapter extends `cm-ssh-many-body` and `cm-ssh-chiral` with the\nparticle-number block structure and elementary zero modes. The next step is the\nspectrum of the four blocks or a longer finite chain."
+    }
+  ],
+  "definitions": [
+    {
+      "id": "def-ssh-fock-number-sector",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHSpectrum.lean",
+      "body_markdown": "For `k ∈ C`, define the `k`-particle sector as the eigenspace\n\n`{ψ : N ψ = k ψ}`\n\nof the total number operator on the four-mode Fock space."
+    },
+    {
+      "id": "def-ssh-fock-vacuum-full",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHSpectrum.lean",
+      "body_markdown": "The vacuum is\n\n`|∅>`\n\nand the fully occupied state is\n\n`|full> = |{0,1,2,3}>`.\n\nThey are the `0`-particle and `4`-particle basis states."
+    }
+  ],
+  "theorems": [
+    {
+      "id": "thm-ssh-fock-number-sector",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-spectrum",
+      "mechanism_id": "cm-ssh-spectrum",
+      "chapter_title": "SSH many-body spectrum structure",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSpectrum.lean",
+      "lean_target": "LoomSciPhys/SSHSpectrum.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "N is the total occupation number operator.",
+        "N ψ = k ψ."
+      ],
+      "dependencies": [
+        "def-ssh-fock-number-sector"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The second-quantized SSH Hamiltonian preserves every number\nsector:\n\n`N ψ = k ψ  →  N (H_F ψ) = k (H_F ψ)`."
+    },
+    {
+      "id": "thm-ssh-fock-vacuum-zero",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-spectrum",
+      "mechanism_id": "cm-ssh-spectrum",
+      "chapter_title": "SSH many-body spectrum structure",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSpectrum.lean",
+      "lean_target": "LoomSciPhys/SSHSpectrum.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The vacuum is the empty occupation state."
+      ],
+      "dependencies": [
+        "def-ssh-fock-vacuum-full"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979"
+      ],
+      "statement_markdown": "**Statement.** The Fock vacuum is an exact zero mode:\n\n`H_F(v,w) |∅> = 0`."
+    },
+    {
+      "id": "thm-ssh-fock-full-zero",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-spectrum",
+      "mechanism_id": "cm-ssh-spectrum",
+      "chapter_title": "SSH many-body spectrum structure",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSpectrum.lean",
+      "lean_target": "LoomSciPhys/SSHSpectrum.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The single-particle SSH matrix has zero diagonal."
+      ],
+      "dependencies": [
+        "def-ssh-fock-vacuum-full"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979"
+      ],
+      "statement_markdown": "**Statement.** The fully occupied Fock state is an exact zero mode:\n\n`H_F(v,w) |full> = 0`."
+    },
+    {
+      "id": "thm-ssh-fock-sector-dimensions",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-spectrum",
+      "mechanism_id": "cm-ssh-spectrum",
+      "chapter_title": "SSH many-body spectrum structure",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSpectrum.lean",
+      "lean_target": "LoomSciPhys/SSHSpectrum.lean",
+      "assumptions": [
+        "The Fock space has four modes.",
+        "The k-particle sector is indexed by Finset (Fin 4) with cardinality k."
+      ],
+      "dependencies": [
+        "def-ssh-fock-number-sector"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988"
+      ],
+      "statement_markdown": "**Statement.** The dimension of the `k`-particle sector is\n\n`dim F_4^(k) = Nat.choose 4 k`.\n\nIn particular, the dimensions are `1, 4, 6, 4, 1` for\n`k = 0, 1, 2, 3, 4`."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-ssh-spectrum-01",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "List the dimensions of the five particle-number sectors of the four-mode Fock\nspace."
+    },
+    {
+      "id": "ex-ssh-spectrum-02",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "Why is the vacuum a zero mode for every non-interacting hopping Hamiltonian?"
+    },
+    {
+      "id": "ex-ssh-spectrum-03",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "Explain why `c_i† c_j |full> = 0` for `i ≠ j`."
+    },
+    {
+      "id": "ex-ssh-spectrum-04",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "Why does the zero diagonal of the SSH matrix imply `H_F |full> = 0`?"
+    }
+  ],
+  "answers": [
+    {
+      "for": "ex-ssh-spectrum-01",
+      "body_markdown": "The dimensions are `1, 4, 6, 4, 1` for particle numbers `0,1,2,3,4`."
+    },
+    {
+      "for": "ex-ssh-spectrum-02",
+      "body_markdown": "Every term contains an annihilation operator, and every annihilation operator\nkills the empty occupation state."
+    },
+    {
+      "for": "ex-ssh-spectrum-03",
+      "body_markdown": "Removing `j` leaves `i` occupied because `i ≠ j`. Creating `i` in an already\noccupied mode is forbidden by Fermi statistics."
+    },
+    {
+      "for": "ex-ssh-spectrum-04",
+      "body_markdown": "Only the `i = j` terms can survive on the full state, contributing `h_ii`.\nSince every diagonal entry of the SSH matrix is zero, the full sum is zero."
+    }
+  ],
+  "mechanism": {
+    "schema": "loomsci.formal.mechanism.v1",
+    "mechanism_id": "cm-ssh-spectrum",
+    "title": "SSH many-body spectrum structure",
+    "representation": "finite_dimensional_ssh_number_sectors",
+    "objects": [
+      {
+        "id": "SSHFockSpace",
+        "fields": {
+          "state": "vector in C^16",
+          "basis": "|S>, S a subset of Fin 4"
+        },
+        "domain": "Four-mode spinless fermionic Fock space."
+      },
+      {
+        "id": "TotalNumber",
+        "fields": {
+          "N": "sum_i c_i† c_i",
+          "sectors": "eigenspaces of N"
+        },
+        "domain": "Total occupation number operator."
+      },
+      {
+        "id": "VacuumFull",
+        "fields": {
+          "vacuum": "|empty set>",
+          "full": "|{0,1,2,3}>"
+        },
+        "domain": "Lowest and highest occupation states."
+      }
+    ],
+    "params": {
+      "sites": "4",
+      "modes": "4",
+      "statistics": "fermionic",
+      "interaction": "none",
+      "boundary": "open",
+      "sector_dimensions": "1,4,6,4,1"
+    },
+    "conditions": [
+      "The chain has four sites with open boundary conditions.",
+      "The Fock space uses four spinless fermionic modes and the CAR convention from cm-fock-n.",
+      "The Hamiltonian is the non-interacting lift of the single-particle SSH matrix.",
+      "The zero-diagonal property of the SSH matrix is used for the full-state zero mode.",
+      "No thermodynamic limit, interaction, or full block spectrum is included."
+    ],
+    "laws": [
+      {
+        "id": "thm-ssh-fock-number-sector",
+        "src": "TotalNumber",
+        "dst": "SSHFockSpace",
+        "domain": "Eigenspaces of the total number operator.",
+        "lean_declarations": [
+          "LoomSciPhys.secondQuantized_preserves_number_sector",
+          "LoomSciPhys.ssh_fock_preserves_number_sector"
+        ],
+        "assumptions": [
+          "The chain has four sites with open boundary conditions.",
+          "N is the total occupation number operator.",
+          "N ψ = k ψ."
+        ],
+        "dependencies": [
+          "def-ssh-fock-number-sector"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHSpectrum.lean",
+        "lean_file": "LoomSciPhys/SSHSpectrum.lean",
+        "statement_markdown": "**Statement.** The second-quantized SSH Hamiltonian preserves every number\nsector:\n\n`N ψ = k ψ  →  N (H_F ψ) = k (H_F ψ)`."
+      },
+      {
+        "id": "thm-ssh-fock-vacuum-zero",
+        "src": "VacuumFull",
+        "dst": "SSHFockSpace",
+        "domain": "Empty occupation state.",
+        "lean_declarations": [
+          "LoomSciPhys.secondQuantized_vacuum",
+          "LoomSciPhys.ssh_fock_vacuum_zero"
+        ],
+        "assumptions": [
+          "The chain has four sites with open boundary conditions.",
+          "The vacuum is the empty occupation state."
+        ],
+        "dependencies": [
+          "def-ssh-fock-vacuum-full"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHSpectrum.lean",
+        "lean_file": "LoomSciPhys/SSHSpectrum.lean",
+        "statement_markdown": "**Statement.** The Fock vacuum is an exact zero mode:\n\n`H_F(v,w) |∅> = 0`."
+      },
+      {
+        "id": "thm-ssh-fock-full-zero",
+        "src": "VacuumFull",
+        "dst": "SSHFockSpace",
+        "domain": "Fully occupied state for a zero-diagonal SSH matrix.",
+        "lean_declarations": [
+          "LoomSciPhys.secondQuantized_full",
+          "LoomSciPhys.ssh_fock_full_zero"
+        ],
+        "assumptions": [
+          "The chain has four sites with open boundary conditions.",
+          "The single-particle SSH matrix has zero diagonal."
+        ],
+        "dependencies": [
+          "def-ssh-fock-vacuum-full"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHSpectrum.lean",
+        "lean_file": "LoomSciPhys/SSHSpectrum.lean",
+        "statement_markdown": "**Statement.** The fully occupied Fock state is an exact zero mode:\n\n`H_F(v,w) |full> = 0`."
+      },
+      {
+        "id": "thm-ssh-fock-sector-dimensions",
+        "src": "TotalNumber",
+        "dst": "SSHFockSpace",
+        "domain": "k-particle sectors of the four-mode Fock space.",
+        "lean_declarations": [
+          "LoomSciPhys.ssh_fock_sector_dimensions"
+        ],
+        "assumptions": [
+          "The Fock space has four modes.",
+          "The k-particle sector is indexed by Finset (Fin 4) with cardinality k."
+        ],
+        "dependencies": [
+          "def-ssh-fock-number-sector"
+        ],
+        "source_refs": [
+          "negele-ormsby-1988"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHSpectrum.lean",
+        "lean_file": "LoomSciPhys/SSHSpectrum.lean",
+        "statement_markdown": "**Statement.** The dimension of the `k`-particle sector is\n\n`dim F_4^(k) = Nat.choose 4 k`.\n\nIn particular, the dimensions are `1, 4, 6, 4, 1` for\n`k = 0, 1, 2, 3, 4`."
+      }
+    ],
+    "outputs": [
+      "Particle-number block decomposition",
+      "Vacuum zero mode",
+      "Full-state zero mode",
+      "Sector dimensions 1,4,6,4,1"
+    ],
+    "composition_edges": [],
+    "source_review_status": "pending",
+    "numerical_status": "not_run",
+    "evidence_status": "open",
+    "composition_status": "none",
+    "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+    "hashes": {
+      "chapter_markdown_sha256": "aae090d498766c09646f4ba810ef3afe1c2ec0d7830f148a4aca8a928123be63",
+      "mechanism_card_sha256": "bf1795226faa86939957a94537a6a449ce2360a899c76f7062ce518f3f4ec311",
+      "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+    }
+  }
+}

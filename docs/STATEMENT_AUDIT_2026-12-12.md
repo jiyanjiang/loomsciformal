@@ -105,3 +105,20 @@ correspondence or a literature source review.
 - Only algebraic and spectral-pairing statements are formalized.
 - No full many-body spectrum, interaction, or thermodynamic limit.
 - Source review remains `pending`.
+
+## cm-ssh-spectrum
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-ssh-fock-number-sector` | `H_F` preserves every total-number eigenspace | `LoomSciPhys.secondQuantized_preserves_number_sector`, `LoomSciPhys.ssh_fock_preserves_number_sector` | passed |
+| `thm-ssh-fock-vacuum-zero` | the Fock vacuum is a zero mode | `LoomSciPhys.secondQuantized_vacuum`, `LoomSciPhys.ssh_fock_vacuum_zero` | passed |
+| `thm-ssh-fock-full-zero` | the fully occupied state is a zero mode | `LoomSciPhys.secondQuantized_full`, `LoomSciPhys.ssh_fock_full_zero` | passed |
+| `thm-ssh-fock-sector-dimensions` | the `k`-particle sector has dimension `Nat.choose 4 k` | `LoomSciPhys.ssh_fock_sector_dimensions` | passed |
+
+### Boundary
+
+- Four sites, four spinless fermionic modes, open boundary.
+- Number-sector invariance is expressed through the total number operator, not explicit block matrices.
+- Vacuum and full-state zero modes are exact finite-dimensional identities.
+- No full spectra of the four blocks, interaction, or thermodynamic limit.
+- Source review remains `pending`.

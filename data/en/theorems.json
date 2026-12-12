@@ -838,6 +838,96 @@
       "statement_markdown": "**Statement.** At `v = 0`, the Fock state `|{3}>` is an exact zero mode:\n\n`H_F(0,w) |{3}> = 0`."
     },
     {
+      "id": "thm-ssh-fock-full-zero",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-spectrum",
+      "mechanism_id": "cm-ssh-spectrum",
+      "chapter_title": "SSH many-body spectrum structure",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSpectrum.lean",
+      "lean_target": "LoomSciPhys/SSHSpectrum.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The single-particle SSH matrix has zero diagonal."
+      ],
+      "dependencies": [
+        "def-ssh-fock-vacuum-full"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979"
+      ],
+      "statement_markdown": "**Statement.** The fully occupied Fock state is an exact zero mode:\n\n`H_F(v,w) |full> = 0`."
+    },
+    {
+      "id": "thm-ssh-fock-number-sector",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-spectrum",
+      "mechanism_id": "cm-ssh-spectrum",
+      "chapter_title": "SSH many-body spectrum structure",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSpectrum.lean",
+      "lean_target": "LoomSciPhys/SSHSpectrum.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "N is the total occupation number operator.",
+        "N ψ = k ψ."
+      ],
+      "dependencies": [
+        "def-ssh-fock-number-sector"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The second-quantized SSH Hamiltonian preserves every number\nsector:\n\n`N ψ = k ψ  →  N (H_F ψ) = k (H_F ψ)`."
+    },
+    {
+      "id": "thm-ssh-fock-sector-dimensions",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-spectrum",
+      "mechanism_id": "cm-ssh-spectrum",
+      "chapter_title": "SSH many-body spectrum structure",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSpectrum.lean",
+      "lean_target": "LoomSciPhys/SSHSpectrum.lean",
+      "assumptions": [
+        "The Fock space has four modes.",
+        "The k-particle sector is indexed by Finset (Fin 4) with cardinality k."
+      ],
+      "dependencies": [
+        "def-ssh-fock-number-sector"
+      ],
+      "source_refs": [
+        "negele-ormsby-1988"
+      ],
+      "statement_markdown": "**Statement.** The dimension of the `k`-particle sector is\n\n`dim F_4^(k) = Nat.choose 4 k`.\n\nIn particular, the dimensions are `1, 4, 6, 4, 1` for\n`k = 0, 1, 2, 3, 4`."
+    },
+    {
+      "id": "thm-ssh-fock-vacuum-zero",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-spectrum",
+      "mechanism_id": "cm-ssh-spectrum",
+      "chapter_title": "SSH many-body spectrum structure",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSpectrum.lean",
+      "lean_target": "LoomSciPhys/SSHSpectrum.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The vacuum is the empty occupation state."
+      ],
+      "dependencies": [
+        "def-ssh-fock-vacuum-full"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979"
+      ],
+      "statement_markdown": "**Statement.** The Fock vacuum is an exact zero mode:\n\n`H_F(v,w) |∅> = 0`."
+    },
+    {
       "id": "thm-three-spin-antiferromagnetic",
       "type": "theorem",
       "chapter_id": "cm-three-spin-heisenberg",

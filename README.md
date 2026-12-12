@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All forty theorem statements in the nine chapters are currently `proved` and
+All forty-four theorem statements in the ten chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -267,3 +267,11 @@ hoppings and `H_F` Hermitian for real hoppings.
 second-quantized SSH chain. It constructs the Fock-space chiral involution,
 proves `U H_F U = -H_F`, derives the `E ↔ -E` spectral pairing, and defines an
 antiunitary particle-hole map for real hoppings.
+
+
+## Tenth chapter and SSH many-body spectrum structure
+
+`cm-ssh-spectrum` — particle-number block structure and elementary zero modes.
+It proves that `H_F` preserves every total-number eigenspace, that the vacuum
+and fully occupied states are zero modes, and that the sector dimensions are
+`1, 4, 6, 4, 1`.

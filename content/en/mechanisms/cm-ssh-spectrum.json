@@ -1,0 +1,100 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-ssh-spectrum",
+  "title": "SSH many-body spectrum structure",
+  "representation": "finite_dimensional_ssh_number_sectors",
+  "objects": [
+    {
+      "id": "SSHFockSpace",
+      "fields": {
+        "state": "vector in C^16",
+        "basis": "|S>, S a subset of Fin 4"
+      },
+      "domain": "Four-mode spinless fermionic Fock space."
+    },
+    {
+      "id": "TotalNumber",
+      "fields": {
+        "N": "sum_i c_i† c_i",
+        "sectors": "eigenspaces of N"
+      },
+      "domain": "Total occupation number operator."
+    },
+    {
+      "id": "VacuumFull",
+      "fields": {
+        "vacuum": "|empty set>",
+        "full": "|{0,1,2,3}>"
+      },
+      "domain": "Lowest and highest occupation states."
+    }
+  ],
+  "params": {
+    "sites": "4",
+    "modes": "4",
+    "statistics": "fermionic",
+    "interaction": "none",
+    "boundary": "open",
+    "sector_dimensions": "1,4,6,4,1"
+  },
+  "conditions": [
+    "The chain has four sites with open boundary conditions.",
+    "The Fock space uses four spinless fermionic modes and the CAR convention from cm-fock-n.",
+    "The Hamiltonian is the non-interacting lift of the single-particle SSH matrix.",
+    "The zero-diagonal property of the SSH matrix is used for the full-state zero mode.",
+    "No thermodynamic limit, interaction, or full block spectrum is included."
+  ],
+  "laws": [
+    {
+      "id": "thm-ssh-fock-number-sector",
+      "src": "TotalNumber",
+      "dst": "SSHFockSpace",
+      "domain": "Eigenspaces of the total number operator.",
+      "lean_declarations": [
+        "LoomSciPhys.secondQuantized_preserves_number_sector",
+        "LoomSciPhys.ssh_fock_preserves_number_sector"
+      ]
+    },
+    {
+      "id": "thm-ssh-fock-vacuum-zero",
+      "src": "VacuumFull",
+      "dst": "SSHFockSpace",
+      "domain": "Empty occupation state.",
+      "lean_declarations": [
+        "LoomSciPhys.secondQuantized_vacuum",
+        "LoomSciPhys.ssh_fock_vacuum_zero"
+      ]
+    },
+    {
+      "id": "thm-ssh-fock-full-zero",
+      "src": "VacuumFull",
+      "dst": "SSHFockSpace",
+      "domain": "Fully occupied state for a zero-diagonal SSH matrix.",
+      "lean_declarations": [
+        "LoomSciPhys.secondQuantized_full",
+        "LoomSciPhys.ssh_fock_full_zero"
+      ]
+    },
+    {
+      "id": "thm-ssh-fock-sector-dimensions",
+      "src": "TotalNumber",
+      "dst": "SSHFockSpace",
+      "domain": "k-particle sectors of the four-mode Fock space.",
+      "lean_declarations": [
+        "LoomSciPhys.ssh_fock_sector_dimensions"
+      ]
+    }
+  ],
+  "outputs": [
+    "Particle-number block decomposition",
+    "Vacuum zero mode",
+    "Full-state zero mode",
+    "Sector dimensions 1,4,6,4,1"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md"
+}

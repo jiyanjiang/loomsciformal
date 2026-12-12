@@ -130,7 +130,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-ssh-chiral.json",
       "theorem_count": 5,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-ssh-spectrum",
+      "title": "SSH many-body spectrum structure",
+      "subtitle": "Particle-number sectors, sector dimensions, and elementary zero modes",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 10,
+      "reading_minutes": 15,
+      "url": "/formal/data/en/condensed-matter/ssh-spectrum.json",
+      "markdown": "/formal/data/en/condensed-matter/ssh-spectrum.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-ssh-spectrum.json",
+      "theorem_count": 4,
+      "status": "source"
     }
   ],
-  "mechanism_count": 9
+  "mechanism_count": 10
 }
