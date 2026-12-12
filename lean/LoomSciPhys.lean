@@ -5,4 +5,6 @@ import LoomSciPhys.SSH
 import LoomSciPhys.FockCAR
 import LoomSciPhys.FockN
 import LoomSciPhys.SecondQuantization
+import LoomSciPhys.SecondQuantizationProperties
 import LoomSciPhys.SSHSecondQuantized
+import LoomSciPhys.SSHManyBody

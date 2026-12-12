@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All thirty-three theorem statements in the seven chapters are currently `proved` and
+All thirty-five theorem statements in the eight chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -252,3 +252,10 @@ operators, and the `2^N` dimension are proved for arbitrary `N`.
 chain. It defines `H_F = ∑ H_ij c_i† c_j`, proves that the one-particle sector
 is exactly the single-particle SSH matrix, and lifts the `v = 0` edge zero
 modes to exact Fock-space zero modes.
+
+
+## Eighth chapter and SSH many-body structure
+
+`cm-ssh-many-body` — particle-number conservation and Hermiticity of the
+second-quantized SSH chain. It proves `[N, H_F] = 0` for arbitrary finite
+hoppings and `H_F` Hermitian for real hoppings.

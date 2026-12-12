@@ -72,3 +72,18 @@ correspondence or a literature source review.
 - Only the one-particle sector and edge zero modes are formalized.
 - No full many-body spectrum, number-conservation theorem, interaction, or bulk-boundary construction.
 - Source review remains `pending`.
+
+## cm-ssh-many-body
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-ssh-fock-number-conservation` | total number commutes with `H_F` | `LoomSciPhys.secondQuantized_number_conservation`, `LoomSciPhys.ssh_fock_number_conservation` | passed |
+| `thm-ssh-fock-hermitian` | `H_F` is Hermitian for real hoppings | `LoomSciPhys.secondQuantized_isHermitian`, `LoomSciPhys.ssh_fock_hermitian` | passed |
+
+### Boundary
+
+- Four sites, four spinless fermionic modes, open boundary.
+- Non-interacting lift only.
+- Hermiticity is stated for real `v` and `w`.
+- No full many-body spectrum, many-body chiral operator, interaction, or thermodynamic limit.
+- Source review remains `pending`.

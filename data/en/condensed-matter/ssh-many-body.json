@@ -1,0 +1,310 @@
+{
+  "schema": "loomsci.formal.chapter.v1",
+  "language": "en",
+  "chapter_id": "cm-ssh-many-body",
+  "slug": "ssh-many-body",
+  "mechanism_ref": "mechanisms/cm-ssh-many-body.json",
+  "title": "SSH many-body structure",
+  "subtitle": "Particle-number conservation and Hermiticity of the second-quantized chain",
+  "part": 3,
+  "part_title": "Many-body foundations",
+  "order": 8,
+  "reading_minutes": 13,
+  "prerequisites": [
+    "cm-ssh-second-quantized",
+    "cm-fock-n"
+  ],
+  "translation_status": "source",
+  "updated_at": "2026-12-12",
+  "node_refs": [
+    "cm-ssh-second-quantized",
+    "cm-fock-n"
+  ],
+  "sections": [
+    {
+      "id": "sec-what-this-chapter-asks",
+      "heading": "What this chapter asks",
+      "body_markdown": "Does the second-quantized SSH Hamiltonian conserve the total particle number?\nIs it Hermitian when the single-particle hoppings are real? And why do these\nproperties follow from the fermionic bilinear structure?\n\nThis chapter adds two structural theorems to the SSH second-quantization\nlayer. It does not compute the many-body spectrum or introduce interactions."
+    },
+    {
+      "id": "sec-learning-objectives",
+      "heading": "Learning objectives",
+      "body_markdown": "After this chapter, a reader should be able to:\n\n1. write the total number operator on the finite Fock space;\n2. explain why every `c_i† c_j` preserves occupation cardinality;\n3. state `[N, H_F] = 0`;\n4. explain why `(c_i† c_j)† = c_j† c_i`;\n5. state the Hermiticity theorem for real SSH hoppings."
+    },
+    {
+      "id": "sec-prerequisites",
+      "heading": "Prerequisites",
+      "body_markdown": "- the second-quantized SSH Hamiltonian from `cm-ssh-second-quantized`;\n- the finite CAR representation from `cm-fock-n`;\n- the Hermiticity of the single-particle SSH matrix for real hoppings."
+    },
+    {
+      "id": "sec-physical-picture",
+      "heading": "Physical picture",
+      "body_markdown": "A non-interacting fermionic Hamiltonian moves particles between modes. Each\nterm\n\n`c_i† c_j`\n\nremoves a particle from mode `j` and creates one in mode `i`. If `i = j`, it\nsimply counts the occupation of mode `i`. In either case the total number of\nparticles does not change.\n\nThe total number operator is diagonal in the occupation basis:\n\n`N |S> = |S| |S>`.\n\nSince every bilinear preserves the occupation cardinality, `N` commutes with\nevery `c_i† c_j`, and therefore with the whole second-quantized SSH\nHamiltonian:\n\n`N H_F = H_F N`.\n\nHermiticity has a parallel algebraic origin. The adjoint of `c_i† c_j` is\n`c_j† c_i`. If the single-particle matrix is Hermitian, summing these\nbilinears with the same coefficients gives a Hermitian Fock-space operator.\n\nFor real `v` and `w`, the four-site SSH matrix is Hermitian, so `H_F(v,w)` is\nHermitian on the 16-dimensional Fock space.\n\nThis chapter still does not:\n\n- diagonalize the many-body Hamiltonian;\n- construct the full Fock-space chiral or particle-hole operator;\n- add interactions;\n- take a thermodynamic limit."
+    },
+    {
+      "id": "sec-definitions",
+      "heading": "Definitions"
+    },
+    {
+      "id": "sec-theorems",
+      "heading": "Theorems"
+    },
+    {
+      "id": "sec-proof-sketches",
+      "heading": "Proof sketches",
+      "body_markdown": "**Number conservation.** The total number operator is diagonal with eigenvalue\n`|S|` on `|S>`. The bilinear `c_i† c_j` either vanishes or replaces one\noccupied mode by another, so the output occupation state has the same\ncardinality. Therefore `N` and `c_i† c_j` commute. Summing over `i` and `j`\nwith coefficients `H_ij` gives `[N, H_F] = 0`.\n\n**Hermiticity.** On matrix entries,\n\n`(c_i† c_j)† = c_j† c_i`.\n\nThe adjoint of\n\n`∑_{i,j} H_ij c_i† c_j`\n\nis therefore\n\n`∑_{i,j} star(H_ij) c_j† c_i`.\n\nIf `H` is Hermitian, `star(H_ij) = H_ji`. Reindexing the sum gives back\n`H_F`. The single-particle SSH matrix is Hermitian for real `v,w`, so the\nsecond-quantized matrix is Hermitian as well."
+    },
+    {
+      "id": "sec-formalization-notes",
+      "heading": "Formalization notes",
+      "body_markdown": "The generic results live in\n`LoomSciPhys/SecondQuantizationProperties.lean`:\n\n- `totalNumber`, the diagonal total occupation operator;\n- `secondQuantized_number_conservation`;\n- `fockCreate_conjTranspose`, `fockAnnihilate_conjTranspose`;\n- `secondQuantized_isHermitian`.\n\nThe SSH-specific wrappers live in `LoomSciPhys/SSHManyBody.lean`:\n\n- `ssh_fock_number_conservation`;\n- `ssh_fock_hermitian`.\n\nThe proofs are finite-dimensional. They use the occupation basis and the CAR\nrepresentation; no thermodynamic limit or functional-analytic domain theory is\ninvolved."
+    },
+    {
+      "id": "sec-exercises",
+      "heading": "Exercises"
+    },
+    {
+      "id": "sec-answers",
+      "heading": "Answers"
+    },
+    {
+      "id": "sec-common-misconceptions",
+      "heading": "Common misconceptions",
+      "body_markdown": "- **Number conservation is not the same as a fixed particle number.** The\n  Hamiltonian preserves each particle-number sector but does not choose one.\n- **Hermiticity is not automatic for complex hoppings.** It requires the\n  single-particle matrix to be Hermitian.\n- **The Fock-space matrix is 16 by 16.** Hermiticity is a finite matrix\n  statement here.\n- **This is not a full many-body solution.** It gives structural properties,\n  not the spectrum."
+    },
+    {
+      "id": "sec-references",
+      "heading": "References",
+      "body_markdown": "- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger,\n  “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on\n  Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016."
+    },
+    {
+      "id": "sec-related-nodes",
+      "heading": "Related nodes",
+      "body_markdown": "This chapter extends `cm-ssh-second-quantized` with two structural theorems.\nThe next natural step is the many-body lift of the chiral or particle-hole\nsymmetry, followed by the many-body spectrum and then interacting or\nlonger-chain models."
+    }
+  ],
+  "definitions": [
+    {
+      "id": "def-ssh-total-number",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SecondQuantizationProperties.lean",
+      "body_markdown": "The total number operator on the four-mode Fock space is\n\n`N = ∑_{i=0}^3 c_i† c_i`.\n\nIn the occupation basis it is diagonal:\n\n`N |S> = |S| |S>`,\n\nwhere `|S|` is the number of occupied modes."
+    },
+    {
+      "id": "def-ssh-fock-hermitian",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SecondQuantizationProperties.lean",
+      "body_markdown": "A Fock-space matrix `A` is Hermitian when\n\n`A† = A`.\n\nFor `H_F(v,w)`, Hermiticity means that the second-quantized operator has real\nexpectation values and a real spectrum, as a finite matrix."
+    }
+  ],
+  "theorems": [
+    {
+      "id": "thm-ssh-fock-number-conservation",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-many-body",
+      "mechanism_id": "cm-ssh-many-body",
+      "chapter_title": "SSH many-body structure",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHManyBody.lean",
+      "lean_target": "LoomSciPhys/SSHManyBody.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "H_F is the second-quantized SSH Hamiltonian.",
+        "N is the total occupation number operator."
+      ],
+      "dependencies": [
+        "def-ssh-total-number"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The total number operator commutes with the second-quantized\nSSH Hamiltonian:\n\n`N H_F(v,w) = H_F(v,w) N`."
+    },
+    {
+      "id": "thm-ssh-fock-hermitian",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-many-body",
+      "mechanism_id": "cm-ssh-many-body",
+      "chapter_title": "SSH many-body structure",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHManyBody.lean",
+      "lean_target": "LoomSciPhys/SSHManyBody.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The hopping amplitudes v and w are real.",
+        "H_F is the second-quantized SSH Hamiltonian."
+      ],
+      "dependencies": [
+        "def-ssh-fock-hermitian"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** For real `v` and `w`, the second-quantized SSH Hamiltonian is\nHermitian:\n\n`H_F(v,w)† = H_F(v,w)`."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-ssh-many-01",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "What is the eigenvalue of the total number operator on the Fock state\n`|{0,2}>`?"
+    },
+    {
+      "id": "ex-ssh-many-02",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "Compute the adjoint of `c_2† c_1`."
+    },
+    {
+      "id": "ex-ssh-many-03",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "Explain why every term `c_i† c_j` preserves the total occupation number."
+    },
+    {
+      "id": "ex-ssh-many-04",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "Why does Hermiticity of the single-particle matrix imply Hermiticity of the\nsecond-quantized matrix?"
+    }
+  ],
+  "answers": [
+    {
+      "for": "ex-ssh-many-01",
+      "body_markdown": "The state has two occupied modes, so the eigenvalue is `2`."
+    },
+    {
+      "for": "ex-ssh-many-02",
+      "body_markdown": "`(c_2† c_1)† = c_1† c_2`."
+    },
+    {
+      "for": "ex-ssh-many-03",
+      "body_markdown": "`c_j` removes one particle and `c_i†` creates one. If `i = j`, the two\noperations cancel in the number sector; otherwise one mode is replaced by\nanother. The occupation cardinality is unchanged."
+    },
+    {
+      "for": "ex-ssh-many-04",
+      "body_markdown": "The adjoint of `H_F = ∑ H_ij c_i† c_j` is `∑ star(H_ij) c_j† c_i`. For a\nHermitian `H`, `star(H_ij) = H_ji`; reindexing the sum gives `H_F` again."
+    }
+  ],
+  "mechanism": {
+    "schema": "loomsci.formal.mechanism.v1",
+    "mechanism_id": "cm-ssh-many-body",
+    "title": "SSH many-body structure",
+    "representation": "finite_dimensional_ssh_fock_structure",
+    "objects": [
+      {
+        "id": "SSHFockSpace",
+        "fields": {
+          "state": "vector in C^16",
+          "basis": "|S>, S a subset of Fin 4"
+        },
+        "domain": "Four-mode spinless fermionic Fock space."
+      },
+      {
+        "id": "SecondQuantizedHamiltonian",
+        "fields": {
+          "HF": "sum_{i,j} H_ij c_i† c_j"
+        },
+        "domain": "Non-interacting lift of the four-site SSH matrix."
+      },
+      {
+        "id": "TotalNumber",
+        "fields": {
+          "N": "sum_i c_i† c_i",
+          "eigenvalue": "|S| on |S>"
+        },
+        "domain": "Total occupation number operator."
+      }
+    ],
+    "params": {
+      "sites": "4",
+      "modes": "4",
+      "statistics": "fermionic",
+      "interaction": "none",
+      "boundary": "open"
+    },
+    "conditions": [
+      "The chain has four sites with open boundary conditions.",
+      "The Fock space uses four spinless fermionic modes and the CAR convention from cm-fock-n.",
+      "The Hamiltonian is the non-interacting lift of the single-particle SSH matrix.",
+      "Hermiticity assumes real hopping amplitudes v and w.",
+      "No thermodynamic limit, interaction, or full many-body spectrum is included."
+    ],
+    "laws": [
+      {
+        "id": "thm-ssh-fock-number-conservation",
+        "src": "TotalNumber",
+        "dst": "SecondQuantizedHamiltonian",
+        "domain": "Finite four-mode Fock space.",
+        "lean_declarations": [
+          "LoomSciPhys.secondQuantized_number_conservation",
+          "LoomSciPhys.ssh_fock_number_conservation"
+        ],
+        "assumptions": [
+          "The chain has four sites with open boundary conditions.",
+          "H_F is the second-quantized SSH Hamiltonian.",
+          "N is the total occupation number operator."
+        ],
+        "dependencies": [
+          "def-ssh-total-number"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHManyBody.lean",
+        "lean_file": "LoomSciPhys/SSHManyBody.lean",
+        "statement_markdown": "**Statement.** The total number operator commutes with the second-quantized\nSSH Hamiltonian:\n\n`N H_F(v,w) = H_F(v,w) N`."
+      },
+      {
+        "id": "thm-ssh-fock-hermitian",
+        "src": "SecondQuantizedHamiltonian",
+        "dst": "SecondQuantizedHamiltonian",
+        "domain": "Real SSH hoppings on the finite Fock space.",
+        "lean_declarations": [
+          "LoomSciPhys.secondQuantized_isHermitian",
+          "LoomSciPhys.ssh_fock_hermitian"
+        ],
+        "assumptions": [
+          "The chain has four sites with open boundary conditions.",
+          "The hopping amplitudes v and w are real.",
+          "H_F is the second-quantized SSH Hamiltonian."
+        ],
+        "dependencies": [
+          "def-ssh-fock-hermitian"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHManyBody.lean",
+        "lean_file": "LoomSciPhys/SSHManyBody.lean",
+        "statement_markdown": "**Statement.** For real `v` and `w`, the second-quantized SSH Hamiltonian is\nHermitian:\n\n`H_F(v,w)† = H_F(v,w)`."
+      }
+    ],
+    "outputs": [
+      "Total particle-number conservation",
+      "Fock-space Hermiticity for real hoppings"
+    ],
+    "composition_edges": [],
+    "source_review_status": "pending",
+    "numerical_status": "not_run",
+    "evidence_status": "open",
+    "composition_status": "none",
+    "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+    "hashes": {
+      "chapter_markdown_sha256": "23d3f414530914159107480ef25e5921a7c9a7aa471681038bf3254a53b116f0",
+      "mechanism_card_sha256": "6e03e560f013e898f5078249c927e43fa625dc5700eeb3d867dad7affcf85dd5",
+      "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+    }
+  }
+}

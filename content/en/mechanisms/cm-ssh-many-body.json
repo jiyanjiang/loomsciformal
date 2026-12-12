@@ -1,0 +1,77 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-ssh-many-body",
+  "title": "SSH many-body structure",
+  "representation": "finite_dimensional_ssh_fock_structure",
+  "objects": [
+    {
+      "id": "SSHFockSpace",
+      "fields": {
+        "state": "vector in C^16",
+        "basis": "|S>, S a subset of Fin 4"
+      },
+      "domain": "Four-mode spinless fermionic Fock space."
+    },
+    {
+      "id": "SecondQuantizedHamiltonian",
+      "fields": {
+        "HF": "sum_{i,j} H_ij c_i† c_j"
+      },
+      "domain": "Non-interacting lift of the four-site SSH matrix."
+    },
+    {
+      "id": "TotalNumber",
+      "fields": {
+        "N": "sum_i c_i† c_i",
+        "eigenvalue": "|S| on |S>"
+      },
+      "domain": "Total occupation number operator."
+    }
+  ],
+  "params": {
+    "sites": "4",
+    "modes": "4",
+    "statistics": "fermionic",
+    "interaction": "none",
+    "boundary": "open"
+  },
+  "conditions": [
+    "The chain has four sites with open boundary conditions.",
+    "The Fock space uses four spinless fermionic modes and the CAR convention from cm-fock-n.",
+    "The Hamiltonian is the non-interacting lift of the single-particle SSH matrix.",
+    "Hermiticity assumes real hopping amplitudes v and w.",
+    "No thermodynamic limit, interaction, or full many-body spectrum is included."
+  ],
+  "laws": [
+    {
+      "id": "thm-ssh-fock-number-conservation",
+      "src": "TotalNumber",
+      "dst": "SecondQuantizedHamiltonian",
+      "domain": "Finite four-mode Fock space.",
+      "lean_declarations": [
+        "LoomSciPhys.secondQuantized_number_conservation",
+        "LoomSciPhys.ssh_fock_number_conservation"
+      ]
+    },
+    {
+      "id": "thm-ssh-fock-hermitian",
+      "src": "SecondQuantizedHamiltonian",
+      "dst": "SecondQuantizedHamiltonian",
+      "domain": "Real SSH hoppings on the finite Fock space.",
+      "lean_declarations": [
+        "LoomSciPhys.secondQuantized_isHermitian",
+        "LoomSciPhys.ssh_fock_hermitian"
+      ]
+    }
+  ],
+  "outputs": [
+    "Total particle-number conservation",
+    "Fock-space Hermiticity for real hoppings"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md"
+}

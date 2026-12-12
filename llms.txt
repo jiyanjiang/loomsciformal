@@ -45,3 +45,6 @@ A proved formal statement is not a physical confirmation.
 - /formal/data/en/condensed-matter/ssh-second-quantized.json
 - /formal/data/en/condensed-matter/ssh-second-quantized.md
 - /formal/data/en/mechanisms/cm-ssh-second-quantized.json
+- /formal/data/en/condensed-matter/ssh-many-body.json
+- /formal/data/en/condensed-matter/ssh-many-body.md
+- /formal/data/en/mechanisms/cm-ssh-many-body.json

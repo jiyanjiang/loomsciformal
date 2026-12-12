@@ -102,7 +102,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-ssh-second-quantized.json",
       "theorem_count": 3,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-ssh-many-body",
+      "title": "SSH many-body structure",
+      "subtitle": "Particle-number conservation and Hermiticity of the second-quantized chain",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 8,
+      "reading_minutes": 13,
+      "url": "/formal/data/en/condensed-matter/ssh-many-body.json",
+      "markdown": "/formal/data/en/condensed-matter/ssh-many-body.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-ssh-many-body.json",
+      "theorem_count": 2,
+      "status": "source"
     }
   ],
-  "mechanism_count": 7
+  "mechanism_count": 8
 }

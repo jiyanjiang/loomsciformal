@@ -598,6 +598,54 @@
       "statement_markdown": "**Statement.** At `v = 0`, the left edge state `|0>` and the right edge state\n`|3>` are exact zero modes of `H(0,w)`."
     },
     {
+      "id": "thm-ssh-fock-hermitian",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-many-body",
+      "mechanism_id": "cm-ssh-many-body",
+      "chapter_title": "SSH many-body structure",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHManyBody.lean",
+      "lean_target": "LoomSciPhys/SSHManyBody.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The hopping amplitudes v and w are real.",
+        "H_F is the second-quantized SSH Hamiltonian."
+      ],
+      "dependencies": [
+        "def-ssh-fock-hermitian"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** For real `v` and `w`, the second-quantized SSH Hamiltonian is\nHermitian:\n\n`H_F(v,w)† = H_F(v,w)`."
+    },
+    {
+      "id": "thm-ssh-fock-number-conservation",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-many-body",
+      "mechanism_id": "cm-ssh-many-body",
+      "chapter_title": "SSH many-body structure",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHManyBody.lean",
+      "lean_target": "LoomSciPhys/SSHManyBody.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "H_F is the second-quantized SSH Hamiltonian.",
+        "N is the total occupation number operator."
+      ],
+      "dependencies": [
+        "def-ssh-total-number"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The total number operator commutes with the second-quantized\nSSH Hamiltonian:\n\n`N H_F(v,w) = H_F(v,w) N`."
+    },
+    {
       "id": "thm-ssh-fock-one-particle",
       "type": "theorem",
       "chapter_id": "cm-ssh-second-quantized",
