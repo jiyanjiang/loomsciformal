@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All thirty-five theorem statements in the eight chapters are currently `proved` and
+All forty theorem statements in the nine chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -259,3 +259,11 @@ modes to exact Fock-space zero modes.
 `cm-ssh-many-body` — particle-number conservation and Hermiticity of the
 second-quantized SSH chain. It proves `[N, H_F] = 0` for arbitrary finite
 hoppings and `H_F` Hermitian for real hoppings.
+
+
+## Ninth chapter and SSH chiral/particle-hole symmetry
+
+`cm-ssh-chiral` — many-body chiral and particle-hole symmetry of the
+second-quantized SSH chain. It constructs the Fock-space chiral involution,
+proves `U H_F U = -H_F`, derives the `E ↔ -E` spectral pairing, and defines an
+antiunitary particle-hole map for real hoppings.

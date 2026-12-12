@@ -1,0 +1,107 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-ssh-chiral",
+  "title": "SSH many-body chiral and particle-hole symmetry",
+  "representation": "finite_dimensional_ssh_chiral_particle_hole",
+  "objects": [
+    {
+      "id": "SSHFockSpace",
+      "fields": {
+        "state": "vector in C^16",
+        "basis": "|S>, S a subset of Fin 4"
+      },
+      "domain": "Four-mode spinless fermionic Fock space."
+    },
+    {
+      "id": "FockChiral",
+      "fields": {
+        "U": "product of Gamma_ii over occupied modes",
+        "eigenvalues": "+1 or -1"
+      },
+      "domain": "Finite many-body chiral involution."
+    },
+    {
+      "id": "ParticleHole",
+      "fields": {
+        "C": "U composed with componentwise complex conjugation"
+      },
+      "domain": "Antiunitary particle-hole map for real hoppings."
+    }
+  ],
+  "params": {
+    "sites": "4",
+    "modes": "4",
+    "statistics": "fermionic",
+    "interaction": "none",
+    "boundary": "open"
+  },
+  "conditions": [
+    "The chain has four sites with open boundary conditions.",
+    "The Fock space uses four spinless fermionic modes and the CAR convention from cm-fock-n.",
+    "The chiral signs are the diagonal entries of the single-particle chiral operator.",
+    "Particle-hole symmetry assumes real hopping amplitudes v and w.",
+    "No thermodynamic limit, interaction, or full many-body spectrum is included."
+  ],
+  "laws": [
+    {
+      "id": "thm-ssh-fock-chiral-square",
+      "src": "FockChiral",
+      "dst": "FockChiral",
+      "domain": "Four-mode Fock space.",
+      "lean_declarations": [
+        "LoomSciPhys.ssh_fock_chiral_square"
+      ]
+    },
+    {
+      "id": "thm-ssh-fock-chiral-symmetry",
+      "src": "FockChiral",
+      "dst": "SSHFockSpace",
+      "domain": "Chiral signs from diag(1,-1,1,-1).",
+      "lean_declarations": [
+        "LoomSciPhys.fockChiral_secondQuantized",
+        "LoomSciPhys.ssh_fock_chiral_symmetry"
+      ]
+    },
+    {
+      "id": "thm-ssh-fock-chiral-anticommute",
+      "src": "FockChiral",
+      "dst": "SSHFockSpace",
+      "domain": "Chiral conjugation and involution.",
+      "lean_declarations": [
+        "LoomSciPhys.ssh_fock_chiral_anticommute"
+      ]
+    },
+    {
+      "id": "thm-ssh-fock-spectrum-symmetric",
+      "src": "SSHFockSpace",
+      "dst": "SSHFockSpace",
+      "domain": "Eigenstates of the second-quantized SSH Hamiltonian.",
+      "lean_declarations": [
+        "LoomSciPhys.ssh_fock_spectrum_symmetric"
+      ]
+    },
+    {
+      "id": "thm-ssh-fock-particle-hole",
+      "src": "ParticleHole",
+      "dst": "SSHFockSpace",
+      "domain": "Real SSH hoppings on the finite Fock space.",
+      "lean_declarations": [
+        "LoomSciPhys.sshFockHamiltonian_real",
+        "LoomSciPhys.conjState_mulVec_of_real",
+        "LoomSciPhys.ssh_fock_particle_hole"
+      ]
+    }
+  ],
+  "outputs": [
+    "Many-body chiral involution",
+    "Chiral sign reversal of H_F",
+    "Spectral pairing E to -E",
+    "Antiunitary particle-hole relation"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md"
+}

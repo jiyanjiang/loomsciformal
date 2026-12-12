@@ -87,3 +87,21 @@ correspondence or a literature source review.
 - Hermiticity is stated for real `v` and `w`.
 - No full many-body spectrum, many-body chiral operator, interaction, or thermodynamic limit.
 - Source review remains `pending`.
+
+## cm-ssh-chiral
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-ssh-fock-chiral-square` | the Fock chiral operator is an involution | `LoomSciPhys.ssh_fock_chiral_square` | passed |
+| `thm-ssh-fock-chiral-symmetry` | chiral conjugation reverses the sign of `H_F` | `LoomSciPhys.fockChiral_secondQuantized`, `LoomSciPhys.ssh_fock_chiral_symmetry` | passed |
+| `thm-ssh-fock-chiral-anticommute` | `U` anticommutes with `H_F` | `LoomSciPhys.ssh_fock_chiral_anticommute` | passed |
+| `thm-ssh-fock-spectrum-symmetric` | eigenstates pair with energies `E` and `-E` | `LoomSciPhys.ssh_fock_spectrum_symmetric` | passed |
+| `thm-ssh-fock-particle-hole` | antiunitary particle-hole conjugation reverses `H_F` | `LoomSciPhys.sshFockHamiltonian_real`, `LoomSciPhys.conjState_mulVec_of_real`, `LoomSciPhys.ssh_fock_particle_hole` | passed |
+
+### Boundary
+
+- Four sites, four spinless fermionic modes, open boundary.
+- Chiral symmetry is unitary; particle-hole symmetry is antiunitary and assumes real hoppings.
+- Only algebraic and spectral-pairing statements are formalized.
+- No full many-body spectrum, interaction, or thermodynamic limit.
+- Source review remains `pending`.

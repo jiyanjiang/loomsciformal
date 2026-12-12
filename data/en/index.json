@@ -116,7 +116,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-ssh-many-body.json",
       "theorem_count": 2,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-ssh-chiral",
+      "title": "SSH many-body chiral and particle-hole symmetry",
+      "subtitle": "Fock-space involutions, spectral pairing, and antiunitary conjugation",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 9,
+      "reading_minutes": 17,
+      "url": "/formal/data/en/condensed-matter/ssh-chiral.json",
+      "markdown": "/formal/data/en/condensed-matter/ssh-chiral.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-ssh-chiral.json",
+      "theorem_count": 5,
+      "status": "source"
     }
   ],
-  "mechanism_count": 8
+  "mechanism_count": 9
 }

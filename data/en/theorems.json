@@ -598,6 +598,124 @@
       "statement_markdown": "**Statement.** At `v = 0`, the left edge state `|0>` and the right edge state\n`|3>` are exact zero modes of `H(0,w)`."
     },
     {
+      "id": "thm-ssh-fock-chiral-anticommute",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chiral",
+      "mechanism_id": "cm-ssh-chiral",
+      "chapter_title": "SSH many-body chiral and particle-hole symmetry",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChiral.lean",
+      "lean_target": "LoomSciPhys/SSHChiral.lean",
+      "assumptions": [
+        "U is the Fock-space chiral involution.",
+        "U H_F U = -H_F and U^2 = 1."
+      ],
+      "dependencies": [
+        "thm-ssh-fock-chiral-square",
+        "thm-ssh-fock-chiral-symmetry"
+      ],
+      "source_refs": [
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The chiral operator anticommutes with the Hamiltonian:\n\n`H_F(v,w) U = -U H_F(v,w)`."
+    },
+    {
+      "id": "thm-ssh-fock-chiral-square",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chiral",
+      "mechanism_id": "cm-ssh-chiral",
+      "chapter_title": "SSH many-body chiral and particle-hole symmetry",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChiral.lean",
+      "lean_target": "LoomSciPhys/SSHChiral.lean",
+      "assumptions": [
+        "The Fock space has four modes.",
+        "The chiral signs are the diagonal entries of diag(1,-1,1,-1)."
+      ],
+      "dependencies": [
+        "def-ssh-fock-chiral-operator"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The many-body chiral operator is an involution:\n\n`U^2 = 1`."
+    },
+    {
+      "id": "thm-ssh-fock-chiral-symmetry",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chiral",
+      "mechanism_id": "cm-ssh-chiral",
+      "chapter_title": "SSH many-body chiral and particle-hole symmetry",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChiral.lean",
+      "lean_target": "LoomSciPhys/SSHChiral.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The Fock-space chiral operator is U.",
+        "H_F is the second-quantized SSH Hamiltonian."
+      ],
+      "dependencies": [
+        "def-ssh-fock-chiral-operator"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** Conjugation by `U` changes the sign of the second-quantized SSH\nHamiltonian:\n\n`U H_F(v,w) U = -H_F(v,w)`."
+    },
+    {
+      "id": "thm-ssh-fock-particle-hole",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chiral",
+      "mechanism_id": "cm-ssh-chiral",
+      "chapter_title": "SSH many-body chiral and particle-hole symmetry",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHParticleHole.lean",
+      "lean_target": "LoomSciPhys/SSHParticleHole.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The hoppings v and w are real.",
+        "C is the antiunitary particle-hole map U · conj."
+      ],
+      "dependencies": [
+        "def-ssh-fock-particle-hole",
+        "thm-ssh-fock-chiral-anticommute"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** For real hoppings and every Fock state `ψ`,\n\n`C(H_F(v,w) ψ) = -H_F(v,w) (Cψ)`."
+    },
+    {
+      "id": "thm-ssh-fock-spectrum-symmetric",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chiral",
+      "mechanism_id": "cm-ssh-chiral",
+      "chapter_title": "SSH many-body chiral and particle-hole symmetry",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChiral.lean",
+      "lean_target": "LoomSciPhys/SSHChiral.lean",
+      "assumptions": [
+        "U is the Fock-space chiral involution.",
+        "H_F anticommutes with U.",
+        "H_F ψ = E ψ."
+      ],
+      "dependencies": [
+        "thm-ssh-fock-chiral-anticommute"
+      ],
+      "source_refs": [
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** If `H_F ψ = E ψ`, then\n\n`H_F (Uψ) = (-E)(Uψ)`.\n\nThus the many-body spectrum is symmetric about zero."
+    },
+    {
       "id": "thm-ssh-fock-hermitian",
       "type": "theorem",
       "chapter_id": "cm-ssh-many-body",
