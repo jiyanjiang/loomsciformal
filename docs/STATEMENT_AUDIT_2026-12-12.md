@@ -199,3 +199,18 @@ correspondence or a literature source review.
 - The edge subspace is the four-dimensional span of `|∅>`, `|{0}>`, `|{2M+1}>`, `|{0,2M+1}>`.
 - No full block spectra, interaction, or thermodynamic limit.
 - Source review remains `pending`.
+
+## cm-ssh-chain-zero-modes
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-ssh-chain-one-particle-zero-modes-are-edge` | every single-particle zero mode vanishes on non-edge sites | `LoomSciPhys.sshChain_one_particle_zero_modes_are_edge` | passed |
+| `thm-ssh-chain-fock-one-particle-zero-modes-are-edge` | every one-particle Fock zero mode vanishes on non-edge sites | `LoomSciPhys.sshChain_fock_one_particle_zero_modes_are_edge` | passed |
+
+### Boundary
+
+- Unified even-length open chain with `2M+2` sites and `v = 0`, `w ≠ 0`.
+- Only the one-particle zero-mode space is characterized.
+- Combined with the two edge zero modes, this gives an exact two-dimensional space.
+- No nonzero dimer eigenvalues, full many-body spectrum, interaction, or thermodynamic limit.
+- Source review remains `pending`.

@@ -1013,6 +1013,58 @@
       "statement_markdown": "**Statement.** The vacuum is an exact zero mode:\n\n`H_F(v,w) |∅> = 0`."
     },
     {
+      "id": "thm-ssh-chain-fock-one-particle-zero-modes-are-edge",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-zero-modes",
+      "mechanism_id": "cm-ssh-chain-zero-modes",
+      "chapter_title": "Exact one-particle zero-mode dimension",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainZeroModes.lean",
+      "lean_target": "LoomSciPhys/SSHChainZeroModes.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "The dimer hopping w is nonzero.",
+        "H_F(0,w) ι(ψ) = 0."
+      ],
+      "dependencies": [
+        "def-ssh-chain-one-particle-zero-mode",
+        "thm-ssh-chain-one-particle-zero-modes-are-edge"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** In the one-particle Fock sector, every zero mode has vanishing\ndimer components:\n\n`H_F(0,w) ι(ψ) = 0  →  ψ(2m+1) = ψ(2m+2) = 0`\n\nfor all `m < M`."
+    },
+    {
+      "id": "thm-ssh-chain-one-particle-zero-modes-are-edge",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-zero-modes",
+      "mechanism_id": "cm-ssh-chain-zero-modes",
+      "chapter_title": "Exact one-particle zero-mode dimension",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainZeroModes.lean",
+      "lean_target": "LoomSciPhys/SSHChainZeroModes.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "The dimer hopping w is nonzero.",
+        "H(0,w) ψ = 0."
+      ],
+      "dependencies": [
+        "def-ssh-chain-dimer-pairs",
+        "def-ssh-chain-one-particle-zero-mode"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** Every single-particle zero mode vanishes on every dimer site:\n\n`H(0,w) ψ = 0  →  ψ(2m+1) = ψ(2m+2) = 0`\n\nfor all `m < M`."
+    },
+    {
       "id": "thm-ssh-fock-chiral-anticommute",
       "type": "theorem",
       "chapter_id": "cm-ssh-chiral",

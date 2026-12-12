@@ -200,7 +200,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-spectrum.json",
       "theorem_count": 5,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-ssh-chain-zero-modes",
+      "title": "Exact one-particle zero-mode dimension",
+      "subtitle": "Why the v = 0 unified chain has exactly two zero modes",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 15,
+      "reading_minutes": 15,
+      "url": "/formal/data/en/condensed-matter/ssh-chain-zero-modes.json",
+      "markdown": "/formal/data/en/condensed-matter/ssh-chain-zero-modes.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-zero-modes.json",
+      "theorem_count": 2,
+      "status": "source"
     }
   ],
-  "mechanism_count": 14
+  "mechanism_count": 15
 }

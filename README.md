@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All sixty-nine theorem statements in the fourteen chapters are currently `proved` and
+All seventy-one theorem statements in the fifteen chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -307,3 +307,10 @@ hoppings.
 `cm-ssh-chain-spectrum` — number-block preservation, vacuum and full-state zero
 modes, and the four-dimensional edge zero subspace at `v = 0` for the unified
 `2M+2`-site chain.
+
+
+## Fifteenth chapter and exact zero-mode dimension
+
+`cm-ssh-chain-zero-modes` — exact one-particle zero-mode dimension of the
+unified chain at `v = 0`. It proves every zero mode vanishes on the dimer sites,
+so the one-particle zero-mode space is exactly the two-dimensional edge span.

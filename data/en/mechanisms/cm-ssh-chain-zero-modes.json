@@ -1,0 +1,119 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-ssh-chain-zero-modes",
+  "title": "Exact one-particle zero-mode dimension",
+  "representation": "finite_dimensional_uniform_ssh_zero_modes",
+  "objects": [
+    {
+      "id": "ChainZeroModes",
+      "fields": {
+        "equation": "H(0,w) psi = 0",
+        "edge_sites": "{0, 2M+1}"
+      },
+      "domain": "Single-particle zero modes of the unified chain."
+    },
+    {
+      "id": "DimerPairs",
+      "fields": {
+        "pairs": "(2m+1, 2m+2)"
+      },
+      "domain": "Non-edge twofold blocks at v = 0."
+    },
+    {
+      "id": "FockOneParticleZeroModes",
+      "fields": {
+        "equation": "H_F(0,w) iota(psi) = 0",
+        "embedding": "psi -> sum psi_i |{i}>"
+      },
+      "domain": "One-particle sector of the Fock space."
+    }
+  ],
+  "params": {
+    "sites": "2M+2",
+    "statistics": "fermionic",
+    "interaction": "none",
+    "boundary": "open",
+    "zero_mode_dimension": "2"
+  },
+  "conditions": [
+    "The chain has 2M+2 sites with open boundary conditions.",
+    "The outer hopping v is zero.",
+    "The dimer hopping w is nonzero.",
+    "Only the one-particle zero-mode space is analyzed.",
+    "No full many-body spectrum, interaction, or thermodynamic limit is included."
+  ],
+  "laws": [
+    {
+      "id": "thm-ssh-chain-one-particle-zero-modes-are-edge",
+      "src": "ChainZeroModes",
+      "dst": "DimerPairs",
+      "domain": "v = 0 with w nonzero.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_one_particle_zero_modes_are_edge"
+      ],
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "The dimer hopping w is nonzero.",
+        "H(0,w) ψ = 0."
+      ],
+      "dependencies": [
+        "def-ssh-chain-dimer-pairs",
+        "def-ssh-chain-one-particle-zero-mode"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_target": "LoomSciPhys/SSHChainZeroModes.lean",
+      "lean_file": "LoomSciPhys/SSHChainZeroModes.lean",
+      "statement_markdown": "**Statement.** Every single-particle zero mode vanishes on every dimer site:\n\n`H(0,w) ψ = 0  →  ψ(2m+1) = ψ(2m+2) = 0`\n\nfor all `m < M`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-one-particle-zero-modes-are-edge",
+      "src": "FockOneParticleZeroModes",
+      "dst": "DimerPairs",
+      "domain": "One-particle Fock sector at v = 0.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_one_particle_zero_modes_are_edge"
+      ],
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "The dimer hopping w is nonzero.",
+        "H_F(0,w) ι(ψ) = 0."
+      ],
+      "dependencies": [
+        "def-ssh-chain-one-particle-zero-mode",
+        "thm-ssh-chain-one-particle-zero-modes-are-edge"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_target": "LoomSciPhys/SSHChainZeroModes.lean",
+      "lean_file": "LoomSciPhys/SSHChainZeroModes.lean",
+      "statement_markdown": "**Statement.** In the one-particle Fock sector, every zero mode has vanishing\ndimer components:\n\n`H_F(0,w) ι(ψ) = 0  →  ψ(2m+1) = ψ(2m+2) = 0`\n\nfor all `m < M`."
+    }
+  ],
+  "outputs": [
+    "All zero modes are edge-supported",
+    "Dimer components vanish",
+    "Exact two-dimensional one-particle zero-mode space"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+  "hashes": {
+    "chapter_markdown_sha256": "81548b034c3e53f188bcfdc075deb1a1a83ebf9a3e315f9a9f582a75794e9653",
+    "mechanism_card_sha256": "f1aff315b7ccd06b826e28d7f182aff1d1882b910ed0cd4d6e19ac0abdea0cf3",
+    "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+  }
+}

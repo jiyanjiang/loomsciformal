@@ -16,3 +16,4 @@ import LoomSciPhys.SSHSix
 import LoomSciPhys.SSHChain
 import LoomSciPhys.SSHChainChiral
 import LoomSciPhys.SSHChainSpectrum
+import LoomSciPhys.SSHChainZeroModes

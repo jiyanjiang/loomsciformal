@@ -1,0 +1,317 @@
+{
+  "schema": "loomsci.formal.chapter.v1",
+  "language": "en",
+  "chapter_id": "cm-ssh-chain-zero-modes",
+  "slug": "ssh-chain-zero-modes",
+  "mechanism_ref": "mechanisms/cm-ssh-chain-zero-modes.json",
+  "title": "Exact one-particle zero-mode dimension",
+  "subtitle": "Why the v = 0 unified chain has exactly two zero modes",
+  "part": 3,
+  "part_title": "Many-body foundations",
+  "order": 15,
+  "reading_minutes": 15,
+  "prerequisites": [
+    "cm-ssh-chain",
+    "cm-ssh-chain-spectrum"
+  ],
+  "translation_status": "source",
+  "updated_at": "2026-12-12",
+  "node_refs": [
+    "cm-ssh-chain",
+    "cm-ssh-chain-spectrum"
+  ],
+  "sections": [
+    {
+      "id": "sec-what-this-chapter-asks",
+      "heading": "What this chapter asks",
+      "body_markdown": "At `v = 0`, the unified chain has two edge zero modes. Are there any others?\nWhat happens to the dimer sites `(1,2)`, `(3,4)`, ..., `(2M-1,2M)`? How does\nthis lift to the one-particle sector of the Fock space?\n\nThis chapter proves that every single-particle zero mode must vanish on all\nnon-edge sites. Combined with the two edge zero modes, this gives an exact\ntwo-dimensional zero-mode space."
+    },
+    {
+      "id": "sec-learning-objectives",
+      "heading": "Learning objectives",
+      "body_markdown": "After this chapter, a reader should be able to:\n\n1. write the dimer pairs of the `v = 0` chain;\n2. explain why each dimer pair forces both components to vanish;\n3. state that every zero mode is edge-supported;\n4. lift the statement to the Fock one-particle sector;\n5. conclude that the one-particle zero-mode space is two-dimensional."
+    },
+    {
+      "id": "sec-prerequisites",
+      "heading": "Prerequisites",
+      "body_markdown": "- the unified chain from `cm-ssh-chain`;\n- the block/zero-mode structure from `cm-ssh-chain-spectrum`;\n- the one-particle embedding from `cm-ssh-second-quantized`."
+    },
+    {
+      "id": "sec-physical-picture",
+      "heading": "Physical picture",
+      "body_markdown": "At `v = 0`, the unified chain has hoppings\n\n`0, w, 0, w, ..., 0`.\n\nThe non-edge sites form the disjoint dimers\n\n`(1,2), (3,4), ..., (2M-1,2M)`.\n\nEach dimer contributes the two-by-two block\n\n`[[0, w], [w, 0]]`,\n\nwhose only zero vector is zero (for `w ≠ 0`). Therefore a zero mode cannot\nhave support on any dimer site. It must be supported only on the edge sites\n\n`0` and `2M+1`.\n\nThe two edge states are actual zero modes, so the single-particle zero-mode\nspace is exactly\n\n`span {|0>, |2M+1>}`,\n\nwhich is two-dimensional.\n\nThe same statement holds in the one-particle sector of the Fock space, whose\nzero modes are exactly\n\n`span {|{0}>, |{2M+1}>}`.\n\nThis chapter does not compute the nonzero dimer eigenvalues or the full\nmany-body spectrum."
+    },
+    {
+      "id": "sec-definitions",
+      "heading": "Definitions"
+    },
+    {
+      "id": "sec-theorems",
+      "heading": "Theorems"
+    },
+    {
+      "id": "sec-proof-sketches",
+      "heading": "Proof sketches",
+      "body_markdown": "**Single-particle case.** On row `2m+2`, the only nonzero hopping is the `w`\nbond to `2m+1`; hence\n\n`(Hψ)(2m+2) = w ψ(2m+1)`.\n\nOn row `2m+1`, the only nonzero hopping is the `w` bond to `2m+2`; hence\n\n`(Hψ)(2m+1) = w ψ(2m+2)`.\n\nIf `Hψ = 0` and `w ≠ 0`, both components vanish.\n\n**Fock one-particle case.** The one-particle equivalence gives\n\n`H_F(0,w) ι(ψ) = ι(H(0,w) ψ)`.\n\nThe embedding is injective, so `H_F ι(ψ) = 0` implies `H ψ = 0`; then apply the\nsingle-particle result.\n\n**Exact dimension.** The two edge states are zero modes (proved in\n`cm-ssh-chain-spectrum`), and every zero mode is supported on the edge sites.\nTherefore the zero-mode space is exactly two-dimensional."
+    },
+    {
+      "id": "sec-formalization-notes",
+      "heading": "Formalization notes",
+      "body_markdown": "The Lean file is `LoomSciPhys/SSHChainZeroModes.lean`. It proves the row\nformulas for the dimer pairs, the single-particle vanishing theorem, and the\nFock one-particle vanishing theorem.\n\nThe proof uses `w ≠ 0` to cancel the dimer hopping. The edge zero modes\nthemselves are imported from the earlier unified-chain construction."
+    },
+    {
+      "id": "sec-exercises",
+      "heading": "Exercises"
+    },
+    {
+      "id": "sec-answers",
+      "heading": "Answers"
+    },
+    {
+      "id": "sec-common-misconceptions",
+      "heading": "Common misconceptions",
+      "body_markdown": "- **There are no dimer zero modes.** The dimer block is invertible for\n  `w ≠ 0`.\n- **The edge modes are not the whole Fock space.** They span a two-dimensional\n  one-particle subspace.\n- **The statement requires `w ≠ 0`.** If `w = 0`, the whole chain decouples.\n- **No full many-body spectrum is computed.** Only the one-particle zero-mode\n  space is identified."
+    },
+    {
+      "id": "sec-references",
+      "heading": "References",
+      "body_markdown": "- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger,\n  “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on\n  Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.\n- `negele-ormsby-1988` — J. W. Negele and H. Orland, *Quantum Many-Particle\n  Systems*, Addison-Wesley, 1988, Ch. 1."
+    },
+    {
+      "id": "sec-related-nodes",
+      "heading": "Related nodes",
+      "body_markdown": "This chapter completes the `v = 0` zero-mode analysis of the unified chain by\nproving that the one-particle zero-mode space is exactly two-dimensional. The\nnext step is the nonzero dimer spectrum or an interacting extension."
+    }
+  ],
+  "definitions": [
+    {
+      "id": "def-ssh-chain-dimer-pairs",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHChainZeroModes.lean",
+      "body_markdown": "For `m = 0, ..., M-1`, the dimer pair is\n\n`(2m+1, 2m+2)`.\n\nAt `v = 0`, the only nonzero hoppings are the `w` bonds inside these pairs."
+    },
+    {
+      "id": "def-ssh-chain-one-particle-zero-mode",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHChainZeroModes.lean",
+      "body_markdown": "A single-particle zero mode is a vector `ψ ∈ C^(2M+2)` satisfying\n\n`H(0,w) ψ = 0`.\n\nA Fock one-particle zero mode is a vector `ψ` whose embedding `ι(ψ)` is\nannihilated by `H_F(0,w)`."
+    }
+  ],
+  "theorems": [
+    {
+      "id": "thm-ssh-chain-one-particle-zero-modes-are-edge",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-zero-modes",
+      "mechanism_id": "cm-ssh-chain-zero-modes",
+      "chapter_title": "Exact one-particle zero-mode dimension",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainZeroModes.lean",
+      "lean_target": "LoomSciPhys/SSHChainZeroModes.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "The dimer hopping w is nonzero.",
+        "H(0,w) ψ = 0."
+      ],
+      "dependencies": [
+        "def-ssh-chain-dimer-pairs",
+        "def-ssh-chain-one-particle-zero-mode"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** Every single-particle zero mode vanishes on every dimer site:\n\n`H(0,w) ψ = 0  →  ψ(2m+1) = ψ(2m+2) = 0`\n\nfor all `m < M`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-one-particle-zero-modes-are-edge",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-zero-modes",
+      "mechanism_id": "cm-ssh-chain-zero-modes",
+      "chapter_title": "Exact one-particle zero-mode dimension",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainZeroModes.lean",
+      "lean_target": "LoomSciPhys/SSHChainZeroModes.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "The dimer hopping w is nonzero.",
+        "H_F(0,w) ι(ψ) = 0."
+      ],
+      "dependencies": [
+        "def-ssh-chain-one-particle-zero-mode",
+        "thm-ssh-chain-one-particle-zero-modes-are-edge"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** In the one-particle Fock sector, every zero mode has vanishing\ndimer components:\n\n`H_F(0,w) ι(ψ) = 0  →  ψ(2m+1) = ψ(2m+2) = 0`\n\nfor all `m < M`."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-ssh-chain-zero-01",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "List the dimer pairs for `M = 3`."
+    },
+    {
+      "id": "ex-ssh-chain-zero-02",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "Write the two-by-two dimer block at `v = 0`."
+    },
+    {
+      "id": "ex-ssh-chain-zero-03",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "Why does `w ≠ 0` imply both components of a dimer vanish in a zero mode?"
+    },
+    {
+      "id": "ex-ssh-chain-zero-04",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "Why is the one-particle zero-mode space exactly two-dimensional?"
+    }
+  ],
+  "answers": [
+    {
+      "for": "ex-ssh-chain-zero-01",
+      "body_markdown": "For `M=3`, the pairs are `(1,2)`, `(3,4)`, and `(5,6)`. The chain has eight\nsites, with edge sites `0` and `7`."
+    },
+    {
+      "for": "ex-ssh-chain-zero-02",
+      "body_markdown": "The block is `[[0, w], [w, 0]]`."
+    },
+    {
+      "for": "ex-ssh-chain-zero-03",
+      "body_markdown": "The two equations are `w ψ_odd = 0` and `w ψ_even = 0`. Since `w ≠ 0`, both\ncomponents must vanish."
+    },
+    {
+      "for": "ex-ssh-chain-zero-04",
+      "body_markdown": "Every zero mode is supported only on the two edge sites, and both edge states\nare zero modes. Hence the zero-mode space is exactly their two-dimensional\nspan."
+    }
+  ],
+  "mechanism": {
+    "schema": "loomsci.formal.mechanism.v1",
+    "mechanism_id": "cm-ssh-chain-zero-modes",
+    "title": "Exact one-particle zero-mode dimension",
+    "representation": "finite_dimensional_uniform_ssh_zero_modes",
+    "objects": [
+      {
+        "id": "ChainZeroModes",
+        "fields": {
+          "equation": "H(0,w) psi = 0",
+          "edge_sites": "{0, 2M+1}"
+        },
+        "domain": "Single-particle zero modes of the unified chain."
+      },
+      {
+        "id": "DimerPairs",
+        "fields": {
+          "pairs": "(2m+1, 2m+2)"
+        },
+        "domain": "Non-edge twofold blocks at v = 0."
+      },
+      {
+        "id": "FockOneParticleZeroModes",
+        "fields": {
+          "equation": "H_F(0,w) iota(psi) = 0",
+          "embedding": "psi -> sum psi_i |{i}>"
+        },
+        "domain": "One-particle sector of the Fock space."
+      }
+    ],
+    "params": {
+      "sites": "2M+2",
+      "statistics": "fermionic",
+      "interaction": "none",
+      "boundary": "open",
+      "zero_mode_dimension": "2"
+    },
+    "conditions": [
+      "The chain has 2M+2 sites with open boundary conditions.",
+      "The outer hopping v is zero.",
+      "The dimer hopping w is nonzero.",
+      "Only the one-particle zero-mode space is analyzed.",
+      "No full many-body spectrum, interaction, or thermodynamic limit is included."
+    ],
+    "laws": [
+      {
+        "id": "thm-ssh-chain-one-particle-zero-modes-are-edge",
+        "src": "ChainZeroModes",
+        "dst": "DimerPairs",
+        "domain": "v = 0 with w nonzero.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_one_particle_zero_modes_are_edge"
+        ],
+        "assumptions": [
+          "The chain has 2M+2 sites with open boundary conditions.",
+          "The outer hopping v is zero.",
+          "The dimer hopping w is nonzero.",
+          "H(0,w) ψ = 0."
+        ],
+        "dependencies": [
+          "def-ssh-chain-dimer-pairs",
+          "def-ssh-chain-one-particle-zero-mode"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChainZeroModes.lean",
+        "lean_file": "LoomSciPhys/SSHChainZeroModes.lean",
+        "statement_markdown": "**Statement.** Every single-particle zero mode vanishes on every dimer site:\n\n`H(0,w) ψ = 0  →  ψ(2m+1) = ψ(2m+2) = 0`\n\nfor all `m < M`."
+      },
+      {
+        "id": "thm-ssh-chain-fock-one-particle-zero-modes-are-edge",
+        "src": "FockOneParticleZeroModes",
+        "dst": "DimerPairs",
+        "domain": "One-particle Fock sector at v = 0.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_fock_one_particle_zero_modes_are_edge"
+        ],
+        "assumptions": [
+          "The chain has 2M+2 sites with open boundary conditions.",
+          "The outer hopping v is zero.",
+          "The dimer hopping w is nonzero.",
+          "H_F(0,w) ι(ψ) = 0."
+        ],
+        "dependencies": [
+          "def-ssh-chain-one-particle-zero-mode",
+          "thm-ssh-chain-one-particle-zero-modes-are-edge"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChainZeroModes.lean",
+        "lean_file": "LoomSciPhys/SSHChainZeroModes.lean",
+        "statement_markdown": "**Statement.** In the one-particle Fock sector, every zero mode has vanishing\ndimer components:\n\n`H_F(0,w) ι(ψ) = 0  →  ψ(2m+1) = ψ(2m+2) = 0`\n\nfor all `m < M`."
+      }
+    ],
+    "outputs": [
+      "All zero modes are edge-supported",
+      "Dimer components vanish",
+      "Exact two-dimensional one-particle zero-mode space"
+    ],
+    "composition_edges": [],
+    "source_review_status": "pending",
+    "numerical_status": "not_run",
+    "evidence_status": "open",
+    "composition_status": "none",
+    "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+    "hashes": {
+      "chapter_markdown_sha256": "81548b034c3e53f188bcfdc075deb1a1a83ebf9a3e315f9a9f582a75794e9653",
+      "mechanism_card_sha256": "f1aff315b7ccd06b826e28d7f182aff1d1882b910ed0cd4d6e19ac0abdea0cf3",
+      "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+    }
+  }
+}
