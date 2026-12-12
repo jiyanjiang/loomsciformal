@@ -1,8 +1,6 @@
 name: release-bootstrap
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
