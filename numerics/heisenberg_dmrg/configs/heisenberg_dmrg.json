@@ -1,0 +1,12 @@
+{
+  "model_id": "heisenberg-chain",
+  "claim_ids": [
+    "claim-heisenberg-chain-ground-energy"
+  ],
+  "cases": [
+    {"N": 6, "J": 1.0, "chi_max": 16},
+    {"N": 8, "J": 1.0, "chi_max": 16},
+    {"N": 10, "J": 1.0, "chi_max": 16},
+    {"N": 10, "J": 1.0, "chi_max": 32}
+  ]
+}

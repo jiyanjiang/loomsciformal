@@ -30,7 +30,7 @@ ZH = ROOT / "content" / "zh"
 ZH_NUMERICS = ZH / "numerics"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.22.1"
+SITE_VERSION = "v0.23.0"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
 
@@ -580,6 +580,39 @@ def render_numerics_index(library: dict[str, Any]) -> str:
     return page_shell("Numerical modules", "LoomSci Formal numerical evidence modules.", body, lang="en")
 
 
+def format_result_value(value: Any, fmt: str | None) -> str:
+    if fmt == "status":
+        return pill(str(value) if value is not None else None)
+    if value is None:
+        return "n/a"
+    if fmt == "scientific" and isinstance(value, (int, float)):
+        return f"{float(value):.3e}"
+    if fmt == "number" and isinstance(value, (int, float)):
+        return f"{float(value):g}"
+    return html.escape(str(value))
+
+
+def numerical_result_table(claim: dict[str, Any], runs: list[dict[str, Any]]) -> tuple[str, str]:
+    columns = claim.get("result_columns")
+    if not columns:
+        first = next((case for run in runs for case in run.get("results", [])), {})
+        columns = [
+            {"key": key, "label": key, "format": "text"}
+            for key in first.keys()
+            if key != "validations"
+        ]
+    head = "".join(f"<th>{html.escape(str(column.get('label', column['key'])))}</th>" for column in columns)
+    rows = []
+    for run in runs:
+        for case in run.get("results", []):
+            cells = "".join(
+                f"<td>{format_result_value(case.get(column['key']), column.get('format'))}</td>"
+                for column in columns
+            )
+            rows.append(f"<tr>{cells}</tr>")
+    return head, "".join(rows)
+
+
 def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str:
     model = library["model_by_id"][claim["model_id"]]
     runs = [library["run_by_id"][run_id] for run_id in claim.get("run_refs", [])]
@@ -595,19 +628,11 @@ def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str
         f"<td>{html.escape(str(item.get('description', '')))}</td></tr>"
         for item in model.get("parameters", [])
     )
-    case_rows = []
+    result_head, result_body = numerical_result_table(claim, runs)
     validation_rows = []
     output_rows = []
     manifest_rows = []
     for run in runs:
-        for case in run.get("results", []):
-            case_rows.append(
-                f"<tr><td>{case.get('M')}</td><td>{case.get('v')}</td><td>{case.get('w')}</td>"
-                f"<td>{case.get('zero_mode_count')}</td>"
-                f"<td>{case.get('min_abs_nonzero_eigenvalue')}</td>"
-                f"<td>{case.get('max_zero_mode_edge_weight')}</td>"
-                f"<td>{pill(case.get('status'))}</td></tr>"
-            )
         for item in run.get("validation", []):
             value = item.get("value")
             value_text = f"{value:.3e}" if isinstance(value, (int, float)) else "n/a"
@@ -693,11 +718,11 @@ def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str
   <section class="formal-section">
     <div class="formal-section-head"><h2>Method and runs</h2><span>reproducible</span></div>
     <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>Run</th><th>Commit</th><th>Status</th><th>Manifest</th></tr></thead><tbody>{''.join(manifest_rows)}</tbody></table></div>
-    <p class="formal-small">Entrypoint: <code>cd numerics &amp;&amp; python3 -m ssh_chain_ed.run --config ssh_chain_ed/configs/ssh_chain_ed.json</code></p>
+    <p class="formal-small">Entrypoint: <code>{html.escape(runs[0]['code']['entrypoint'] if runs else 'not available')}</code></p>
   </section>
   <section class="formal-section">
     <div class="formal-section-head"><h2>Results</h2><span>sampled finite sizes</span></div>
-    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>M</th><th>v</th><th>w</th><th>zero modes</th><th>min |E|</th><th>edge weight</th><th>status</th></tr></thead><tbody>{''.join(case_rows)}</tbody></table></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr>{result_head}</tr></thead><tbody>{result_body}</tbody></table></div>
   </section>
   <section class="formal-section">
     <div class="formal-section-head"><h2>Validation</h2><span>independent axes</span></div>
@@ -834,19 +859,11 @@ def render_numerical_page_zh(
         f"<td>{html.escape(str(item.get('description', '')))}</td></tr>"
         for item in model.get("parameters", [])
     )
-    case_rows = []
+    result_head, result_body = numerical_result_table(claim, runs)
     validation_rows = []
     output_rows = []
     manifest_rows = []
     for run in runs:
-        for case in run.get("results", []):
-            case_rows.append(
-                f"<tr><td>{case.get('M')}</td><td>{case.get('v')}</td><td>{case.get('w')}</td>"
-                f"<td>{case.get('zero_mode_count')}</td>"
-                f"<td>{case.get('min_abs_nonzero_eigenvalue')}</td>"
-                f"<td>{case.get('max_zero_mode_edge_weight')}</td>"
-                f"<td>{pill(case.get('status'))}</td></tr>"
-            )
         for item in run.get("validation", []):
             value = item.get("value")
             value_text = f"{value:.3e}" if isinstance(value, (int, float)) else "n/a"
@@ -929,11 +946,11 @@ def render_numerical_page_zh(
   <section class="formal-section">
     <div class="formal-section-head"><h2>{html.escape(labels.get('method', '方法与运行'))}</h2><span>可复现</span></div>
     <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>运行</th><th>Commit</th><th>状态</th><th>Manifest</th></tr></thead><tbody>{''.join(manifest_rows)}</tbody></table></div>
-    <p class="formal-small">{html.escape(labels.get('entrypoint', '复现入口'))}：<code>cd numerics &amp;&amp; python3 -m ssh_chain_ed.run --config ssh_chain_ed/configs/ssh_chain_ed.json</code></p>
+    <p class="formal-small">{html.escape(labels.get('entrypoint', '复现入口'))}：<code>{html.escape(runs[0]['code']['entrypoint'] if runs else 'not available')}</code></p>
   </section>
   <section class="formal-section">
     <div class="formal-section-head"><h2>{html.escape(labels.get('results', '数值结果'))}</h2><span>有限尺寸抽样</span></div>
-    <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>M</th><th>v</th><th>w</th><th>零模数</th><th>min |E|</th><th>边缘权重</th><th>状态</th></tr></thead><tbody>{''.join(case_rows)}</tbody></table></div>
+    <div class="formal-table-wrap"><table class="formal-table"><thead><tr>{result_head}</tr></thead><tbody>{result_body}</tbody></table></div>
   </section>
   <section class="formal-section">
     <div class="formal-section-head"><h2>{html.escape(labels.get('validation', '验证'))}</h2><span>分离状态轴</span></div>

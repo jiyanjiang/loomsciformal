@@ -50,3 +50,20 @@ PYTHONPATH=. .venv/bin/python -m unittest discover -s tests -v
 
 The formal verification gate (`scripts/verify.sh`) does not require NumPy; the
 numerical tests are a separate CI step.
+
+## Second slice: finite DMRG for the Heisenberg chain
+
+Run:
+
+```bash
+cd numerics
+make run-dmrg
+```
+
+This compares TeNPy finite-system DMRG with dense exact diagonalization for
+`N = 6, 8, 10` and checks bond-dimension stability at `N = 10` with
+`chi = 16, 32`.
+
+The run manifest records the TeNPy / SciPy / NumPy versions, the code commit,
+the truncation error, and the output hashes. The numerical result is evidence,
+not a formal proof.

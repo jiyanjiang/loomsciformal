@@ -1,6 +1,6 @@
 PYTHON ?= .venv/bin/python
 
-.PHONY: venv test run
+.PHONY: venv test run run-dmrg
 
 venv:
 	./bootstrap.sh
@@ -10,3 +10,6 @@ test: venv
 
 run: venv
 	PYTHONPATH=. $(PYTHON) -m ssh_chain_ed.run --config ssh_chain_ed/configs/ssh_chain_ed.json
+
+run-dmrg: venv
+	PYTHONPATH=. $(PYTHON) -m heisenberg_dmrg.run --config heisenberg_dmrg/configs/heisenberg_dmrg.json

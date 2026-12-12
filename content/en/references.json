@@ -98,6 +98,36 @@
       "publisher": "Dover",
       "year": 2003,
       "locator": "Ch. 1"
+    },
+    "heisenberg-1928": {
+      "authors": [
+        "W. Heisenberg"
+      ],
+      "title": "Zur Theorie des Ferromagnetismus",
+      "journal": "Zeitschrift für Physik",
+      "volume": "49",
+      "pages": "619",
+      "year": 1928
+    },
+    "white-1992-dmrg": {
+      "authors": [
+        "S. R. White"
+      ],
+      "title": "Density matrix formulation for quantum renormalization groups",
+      "journal": "Physical Review Letters",
+      "volume": "69",
+      "pages": "2863",
+      "year": 1992
+    },
+    "schollwock-2011-dmrg": {
+      "authors": [
+        "U. Schollwöck"
+      ],
+      "title": "The density-matrix renormalization group in the age of matrix product states",
+      "journal": "Annals of Physics",
+      "volume": "326",
+      "pages": "96",
+      "year": 2011
     }
   }
 }

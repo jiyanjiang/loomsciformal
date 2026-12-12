@@ -1,0 +1,76 @@
+{
+  "claim_id": "claim-heisenberg-chain-ground-energy",
+  "evidence_status": "open",
+  "formal_refs": {
+    "lean_declarations": [],
+    "theorem_ids": []
+  },
+  "limitations": [
+    "finite sizes only; no thermodynamic-limit claim",
+    "isotropic nearest-neighbor model only",
+    "DMRG agreement is numerical evidence, not a Lean proof",
+    "the comparison is against exact diagonalization, not a digitized paper figure"
+  ],
+  "model_id": "heisenberg-chain",
+  "model_title": "Open spin-1/2 Heisenberg chain",
+  "observable": "ground-state energy and bond-dimension convergence",
+  "page_slug": "heisenberg-dmrg",
+  "regime": "N = 6, 8, 10; J = 1; chi = 16, 32; open boundary conditions",
+  "reproduction_refs": [
+    "rep-heisenberg-dmrg"
+  ],
+  "result_columns": [
+    {
+      "format": "number",
+      "key": "n_sites",
+      "label": "N"
+    },
+    {
+      "format": "number",
+      "key": "chi_max",
+      "label": "chi"
+    },
+    {
+      "format": "scientific",
+      "key": "energy",
+      "label": "E_DMRG"
+    },
+    {
+      "format": "scientific",
+      "key": "ed_energy",
+      "label": "E_ED"
+    },
+    {
+      "format": "scientific",
+      "key": "abs_energy_error",
+      "label": "|ΔE|"
+    },
+    {
+      "format": "number",
+      "key": "max_bond_dimension",
+      "label": "max chi"
+    },
+    {
+      "format": "status",
+      "key": "status",
+      "label": "status"
+    }
+  ],
+  "run_refs": [],
+  "schema": "loomsci.numerical.claim.v1",
+  "source_refs": [
+    "heisenberg-1928",
+    "white-1992-dmrg",
+    "schollwock-2011-dmrg"
+  ],
+  "source_review_status": "pending",
+  "statement": "For the open spin-1/2 Heisenberg chain with isotropic nearest-neighbor exchange J = 1, finite-system DMRG with bond dimensions chi = 16 and 32 reproduces the exact ground-state energy for N = 6, 8, and 10 within 1e-8, and the N = 10 result is stable under a bond-dimension increase.",
+  "status_axes": {
+    "evidence_status": "open",
+    "formal_status": "unstated",
+    "numerical_status": "not_run",
+    "reproduction_status": "quantitative",
+    "source_review_status": "pending"
+  },
+  "title": "Ground-state energy of the open Heisenberg chain"
+}

@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -161,6 +162,14 @@ def validate_claim(
         require(ref in reproductions, f"{label}: unknown reproduction_ref {ref}")
     validate_sources(require_list(claim.get("source_refs"), f"{label}: source_refs", 1), references, label)
     require_list(claim.get("limitations"), f"{label}: limitations", 1)
+    columns = claim.get("result_columns")
+    if columns is not None:
+        require_list(columns, f"{label}: result_columns", 1)
+        for column in columns:
+            require(isinstance(column, dict), f"{label}: result column must be an object")
+            require_string(column.get("key"), f"{label}: result column key")
+            require_string(column.get("label"), f"{label}: result column label")
+            require(column.get("format", "text") in {"text", "number", "scientific", "status"}, f"{label}: result column format")
     require(claim.get("source_review_status", "pending") in {"pending", "reviewed", "flagged"}, f"{label}: source_review_status")
     require(claim.get("evidence_status", "open") in {"open", "partial", "supported", "confirmed"}, f"{label}: evidence_status")
 
@@ -313,6 +322,8 @@ def enrich(
 
 
 def build() -> int:
+    if OUT.exists():
+        shutil.rmtree(OUT)
     references = load_json(CONTENT / "references.json").get("references", {})
     theorems_doc = load_json(DATA / "theorems.json")
     theorem_by_id = {theorem["id"]: theorem for theorem in theorems_doc["theorems"]}

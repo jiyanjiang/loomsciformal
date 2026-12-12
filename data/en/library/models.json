@@ -3,6 +3,52 @@
   "models": [
     {
       "approximations": [
+        "spin-1/2 local Hilbert space",
+        "nearest-neighbor exchange only",
+        "no disorder, anisotropy, or external field"
+      ],
+      "boundary_conditions": "open",
+      "degrees_of_freedom": "spin-1/2 local moments on N sites",
+      "formal_refs": [
+        "cm-heisenberg-dimer"
+      ],
+      "model_id": "heisenberg-chain",
+      "notes": "The numerical pilot compares TeNPy finite DMRG against dense exact diagonalization for N <= 10.",
+      "parameters": [
+        {
+          "description": "number of sites; the pilot uses even N",
+          "kind": "integer",
+          "name": "N",
+          "symbol": "N",
+          "unit": "1"
+        },
+        {
+          "description": "isotropic nearest-neighbor exchange coupling",
+          "kind": "real",
+          "name": "J",
+          "symbol": "J",
+          "unit": "energy"
+        },
+        {
+          "description": "maximum MPS bond dimension used by DMRG",
+          "kind": "integer",
+          "name": "chi_max",
+          "symbol": "chi",
+          "unit": "1"
+        }
+      ],
+      "regime": "finite, isotropic, nearest-neighbor, zero field",
+      "schema": "loomsci.numerical.model.v1",
+      "source_refs": [
+        "heisenberg-1928",
+        "white-1992-dmrg",
+        "schollwock-2011-dmrg"
+      ],
+      "system_type": "quantum_lattice",
+      "title": "Open spin-1/2 Heisenberg chain"
+    },
+    {
+      "approximations": [
         "single-particle tight-binding",
         "nearest-neighbor hopping only",
         "no disorder, interaction, or external field"

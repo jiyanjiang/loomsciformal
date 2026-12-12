@@ -27,6 +27,43 @@
   "reproduction_refs": [
     "rep-ssh-chain-spectrum"
   ],
+  "result_columns": [
+    {
+      "format": "number",
+      "key": "M",
+      "label": "M"
+    },
+    {
+      "format": "number",
+      "key": "v",
+      "label": "v"
+    },
+    {
+      "format": "number",
+      "key": "w",
+      "label": "w"
+    },
+    {
+      "format": "number",
+      "key": "zero_mode_count",
+      "label": "zero modes"
+    },
+    {
+      "format": "scientific",
+      "key": "min_abs_nonzero_eigenvalue",
+      "label": "min |E|"
+    },
+    {
+      "format": "number",
+      "key": "max_zero_mode_edge_weight",
+      "label": "edge weight"
+    },
+    {
+      "format": "status",
+      "key": "status",
+      "label": "status"
+    }
+  ],
   "run_refs": [
     "ssh-chain-ed-731e674d7adc"
   ],

@@ -1,0 +1,29 @@
+{
+  "claim_id": "claim-heisenberg-chain-ground-energy",
+  "title": "开边界 Heisenberg 链的基态能量",
+  "statement": "对于各向同性最近邻交换 $J=1$ 的开边界自旋-1/2 Heisenberg 链，有限系统 DMRG 在 bond dimension $\\chi=16$ 与 $32$ 下，对 $N=6,8,10$ 的基态能量与精确对角化在 $10^{-8}$ 内一致；$N=10$ 的结果在提高 bond dimension 后保持稳定。",
+  "limitations": [
+    "只覆盖有限尺寸，不声称热力学极限。",
+    "只覆盖各向同性最近邻模型。",
+    "DMRG 一致是数值证据，不是 Lean 证明。",
+    "对照对象是精确对角化，不是论文图的数字化比较。"
+  ],
+  "reproduction_title": "开边界 Heisenberg 链的 DMRG 基态能量",
+  "reproduction_target": "基态能量和 bond-dimension 收敛，与精确对角化对照。",
+  "labels": {
+    "status": "状态轴",
+    "claim": "主张",
+    "model": "模型",
+    "method": "方法与运行",
+    "results": "数值结果",
+    "validation": "验证",
+    "reproduction": "复现",
+    "outputs": "输出",
+    "limitations": "限制",
+    "formal_links": "形式化链接",
+    "what_not": "本页不声称什么",
+    "entrypoint": "复现入口",
+    "agent": "agent JSON",
+    "english": "英文 canonical 页"
+  }
+}

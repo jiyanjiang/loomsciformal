@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **N1.1 numerical packaging and C1 page, v0.22.1**.
+Current release node: **N2 DMRG/MPS pilot, v0.23.0**.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -107,6 +107,23 @@ Counts at N1:
 1 reproduction record
 ```
 
+### N2 — finite DMRG/MPS pilot (current node, v0.23.0)
+
+- TeNPy finite-system DMRG for the open spin-1/2 Heisenberg chain;
+- comparison with dense exact diagonalization for N = 6, 8, 10;
+- bond-dimension stability at N = 10 with chi = 16 and 32;
+- numerical claim has `formal_status: unstated`; no Lean theorem is implied;
+- run manifest records SciPy, TeNPy, NumPy, commit, truncation error, and hashes.
+
+Counts at N2:
+
+```text
+2 numerical models
+2 numerical claims
+2 numerical runs
+2 reproduction records
+```
+
 ### M2b.2 — global product states and energy additivity (remaining)
 
 Targets:
@@ -149,15 +166,14 @@ The following are release blockers for any claim of physical confirmation:
 
 ## Current stop rule
 
-N1 is the current release node. Do not continue adding numerical methods
+N2 is the current release node. Do not continue adding numerical methods
 indefinitely without a scope decision. The next step requires an explicit
 choice among:
 
-1. N2 DMRG/MPS for a small interacting chain;
-2. N3 classical Monte Carlo or micromagnetics;
-3. M2b.2 global product states and energy additivity;
-4. source review and E1 English human edition.
+1. N3 classical Monte Carlo or micromagnetics;
+2. M2b.2 global product states and energy additivity;
+3. source review and E1 English human edition.
 
-Until such a choice, the N1 release remains frozen. Source review remains
+Until such a choice, the N2 release remains frozen. Source review remains
 `pending`; `proved`, numerical `passed`, and reproduction `quantitative` must
 not be promoted to `confirmed`.

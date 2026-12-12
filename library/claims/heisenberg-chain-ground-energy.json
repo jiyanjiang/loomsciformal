@@ -1,0 +1,68 @@
+{
+  "schema": "loomsci.numerical.claim.v1",
+  "claim_id": "claim-heisenberg-chain-ground-energy",
+  "model_id": "heisenberg-chain",
+  "title": "Ground-state energy of the open Heisenberg chain",
+  "page_slug": "heisenberg-dmrg",
+  "statement": "For the open spin-1/2 Heisenberg chain with isotropic nearest-neighbor exchange J = 1, finite-system DMRG with bond dimensions chi = 16 and 32 reproduces the exact ground-state energy for N = 6, 8, and 10 within 1e-8, and the N = 10 result is stable under a bond-dimension increase.",
+  "observable": "ground-state energy and bond-dimension convergence",
+  "regime": "N = 6, 8, 10; J = 1; chi = 16, 32; open boundary conditions",
+  "formal_refs": {
+    "theorem_ids": [],
+    "lean_declarations": []
+  },
+  "run_refs": [],
+  "reproduction_refs": [
+    "rep-heisenberg-dmrg"
+  ],
+  "source_refs": [
+    "heisenberg-1928",
+    "white-1992-dmrg",
+    "schollwock-2011-dmrg"
+  ],
+  "limitations": [
+    "finite sizes only; no thermodynamic-limit claim",
+    "isotropic nearest-neighbor model only",
+    "DMRG agreement is numerical evidence, not a Lean proof",
+    "the comparison is against exact diagonalization, not a digitized paper figure"
+  ],
+  "source_review_status": "pending",
+  "evidence_status": "open",
+  "result_columns": [
+    {
+      "key": "n_sites",
+      "label": "N",
+      "format": "number"
+    },
+    {
+      "key": "chi_max",
+      "label": "chi",
+      "format": "number"
+    },
+    {
+      "key": "energy",
+      "label": "E_DMRG",
+      "format": "scientific"
+    },
+    {
+      "key": "ed_energy",
+      "label": "E_ED",
+      "format": "scientific"
+    },
+    {
+      "key": "abs_energy_error",
+      "label": "|ΔE|",
+      "format": "scientific"
+    },
+    {
+      "key": "max_bond_dimension",
+      "label": "max chi",
+      "format": "number"
+    },
+    {
+      "key": "status",
+      "label": "status",
+      "format": "status"
+    }
+  ]
+}

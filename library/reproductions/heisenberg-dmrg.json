@@ -1,0 +1,27 @@
+{
+  "schema": "loomsci.numerical.reproduction.v1",
+  "reproduction_id": "rep-heisenberg-dmrg",
+  "title": "DMRG ground-state energy of the open Heisenberg chain",
+  "source_refs": [
+    "heisenberg-1928",
+    "white-1992-dmrg",
+    "schollwock-2011-dmrg"
+  ],
+  "claim_ids": [
+    "claim-heisenberg-chain-ground-energy"
+  ],
+  "target": "ground-state energy and bond-dimension convergence against exact diagonalization",
+  "run_refs": [],
+  "comparison": {
+    "kind": "independent_method",
+    "metric": "abs_energy_error",
+    "tolerance": 1e-8,
+    "notes": "DMRG is compared with dense exact diagonalization for N <= 10; the N = 10 chi = 16/32 pair checks bond-dimension stability."
+  },
+  "status": "quantitative",
+  "limitations": [
+    "not a digitized reproduction of a specific paper figure",
+    "finite-size only",
+    "source review remains pending"
+  ]
+}

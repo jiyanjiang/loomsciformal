@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **N1.1 numerical packaging and C1 page, v0.22.1**.
+Current release node: **N2 DMRG/MPS pilot, v0.23.0**.
 The formal M2b.1 node remains v0.21.1; source review remains pending and the
 English human edition remains future work.
 
@@ -415,3 +415,14 @@ make test
 
 The numerical artifact contains schemas, library records, executable code, run
 outputs, and the numerical framework specification.
+
+
+## N2 DMRG/MPS pilot
+
+The second numerical slice is `heisenberg-dmrg`: TeNPy finite-system DMRG for
+the open spin-1/2 Heisenberg chain, compared with dense exact diagonalization
+for `N = 6, 8, 10`, with a bond-dimension stability check at `N = 10`.
+
+The claim is numerical only (`formal_status: unstated`); it does not add a Lean
+theorem. The numerical layer keeps `numerical_status`, `reproduction_status`,
+`source_review_status`, and `evidence_status` separate.
