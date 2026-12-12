@@ -1,0 +1,193 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-ssh-chain-chiral",
+  "title": "Unified many-body chiral and particle-hole symmetry",
+  "representation": "finite_dimensional_uniform_ssh_chiral_particle_hole",
+  "objects": [
+    {
+      "id": "ChainFock",
+      "fields": {
+        "HF": "sum H_ij c_i† c_j",
+        "modes": "2M+2"
+      },
+      "domain": "Finite Fock lift of the unified chain."
+    },
+    {
+      "id": "ChainFockChiral",
+      "fields": {
+        "U": "product of (-1)^i over occupied modes",
+        "eigenvalues": "+1 or -1"
+      },
+      "domain": "Unified many-body chiral involution."
+    },
+    {
+      "id": "ChainParticleHole",
+      "fields": {
+        "C": "U composed with componentwise complex conjugation"
+      },
+      "domain": "Antiunitary particle-hole map for real hoppings."
+    }
+  ],
+  "params": {
+    "sites": "2M+2",
+    "statistics": "fermionic",
+    "interaction": "none",
+    "boundary": "open"
+  },
+  "conditions": [
+    "The chain has 2M+2 sites with open boundary conditions.",
+    "The hopping pattern is v,w,...,v.",
+    "The chiral signs are (-1)^i.",
+    "Particle-hole symmetry assumes real hopping amplitudes v and w.",
+    "No thermodynamic limit, interaction, or full many-body spectrum is included."
+  ],
+  "laws": [
+    {
+      "id": "thm-ssh-chain-fock-chiral-square",
+      "src": "ChainFockChiral",
+      "dst": "ChainFockChiral",
+      "domain": "Unified finite Fock space.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_chiral_square"
+      ],
+      "assumptions": [
+        "The chain has 2M+2 sites.",
+        "The chiral signs are (-1)^i."
+      ],
+      "dependencies": [
+        "def-ssh-chain-fock-chiral"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_target": "LoomSciPhys/SSHChainChiral.lean",
+      "lean_file": "LoomSciPhys/SSHChainChiral.lean",
+      "statement_markdown": "**Statement.** The unified Fock chiral operator is an involution:\n\n`U^2 = 1`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-chiral-symmetry",
+      "src": "ChainFockChiral",
+      "dst": "ChainFock",
+      "domain": "Alternating chain and chiral signs (-1)^i.",
+      "lean_declarations": [
+        "LoomSciPhys.fockChiral_secondQuantized",
+        "LoomSciPhys.sshChain_fock_chiral_symmetry"
+      ],
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "U is the unified Fock chiral involution."
+      ],
+      "dependencies": [
+        "def-ssh-chain-fock-chiral"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_target": "LoomSciPhys/SSHChainChiral.lean",
+      "lean_file": "LoomSciPhys/SSHChainChiral.lean",
+      "statement_markdown": "**Statement.** Chiral conjugation reverses the Fock Hamiltonian:\n\n`U H_F(v,w) U = -H_F(v,w)`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-chiral-anticommute",
+      "src": "ChainFockChiral",
+      "dst": "ChainFock",
+      "domain": "Chiral conjugation and involution.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_chiral_anticommute"
+      ],
+      "assumptions": [
+        "U is the unified Fock chiral involution.",
+        "U H_F U = -H_F and U^2 = 1."
+      ],
+      "dependencies": [
+        "thm-ssh-chain-fock-chiral-square",
+        "thm-ssh-chain-fock-chiral-symmetry"
+      ],
+      "source_refs": [
+        "asboth-2016"
+      ],
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_target": "LoomSciPhys/SSHChainChiral.lean",
+      "lean_file": "LoomSciPhys/SSHChainChiral.lean",
+      "statement_markdown": "**Statement.** The unified chiral operator anticommutes with `H_F`:\n\n`H_F(v,w) U = -U H_F(v,w)`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-spectrum-symmetric",
+      "src": "ChainFock",
+      "dst": "ChainFock",
+      "domain": "Eigenstates of the unified Fock Hamiltonian.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_spectrum_symmetric"
+      ],
+      "assumptions": [
+        "U is the unified Fock chiral involution.",
+        "H_F anticommutes with U.",
+        "H_F ψ = E ψ."
+      ],
+      "dependencies": [
+        "thm-ssh-chain-fock-chiral-anticommute"
+      ],
+      "source_refs": [
+        "asboth-2016"
+      ],
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_target": "LoomSciPhys/SSHChainChiral.lean",
+      "lean_file": "LoomSciPhys/SSHChainChiral.lean",
+      "statement_markdown": "**Statement.** If `H_F ψ = E ψ`, then\n\n`H_F (Uψ) = (-E)(Uψ)`.\n\nThus the many-body spectrum is symmetric about zero for every `M`."
+    },
+    {
+      "id": "thm-ssh-chain-fock-particle-hole",
+      "src": "ChainParticleHole",
+      "dst": "ChainFock",
+      "domain": "Real hoppings on the unified Fock space.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChainFockHamiltonian_real",
+        "LoomSciPhys.conjState_mulVec_of_real",
+        "LoomSciPhys.sshChain_fock_particle_hole"
+      ],
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The hoppings v and w are real.",
+        "C is the antiunitary map U · conj."
+      ],
+      "dependencies": [
+        "def-ssh-chain-particle-hole",
+        "thm-ssh-chain-fock-chiral-anticommute"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_target": "LoomSciPhys/SSHChainChiral.lean",
+      "lean_file": "LoomSciPhys/SSHChainChiral.lean",
+      "statement_markdown": "**Statement.** For real hoppings and every Fock state `ψ`,\n\n`C(H_F(v,w) ψ) = -H_F(v,w)(Cψ)`."
+    }
+  ],
+  "outputs": [
+    "Unified many-body chiral involution",
+    "Uniform chiral sign reversal",
+    "Spectral pairing E to -E",
+    "Antiunitary particle-hole relation"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+  "hashes": {
+    "chapter_markdown_sha256": "a5529ac531befe1c8c267724880ec4563b006585c5cb750370347a8a7bebd8dd",
+    "mechanism_card_sha256": "3e43486a6cb87b9cfbfe2233b365e5c43d536555c71aa9575bed8944359f1392",
+    "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+  }
+}

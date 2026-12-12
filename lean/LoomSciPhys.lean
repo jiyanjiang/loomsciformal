@@ -14,3 +14,4 @@ import LoomSciPhys.SSHParticleHole
 import LoomSciPhys.SSHSpectrum
 import LoomSciPhys.SSHSix
 import LoomSciPhys.SSHChain
+import LoomSciPhys.SSHChainChiral

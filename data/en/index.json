@@ -172,7 +172,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain.json",
       "theorem_count": 8,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-ssh-chain-chiral",
+      "title": "Unified many-body chiral and particle-hole symmetry",
+      "subtitle": "Chiral involution, spectral pairing, and antiunitary conjugation for 2M+2 sites",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 13,
+      "reading_minutes": 18,
+      "url": "/formal/data/en/condensed-matter/ssh-chain-chiral.json",
+      "markdown": "/formal/data/en/condensed-matter/ssh-chain-chiral.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-chiral.json",
+      "theorem_count": 5,
+      "status": "source"
     }
   ],
-  "mechanism_count": 12
+  "mechanism_count": 13
 }

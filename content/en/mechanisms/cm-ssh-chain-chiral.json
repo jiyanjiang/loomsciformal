@@ -1,0 +1,106 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-ssh-chain-chiral",
+  "title": "Unified many-body chiral and particle-hole symmetry",
+  "representation": "finite_dimensional_uniform_ssh_chiral_particle_hole",
+  "objects": [
+    {
+      "id": "ChainFock",
+      "fields": {
+        "HF": "sum H_ij c_i† c_j",
+        "modes": "2M+2"
+      },
+      "domain": "Finite Fock lift of the unified chain."
+    },
+    {
+      "id": "ChainFockChiral",
+      "fields": {
+        "U": "product of (-1)^i over occupied modes",
+        "eigenvalues": "+1 or -1"
+      },
+      "domain": "Unified many-body chiral involution."
+    },
+    {
+      "id": "ChainParticleHole",
+      "fields": {
+        "C": "U composed with componentwise complex conjugation"
+      },
+      "domain": "Antiunitary particle-hole map for real hoppings."
+    }
+  ],
+  "params": {
+    "sites": "2M+2",
+    "statistics": "fermionic",
+    "interaction": "none",
+    "boundary": "open"
+  },
+  "conditions": [
+    "The chain has 2M+2 sites with open boundary conditions.",
+    "The hopping pattern is v,w,...,v.",
+    "The chiral signs are (-1)^i.",
+    "Particle-hole symmetry assumes real hopping amplitudes v and w.",
+    "No thermodynamic limit, interaction, or full many-body spectrum is included."
+  ],
+  "laws": [
+    {
+      "id": "thm-ssh-chain-fock-chiral-square",
+      "src": "ChainFockChiral",
+      "dst": "ChainFockChiral",
+      "domain": "Unified finite Fock space.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_chiral_square"
+      ]
+    },
+    {
+      "id": "thm-ssh-chain-fock-chiral-symmetry",
+      "src": "ChainFockChiral",
+      "dst": "ChainFock",
+      "domain": "Alternating chain and chiral signs (-1)^i.",
+      "lean_declarations": [
+        "LoomSciPhys.fockChiral_secondQuantized",
+        "LoomSciPhys.sshChain_fock_chiral_symmetry"
+      ]
+    },
+    {
+      "id": "thm-ssh-chain-fock-chiral-anticommute",
+      "src": "ChainFockChiral",
+      "dst": "ChainFock",
+      "domain": "Chiral conjugation and involution.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_chiral_anticommute"
+      ]
+    },
+    {
+      "id": "thm-ssh-chain-fock-spectrum-symmetric",
+      "src": "ChainFock",
+      "dst": "ChainFock",
+      "domain": "Eigenstates of the unified Fock Hamiltonian.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_fock_spectrum_symmetric"
+      ]
+    },
+    {
+      "id": "thm-ssh-chain-fock-particle-hole",
+      "src": "ChainParticleHole",
+      "dst": "ChainFock",
+      "domain": "Real hoppings on the unified Fock space.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChainFockHamiltonian_real",
+        "LoomSciPhys.conjState_mulVec_of_real",
+        "LoomSciPhys.sshChain_fock_particle_hole"
+      ]
+    }
+  ],
+  "outputs": [
+    "Unified many-body chiral involution",
+    "Uniform chiral sign reversal",
+    "Spectral pairing E to -E",
+    "Antiunitary particle-hole relation"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md"
+}

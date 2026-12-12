@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All fifty-nine theorem statements in the twelve chapters are currently `proved` and
+All sixty-four theorem statements in the thirteen chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -292,3 +292,11 @@ Fock-space Hermiticity, and the six-mode sector dimensions
 hopping pattern `v,w,...,v`. It proves uniform Hermiticity, chiral symmetry,
 edge zero modes at `v = 0`, one-particle-sector equivalence, Fock edge zero
 modes, particle-number conservation, Fock Hermiticity, and sector dimensions.
+
+
+## Thirteenth chapter and unified chiral/particle-hole symmetry
+
+`cm-ssh-chain-chiral` — unified many-body chiral and particle-hole symmetry for
+the `2M+2`-site chain. It proves the chiral involution, uniform sign reversal,
+spectral pairing `E ↔ -E`, and the antiunitary particle-hole relation for real
+hoppings.

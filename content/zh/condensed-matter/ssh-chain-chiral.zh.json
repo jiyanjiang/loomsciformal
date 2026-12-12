@@ -1,0 +1,93 @@
+{
+  "chapter_id": "cm-ssh-chain-chiral",
+  "title": "统一多体手征与粒子-空穴对称",
+  "subtitle": "$2M+2$ 格点的手征对合、谱配对与反幺正共轭",
+  "part_title": "多体基础",
+  "lead": "本章把统一偶数长度 SSH 链的手征对称提升到 Fock 空间：构造手征对合 $U$，证明 $UH_FU=-H_F$ 与统一谱配对；再用复共轭构造反幺正的粒子-空穴变换 $C=U\\\\cdot\\\\mathrm{conj}$。",
+  "section_titles": {
+    "sec-what-this-chapter-asks": "本章要回答什么",
+    "sec-learning-objectives": "学习目标",
+    "sec-prerequisites": "预备知识",
+    "sec-physical-picture": "物理图像",
+    "sec-definitions": "定义",
+    "sec-theorems": "定理",
+    "sec-proof-sketches": "证明思路",
+    "sec-formalization-notes": "形式化说明",
+    "sec-exercises": "习题",
+    "sec-answers": "参考答案",
+    "sec-common-misconceptions": "常见误解",
+    "sec-references": "参考文献",
+    "sec-related-nodes": "相关节点"
+  },
+  "sections": {
+    "sec-what-this-chapter-asks": "统一 $2M+2$ 格点 SSH 链的手征对称如何提升到有限 Fock 空间？谱配对 $E\\\\leftrightarrow -E$ 是否对 $M$ 统一成立？复共轭如何给出实 hopping 下的反幺正粒子-空穴映射？\\n\\n本章对统一链族回答这些问题。",
+    "sec-learning-objectives": "读完本章，读者应能：\\n\\n1. 定义统一 Fock 空间手征算符；\\n2. 解释为什么 $Uc_iU=(-1)^ic_i$；\\n3. 对 $M$ 统一陈述 $UH_FU=-H_F$；\\n4. 推出谱配对 $E\\\\leftrightarrow -E$；\\n5. 定义反幺正粒子-空穴映射 $C=U\\\\cdot\\\\mathrm{conj}$；\\n6. 对实 hopping 陈述 $C(H_F\\\\psi)=-H_F(C\\\\psi)$。",
+    "sec-prerequisites": "- `cm-ssh-chain` 的统一链；\\n- `cm-ssh-chiral` 的四格点手征/粒子-空穴构造；\\n- 有限二次量子化与实性引理。",
+    "sec-physical-picture": "统一链的手征符号为\\n\\n$\\\\gamma_i=(-1)^i$。\\n\\nFock 空间提升为\\n\\n$U|S\\\\rangle=\\\\left(\\\\prod_{i\\\\in S}\\\\gamma_i\\\\right)|S\\\\rangle$。\\n\\n它实现模式变换\\n\\n$Uc_iU=\\\\gamma_ic_i$，\\n\\n所以每个双线性被 $\\\\gamma_i\\\\gamma_j$ 共轭。对最近邻键，$\\\\gamma_i\\\\gamma_j=-1$，因此\\n\\n$UH_F(v,w)U=-H_F(v,w)$。\\n\\n等价地，\\n\\n$H_FU=-UH_F$。\\n\\n若 $H_F\\\\psi=E\\\\psi$，则\\n\\n$H_F(U\\\\psi)=-E(U\\\\psi)$，\\n\\n所以多体谱对每个 $M$ 都关于零对称。\\n\\n对实数 $v,w$，Fock Hamiltonian 的矩阵元素为实数。复共轭与 $H_F$ 对易，而\\n\\n$C=U\\\\cdot\\\\mathrm{conj}$\\n\\n是反幺正的，并满足\\n\\n$C(H_F\\\\psi)=-H_F(C\\\\psi)$。\\n\\n本章不对角化 Fock Hamiltonian，也不取热力学极限。",
+    "sec-proof-sketches": "**手征对合。** 每个占据态本征值是 $\\\\pm1$ 符号的乘积，平方为 $1$。\\n\\n**手征对称。** 对最近邻 $i,j$，符号 $(-1)^i$ 与 $(-1)^j$ 相反，乘积为 $-1$。非最近邻的链 Hamiltonian 元素为零。对双线性求和即得 $UH_FU=-H_F$。\\n\\n**谱配对。** 由 $UH_FU=-H_F$ 与 $U^2=1$ 得 $H_FU=-UH_F$。作用在本征向量上即得能量伙伴。\\n\\n**粒子-空穴。** 对实 hopping，Fock 矩阵元素为实数，因此复共轭与它交换；与手征反交换结合即得反幺正关系。",
+    "sec-formalization-notes": "Lean 文件为 `LoomSciPhys/SSHChainChiral.lean`。它定义交替符号函数、统一 Fock 手征算符与粒子-空穴映射，并证明上面五条陈述。\\n\\n手征对称证明归结为统一链的逐元素恒等式 $\\\\gamma_i\\\\gamma_jH_{ij}=-H_{ij}$。粒子-空穴证明使用 `secondQuantized` 的通用实性引理与 Fock 态的通用复共轭作用。",
+    "sec-common-misconceptions": "- **手征提升不是 $\\\\sum(-1)^in_i$。** 它是占据模式符号的乘积。\\n- **手征对称是幺正的；粒子-空穴对称是反幺正的。**\\n- **谱配对不是完整多体解。**\\n- **构造是有限维的。** 不取热力学极限。",
+    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\\n\\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.\\n- `negele-ormsby-1988` — J. W. Negele and H. Orland, *Quantum Many-Particle Systems*, Addison-Wesley, 1988, Ch. 1.",
+    "sec-related-nodes": "本章扩展 `cm-ssh-chain`，给出统一链的多体手征与粒子-空穴对称，完成偶数长度有限链族的对称性层。"
+  },
+  "definitions": {
+    "def-ssh-chain-fock-chiral": "统一 Fock 手征对合为\\n\\n$U|S\\\\rangle=\\\\left(\\\\prod_{i\\\\in S}(-1)^i\\\\right)|S\\\\rangle$。\\n\\n它是幺正的，并满足 $U^2=1$。",
+    "def-ssh-chain-particle-hole": "对 Fock 态 $\\\\psi$，逐分量复共轭为\\n\\n$(K\\\\psi)(S)=\\\\overline{\\\\psi(S)}$。\\n\\n统一粒子-空穴映射为\\n\\n$C\\\\psi=U(K\\\\psi)$。\\n\\n对实 hopping，$C$ 是反幺正的，并反转 Fock Hamiltonian 的符号。"
+  },
+  "theorems": {
+    "thm-ssh-chain-fock-chiral-square": "**陈述。** 统一 Fock 手征算符是对合：\\n\\n$U^2=1$。",
+    "thm-ssh-chain-fock-chiral-symmetry": "**陈述。** 手征共轭反转 Fock Hamiltonian 的符号：\\n\\n$UH_F(v,w)U=-H_F(v,w)$。",
+    "thm-ssh-chain-fock-chiral-anticommute": "**陈述。** 统一手征算符与 $H_F$ 反交换：\\n\\n$H_F(v,w)U=-UH_F(v,w)$。",
+    "thm-ssh-chain-fock-spectrum-symmetric": "**陈述。** 若 $H_F\\\\psi=E\\\\psi$，则\\n\\n$H_F(U\\\\psi)=(-E)(U\\\\psi)$。\\n\\n因此多体谱对每个 $M$ 都关于零对称。",
+    "thm-ssh-chain-fock-particle-hole": "**陈述。** 对实 hopping 与每个 Fock 态 $\\\\psi$，\\n\\n$C(H_F(v,w)\\\\psi)=-H_F(v,w)(C\\\\psi)$。"
+  },
+  "theorem_assumptions": {
+    "thm-ssh-chain-fock-chiral-square": [
+      "链有 $2M+2$ 个格点。",
+      "手征符号为 $(-1)^i$。"
+    ],
+    "thm-ssh-chain-fock-chiral-symmetry": [
+      "链有 $2M+2$ 格点，开边界条件。",
+      "$U$ 是统一 Fock 手征对合。"
+    ],
+    "thm-ssh-chain-fock-chiral-anticommute": [
+      "$U$ 是统一 Fock 手征对合。",
+      "$UH_FU=-H_F$ 且 $U^2=1$。"
+    ],
+    "thm-ssh-chain-fock-spectrum-symmetric": [
+      "$U$ 是统一 Fock 手征对合。",
+      "$H_F$ 与 $U$ 反交换。",
+      "$H_F\\\\psi=E\\\\psi$。"
+    ],
+    "thm-ssh-chain-fock-particle-hole": [
+      "链有 $2M+2$ 格点，开边界条件。",
+      "跃迁 $v,w$ 为实数。",
+      "$C$ 是反幺正映射 $U\\\\cdot\\\\mathrm{conj}$。"
+    ]
+  },
+  "exercises": {
+    "ex-ssh-chain-chiral-01": "格点 3 的手征符号是什么？格点 4 呢？",
+    "ex-ssh-chain-chiral-02": "为什么 $U^2=1$ 在每个占据态上都成立？",
+    "ex-ssh-chain-chiral-03": "解释为什么最近邻手征符号乘积为 $-1$。",
+    "ex-ssh-chain-chiral-04": "为什么粒子-空穴对称要用 $U$ 再做复共轭？"
+  },
+  "answers": {
+    "ex-ssh-chain-chiral-01": "格点 3 的符号为 $-1$；格点 4 的符号为 $+1$。",
+    "ex-ssh-chain-chiral-02": "本征值是符号 $\\\\pm1$ 的乘积；每个因子平方为 $1$。",
+    "ex-ssh-chain-chiral-03": "最近邻奇偶相反，所以一个符号为 $+1$，另一个为 $-1$。",
+    "ex-ssh-chain-chiral-04": "$U$ 本身是幺正的，给出手征对称。粒子-空穴对称是反幺正的；对实 hopping，把 $U$ 与复共轭复合即得该映射。"
+  },
+  "mechanism_title": "统一多体手征与粒子-空穴对称机制",
+  "mechanism_conditions": [
+    "链有 $2M+2$ 格点，开边界条件。",
+    "hopping 模式为 $v,w,\\\\dots,v$。",
+    "手征符号为 $(-1)^i$。",
+    "粒子-空穴对称假设跃迁 $v,w$ 为实数。",
+    "不包含热力学极限、相互作用或完整多体谱。"
+  ],
+  "mechanism_object_domains": {
+    "ChainFock": "统一链的有限 Fock 提升。",
+    "ChainFockChiral": "统一多体手征对合。",
+    "ChainParticleHole": "实 hopping 下的反幺正粒子-空穴映射。"
+  }
+}

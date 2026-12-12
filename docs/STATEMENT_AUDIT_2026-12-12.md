@@ -163,3 +163,21 @@ correspondence or a literature source review.
 - Edge zero modes are one-particle statements.
 - No full many-body spectrum, interaction, or thermodynamic limit.
 - Source review remains `pending`.
+
+## cm-ssh-chain-chiral
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-ssh-chain-fock-chiral-square` | unified Fock chiral operator is an involution | `LoomSciPhys.sshChain_fock_chiral_square` | passed |
+| `thm-ssh-chain-fock-chiral-symmetry` | chiral conjugation reverses the unified `H_F` | `LoomSciPhys.fockChiral_secondQuantized`, `LoomSciPhys.sshChain_fock_chiral_symmetry` | passed |
+| `thm-ssh-chain-fock-chiral-anticommute` | unified `U` anticommutes with `H_F` | `LoomSciPhys.sshChain_fock_chiral_anticommute` | passed |
+| `thm-ssh-chain-fock-spectrum-symmetric` | unified eigenstates pair with energies `E` and `-E` | `LoomSciPhys.sshChain_fock_spectrum_symmetric` | passed |
+| `thm-ssh-chain-fock-particle-hole` | antiunitary particle-hole conjugation reverses `H_F` | `LoomSciPhys.sshChainFockHamiltonian_real`, `LoomSciPhys.conjState_mulVec_of_real`, `LoomSciPhys.sshChain_fock_particle_hole` | passed |
+
+### Boundary
+
+- Unified even-length open chain with `2M+2` sites.
+- Chiral symmetry is unitary; particle-hole symmetry is antiunitary and assumes real hoppings.
+- Only algebraic and spectral-pairing statements are formalized.
+- No full many-body spectrum, interaction, or thermodynamic limit.
+- Source review remains `pending`.
