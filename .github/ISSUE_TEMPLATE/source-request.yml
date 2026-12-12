@@ -1,0 +1,35 @@
+name: Source request
+description: Suggest a paper, dataset, or literature correction for reproduction.
+title: "[Source] "
+labels:
+  - formal-feedback
+body:
+  - type: input
+    id: identifier
+    attributes:
+      label: arXiv / DOI / PubMed / OpenAlex identifier
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Claim, figure, or table to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: relevance
+    attributes:
+      label: Why is this source relevant?
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Author code or data URL (if any)
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: I am not asking the project to redistribute restricted full text.
+          required: true

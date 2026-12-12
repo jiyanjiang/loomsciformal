@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use LoomSci Formal, please cite this repository and the specific release tag."
+title: "LoomSci Formal"
+type: software
+authors:
+  - family-names: "Jiang"
+    given-names: "Jiyan"
+repository-code: "https://github.com/jiyanjiang/loomsciformal"
+url: "https://www.loomsci.com/formal/"
+license: MIT
+version: "v0.23.0"
+date-released: "2026-12-13"
+abstract: "A bilingual formal and numerical library for finite condensed-matter and magnetism results."

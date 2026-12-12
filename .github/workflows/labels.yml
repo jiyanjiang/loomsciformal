@@ -1,0 +1,25 @@
+name: labels
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/labels.yml"
+
+permissions:
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while IFS='|' read -r name color description; do
+            [ -z "$name" ] && continue
+            gh label create "$name" --color "$color" --description "$description" --force
+          done < .github/labels.yml

@@ -1,0 +1,61 @@
+name: Formal feedback
+description: Report a correction, ambiguity, or missing formal statement.
+title: "[Formal] "
+labels:
+  - formal-feedback
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking a claim. Please include the page ID and version.
+  - type: input
+    id: page
+    attributes:
+      label: Page URL or page ID
+      placeholder: "https://www.loomsci.com/formal/... or en-numerics-heisenberg-dmrg"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Release version / commit
+      placeholder: "v0.23.0 or commit SHA"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Correction
+        - Ambiguity
+        - Missing assumption
+        - Formalization issue
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What did you observe?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: claim
+    attributes:
+      label: Claim / theorem / mechanism ID
+      placeholder: "thm-... or claim-..."
+  - type: input
+    id: source
+    attributes:
+      label: Source / DOI / arXiv
+  - type: checkboxes
+    id: agent
+    attributes:
+      label: Submission type
+      options:
+        - label: This report was prepared with an AI agent.

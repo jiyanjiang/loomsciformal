@@ -1,0 +1,7 @@
+formal-feedback|0e8a16|Feedback on a formal or numerical claim
+type:correction|d73a4a|A correction to a claim or statement
+type:numerical|1d76db|Numerical evidence, convergence, or reproduction
+type:source|5319e7|Source, paper, or dataset request
+type:code|0e8a16|Code or environment issue
+agent-report|bfd4f2|Report prepared with an AI agent
+status:triaged|fbca04|Maintainer has triaged this item

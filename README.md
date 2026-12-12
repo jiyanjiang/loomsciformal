@@ -426,3 +426,13 @@ for `N = 6, 8, 10`, with a bond-dimension stability check at `N = 10`.
 The claim is numerical only (`formal_status: unstated`); it does not add a Lean
 theorem. The numerical layer keeps `numerical_status`, `reproduction_status`,
 `source_review_status`, and `evidence_status` separate.
+
+
+## GitHub feedback
+
+- Formal, numerical, source, and code feedback: `jiyanjiang/loomsciformal` Issues.
+- Open questions and method discussion: `jiyanjiang/loomsciformal` Discussions.
+- Website rendering or deployment issues: `jiyanjiang/loomsci_com` Issues.
+- Release artifacts: GitHub Releases of `jiyanjiang/loomsciformal`.
+
+The fact layer is language-neutral; see `docs/FACT_LAYER_SPEC_v0.1.md`.

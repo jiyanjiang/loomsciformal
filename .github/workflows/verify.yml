@@ -2,27 +2,26 @@ name: verify
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  verify:
+  formal:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-
       - name: Cache Lean and Lake
         uses: actions/cache@v4
         with:
@@ -30,19 +29,12 @@ jobs:
             ~/.elan
             lean/.lake
           key: lake-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lake-manifest.json') }}
-
       - name: Install numerical dependencies
         run: python3 -m pip install -r numerics/requirements.txt
-
       - name: Fetch Mathlib cache
         working-directory: lean
         run: lake exe cache get
-
-      - name: Run formal verification gate
+      - name: Formal verification gate
         run: scripts/verify.sh
-
-      - name: Run numerical verification
+      - name: Numerical verification
         run: scripts/verify_numerics.sh
-
-      - name: Rebuild library after numerical run
-        run: python3 scripts/build_library.py

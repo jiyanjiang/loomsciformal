@@ -1,0 +1,51 @@
+name: Numerical reproduction
+description: Report a numerical result, convergence issue, or reproduction attempt.
+title: "[Numerical] "
+labels:
+  - formal-feedback
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Numerical page URL or page ID
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Release version / commit
+    validations:
+      required: true
+  - type: input
+    id: run
+    attributes:
+      label: Run ID
+      placeholder: "heisenberg-dmrg-..."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Reproduction failed
+        - Convergence issue
+        - Validation concern
+        - Performance / environment
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and command
+      description: Python/NumPy/TeNPy/SciPy versions, OS, and the exact command.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or hashes
+      render: shell
