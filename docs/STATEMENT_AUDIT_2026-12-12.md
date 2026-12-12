@@ -56,3 +56,19 @@ correspondence or a literature source review.
 - The fermionic sign is explicit in the matrices.
 - No thermodynamic limit, CAR C*-algebra, or second-quantized Hamiltonian.
 - Source review remains `pending`.
+
+## cm-ssh-second-quantized
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-ssh-fock-one-particle` | the one-particle sector is the SSH matrix | `LoomSciPhys.secondQuantized_oneParticle`, `LoomSciPhys.ssh_fock_one_particle` | passed |
+| `thm-ssh-fock-zero-mode-left` | left edge Fock state is zero at `v = 0` | `LoomSciPhys.ssh_fock_zero_mode_left` | passed |
+| `thm-ssh-fock-zero-mode-right` | right edge Fock state is zero at `v = 0` | `LoomSciPhys.ssh_fock_zero_mode_right` | passed |
+
+### Boundary
+
+- Four sites, four spinless fermionic modes, open boundary.
+- The Hamiltonian is the non-interacting lift `∑ H_ij c_i† c_j`.
+- Only the one-particle sector and edge zero modes are formalized.
+- No full many-body spectrum, number-conservation theorem, interaction, or bulk-boundary construction.
+- Source review remains `pending`.

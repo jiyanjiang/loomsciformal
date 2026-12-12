@@ -1065,6 +1065,156 @@
     },
     {
       "schema": "loomsci.formal.mechanism.v1",
+      "mechanism_id": "cm-ssh-second-quantized",
+      "title": "Second-quantized SSH open chain",
+      "representation": "finite_dimensional_second_quantized_ssh",
+      "objects": [
+        {
+          "id": "SSHOneParticleSpace",
+          "fields": {
+            "state": "vector in C^4",
+            "basis": "|0>, |1>, |2>, |3>"
+          },
+          "domain": "Four-site single-particle SSH space."
+        },
+        {
+          "id": "SSHFockSpace",
+          "fields": {
+            "state": "vector in C^16",
+            "basis": "|S>, S a subset of Fin 4"
+          },
+          "domain": "Four-mode spinless fermionic Fock space."
+        },
+        {
+          "id": "SecondQuantizedHamiltonian",
+          "fields": {
+            "HF": "sum_{i,j} H_ij c_i† c_j"
+          },
+          "domain": "Non-interacting lift of the four-site SSH matrix."
+        },
+        {
+          "id": "OneParticleEmbedding",
+          "fields": {
+            "iota": "psi -> sum_i psi_i |{i}>"
+          },
+          "domain": "Embedding of C^4 into the one-particle sector."
+        }
+      ],
+      "params": {
+        "sites": "4",
+        "modes": "4",
+        "statistics": "fermionic",
+        "interaction": "none",
+        "boundary": "open"
+      },
+      "conditions": [
+        "The chain has four sites with open boundary conditions.",
+        "The Fock space uses four spinless fermionic modes and the CAR convention from cm-fock-n.",
+        "The Hamiltonian is the non-interacting lift of the single-particle SSH matrix.",
+        "No thermodynamic limit, interaction, or bulk-boundary construction is included."
+      ],
+      "laws": [
+        {
+          "id": "thm-ssh-fock-one-particle",
+          "src": "SecondQuantizedHamiltonian",
+          "dst": "SSHOneParticleSpace",
+          "domain": "One-particle sector of the four-mode Fock space.",
+          "lean_declarations": [
+            "LoomSciPhys.secondQuantized_oneParticle",
+            "LoomSciPhys.ssh_fock_one_particle"
+          ],
+          "assumptions": [
+            "The chain has four sites with open boundary conditions.",
+            "The second-quantized Hamiltonian uses H_F = sum H_ij c_i† c_j.",
+            "The one-particle embedding is ψ ↦ sum ψ_i |{i}>."
+          ],
+          "dependencies": [
+            "def-ssh-fock-space",
+            "def-ssh-second-quantized-hamiltonian",
+            "def-ssh-one-particle-embedding"
+          ],
+          "source_refs": [
+            "su-schrieffer-heeger-1979",
+            "asboth-2016"
+          ],
+          "formal_status": "proved",
+          "statement_audit": "passed",
+          "lean_target": "LoomSciPhys/SSHSecondQuantized.lean",
+          "lean_file": "LoomSciPhys/SSHSecondQuantized.lean",
+          "statement_markdown": "**Statement.** For every single-particle vector `ψ`,\n\n`H_F(v,w) ι(ψ) = ι(H(v,w) ψ)`.\n\nThus the one-particle sector of the second-quantized Hamiltonian is exactly\nthe original four-site SSH Hamiltonian."
+        },
+        {
+          "id": "thm-ssh-fock-zero-mode-left",
+          "src": "SecondQuantizedHamiltonian",
+          "dst": "SSHFockSpace",
+          "domain": "Left edge one-particle state at v = 0.",
+          "lean_declarations": [
+            "LoomSciPhys.ssh_fock_zero_mode_left"
+          ],
+          "assumptions": [
+            "The chain has four sites with open boundary conditions.",
+            "The outer hopping v is zero.",
+            "The left edge state is site 0."
+          ],
+          "dependencies": [
+            "thm-ssh-fock-one-particle"
+          ],
+          "source_refs": [
+            "su-schrieffer-heeger-1979",
+            "asboth-2016"
+          ],
+          "formal_status": "proved",
+          "statement_audit": "passed",
+          "lean_target": "LoomSciPhys/SSHSecondQuantized.lean",
+          "lean_file": "LoomSciPhys/SSHSecondQuantized.lean",
+          "statement_markdown": "**Statement.** At `v = 0`, the Fock state `|{0}>` is an exact zero mode:\n\n`H_F(0,w) |{0}> = 0`."
+        },
+        {
+          "id": "thm-ssh-fock-zero-mode-right",
+          "src": "SecondQuantizedHamiltonian",
+          "dst": "SSHFockSpace",
+          "domain": "Right edge one-particle state at v = 0.",
+          "lean_declarations": [
+            "LoomSciPhys.ssh_fock_zero_mode_right"
+          ],
+          "assumptions": [
+            "The chain has four sites with open boundary conditions.",
+            "The outer hopping v is zero.",
+            "The right edge state is site 3."
+          ],
+          "dependencies": [
+            "thm-ssh-fock-one-particle"
+          ],
+          "source_refs": [
+            "su-schrieffer-heeger-1979",
+            "asboth-2016"
+          ],
+          "formal_status": "proved",
+          "statement_audit": "passed",
+          "lean_target": "LoomSciPhys/SSHSecondQuantized.lean",
+          "lean_file": "LoomSciPhys/SSHSecondQuantized.lean",
+          "statement_markdown": "**Statement.** At `v = 0`, the Fock state `|{3}>` is an exact zero mode:\n\n`H_F(0,w) |{3}> = 0`."
+        }
+      ],
+      "outputs": [
+        "One-particle-sector equivalence",
+        "Left Fock-space zero mode at v = 0",
+        "Right Fock-space zero mode at v = 0"
+      ],
+      "composition_edges": [],
+      "source_review_status": "pending",
+      "numerical_status": "not_run",
+      "evidence_status": "open",
+      "composition_status": "none",
+      "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+      "hashes": {
+        "chapter_markdown_sha256": "dab895ec5a369b1072f7708e74af2fe750caf0794cbad362f09c017a7a010c58",
+        "mechanism_card_sha256": "6bf46fc2c9d169400659b1fb17315865f7ded58362483094bac3df44dba51940",
+        "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+      }
+    },
+    {
+      "schema": "loomsci.formal.mechanism.v1",
       "mechanism_id": "cm-three-spin-heisenberg",
       "title": "Symmetric three-spin Heisenberg triangle",
       "representation": "finite_dimensional_hamiltonian",

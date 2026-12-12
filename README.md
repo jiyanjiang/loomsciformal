@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All thirty theorem statements in the six chapters are currently `proved` and
+All thirty-three theorem statements in the seven chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -244,3 +244,11 @@ construction.
 are finite subsets of `Fin N`; creation/annihilation matrices carry the
 fermionic sign; all three CAR families, vacuum annihilation, diagonal number
 operators, and the `2^N` dimension are proved for arbitrary `N`.
+
+
+## Seventh chapter and SSH second quantization
+
+`cm-ssh-second-quantized` — finite second quantization of the four-site SSH
+chain. It defines `H_F = ∑ H_ij c_i† c_j`, proves that the one-particle sector
+is exactly the single-particle SSH matrix, and lifts the `v = 0` edge zero
+modes to exact Fock-space zero modes.

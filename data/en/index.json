@@ -88,7 +88,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-fock-n.json",
       "theorem_count": 6,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-ssh-second-quantized",
+      "title": "SSH second quantization",
+      "subtitle": "Lifting the four-site single-particle chain to finite Fock space",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 7,
+      "reading_minutes": 15,
+      "url": "/formal/data/en/condensed-matter/ssh-second-quantized.json",
+      "markdown": "/formal/data/en/condensed-matter/ssh-second-quantized.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-ssh-second-quantized.json",
+      "theorem_count": 3,
+      "status": "source"
     }
   ],
-  "mechanism_count": 6
+  "mechanism_count": 7
 }

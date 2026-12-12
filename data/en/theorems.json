@@ -598,6 +598,80 @@
       "statement_markdown": "**Statement.** At `v = 0`, the left edge state `|0>` and the right edge state\n`|3>` are exact zero modes of `H(0,w)`."
     },
     {
+      "id": "thm-ssh-fock-one-particle",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-second-quantized",
+      "mechanism_id": "cm-ssh-second-quantized",
+      "chapter_title": "SSH second quantization",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSecondQuantized.lean",
+      "lean_target": "LoomSciPhys/SSHSecondQuantized.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The second-quantized Hamiltonian uses H_F = sum H_ij c_i† c_j.",
+        "The one-particle embedding is ψ ↦ sum ψ_i |{i}>."
+      ],
+      "dependencies": [
+        "def-ssh-fock-space",
+        "def-ssh-second-quantized-hamiltonian",
+        "def-ssh-one-particle-embedding"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** For every single-particle vector `ψ`,\n\n`H_F(v,w) ι(ψ) = ι(H(v,w) ψ)`.\n\nThus the one-particle sector of the second-quantized Hamiltonian is exactly\nthe original four-site SSH Hamiltonian."
+    },
+    {
+      "id": "thm-ssh-fock-zero-mode-left",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-second-quantized",
+      "mechanism_id": "cm-ssh-second-quantized",
+      "chapter_title": "SSH second quantization",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSecondQuantized.lean",
+      "lean_target": "LoomSciPhys/SSHSecondQuantized.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "The left edge state is site 0."
+      ],
+      "dependencies": [
+        "thm-ssh-fock-one-particle"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** At `v = 0`, the Fock state `|{0}>` is an exact zero mode:\n\n`H_F(0,w) |{0}> = 0`."
+    },
+    {
+      "id": "thm-ssh-fock-zero-mode-right",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-second-quantized",
+      "mechanism_id": "cm-ssh-second-quantized",
+      "chapter_title": "SSH second quantization",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHSecondQuantized.lean",
+      "lean_target": "LoomSciPhys/SSHSecondQuantized.lean",
+      "assumptions": [
+        "The chain has four sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "The right edge state is site 3."
+      ],
+      "dependencies": [
+        "thm-ssh-fock-one-particle"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** At `v = 0`, the Fock state `|{3}>` is an exact zero mode:\n\n`H_F(0,w) |{3}> = 0`."
+    },
+    {
       "id": "thm-three-spin-antiferromagnetic",
       "type": "theorem",
       "chapter_id": "cm-three-spin-heisenberg",

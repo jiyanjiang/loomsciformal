@@ -4,3 +4,5 @@ import LoomSciPhys.ThreeSpinHeisenberg
 import LoomSciPhys.SSH
 import LoomSciPhys.FockCAR
 import LoomSciPhys.FockN
+import LoomSciPhys.SecondQuantization
+import LoomSciPhys.SSHSecondQuantized
