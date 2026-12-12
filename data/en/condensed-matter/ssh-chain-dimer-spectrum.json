@@ -1,0 +1,302 @@
+{
+  "schema": "loomsci.formal.chapter.v1",
+  "language": "en",
+  "chapter_id": "cm-ssh-chain-dimer-spectrum",
+  "slug": "ssh-chain-dimer-spectrum",
+  "mechanism_ref": "mechanisms/cm-ssh-chain-dimer-spectrum.json",
+  "title": "Nonzero dimer spectrum of the unified SSH chain",
+  "subtitle": "The exact w and -w eigenpairs at v = 0",
+  "part": 3,
+  "part_title": "Many-body foundations",
+  "order": 16,
+  "reading_minutes": 13,
+  "prerequisites": [
+    "cm-ssh-chain",
+    "cm-ssh-chain-zero-modes"
+  ],
+  "translation_status": "source",
+  "updated_at": "2026-12-12",
+  "node_refs": [
+    "cm-ssh-chain",
+    "cm-ssh-chain-zero-modes"
+  ],
+  "sections": [
+    {
+      "id": "sec-what-this-chapter-asks",
+      "heading": "What this chapter asks",
+      "body_markdown": "At `v = 0`, the non-edge sites of the unified chain form the dimers\n`(1,2), (3,4), ..., (2M-1,2M)`. What are the eigenvectors and eigenvalues of\neach dimer block? Together with the two edge zero modes, does this give the\ncomplete single-particle spectrum?\n\nThis chapter proves the exact dimer eigenpairs `±w`."
+    },
+    {
+      "id": "sec-learning-objectives",
+      "heading": "Learning objectives",
+      "body_markdown": "After this chapter, a reader should be able to:\n\n1. write the two-by-two dimer block;\n2. define the symmetric and antisymmetric dimer combinations;\n3. state their eigenvalues `w` and `-w`;\n4. explain why the single-particle spectrum at `v = 0` is two zero modes plus\n   `M` pairs of `±w` modes."
+    },
+    {
+      "id": "sec-prerequisites",
+      "heading": "Prerequisites",
+      "body_markdown": "- the unified chain from `cm-ssh-chain`;\n- the exact zero-mode analysis from `cm-ssh-chain-zero-modes`."
+    },
+    {
+      "id": "sec-physical-picture",
+      "heading": "Physical picture",
+      "body_markdown": "At `v = 0`, the chain has only the `w` hoppings inside the dimer pairs\n\n`(2m+1, 2m+2)`.\n\nEach pair contributes the block\n\n`[[0, w], [w, 0]]`.\n\nThe symmetric combination\n\n`|2m+1> + |2m+2>`\n\nis an eigenvector with eigenvalue `w`, and the antisymmetric combination\n\n`|2m+1> - |2m+2>`\n\nis an eigenvector with eigenvalue `-w`.\n\nThe edge sites `0` and `2M+1` contribute the two zero modes. Therefore the\nsingle-particle spectrum at `v = 0` is\n\n`0, 0, w, -w, ..., w, -w`,\n\nwith `M` pairs of `±w` and exactly two zero modes.\n\nThis chapter does not compute the many-body spectrum or the interacting\nextension."
+    },
+    {
+      "id": "sec-definitions",
+      "heading": "Definitions"
+    },
+    {
+      "id": "sec-theorems",
+      "heading": "Theorems"
+    },
+    {
+      "id": "sec-proof-sketches",
+      "heading": "Proof sketches",
+      "body_markdown": "On the dimer sites, the `v = 0` Hamiltonian acts by\n\n`H |2m+1> = w |2m+2>`, `H |2m+2> = w |2m+1>`.\n\nTherefore\n\n`H (|2m+1> + |2m+2>) = w (|2m+2> + |2m+1>)`,\n\nand\n\n`H (|2m+1> - |2m+2>) = w (|2m+2> - |2m+1>)\n= -w (|2m+1> - |2m+2>)`.\n\nThe edge zero modes are proved separately in `cm-ssh-chain-zero-modes`."
+    },
+    {
+      "id": "sec-formalization-notes",
+      "heading": "Formalization notes",
+      "body_markdown": "The Lean file is `LoomSciPhys/SSHChainDimerSpectrum.lean`. It defines the\nsymmetric and antisymmetric dimer vectors and proves the two eigenpair\nstatements.\n\nThe proof uses column formulas for the `v = 0` chain: the odd column maps to\n`w` times the even site, and the even column maps to `w` times the odd site."
+    },
+    {
+      "id": "sec-exercises",
+      "heading": "Exercises"
+    },
+    {
+      "id": "sec-answers",
+      "heading": "Answers"
+    },
+    {
+      "id": "sec-common-misconceptions",
+      "heading": "Common misconceptions",
+      "body_markdown": "- **The dimer block is not zero.** It has eigenvalues `±w`.\n- **The edge modes are not the only single-particle states.** There are also\n  the `2M` dimer modes.\n- **The spectrum is not fully many-body.** This is the single-particle\n  spectrum at `v = 0`.\n- **The result requires the dimer pairing.** It is specific to the open chain\n  with alternating hoppings."
+    },
+    {
+      "id": "sec-references",
+      "heading": "References",
+      "body_markdown": "- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger,\n  “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on\n  Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016."
+    },
+    {
+      "id": "sec-related-nodes",
+      "heading": "Related nodes",
+      "body_markdown": "This chapter completes the `v = 0` single-particle spectrum of the unified\nchain. The next step is the many-body spectral decomposition or an interacting\nextension."
+    }
+  ],
+  "definitions": [
+    {
+      "id": "def-ssh-chain-dimer-plus",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHChainDimerSpectrum.lean",
+      "body_markdown": "For `m < M`, the symmetric dimer vector is\n\n`d_+(m) = |2m+1> + |2m+2>`."
+    },
+    {
+      "id": "def-ssh-chain-dimer-minus",
+      "type": "definition",
+      "lean_target": "LoomSciPhys/SSHChainDimerSpectrum.lean",
+      "body_markdown": "For `m < M`, the antisymmetric dimer vector is\n\n`d_-(m) = |2m+1> - |2m+2>`."
+    }
+  ],
+  "theorems": [
+    {
+      "id": "thm-ssh-chain-dimer-plus",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-dimer-spectrum",
+      "mechanism_id": "cm-ssh-chain-dimer-spectrum",
+      "chapter_title": "Nonzero dimer spectrum of the unified SSH chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainDimerSpectrum.lean",
+      "lean_target": "LoomSciPhys/SSHChainDimerSpectrum.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "m < M."
+      ],
+      "dependencies": [
+        "def-ssh-chain-dimer-plus"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The symmetric dimer vector is an eigenvector with eigenvalue\n`w`:\n\n`H(0,w) d_+(m) = w d_+(m)`."
+    },
+    {
+      "id": "thm-ssh-chain-dimer-minus",
+      "type": "theorem",
+      "chapter_id": "cm-ssh-chain-dimer-spectrum",
+      "mechanism_id": "cm-ssh-chain-dimer-spectrum",
+      "chapter_title": "Nonzero dimer spectrum of the unified SSH chain",
+      "formal_status": "proved",
+      "statement_audit": "passed",
+      "lean_file": "LoomSciPhys/SSHChainDimerSpectrum.lean",
+      "lean_target": "LoomSciPhys/SSHChainDimerSpectrum.lean",
+      "assumptions": [
+        "The chain has 2M+2 sites with open boundary conditions.",
+        "The outer hopping v is zero.",
+        "m < M."
+      ],
+      "dependencies": [
+        "def-ssh-chain-dimer-minus"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "statement_markdown": "**Statement.** The antisymmetric dimer vector is an eigenvector with eigenvalue\n`-w`:\n\n`H(0,w) d_-(m) = -w d_-(m)`."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ex-ssh-chain-dimer-01",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "Write the two-by-two block for one dimer."
+    },
+    {
+      "id": "ex-ssh-chain-dimer-02",
+      "type": "exercise",
+      "difficulty": "basic",
+      "body_markdown": "What are the eigenvalues of `[[0,w],[w,0]]`?"
+    },
+    {
+      "id": "ex-ssh-chain-dimer-03",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "Verify that `|2m+1> + |2m+2>` is an eigenvector with eigenvalue `w`."
+    },
+    {
+      "id": "ex-ssh-chain-dimer-04",
+      "type": "exercise",
+      "difficulty": "intermediate",
+      "body_markdown": "Write the complete single-particle spectrum at `v = 0`."
+    }
+  ],
+  "answers": [
+    {
+      "for": "ex-ssh-chain-dimer-01",
+      "body_markdown": "The block is `[[0,w],[w,0]]`."
+    },
+    {
+      "for": "ex-ssh-chain-dimer-02",
+      "body_markdown": "The eigenvalues are `w` and `-w`."
+    },
+    {
+      "for": "ex-ssh-chain-dimer-03",
+      "body_markdown": "The Hamiltonian swaps the two dimer sites and multiplies by `w`, so the\nsymmetric combination is unchanged up to the factor `w`."
+    },
+    {
+      "for": "ex-ssh-chain-dimer-04",
+      "body_markdown": "Two zero modes from the edges, plus `M` pairs of `w` and `-w`."
+    }
+  ],
+  "mechanism": {
+    "schema": "loomsci.formal.mechanism.v1",
+    "mechanism_id": "cm-ssh-chain-dimer-spectrum",
+    "title": "Nonzero dimer spectrum of the unified SSH chain",
+    "representation": "finite_dimensional_uniform_ssh_dimer_spectrum",
+    "objects": [
+      {
+        "id": "DimerPlus",
+        "fields": {
+          "vector": "|2m+1> + |2m+2>",
+          "eigenvalue": "w"
+        },
+        "domain": "Symmetric dimer combination at v = 0."
+      },
+      {
+        "id": "DimerMinus",
+        "fields": {
+          "vector": "|2m+1> - |2m+2>",
+          "eigenvalue": "-w"
+        },
+        "domain": "Antisymmetric dimer combination at v = 0."
+      }
+    ],
+    "params": {
+      "sites": "2M+2",
+      "dimer_pairs": "M",
+      "statistics": "single-particle",
+      "interaction": "none",
+      "boundary": "open"
+    },
+    "conditions": [
+      "The chain has 2M+2 sites with open boundary conditions.",
+      "The outer hopping v is zero.",
+      "The dimer index satisfies m < M.",
+      "Only the single-particle spectrum at v = 0 is described.",
+      "No many-body spectrum, interaction, or thermodynamic limit is included."
+    ],
+    "laws": [
+      {
+        "id": "thm-ssh-chain-dimer-plus",
+        "src": "DimerPlus",
+        "dst": "DimerPlus",
+        "domain": "Symmetric dimer combination.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_dimer_plus_eigen"
+        ],
+        "assumptions": [
+          "The chain has 2M+2 sites with open boundary conditions.",
+          "The outer hopping v is zero.",
+          "m < M."
+        ],
+        "dependencies": [
+          "def-ssh-chain-dimer-plus"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChainDimerSpectrum.lean",
+        "lean_file": "LoomSciPhys/SSHChainDimerSpectrum.lean",
+        "statement_markdown": "**Statement.** The symmetric dimer vector is an eigenvector with eigenvalue\n`w`:\n\n`H(0,w) d_+(m) = w d_+(m)`."
+      },
+      {
+        "id": "thm-ssh-chain-dimer-minus",
+        "src": "DimerMinus",
+        "dst": "DimerMinus",
+        "domain": "Antisymmetric dimer combination.",
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_dimer_minus_eigen"
+        ],
+        "assumptions": [
+          "The chain has 2M+2 sites with open boundary conditions.",
+          "The outer hopping v is zero.",
+          "m < M."
+        ],
+        "dependencies": [
+          "def-ssh-chain-dimer-minus"
+        ],
+        "source_refs": [
+          "su-schrieffer-heeger-1979",
+          "asboth-2016"
+        ],
+        "formal_status": "proved",
+        "statement_audit": "passed",
+        "lean_target": "LoomSciPhys/SSHChainDimerSpectrum.lean",
+        "lean_file": "LoomSciPhys/SSHChainDimerSpectrum.lean",
+        "statement_markdown": "**Statement.** The antisymmetric dimer vector is an eigenvector with eigenvalue\n`-w`:\n\n`H(0,w) d_-(m) = -w d_-(m)`."
+      }
+    ],
+    "outputs": [
+      "Dimer eigenvalue w",
+      "Dimer eigenvalue -w",
+      "Complete single-particle spectrum at v = 0 with edge zero modes"
+    ],
+    "composition_edges": [],
+    "source_review_status": "pending",
+    "numerical_status": "not_run",
+    "evidence_status": "open",
+    "composition_status": "none",
+    "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
+    "hashes": {
+      "chapter_markdown_sha256": "32734112bc14312537415f3c413e1f80495b93678c9b49dc2ce06e2c70271b84",
+      "mechanism_card_sha256": "69ab80a41a0d5a2ae1938b69557232588ebe393273a747de07ef51ccd7a6c0c1",
+      "references_sha256": "683a8b50a41278aa98a192d8a8e5e8eeb3a38d6be3e94e5d118c4ffe9230f9c0"
+    }
+  }
+}

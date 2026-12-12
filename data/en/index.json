@@ -214,7 +214,21 @@
       "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-zero-modes.json",
       "theorem_count": 2,
       "status": "source"
+    },
+    {
+      "chapter_id": "cm-ssh-chain-dimer-spectrum",
+      "title": "Nonzero dimer spectrum of the unified SSH chain",
+      "subtitle": "The exact w and -w eigenpairs at v = 0",
+      "part": 3,
+      "part_title": "Many-body foundations",
+      "order": 16,
+      "reading_minutes": 13,
+      "url": "/formal/data/en/condensed-matter/ssh-chain-dimer-spectrum.json",
+      "markdown": "/formal/data/en/condensed-matter/ssh-chain-dimer-spectrum.md",
+      "mechanism": "/formal/data/en/mechanisms/cm-ssh-chain-dimer-spectrum.json",
+      "theorem_count": 2,
+      "status": "source"
     }
   ],
-  "mechanism_count": 15
+  "mechanism_count": 16
 }

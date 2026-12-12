@@ -1,0 +1,77 @@
+{
+  "chapter_id": "cm-ssh-chain-dimer-spectrum",
+  "title": "统一链的非零二聚体谱",
+  "subtitle": "$v=0$ 时精确的 $w$ 与 $-w$ 本征对",
+  "part_title": "多体基础",
+  "lead": "本章证明：当 $v=0$ 时，每个非边缘二聚体 $(2m+1,2m+2)$ 的对称组合本征值为 $w$，反对称组合本征值为 $-w$。结合两个边缘零模，得到完整的单粒子谱：两个零模加 $M$ 对 $\\\\pm w$。",
+  "section_titles": {
+    "sec-what-this-chapter-asks": "本章要回答什么",
+    "sec-learning-objectives": "学习目标",
+    "sec-prerequisites": "预备知识",
+    "sec-physical-picture": "物理图像",
+    "sec-definitions": "定义",
+    "sec-theorems": "定理",
+    "sec-proof-sketches": "证明思路",
+    "sec-formalization-notes": "形式化说明",
+    "sec-exercises": "习题",
+    "sec-answers": "参考答案",
+    "sec-common-misconceptions": "常见误解",
+    "sec-references": "参考文献",
+    "sec-related-nodes": "相关节点"
+  },
+  "sections": {
+    "sec-what-this-chapter-asks": "当 $v=0$ 时，统一链的非边缘格点形成二聚体 $(1,2),(3,4),\\\\dots,(2M-1,2M)$。每个二聚体块的本征向量与本征值是什么？结合两个边缘零模，是否得到完整单粒子谱？\\n\\n本章证明精确的二聚体本征对 $\\\\pm w$。",
+    "sec-learning-objectives": "读完本章，读者应能：\\n\\n1. 写出二乘二二聚体块；\\n2. 定义对称与反对称二聚体组合；\\n3. 陈述本征值 $w$ 与 $-w$；\\n4. 解释 $v=0$ 时单粒子谱为两个零模加 $M$ 对 $\\\\pm w$。",
+    "sec-prerequisites": "- `cm-ssh-chain` 的统一链；\\n- `cm-ssh-chain-zero-modes` 的精确零模分析。",
+    "sec-physical-picture": "当 $v=0$ 时，链只剩二聚体配对\\n\\n$(2m+1,2m+2)$\\n\\n内部的 $w$ hopping。每个配对贡献块\\n\\n$\\\\begin{pmatrix}0&w\\\\\\\\ w&0\\\\end{pmatrix}$。\\n\\n对称组合\\n\\n$|2m+1\\\\rangle+|2m+2\\\\rangle$\\n\\n是本征值 $w$ 的本征向量；反对称组合\\n\\n$|2m+1\\\\rangle-|2m+2\\\\rangle$\\n\\n是本征值 $-w$ 的本征向量。\\n\\n边缘格点 $0$ 与 $2M+1$ 贡献两个零模。因此 $v=0$ 的单粒子谱为\\n\\n$0,0,w,-w,\\\\dots,w,-w$，\\n\\n其中 $M$ 对 $\\\\pm w$，零模恰好两个。\\n\\n本章不计算多体谱或相互作用扩展。",
+    "sec-proof-sketches": "在二聚体格点上，$v=0$ 的 Hamiltonian 作用为\\n\\n$H|2m+1\\\\rangle=w|2m+2\\\\rangle$，$H|2m+2\\\\rangle=w|2m+1\\\\rangle$。\\n\\n因此\\n\\n$H(|2m+1\\\\rangle+|2m+2\\\\rangle)=w(|2m+2\\\\rangle+|2m+1\\\\rangle)$，\\n\\n$H(|2m+1\\\\rangle-|2m+2\\\\rangle)=w(|2m+2\\\\rangle-|2m+1\\\\rangle)=-w(|2m+1\\\\rangle-|2m+2\\\\rangle)$。\\n\\n边缘零模在 `cm-ssh-chain-zero-modes` 中另行证明。",
+    "sec-formalization-notes": "Lean 文件为 `LoomSciPhys/SSHChainDimerSpectrum.lean`。它定义对称与反对称二聚体向量，并证明两个本征对陈述。\\n\\n证明使用 $v=0$ 链的列公式：奇列映到 $w$ 倍偶格点，偶列映到 $w$ 倍奇格点。",
+    "sec-common-misconceptions": "- **二聚体块不是零。** 它有本征值 $\\\\pm w$。\\n- **边缘模不是唯一单粒子态。** 还有 $2M$ 个二聚体模态。\\n- **这不是完整多体谱。** 这是 $v=0$ 的单粒子谱。\\n- **结果依赖二聚体配对。** 它特指交替 hopping 的开链。",
+    "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\\n\\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.",
+    "sec-related-nodes": "本章完成统一链 $v=0$ 单粒子谱。下一步是多体谱分解或相互作用扩展。"
+  },
+  "definitions": {
+    "def-ssh-chain-dimer-plus": "对 $m<M$，对称二聚体向量为\\n\\n$d_+(m)=|2m+1\\\\rangle+|2m+2\\\\rangle$。",
+    "def-ssh-chain-dimer-minus": "对 $m<M$，反对称二聚体向量为\\n\\n$d_-(m)=|2m+1\\\\rangle-|2m+2\\\\rangle$。"
+  },
+  "theorems": {
+    "thm-ssh-chain-dimer-plus": "**陈述。** 对称二聚体向量是本征值 $w$ 的本征向量：\\n\\n$H(0,w)d_+(m)=w d_+(m)$。",
+    "thm-ssh-chain-dimer-minus": "**陈述。** 反对称二聚体向量是本征值 $-w$ 的本征向量：\\n\\n$H(0,w)d_-(m)=-w d_-(m)$。"
+  },
+  "theorem_assumptions": {
+    "thm-ssh-chain-dimer-plus": [
+      "链有 $2M+2$ 格点，开边界条件。",
+      "外部跃迁 $v=0$。",
+      "$m<M$。"
+    ],
+    "thm-ssh-chain-dimer-minus": [
+      "链有 $2M+2$ 格点，开边界条件。",
+      "外部跃迁 $v=0$。",
+      "$m<M$。"
+    ]
+  },
+  "exercises": {
+    "ex-ssh-chain-dimer-01": "写出一个二聚体的二乘二块。",
+    "ex-ssh-chain-dimer-02": "$\\\\begin{pmatrix}0&w\\\\\\\\ w&0\\\\end{pmatrix}$ 的本征值是什么？",
+    "ex-ssh-chain-dimer-03": "验证 $|2m+1\\\\rangle+|2m+2\\\\rangle$ 是本征值 $w$ 的本征向量。",
+    "ex-ssh-chain-dimer-04": "写出 $v=0$ 时的完整单粒子谱。"
+  },
+  "answers": {
+    "ex-ssh-chain-dimer-01": "块为 $\\\\begin{pmatrix}0&w\\\\\\\\ w&0\\\\end{pmatrix}$。",
+    "ex-ssh-chain-dimer-02": "本征值为 $w$ 与 $-w$。",
+    "ex-ssh-chain-dimer-03": "Hamiltonian 交换两个二聚体格点并乘以 $w$，所以对称组合在因子 $w$ 下不变。",
+    "ex-ssh-chain-dimer-04": "两个边缘零模，加 $M$ 对 $w$ 与 $-w$。"
+  },
+  "mechanism_title": "非零二聚体谱机制",
+  "mechanism_conditions": [
+    "链有 $2M+2$ 格点，开边界条件。",
+    "外部跃迁 $v=0$。",
+    "二聚体指标 $m<M$。",
+    "只描述 $v=0$ 的单粒子谱。",
+    "不包含多体谱、相互作用或热力学极限。"
+  ],
+  "mechanism_object_domains": {
+    "DimerPlus": "$v=0$ 时的对称二聚体组合。",
+    "DimerMinus": "$v=0$ 时的反对称二聚体组合。"
+  }
+}

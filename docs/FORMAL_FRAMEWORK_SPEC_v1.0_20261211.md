@@ -593,7 +593,7 @@ Agent：
 工程：
 - verify.sh 通过；
 - 12+ tests 通过；
-- 当前 15 章 / 71 个定理编号 / 95 个 Lean 声明；
+- 当前 16 章 / 73 个定理编号 / 97 个 Lean 声明；
 - 3 条标准公理；
 - 站内链接 0 broken；
 - build-info.json 存在；
@@ -654,6 +654,7 @@ https://www.loomsci.com/formal/llms.txt
 - [x] Layer B8：`cm-ssh-chain` 统一偶数长度 SSH 开链。
 - [x] Layer B9：`cm-ssh-chain-chiral` 统一多体手征/粒子-空穴对称。
 - [x] Layer B10：`cm-ssh-chain-spectrum` 统一块谱与零模计数。
-- [x] Layer B11：`cm-ssh-chain-zero-modes` 精确一粒子零模维数（15 章 / 71 个定理编号 / 95 个 Lean 声明）。
+- [x] Layer B11：`cm-ssh-chain-zero-modes` 精确一粒子零模维数。
+- [x] Layer B12：`cm-ssh-chain-dimer-spectrum` 非零二聚体谱（16 章 / 73 个定理编号 / 97 个 Lean 声明）。
 
 框架完成后，下一章继续复用本规范。

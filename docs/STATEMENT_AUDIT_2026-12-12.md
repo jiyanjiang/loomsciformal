@@ -214,3 +214,18 @@ correspondence or a literature source review.
 - Combined with the two edge zero modes, this gives an exact two-dimensional space.
 - No nonzero dimer eigenvalues, full many-body spectrum, interaction, or thermodynamic limit.
 - Source review remains `pending`.
+
+## cm-ssh-chain-dimer-spectrum
+
+| theorem_id | English claim | Lean declarations | result |
+|---|---|---|---|
+| `thm-ssh-chain-dimer-plus` | symmetric dimer vector has eigenvalue `w` | `LoomSciPhys.sshChain_dimer_plus_eigen` | passed |
+| `thm-ssh-chain-dimer-minus` | antisymmetric dimer vector has eigenvalue `-w` | `LoomSciPhys.sshChain_dimer_minus_eigen` | passed |
+
+### Boundary
+
+- Unified even-length open chain with `v = 0`.
+- Only the single-particle dimer eigenpairs are formalized.
+- Combined with the two edge zero modes, the `v = 0` single-particle spectrum is two zeros plus `M` pairs of `±w`.
+- No many-body spectrum, interaction, or thermodynamic limit.
+- Source review remains `pending`.

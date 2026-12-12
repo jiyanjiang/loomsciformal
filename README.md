@@ -180,7 +180,7 @@ composition_status:  none | candidate | typed | verified
 evidence_status:     open | partial | supported | confirmed
 ```
 
-All seventy-one theorem statements in the fifteen chapters are currently `proved` and
+All seventy-three theorem statements in the sixteen chapters are currently `proved` and
 `statement_audit: passed`. The Lean sources are under `lean/LoomSciPhys/`.
 
 ## First chapter
@@ -314,3 +314,10 @@ modes, and the four-dimensional edge zero subspace at `v = 0` for the unified
 `cm-ssh-chain-zero-modes` — exact one-particle zero-mode dimension of the
 unified chain at `v = 0`. It proves every zero mode vanishes on the dimer sites,
 so the one-particle zero-mode space is exactly the two-dimensional edge span.
+
+
+## Sixteenth chapter and nonzero dimer spectrum
+
+`cm-ssh-chain-dimer-spectrum` — exact `w` and `-w` dimer eigenpairs at
+`v = 0`, completing the single-particle spectrum of the unified chain together
+with the two edge zero modes.

@@ -1,0 +1,69 @@
+{
+  "schema": "loomsci.formal.mechanism.v1",
+  "mechanism_id": "cm-ssh-chain-dimer-spectrum",
+  "title": "Nonzero dimer spectrum of the unified SSH chain",
+  "representation": "finite_dimensional_uniform_ssh_dimer_spectrum",
+  "objects": [
+    {
+      "id": "DimerPlus",
+      "fields": {
+        "vector": "|2m+1> + |2m+2>",
+        "eigenvalue": "w"
+      },
+      "domain": "Symmetric dimer combination at v = 0."
+    },
+    {
+      "id": "DimerMinus",
+      "fields": {
+        "vector": "|2m+1> - |2m+2>",
+        "eigenvalue": "-w"
+      },
+      "domain": "Antisymmetric dimer combination at v = 0."
+    }
+  ],
+  "params": {
+    "sites": "2M+2",
+    "dimer_pairs": "M",
+    "statistics": "single-particle",
+    "interaction": "none",
+    "boundary": "open"
+  },
+  "conditions": [
+    "The chain has 2M+2 sites with open boundary conditions.",
+    "The outer hopping v is zero.",
+    "The dimer index satisfies m < M.",
+    "Only the single-particle spectrum at v = 0 is described.",
+    "No many-body spectrum, interaction, or thermodynamic limit is included."
+  ],
+  "laws": [
+    {
+      "id": "thm-ssh-chain-dimer-plus",
+      "src": "DimerPlus",
+      "dst": "DimerPlus",
+      "domain": "Symmetric dimer combination.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_dimer_plus_eigen"
+      ]
+    },
+    {
+      "id": "thm-ssh-chain-dimer-minus",
+      "src": "DimerMinus",
+      "dst": "DimerMinus",
+      "domain": "Antisymmetric dimer combination.",
+      "lean_declarations": [
+        "LoomSciPhys.sshChain_dimer_minus_eigen"
+      ]
+    }
+  ],
+  "outputs": [
+    "Dimer eigenvalue w",
+    "Dimer eigenvalue -w",
+    "Complete single-particle spectrum at v = 0 with edge zero modes"
+  ],
+  "composition_edges": [],
+  "source_review_status": "pending",
+  "numerical_status": "not_run",
+  "evidence_status": "open",
+  "composition_status": "none",
+  "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md"
+}
