@@ -517,8 +517,19 @@ def numerical_axis_pills(claim: dict[str, Any]) -> str:
         ("source review", axes.get("source_review_status")),
         ("evidence", axes.get("evidence_status")),
     ]
+    good = {"proved", "passed", "quantitative", "cross_checked", "reviewed", "supported", "confirmed"}
+    warn = {"pending", "partial", "open", "not_run"}
+    bad = {"failed", "flagged"}
+    def pill_class(value: Any) -> str:
+        if value in good:
+            return "good"
+        if value in bad:
+            return "bad"
+        if value in warn:
+            return "warn"
+        return "neutral"
     return '<div class="formal-pills">' + "".join(
-        f'<span class="formal-pill neutral">{html.escape(label)}: {html.escape(str(value or "unknown"))}</span>'
+        f'<span class="formal-pill {pill_class(value)}">{html.escape(label)}: {html.escape(str(value or "unknown"))}</span>'
         for label, value in labels
     ) + "</div>"
 
@@ -1771,11 +1782,14 @@ def build_info(data: dict[str, Any], artifact: Path | None) -> dict[str, Any]:
     declarations = {name for law in laws for name in law.get("lean_declarations", [])}
     library = load_library()
     library_index = library["index"] if library else {}
+    content_dates = [str(data["index"]["updated_at"])]
+    if library_index.get("updated_at"):
+        content_dates.append(str(library_index["updated_at"]))
     return {
         "site": "LoomSci Formal",
         "stage": "C1 Chinese human edition + E0 agent data + numerical evidence",
         "version": SITE_VERSION,
-        "content_updated_at": data["index"]["updated_at"],
+        "content_updated_at": max(content_dates),
         "chapters": len(data["chapters"]),
         "theorems": len(data["theorems"]["theorems"]),
         "lean_declarations": len(declarations),

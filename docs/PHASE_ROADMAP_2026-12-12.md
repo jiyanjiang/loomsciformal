@@ -95,6 +95,15 @@ sign-off and it is not a physical-confirmation claim.
 
 This is a first vertical slice, not a general simulation platform.
 
+Counts at N1:
+
+```text
+1 numerical model
+1 numerical claim
+1 numerical run
+1 reproduction record
+```
+
 ### M2b.2 — global product states and energy additivity (remaining)
 
 Targets:
