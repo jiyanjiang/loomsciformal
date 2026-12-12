@@ -1,0 +1,33 @@
+name: release-bootstrap
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap-v0230:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Create v0.23.0 release once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v0.23.0"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "release $tag already exists"
+            exit 0
+          fi
+          python3 scripts/build.py
+          python3 scripts/build_library.py
+          python3 scripts/build_public.py --out dist/formal
+          gh release create "$tag" dist/formal/artifacts/*.tar.gz \
+            --title "$tag" --generate-notes
