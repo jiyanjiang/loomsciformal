@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **N1.2 minimal numerical template, v0.24.0**.
+Current release node: **N1.2 complete numerical templates, v0.24.1**.
 The formal M2b.1 node remains v0.21.1; source review remains pending and the
 English human edition remains future work.
 
@@ -443,5 +443,13 @@ The fact layer is language-neutral; see `docs/FACT_LAYER_SPEC_v0.1.md`.
 - canonical fact export: `/formal/data/facts/`;
 - unified feedback index: `/formal/data/en/feedback/index.json`;
 - `ssh-chain-ed` now has a natural-language narrative, an inline SVG figure,
+a code section, and one claim-level feedback target shared by English and
+Chinese pages.
+
+
+## N1.2 template rollout
+
+The N1.2 template now covers both numerical modules: `ssh-chain-ed` and
+`heisenberg-dmrg`. Each has a natural-language narrative, an inline SVG figure,
 a code section, and one claim-level feedback target shared by English and
 Chinese pages.

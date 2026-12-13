@@ -31,7 +31,7 @@ ZH = ROOT / "content" / "zh"
 ZH_NUMERICS = ZH / "numerics"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.24.0"
+SITE_VERSION = "v0.24.1"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -682,6 +682,85 @@ def ssh_spectrum_svg(claim: dict[str, Any], runs: list[dict[str, Any]]) -> str:
     return "".join(parts)
 
 
+def heisenberg_dmrg_svg(claim: dict[str, Any], runs: list[dict[str, Any]]) -> str:
+    if claim.get("claim_id") != "claim-heisenberg-chain-ground-energy":
+        return ""
+    cases = [case for run in runs for case in run.get("results", [])]
+    if not cases:
+        return ""
+    by_n = {}
+    for case in cases:
+        by_n.setdefault(int(case["n_sites"]), []).append(case)
+    ns = sorted(by_n)
+    width, height = 760, 330
+    panel_a = (64, 350)
+    panel_b = (450, 736)
+    top, bottom = 48, 270
+    parts = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-labelledby="dmrg-title dmrg-desc">',
+        '<title id="dmrg-title">Heisenberg DMRG benchmark</title>',
+        '<desc id="dmrg-desc">Left: DMRG and exact ground-state energy versus N. Right: absolute energy error versus bond dimension at N=10.</desc>',
+        f'<rect x="0" y="0" width="{width}" height="{height}" fill="#ffffff"/>',
+    ]
+    # Panel A: energy vs N
+    x0, x1 = panel_a
+    energies = [float(case["energy"]) for case in cases]
+    ymin = min(energies) - 0.5
+    ymax = max(energies) + 0.5
+    if abs(ymax - ymin) < 1e-9:
+        ymax = ymin + 1.0
+    def ax(n: int, index: int) -> float:
+        return x0 + (x1 - x0) * index / max(len(ns) - 1, 1)
+    def ay(value: float) -> float:
+        return top + (ymax - value) / (ymax - ymin) * (bottom - top)
+    parts.extend([
+        f'<line x1="{x0}" y1="{top}" x2="{x0}" y2="{bottom}" stroke="#8a96a3"/>',
+        f'<line x1="{x0}" y1="{bottom}" x2="{x1}" y2="{bottom}" stroke="#8a96a3"/>',
+        f'<text x="{x0}" y="24" font-size="12" fill="#17212b">Ground-state energy vs N</text>',
+    ])
+    for index, n in enumerate(ns):
+        x = ax(n, index)
+        case = max(by_n[n], key=lambda item: int(item["chi_max"]))
+        ed = float(case["ed_energy"])
+        dmrg = float(case["energy"])
+        parts.append(f'<text x="{x:.2f}" y="{bottom + 22}" text-anchor="middle" font-size="12" fill="#5b6b78">N={n}</text>')
+        parts.append(f'<circle cx="{x:.2f}" cy="{ay(dmrg):.2f}" r="5" fill="#155eef"/>')
+        parts.append(f'<line x1="{x-5:.2f}" y1="{ay(ed)-5:.2f}" x2="{x+5:.2f}" y2="{ay(ed)+5:.2f}" stroke="#a51d2d" stroke-width="2"/>')
+        parts.append(f'<line x1="{x+5:.2f}" y1="{ay(ed)-5:.2f}" x2="{x-5:.2f}" y2="{ay(ed)+5:.2f}" stroke="#a51d2d" stroke-width="2"/>')
+    # Panel B: error vs chi at N=10
+    b0, b1 = panel_b
+    n10 = by_n.get(10, [])
+    n10.sort(key=lambda item: int(item["chi_max"]))
+    errors = [max(float(case["abs_energy_error"]), 1e-16) for case in n10]
+    logs = [__import__("math").log10(value) for value in errors]
+    log_min = min(logs + [-16.0]) - 1
+    log_max = max(logs + [-2.0]) + 1
+    def bx(index: int) -> float:
+        return b0 + (b1 - b0) * index / max(len(n10) - 1, 1)
+    def by(value: float) -> float:
+        return top + (log_max - value) / (log_max - log_min) * (bottom - top)
+    parts.extend([
+        f'<line x1="{b0}" y1="{top}" x2="{b0}" y2="{bottom}" stroke="#8a96a3"/>',
+        f'<line x1="{b0}" y1="{bottom}" x2="{b1}" y2="{bottom}" stroke="#8a96a3"/>',
+        f'<text x="{b0}" y="24" font-size="12" fill="#17212b">|E_DMRG - E_ED| at N=10</text>',
+    ])
+    for index, case in enumerate(n10):
+        x = bx(index)
+        value = max(float(case["abs_energy_error"]), 1e-16)
+        y = by(__import__("math").log10(value))
+        parts.append(f'<text x="{x:.2f}" y="{bottom + 22}" text-anchor="middle" font-size="12" fill="#5b6b78">chi={case["chi_max"]}</text>')
+        parts.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="5" fill="#155eef"/>')
+        parts.append(f'<text x="{x:.2f}" y="{y-12:.2f}" text-anchor="middle" font-size="10" fill="#5b6b78">{value:.1e}</text>')
+    for log_tick in (-15, -10, -5, 0):
+        if log_min <= log_tick <= log_max:
+            y = by(log_tick)
+            parts.append(f'<text x="{b0-10}" y="{y+4:.2f}" text-anchor="end" font-size="11" fill="#5b6b78">1e{log_tick}</text>')
+    parts.append(f'<circle cx="{x0}" cy="316" r="4" fill="#155eef"/><text x="{x0+10}" y="320" font-size="11" fill="#5b6b78">DMRG</text>')
+    parts.append(f'<line x1="{x0+70}" y1="312" x2="{x0+80}" y2="322" stroke="#a51d2d" stroke-width="2"/><line x1="{x0+80}" y1="312" x2="{x0+70}" y2="322" stroke="#a51d2d" stroke-width="2"/><text x="{x0+86}" y="320" font-size="11" fill="#5b6b78">exact</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+
 def feedback_section(claim: dict[str, Any], lang: str) -> str:
     feedback_id = claim["claim_id"]
     page_url = (
@@ -723,22 +802,29 @@ def feedback_section(claim: dict[str, Any], lang: str) -> str:
 
 
 def numerical_code_section(claim: dict[str, Any], runs: list[dict[str, Any]]) -> str:
-    if claim.get("claim_id") != "claim-ssh-chain-spectrum" or not runs:
+    packages = {
+        "claim-ssh-chain-spectrum": ("ssh_chain_ed", ["model.py", "ed.py", "run.py"], "model.py"),
+        "claim-heisenberg-chain-ground-energy": ("heisenberg_dmrg", ["model.py", "dmrg.py", "run.py"], "dmrg.py"),
+    }
+    if claim.get("claim_id") not in packages or not runs:
         return ""
+    package, filenames, excerpt_name = packages[claim["claim_id"]]
     run = runs[0]
     commit = run["code"]["commit"].replace("-dirty", "")
-    base = f"https://github.com/jiyanjiang/loomsciformal/blob/{commit}/numerics/ssh_chain_ed"
-    model_path = ROOT / "numerics" / "ssh_chain_ed" / "model.py"
+    base = f"https://github.com/jiyanjiang/loomsciformal/blob/{commit}/numerics/{package}"
+    excerpt_path = ROOT / "numerics" / package / excerpt_name
     excerpt = ""
-    if model_path.exists():
-        excerpt = "\n".join(model_path.read_text(encoding="utf-8").splitlines()[:36])
+    if excerpt_path.exists():
+        excerpt = "\n".join(excerpt_path.read_text(encoding="utf-8").splitlines()[:40])
+    links = " · ".join(
+        f'<a href="{html.escape(base)}/{name}" target="_blank" rel="noopener">{name}</a>'
+        for name in filenames
+    )
     return f'''
 <section class="formal-section">
   <div class="formal-section-head"><h2>Code</h2><span>agent-readable</span></div>
-  <p><a href="{html.escape(base)}/model.py" target="_blank" rel="noopener">model.py</a> ·
-  <a href="{html.escape(base)}/ed.py" target="_blank" rel="noopener">ed.py</a> ·
-  <a href="{html.escape(base)}/run.py" target="_blank" rel="noopener">run.py</a></p>
-  <details class="formal-details"><summary>View model.py excerpt</summary>
+  <p>{links}</p>
+  <details class="formal-details"><summary>View {html.escape(excerpt_name)} excerpt</summary>
   <pre class="formal-code"><code>{html.escape(excerpt)}</code></pre></details>
 </section>
 '''
@@ -822,12 +908,21 @@ def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str
         f'<span>what and why</span></div><div class="formal-prose">{render_markdown(narrative)}</div></section>'
         if narrative else ""
     )
-    figure_svg = ssh_spectrum_svg(claim, runs)
+    figure_svg = ssh_spectrum_svg(claim, runs) or heisenberg_dmrg_svg(claim, runs)
+    if claim.get("claim_id") == "claim-heisenberg-chain-ground-energy":
+        figure_caption = (
+            "Left: DMRG and exact ground-state energy versus N. "
+            "Right: absolute energy error versus bond dimension at N=10."
+        )
+    else:
+        figure_caption = (
+            "Sorted single-particle eigenvalues at v=0 for M=1 to 4. "
+            "Red points are zero modes; blue points are dimer modes."
+        )
     figure_html = (
         f'<section class="formal-section"><div class="formal-section-head"><h2>Figure</h2>'
         f'<span>generated from run data</span></div><figure class="formal-figure">{figure_svg}'
-        f'<figcaption>Sorted single-particle eigenvalues at v=0 for M=1 to 4. '
-        f'Red points are zero modes; blue points are dimer modes.</figcaption></figure></section>'
+        f'<figcaption>{html.escape(figure_caption)}</figcaption></figure></section>'
         if figure_svg else ""
     )
     code_html = numerical_code_section(claim, runs)
@@ -1073,11 +1168,15 @@ def render_numerical_page_zh(
         f'<span>算什么、为什么</span></div><div class="formal-prose">{render_markdown(narrative)}</div></section>'
         if narrative else ""
     )
-    figure_svg = ssh_spectrum_svg(claim, runs)
+    figure_svg = ssh_spectrum_svg(claim, runs) or heisenberg_dmrg_svg(claim, runs)
+    if claim.get("claim_id") == "claim-heisenberg-chain-ground-energy":
+        figure_caption = "左：DMRG 与精确对角化的基态能量随 $N$ 变化；右：$N=10$ 时能量误差随 bond dimension 变化。"
+    else:
+        figure_caption = "$v=0$ 时 $M=1$ 到 $4$ 的单粒子本征值。红点是零模，蓝点是二聚体模。"
     figure_html = (
         f'<section class="formal-section"><div class="formal-section-head"><h2>图</h2>'
         f'<span>由 run 数据生成</span></div><figure class="formal-figure">{figure_svg}'
-        f'<figcaption>$v=0$ 时 $M=1$ 到 $4$ 的单粒子本征值。红点是零模，蓝点是二聚体模。</figcaption></figure></section>'
+        f'<figcaption>{figure_caption}</figcaption></figure></section>'
         if figure_svg else ""
     )
     code_html = numerical_code_section(claim, runs)
