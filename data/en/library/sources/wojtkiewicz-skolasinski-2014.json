@@ -1,0 +1,26 @@
+{
+  "abstract": "The Lieb-Schupp inequality is the inequality between ground state en- ergies\nof certain antiferromagnetic Heisenberg spin systems. In our paper, the\nnumerical value of energy difference given by Lieb-Schupp inequality has been\ntested for spin systems in various geometries: chains, ladders and\nquasi-two-dimensional lattices. It turned out that this energy difference was\nstrongly dependent on the class of the system. The relation between this\ndifference and a fall-off of a correlation function has been empirically found\nand formulated as a conjecture.",
+  "authors": [
+    "Jacek Wojtkiewicz",
+    "Rafał Skolasiński"
+  ],
+  "identifiers": {
+    "arxiv_id": "1410.5322",
+    "doi": "10.1016/j.physa.2014.09.042",
+    "openalex_id": "https://openalex.org/W2013525284"
+  },
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "local_corpus": {
+    "corpus": "sci365",
+    "record_id": "1410.5322",
+    "snapshot": "sci365/data/sci365.duckdb"
+  },
+  "notes": "Resolved from local arXiv metadata; OpenAlex enrichment is optional. Source review remains pending.",
+  "review_status": "pending",
+  "schema": "loomsci.source.v1",
+  "source_id": "wojtkiewicz-skolasinski-2014",
+  "source_type": "paper",
+  "title": "Inequalities between ground-state energies of Heisenberg models",
+  "url": "https://arxiv.org/abs/1410.5322",
+  "year": 2014
+}

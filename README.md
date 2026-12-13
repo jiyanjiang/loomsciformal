@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **N1.2 complete numerical templates, v0.24.1**.
+Current release node: **N2.1 source adapter and Table I reproduction, v0.25.0**.
 The formal M2b.1 node remains v0.21.1; source review remains pending and the
 English human edition remains future work.
 
@@ -453,3 +453,11 @@ The N1.2 template now covers both numerical modules: `ssh-chain-ed` and
 `heisenberg-dmrg`. Each has a natural-language narrative, an inline SVG figure,
 a code section, and one claim-level feedback target shared by English and
 Chinese pages.
+
+
+## N2.1 paper reproduction
+
+The first real paper reproduction is Table I of Wojtkiewicz and Skolasiński
+(2014), arXiv:1410.5322: open-chain Heisenberg ground-state energies for
+N=6,8,10. The source card, reference values, run comparison, and pending
+source-review status are recorded in the numerical library.

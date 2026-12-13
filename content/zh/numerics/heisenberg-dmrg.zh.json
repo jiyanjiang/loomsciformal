@@ -8,8 +8,8 @@
     "DMRG 一致是数值证据，不是 Lean 证明。",
     "对照对象是精确对角化，不是论文图的数字化比较。"
   ],
-  "reproduction_title": "开边界 Heisenberg 链的 DMRG 基态能量",
-  "reproduction_target": "基态能量和 bond-dimension 收敛，与精确对角化对照。",
+  "reproduction_title": "开边界 Heisenberg 链基态能量：Table I 复现",
+  "reproduction_target": "Wojtkiewicz 与 Skolasiński (2014) Table I：$N=6,8,10$ 的开链基态能量",
   "labels": {
     "status": "状态轴",
     "claim": "主张",
@@ -28,8 +28,9 @@
   },
   "observable": "基态能量与 bond-dimension 收敛",
   "reproduction_limitations": [
-    "不是特定论文图的数字化复现",
+    "只复现 Table I 中 N=6,8,10 的数值",
     "只覆盖有限尺寸",
-    "来源审阅仍为 pending"
+    "来源审阅仍为 pending",
+    "不声称复现整篇论文或论文图"
   ]
 }

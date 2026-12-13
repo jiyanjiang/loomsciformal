@@ -94,10 +94,15 @@ def write_json(path: Path, value: Any) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def validate_sources(source_refs: list[Any], references: dict[str, Any], label: str) -> None:
+def validate_sources(
+    source_refs: list[Any],
+    references: dict[str, Any],
+    source_ids: set[str],
+    label: str,
+) -> None:
     for ref in source_refs:
         require_string(ref, f"{label}: source_ref")
-        require(ref in references, f"{label}: unknown source_ref {ref}")
+        require(ref in references or ref in source_ids, f"{label}: unknown source_ref {ref}")
 
 
 def load_collection(name: str) -> dict[str, dict[str, Any]]:
@@ -109,6 +114,7 @@ def load_collection(name: str) -> dict[str, dict[str, Any]]:
         "claims": "claim_id",
         "runs": "run_id",
         "reproductions": "reproduction_id",
+        "sources": "source_id",
     }[name]
     for path in sorted(directory.glob("*.json")):
         record = load_json(path)
@@ -118,7 +124,7 @@ def load_collection(name: str) -> dict[str, dict[str, Any]]:
     return records
 
 
-def validate_model(model: dict[str, Any], chapter_ids: set[str], theorem_ids: set[str], references: dict[str, Any]) -> None:
+def validate_model(model: dict[str, Any], chapter_ids: set[str], theorem_ids: set[str], references: dict[str, Any], source_ids: set[str]) -> None:
     label = f"model {model.get('model_id')}"
     require(model.get("schema") == "loomsci.numerical.model.v1", f"{label}: invalid schema")
     require_string(model.get("title"), f"{label}: title")
@@ -131,7 +137,7 @@ def validate_model(model: dict[str, Any], chapter_ids: set[str], theorem_ids: se
     formal_refs = require_list(model.get("formal_refs"), f"{label}: formal_refs", 1)
     for ref in formal_refs:
         require(ref in chapter_ids or ref in theorem_ids, f"{label}: unknown formal_ref {ref}")
-    validate_sources(require_list(model.get("source_refs"), f"{label}: source_refs", 1), references, label)
+    validate_sources(require_list(model.get("source_refs"), f"{label}: source_refs", 1), references, source_ids, label)
 
 
 def validate_claim(
@@ -140,6 +146,7 @@ def validate_claim(
     theorem_by_id: dict[str, dict[str, Any]],
     reproductions: dict[str, dict[str, Any]],
     references: dict[str, Any],
+    source_ids: set[str],
 ) -> None:
     label = f"claim {claim.get('claim_id')}"
     require(claim.get("schema") == "loomsci.numerical.claim.v1", f"{label}: invalid schema")
@@ -162,7 +169,7 @@ def validate_claim(
         require_string(ref, f"{label}: run_ref")
     for ref in require_list(claim.get("reproduction_refs"), f"{label}: reproduction_refs"):
         require(ref in reproductions, f"{label}: unknown reproduction_ref {ref}")
-    validate_sources(require_list(claim.get("source_refs"), f"{label}: source_refs", 1), references, label)
+    validate_sources(require_list(claim.get("source_refs"), f"{label}: source_refs", 1), references, source_ids, label)
     require_list(claim.get("limitations"), f"{label}: limitations", 1)
     columns = claim.get("result_columns")
     if columns is not None:
@@ -232,11 +239,12 @@ def validate_reproduction(
     reproduction: dict[str, Any],
     claims: dict[str, dict[str, Any]],
     references: dict[str, Any],
+    source_ids: set[str],
 ) -> None:
     label = f"reproduction {reproduction.get('reproduction_id')}"
     require(reproduction.get("schema") == "loomsci.numerical.reproduction.v1", f"{label}: invalid schema")
     require_string(reproduction.get("title"), f"{label}: title")
-    validate_sources(require_list(reproduction.get("source_refs"), f"{label}: source_refs", 1), references, label)
+    validate_sources(require_list(reproduction.get("source_refs"), f"{label}: source_refs", 1), references, source_ids, label)
     for claim_id in require_list(reproduction.get("claim_ids"), f"{label}: claim_ids", 1):
         require(claim_id in claims, f"{label}: unknown claim_id {claim_id}")
     require_string(reproduction.get("target"), f"{label}: target")
@@ -323,11 +331,24 @@ def enrich(
         reproduction["run_refs"] = linked_runs
 
 
+def validate_source(source: dict[str, Any]) -> None:
+    label = f"source {source.get('source_id')}"
+    require(source.get("schema") == "loomsci.source.v1", f"{label}: invalid schema")
+    require_string(source.get("title"), f"{label}: title")
+    require_list(source.get("authors"), f"{label}: authors", 1)
+    require_string(source.get("url"), f"{label}: url")
+    require(source.get("source_type") in {"paper", "book", "review", "dataset", "software", "other"}, f"{label}: source_type")
+    require(isinstance(source.get("year"), int), f"{label}: year")
+    require(isinstance(source.get("identifiers"), dict), f"{label}: identifiers")
+    require(source.get("review_status") in {"pending", "reviewed", "flagged"}, f"{label}: review_status")
+
+
 def write_fact_layer(
     models_list: list[dict[str, Any]],
     claims_list: list[dict[str, Any]],
     runs_list: list[dict[str, Any]],
     reproductions_list: list[dict[str, Any]],
+    sources_list: list[dict[str, Any]],
     updated_at: str,
 ) -> None:
     if FACTS.exists():
@@ -409,10 +430,12 @@ def write_fact_layer(
         "claim_count": len(fact_claims),
         "run_count": len(runs_list),
         "reproduction_count": len(fact_reproductions),
+        "source_count": len(sources_list),
         "models": "/formal/data/facts/library/models.json",
         "claims": "/formal/data/facts/library/claims.json",
         "runs": "/formal/data/facts/library/runs.json",
         "reproductions": "/formal/data/facts/library/reproductions.json",
+        "sources": "/formal/data/facts/library/sources.json",
         "views": {
             "en": "/formal/data/en/library/index.json",
             "zh": "/formal/zh/numerics/",
@@ -424,6 +447,7 @@ def write_fact_layer(
     write_json(FACTS / "library" / "claims.json", {"schema": "loomsci.facts.claims.v1", "updated_at": updated_at, "claims": fact_claims})
     write_json(FACTS / "library" / "runs.json", {"schema": "loomsci.facts.runs.v1", "updated_at": updated_at, "runs": runs_list})
     write_json(FACTS / "library" / "reproductions.json", {"schema": "loomsci.facts.reproductions.v1", "updated_at": updated_at, "reproductions": fact_reproductions})
+    write_json(FACTS / "library" / "sources.json", {"schema": "loomsci.facts.sources.v1", "updated_at": updated_at, "sources": sources_list})
     write_json(
         FEEDBACK / "index.json",
         {
@@ -450,18 +474,22 @@ def build() -> int:
     claims = load_collection("claims")
     runs = load_collection("runs")
     reproductions = load_collection("reproductions")
+    sources = load_collection("sources")
 
     require(models, "no models found")
     require(claims, "no claims found")
 
+    for source in sources.values():
+        validate_source(source)
+    source_ids = set(sources)
     for model in models.values():
-        validate_model(model, chapter_ids, set(theorem_by_id), references)
+        validate_model(model, chapter_ids, set(theorem_by_id), references, source_ids)
     for claim in claims.values():
-        validate_claim(claim, models, theorem_by_id, reproductions, references)
+        validate_claim(claim, models, theorem_by_id, reproductions, references, source_ids)
     for run in runs.values():
         validate_run(run, models, claims)
     for reproduction in reproductions.values():
-        validate_reproduction(reproduction, claims, references)
+        validate_reproduction(reproduction, claims, references, source_ids)
 
     enrich(models, claims, runs, reproductions, theorem_by_id)
 
@@ -473,6 +501,7 @@ def build() -> int:
     claims_list = sorted(claims.values(), key=lambda item: item["claim_id"])
     runs_list = sorted(runs.values(), key=lambda item: item["run_id"])
     reproductions_list = sorted(reproductions.values(), key=lambda item: item["reproduction_id"])
+    sources_list = sorted(sources.values(), key=lambda item: item["source_id"])
 
     index = {
         "schema": "loomsci.numerical.index.v1",
@@ -482,10 +511,12 @@ def build() -> int:
         "claim_count": len(claims_list),
         "run_count": len(runs_list),
         "reproduction_count": len(reproductions_list),
+        "source_count": len(sources_list),
         "models": "/formal/data/en/library/models.json",
         "claims": "/formal/data/en/library/claims.json",
         "runs": "/formal/data/en/library/runs.json",
         "reproductions": "/formal/data/en/library/reproductions.json",
+        "sources": "/formal/data/en/library/sources.json",
         "html": "/formal/numerics/",
     }
     write_json(OUT / "index.json", index)
@@ -493,6 +524,7 @@ def build() -> int:
     write_json(OUT / "claims.json", {"schema": "loomsci.numerical.claims.v1", "language": "en", "updated_at": updated_at, "claims": claims_list})
     write_json(OUT / "runs.json", {"schema": "loomsci.numerical.runs.v1", "language": "en", "updated_at": updated_at, "runs": runs_list})
     write_json(OUT / "reproductions.json", {"schema": "loomsci.numerical.reproductions.v1", "language": "en", "updated_at": updated_at, "reproductions": reproductions_list})
+    write_json(OUT / "sources.json", {"schema": "loomsci.sources.v1", "language": "en", "updated_at": updated_at, "sources": sources_list})
     for model in models_list:
         write_json(OUT / "models" / f"{model['model_id']}.json", model)
     for claim in claims_list:
@@ -501,8 +533,10 @@ def build() -> int:
         write_json(OUT / "runs" / f"{run['run_id']}.json", run)
     for reproduction in reproductions_list:
         write_json(OUT / "reproductions" / f"{reproduction['reproduction_id']}.json", reproduction)
+    for source in sources_list:
+        write_json(OUT / "sources" / f"{source['source_id']}.json", source)
 
-    write_fact_layer(models_list, claims_list, runs_list, reproductions_list, updated_at)
+    write_fact_layer(models_list, claims_list, runs_list, reproductions_list, sources_list, updated_at)
 
     llms = LLMS.read_text(encoding="utf-8")
     marker = "## Numerical layer"
@@ -516,7 +550,10 @@ def build() -> int:
 - /formal/data/en/library/claims.json
 - /formal/data/en/library/runs.json
 - /formal/data/en/library/reproductions.json
+- /formal/data/en/library/sources.json
 """
+        for source in sources_list:
+            llms += f"- /formal/data/en/library/sources/{source['source_id']}.json\n"
         for claim in claims_list:
             llms += f"- /formal/data/en/library/claims/{claim['claim_id']}.json\n"
         for run in runs_list:

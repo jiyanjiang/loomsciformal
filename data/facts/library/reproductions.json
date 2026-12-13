@@ -5,9 +5,9 @@
         "claim-heisenberg-chain-ground-energy"
       ],
       "comparison": {
-        "kind": "independent_method",
+        "kind": "paper_table",
         "metric": "abs_energy_error",
-        "notes": "DMRG is compared with dense exact diagonalization for N <= 10; the N = 10 chi = 16/32 pair checks bond-dimension stability.",
+        "notes": "Paper Table I values (12 decimals) are compared with the DMRG/ED results for N=6,8,10; DMRG chi=16 at N=10 is the limiting point.",
         "tolerance": 1e-08
       },
       "reproduction_id": "rep-heisenberg-dmrg",
@@ -15,9 +15,7 @@
         "heisenberg-dmrg-6abe2b5b6c45"
       ],
       "source_refs": [
-        "heisenberg-1928",
-        "white-1992-dmrg",
-        "schollwock-2011-dmrg"
+        "wojtkiewicz-skolasinski-2014"
       ],
       "status": "quantitative"
     },

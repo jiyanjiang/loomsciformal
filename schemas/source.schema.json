@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.loomsci.com/formal/schemas/source.schema.json",
+  "title": "LoomSci source record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source_id",
+    "title",
+    "authors",
+    "year",
+    "source_type",
+    "url",
+    "identifiers",
+    "review_status"
+  ],
+  "properties": {
+    "schema": {"const": "loomsci.source.v1"},
+    "source_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "title": {"type": "string", "minLength": 1},
+    "authors": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "year": {"type": "integer"},
+    "source_type": {"enum": ["paper", "book", "review", "dataset", "software", "other"]},
+    "url": {"type": "string", "minLength": 1},
+    "identifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "arxiv_id": {"type": "string"},
+        "doi": {"type": "string"},
+        "pmid": {"type": "string"},
+        "openalex_id": {"type": "string"},
+        "isbn": {"type": "string"}
+      }
+    },
+    "license": {"type": "string"},
+    "abstract": {"type": "string"},
+    "local_corpus": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "corpus": {"type": "string"},
+        "record_id": {"type": "string"},
+        "snapshot": {"type": "string"}
+      }
+    },
+    "review_status": {"enum": ["pending", "reviewed", "flagged"]},
+    "notes": {"type": "string"}
+  }
+}

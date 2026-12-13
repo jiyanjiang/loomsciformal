@@ -9,6 +9,8 @@
   "run_count": 2,
   "runs": "/formal/data/facts/library/runs.json",
   "schema": "loomsci.facts.index.v1",
+  "source_count": 1,
+  "sources": "/formal/data/facts/library/sources.json",
   "updated_at": "2026-12-12",
   "views": {
     "en": "/formal/data/en/library/index.json",

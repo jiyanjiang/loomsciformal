@@ -11,7 +11,7 @@
         "finite sizes only; no thermodynamic-limit claim",
         "isotropic nearest-neighbor model only",
         "DMRG agreement is numerical evidence, not a Lean proof",
-        "the comparison is against exact diagonalization, not a digitized paper figure"
+        "the reproduction covers Table I values for N=6, 8, 10 only"
       ],
       "model_id": "heisenberg-chain",
       "model_title": "Open spin-1/2 Heisenberg chain",
@@ -65,7 +65,8 @@
       "source_refs": [
         "heisenberg-1928",
         "white-1992-dmrg",
-        "schollwock-2011-dmrg"
+        "schollwock-2011-dmrg",
+        "wojtkiewicz-skolasinski-2014"
       ],
       "source_review_status": "pending",
       "statement": "For the open spin-1/2 Heisenberg chain with isotropic nearest-neighbor exchange J = 1, finite-system DMRG with bond dimensions chi = 16 and 32 reproduces the exact ground-state energy for N = 6, 8, and 10 within 1e-8, and the N = 10 result is stable under a bond-dimension increase.",

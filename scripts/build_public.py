@@ -31,7 +31,7 @@ ZH = ROOT / "content" / "zh"
 ZH_NUMERICS = ZH / "numerics"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.24.1"
+SITE_VERSION = "v0.25.0"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -229,16 +229,20 @@ def load_library() -> dict[str, Any] | None:
     claims = load_json(LIBRARY / "claims.json")["claims"]
     runs = load_json(LIBRARY / "runs.json")["runs"]
     reproductions = load_json(LIBRARY / "reproductions.json")["reproductions"]
+    sources_path = LIBRARY / "sources.json"
+    sources = load_json(sources_path)["sources"] if sources_path.exists() else []
     return {
         "index": index,
         "models": models,
         "claims": claims,
         "runs": runs,
         "reproductions": reproductions,
+        "sources": sources,
         "model_by_id": {item["model_id"]: item for item in models},
         "claim_by_id": {item["claim_id"]: item for item in claims},
         "run_by_id": {item["run_id"]: item for item in runs},
         "reproduction_by_id": {item["reproduction_id"]: item for item in reproductions},
+        "source_by_id": {item["source_id"]: item for item in sources},
     }
 
 
@@ -880,14 +884,55 @@ def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str
             limitations = "".join(
                 f"<li>{html.escape(str(item))}</li>" for item in reproduction.get("limitations", [])
             )
+            source_html = ""
+            for source_id in reproduction.get("source_refs", []):
+                source = library.get("source_by_id", {}).get(source_id, {})
+                if source:
+                    identifiers = source.get("identifiers", {})
+                    links = []
+                    if identifiers.get("arxiv_id"):
+                        links.append(f'<a href="https://arxiv.org/abs/{html.escape(identifiers["arxiv_id"])}" target="_blank" rel="noopener">arXiv:{html.escape(identifiers["arxiv_id"])}</a>')
+                    if identifiers.get("doi"):
+                        links.append(f'<a href="https://doi.org/{html.escape(identifiers["doi"])}" target="_blank" rel="noopener">DOI</a>')
+                    source_html += f'<p><b>Source:</b> {html.escape(source.get("title", source_id))} · {" · ".join(links)}</p>'
+                else:
+                    source_html += f'<p><b>Source:</b> <code>{html.escape(source_id)}</code></p>'
+            ref_rows = ""
+            reference_values = reproduction.get("reference_values", [])
+            if reference_values:
+                by_n = {
+                    int(case["n_sites"]): case
+                    for run in runs
+                    for case in run.get("results", [])
+                }
+                rows = []
+                for ref in reference_values:
+                    n_sites = int(ref["n_sites"])
+                    case = by_n.get(n_sites, {})
+                    value = case.get("energy")
+                    diff = abs(float(value) - float(ref["energy"])) if isinstance(value, (int, float)) else None
+                    rows.append(
+                        f"<tr><td>{n_sites}</td><td>{float(ref['energy']):.12f}</td>"
+                        f"<td>{float(value):.12f}</td><td>{diff:.3e}</td>"
+                        f"<td>{pill('passed' if diff is not None and diff <= float(comparison.get('tolerance', 1e-8)) else 'failed')}</td></tr>"
+                        if isinstance(value, (int, float)) and diff is not None else
+                        f"<tr><td>{n_sites}</td><td>{float(ref['energy']):.12f}</td><td>n/a</td><td>n/a</td><td>{pill('failed')}</td></tr>"
+                    )
+                ref_rows = (
+                    '<div class="formal-table-wrap"><table class="formal-table"><thead><tr>'
+                    '<th>N</th><th>paper E</th><th>this run E</th><th>|ΔE|</th><th>status</th>'
+                    f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+                )
             reproduction_blocks.append(
                 f"<div class=\"formal-edge-card\"><div class=\"formal-card-top\">"
                 f"<span>REPRODUCTION</span><span>{pill(reproduction.get('status'))}</span></div>"
                 f"<h3>{html.escape(reproduction['title'])}</h3>"
+                f"{source_html}"
                 f"<p><b>Target:</b> {html.escape(reproduction.get('target', ''))}</p>"
                 f"<p><b>Comparison:</b> <code>{html.escape(str(comparison.get('kind', '')))}</code> · "
                 f"{html.escape(str(comparison.get('metric', '')))} · tolerance "
                 f"<code>{html.escape(str(comparison.get('tolerance', '')))}</code></p>"
+                f"{ref_rows}"
                 f"<ul class=\"formal-list\">{limitations}</ul></div>"
             )
         reproduction_html = "".join(reproduction_blocks)
@@ -1143,14 +1188,56 @@ def render_numerical_page_zh(
             limitations_html = "".join(
                 f"<li>{html.escape(str(item))}</li>" for item in reproduction_limitations
             )
+            source_html = ""
+            for source_id in reproduction.get("source_refs", []):
+                source = library.get("source_by_id", {}).get(source_id, {})
+                if source:
+                    identifiers = source.get("identifiers", {})
+                    links = []
+                    if identifiers.get("arxiv_id"):
+                        links.append(f'<a href="https://arxiv.org/abs/{html.escape(identifiers["arxiv_id"])}" target="_blank" rel="noopener">arXiv:{html.escape(identifiers["arxiv_id"])}</a>')
+                    if identifiers.get("doi"):
+                        links.append(f'<a href="https://doi.org/{html.escape(identifiers["doi"])}" target="_blank" rel="noopener">DOI</a>')
+                    source_html += f'<p><b>来源：</b>{html.escape(source.get("title", source_id))} · {" · ".join(links)}</p>'
+                else:
+                    source_html += f'<p><b>来源：</b><code>{html.escape(source_id)}</code></p>'
+            ref_rows = ""
+            reference_values = reproduction.get("reference_values", [])
+            if reference_values:
+                by_n = {
+                    int(case["n_sites"]): case
+                    for run in runs
+                    for case in run.get("results", [])
+                }
+                rows = []
+                for ref in reference_values:
+                    n_sites = int(ref["n_sites"])
+                    case = by_n.get(n_sites, {})
+                    value = case.get("energy")
+                    if isinstance(value, (int, float)):
+                        diff = abs(float(value) - float(ref["energy"]))
+                        rows.append(
+                            f"<tr><td>{n_sites}</td><td>{float(ref['energy']):.12f}</td>"
+                            f"<td>{float(value):.12f}</td><td>{diff:.3e}</td>"
+                            f"<td>{pill('passed' if diff <= float(comparison.get('tolerance', 1e-8)) else 'failed')}</td></tr>"
+                        )
+                    else:
+                        rows.append(f"<tr><td>{n_sites}</td><td>{float(ref['energy']):.12f}</td><td>n/a</td><td>n/a</td><td>{pill('failed')}</td></tr>")
+                ref_rows = (
+                    '<div class="formal-table-wrap"><table class="formal-table"><thead><tr>'
+                    '<th>N</th><th>论文 E</th><th>本 run E</th><th>|ΔE|</th><th>状态</th>'
+                    f'</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+                )
             blocks.append(
                 f'<div class="formal-edge-card"><div class="formal-card-top">'
                 f'<span>复现</span><span>{pill(reproduction.get("status"))}</span></div>'
                 f'<h3>{html.escape(overlay.get("reproduction_title", reproduction["title"]))}</h3>'
+                f'{source_html}'
                 f'<p><b>目标：</b>{html.escape(overlay.get("reproduction_target", reproduction.get("target", "")))}</p>'
                 f'<p><b>比较：</b><code>{html.escape(str(comparison.get("kind", "")))}</code> · '
                 f'{html.escape(str(comparison.get("metric", "")))} · 容差 '
                 f'<code>{html.escape(str(comparison.get("tolerance", "")))}</code></p>'
+                f'{ref_rows}'
                 f'<ul class="formal-list">{limitations_html}</ul></div>'
             )
         reproduction_html = "".join(blocks)
@@ -2367,7 +2454,7 @@ def build_numerical_artifact(out: Path) -> Path:
             path = ROOT / rel
             if path.exists():
                 tar.add(path, arcname=rel)
-        for rel in ("schemas", "library", "numerics", "content/zh/numerics", "data/facts", "data/en/feedback"):
+        for rel in ("schemas", "library", "numerics", "content/en/numerics", "content/zh/numerics", "data/facts", "data/en/feedback"):
             path = ROOT / rel
             if path.exists():
                 include(path, rel)

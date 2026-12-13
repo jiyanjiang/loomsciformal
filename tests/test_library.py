@@ -61,3 +61,17 @@ class FactLayerTest(unittest.TestCase):
             self.assertIn("views", claim)
         feedback = json.loads((ROOT / "data" / "en" / "feedback" / "index.json").read_text(encoding="utf-8"))
         self.assertEqual(set(feedback["pages"]), {claim["claim_id"] for claim in claims})
+
+
+class SourceLayerTest(unittest.TestCase):
+    def test_source_card_and_reference_values(self) -> None:
+        sources = json.loads((ROOT / "data" / "en" / "library" / "sources.json").read_text(encoding="utf-8"))["sources"]
+        self.assertGreaterEqual(len(sources), 1)
+        source = next(item for item in sources if item["source_id"] == "wojtkiewicz-skolasinski-2014")
+        self.assertEqual(source["identifiers"]["arxiv_id"], "1410.5322")
+        self.assertEqual(source["review_status"], "pending")
+        reproduction = json.loads(
+            (ROOT / "data" / "en" / "library" / "reproductions" / "rep-heisenberg-dmrg.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(reproduction["comparison"]["kind"], "paper_table")
+        self.assertEqual(len(reproduction["reference_values"]), 3)

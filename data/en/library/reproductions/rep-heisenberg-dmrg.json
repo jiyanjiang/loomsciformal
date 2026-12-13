@@ -3,15 +3,30 @@
     "claim-heisenberg-chain-ground-energy"
   ],
   "comparison": {
-    "kind": "independent_method",
+    "kind": "paper_table",
     "metric": "abs_energy_error",
-    "notes": "DMRG is compared with dense exact diagonalization for N <= 10; the N = 10 chi = 16/32 pair checks bond-dimension stability.",
+    "notes": "Paper Table I values (12 decimals) are compared with the DMRG/ED results for N=6,8,10; DMRG chi=16 at N=10 is the limiting point.",
     "tolerance": 1e-08
   },
   "limitations": [
-    "not a digitized reproduction of a specific paper figure",
+    "only Table I values for N=6,8,10 are reproduced",
     "finite-size only",
-    "source review remains pending"
+    "source review remains pending",
+    "no full paper or figure reproduction is claimed"
+  ],
+  "reference_values": [
+    {
+      "energy": -2.493577133888,
+      "n_sites": 6
+    },
+    {
+      "energy": -3.374932598688,
+      "n_sites": 8
+    },
+    {
+      "energy": -4.258035207283,
+      "n_sites": 10
+    }
   ],
   "reproduction_id": "rep-heisenberg-dmrg",
   "run_refs": [
@@ -19,11 +34,10 @@
   ],
   "schema": "loomsci.numerical.reproduction.v1",
   "source_refs": [
-    "heisenberg-1928",
-    "white-1992-dmrg",
-    "schollwock-2011-dmrg"
+    "wojtkiewicz-skolasinski-2014"
   ],
   "status": "quantitative",
-  "target": "ground-state energy and bond-dimension convergence against exact diagonalization",
-  "title": "DMRG ground-state energy of the open Heisenberg chain"
+  "target": "Table I of Wojtkiewicz and Skolasiński (2014): open-chain ground-state energies for N=6, 8, 10",
+  "target_table": "Table I",
+  "title": "Open Heisenberg chain ground-state energy: Table I reproduction"
 }

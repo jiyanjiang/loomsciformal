@@ -18,13 +18,14 @@
   "source_refs": [
     "heisenberg-1928",
     "white-1992-dmrg",
-    "schollwock-2011-dmrg"
+    "schollwock-2011-dmrg",
+    "wojtkiewicz-skolasinski-2014"
   ],
   "limitations": [
     "finite sizes only; no thermodynamic-limit claim",
     "isotropic nearest-neighbor model only",
     "DMRG agreement is numerical evidence, not a Lean proof",
-    "the comparison is against exact diagonalization, not a digitized paper figure"
+    "the reproduction covers Table I values for N=6, 8, 10 only"
   ],
   "source_review_status": "pending",
   "evidence_status": "open",
