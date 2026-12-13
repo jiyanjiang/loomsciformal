@@ -177,5 +177,7 @@ At the time of this document:
 
 ## 5. Stop rule
 
-Do not add new physical models or numerical methods until N1.2 and N2.1 are
-complete. The next decision after N2.1 is N3.
+N1.2, N2.1, and N3.2 are complete. Do not add demagnetization, 2D
+micromagnetics, or a new paper reproduction without an explicit scope decision.
+The N3.2 release remains frozen; source review and the E1 English human
+edition remain open.

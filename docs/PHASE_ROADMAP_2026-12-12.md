@@ -220,14 +220,16 @@ The following are release blockers for any claim of physical confirmation:
 
 ## Current stop rule
 
-N2 is the current release node. Do not continue adding numerical methods
+N3.2 is the current release node. Do not continue adding numerical methods
 indefinitely without a scope decision. The next step requires an explicit
 choice among:
 
-1. N3 classical Monte Carlo or micromagnetics;
-2. M2b.2 global product states and energy additivity;
-3. source review and E1 English human edition.
+1. N3.3 demagnetization, shape anisotropy, or a 2D micromagnetics benchmark;
+2. an extended paper reproduction that goes beyond the analytic Bloch-wall
+   table (for example, a coercive-field or defect-pinning figure);
+3. M2b.2 global product states and energy additivity;
+4. source review and E1 English human edition.
 
-Until such a choice, the N2.1 release remains frozen. Source review remains
+Until such a choice, the N3.2 release remains frozen. Source review remains
 `pending`; `proved`, numerical `passed`, and reproduction `quantitative` must
 not be promoted to `confirmed`.
