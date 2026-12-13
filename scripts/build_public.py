@@ -29,9 +29,10 @@ DATA = ROOT / "data" / "en"
 LIBRARY = DATA / "library"
 ZH = ROOT / "content" / "zh"
 ZH_NUMERICS = ZH / "numerics"
+BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.27.1"
+SITE_VERSION = "v0.28.0"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -291,11 +292,15 @@ def inline(text: str) -> str:
     text = re.sub(r"`([^`]+)`", r"<code>\1</code>", text)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
-    text = re.sub(
-        r"\[([^\]]+)\]\((https?://[^)]+)\)",
-        r'<a href="\2" target="_blank" rel="noopener">\1</a>',
-        text,
-    )
+
+    def link(match: re.Match[str]) -> str:
+        label = match.group(1)
+        url = match.group(2)
+        if url.startswith("http"):
+            return f'<a href="{url}" target="_blank" rel="noopener">{label}</a>'
+        return f'<a href="{url}">{label}</a>'
+
+    text = re.sub(r"\[([^\]]+)\]\(((?:https?://|/)[^)]+)\)", link, text)
     return text
 
 
@@ -348,6 +353,9 @@ def render_markdown(text: str) -> str:
         if not stripped:
             flush_paragraph()
             flush_list()
+            continue
+        if list_type and list_items and raw.startswith(("  ", "\t")):
+            list_items[-1] += " " + stripped
             continue
         if stripped.startswith("### "):
             flush_paragraph()
@@ -1071,6 +1079,15 @@ def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str
                     if identifiers.get("doi"):
                         links.append(f'<a href="https://doi.org/{html.escape(identifiers["doi"])}" target="_blank" rel="noopener">DOI</a>')
                     source_html += f'<p><b>Source:</b> {html.escape(source.get("title", source_id))} · {" · ".join(links)}</p>'
+                    audit = source.get("technical_audit")
+                    if isinstance(audit, dict):
+                        source_html += (
+                            f'<p class="formal-small"><b>Technical audit:</b> '
+                            f'{html.escape(str(audit.get("status", "")))} · '
+                            f'{html.escape(str(audit.get("target", "")))} · '
+                            f'{html.escape(str(audit.get("date", "")))}. '
+                            f'Human source review remains pending.</p>'
+                        )
                 else:
                     source_html += f'<p><b>Source:</b> <code>{html.escape(source_id)}</code></p>'
             ref_rows = ""
@@ -1403,6 +1420,15 @@ def render_numerical_page_zh(
                     if identifiers.get("doi"):
                         links.append(f'<a href="https://doi.org/{html.escape(identifiers["doi"])}" target="_blank" rel="noopener">DOI</a>')
                     source_html += f'<p><b>来源：</b>{html.escape(source.get("title", source_id))} · {" · ".join(links)}</p>'
+                    audit = source.get("technical_audit")
+                    if isinstance(audit, dict):
+                        source_html += (
+                            f'<p class="formal-small"><b>技术审阅：</b>'
+                            f'{html.escape(str(audit.get("status", "")))} · '
+                            f'{html.escape(str(audit.get("target", "")))} · '
+                            f'{html.escape(str(audit.get("date", "")))}。'
+                            f'人工来源审阅仍为 pending。</p>'
+                        )
                 else:
                     source_html += f'<p><b>来源：</b><code>{html.escape(source_id)}</code></p>'
             ref_rows = ""
@@ -1566,6 +1592,116 @@ def render_numerical_page_zh(
     return page_shell(title, statement, body)
 
 
+def load_book_page(slug: str) -> tuple[dict[str, str], str]:
+    path = BOOK / f"{slug}.md"
+    text = path.read_text(encoding="utf-8")
+    meta: dict[str, str] = {}
+    body = text
+    if text.startswith("---"):
+        parts = text.split("---", 2)
+        if len(parts) == 3:
+            _, front_matter, body = parts
+            for line in front_matter.splitlines():
+                if ":" in line:
+                    key, value = line.split(":", 1)
+                    meta[key.strip()] = value.strip().strip('"')
+    return meta, body
+
+
+def render_book_page(meta: dict[str, str], body: str) -> str:
+    title = meta.get("title", "LoomSci Formal")
+    lead = meta.get("lead", "")
+    kicker = meta.get("kicker", "E1 READING EDITION")
+    content = f"""
+{page_header(kicker, title, lead, ["E1 Part I pilot", "English canonical", "source review pending"])}
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/book/">← Part I reader</a>
+    <a href="/formal/condensed-matter/">all chapters</a>
+    <a href="/formal/status/">formal status →</a>
+  </div>
+  <div class="formal-prose formal-book-prose">{render_markdown(body)}</div>
+</main>
+"""
+    return page_shell(title, lead, content, lang="en")
+
+
+def book_resource_cards() -> str:
+    return """
+<a class="formal-chapter-card" href="/formal/book/problem-set-1/">
+  <div class="formal-card-top"><span>PROBLEM SET 1</span><span>E1 pilot</span></div>
+  <h3>Spins, dimers, and a triangle</h3>
+  <p>Analytic, numerical, formal, and source-boundary exercises for Part I.</p>
+  <div class="formal-card-stats"><span>5 problems</span><span>3 tiers</span><span>hints</span></div>
+</a>
+<a class="formal-chapter-card" href="/formal/book/lab-1/">
+  <div class="formal-card-top"><span>LAB 1</span><span>teaching lab</span></div>
+  <h3>Exact diagonalization of the dimer and triangle</h3>
+  <p>Run the small spin ED code and compare the spectra with the analytic results.</p>
+  <div class="formal-card-stats"><span>2 models</span><span>8 states</span><span>not a claim</span></div>
+</a>
+"""
+
+
+def render_book_index(data: dict[str, Any]) -> str:
+    part_one = sorted(
+        (chapter for chapter in data["chapters"].values() if int(chapter.get("part", 0)) == 1),
+        key=lambda chapter: int(chapter.get("order", 0)),
+    )
+    chapter_cards = "".join(chapter_card(chapter, data) for chapter in part_one)
+    body = f"""
+{page_header(
+    "E1 READING EDITION · PART I",
+    "Spins and finite systems",
+    "A three-chapter reader that turns the fact layer into a route: spin algebra, the Heisenberg dimer, and the symmetric three-spin triangle.",
+    [f"{len(part_one)} chapters", "Problem Set 1", "Lab 1"],
+)}
+<main class="formal-main">
+  <div class="formal-note">
+    <strong>E1 pilot.</strong> This is the first English reading edition. It uses the existing canonical chapter bodies and IDs; it does not duplicate the fact layer. Source review remains pending.
+  </div>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Chapters</h2><span>read in order</span></div>
+    <div class="formal-chapter-grid">{chapter_cards}</div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Part I resources</h2><span>practice and code</span></div>
+    <div class="formal-chapter-grid">{book_resource_cards()}</div>
+  </section>
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>What this pilot tests</h2>
+      <ul class="formal-list">
+        <li>a readable chapter order over existing mechanism cards;</li>
+        <li>reading mode with formal details one click away;</li>
+        <li>one problem set and one teaching lab per part;</li>
+        <li>explicit literature/computed semantics in numerical figures.</li>
+      </ul>
+    </div>
+    <div class="formal-callout">
+      <b>What this does not claim</b>
+      <p>This is not the complete E1 edition. It does not change any theorem, run, or source-review status. It is a pilot for the writing system.</p>
+    </div>
+  </section>
+</main>
+"""
+    return page_shell("E1 Part I — Spins and finite systems", "English reading edition pilot.", body, lang="en")
+
+
+def render_book_nav(chapter: dict[str, Any]) -> str:
+    if int(chapter.get("part", 0)) != 1:
+        return ""
+    return f"""
+<section class="formal-section formal-book-nav">
+  <div class="formal-section-head"><h2>Part I reader</h2><span>E1 pilot</span></div>
+  <p>This chapter belongs to the first English reading-edition pilot. The part overview, problem set, and teaching lab share the same chapter IDs.</p>
+  <p><a class="formal-button" href="/formal/book/">Part I overview →</a>
+  <a class="formal-button" href="/formal/book/problem-set-1/">Problem Set 1 →</a>
+  <a class="formal-button" href="/formal/book/lab-1/">Lab 1 →</a></p>
+</section>
+"""
+
+
 def render_home(data: dict[str, Any]) -> str:
     index = data["index"]
     _chapters, theorem_count, declaration_count = data_counts(data)
@@ -1576,7 +1712,7 @@ def render_home(data: dict[str, Any]) -> str:
     "LOOMSCI · FORMAL",
     "凝聚态与磁学形式化讲义",
     "从自旋代数开始，一本可以运行、可以检查的凝聚态讲义。这里展示当前已经形式化的定义、定理、机制卡和 Lean 对应关系。",
-    ["E0 human preview", f"content {index['updated_at']}", f"site {SITE_VERSION}"],
+    ["E0 full preview", "E1 Part I pilot", f"content {index['updated_at']}"],
 )}
 <main class="formal-main">
   {stats_html(data)}
@@ -1621,9 +1757,9 @@ def render_home(data: dict[str, Any]) -> str:
       </ul>
     </div>
     <div class="formal-callout">
-      <b>下一阶段</b>
-      <p>当前是 E0 agent 数据 + 人类预览。下一步是 C1 中文人类版，或继续形式化 <code>cm-three-spin-heisenberg</code>。</p>
-      <p><a href="/formal/reference/">先看状态语义 →</a></p>
+      <b>E1 Part I pilot</b>
+      <p>The first English reading edition is now at <a href="/formal/book/">/formal/book/</a>: three chapters, Problem Set 1, and Lab 1.</p>
+      <p><a href="/formal/book/">Open the reader →</a></p>
     </div>
   </section>
 </main>
@@ -1735,6 +1871,49 @@ def render_chapter(chapter: dict[str, Any], data: dict[str, Any]) -> str:
     laws = mechanism.get("laws", [])
     declarations = {name for law in laws for name in law.get("lean_declarations", [])}
     intro = CHAPTER_INTROS.get(chapter["chapter_id"], chapter.get("subtitle", ""))
+    view_switch = """
+  <div class="formal-view-switch" role="group" aria-label="Reading mode">
+    <button type="button" data-formal-view="reading">Reading</button>
+    <button type="button" data-formal-view="formal">Formal details</button>
+  </div>
+"""
+    reading_note = """
+  <div class="formal-reading-note formal-reading-only">
+    Reading mode: formal cards are collapsed. <a href="?view=formal">View formal details →</a>
+  </div>
+"""
+    view_script = """
+<script>
+(function(){
+  var key = 'loomsci-formal-view';
+  var body = document.body;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-formal-view]'));
+  function apply(view, persist) {
+    var reading = view !== 'formal';
+    body.classList.toggle('formal-reading', reading);
+    buttons.forEach(function(button){
+      var on = button.getAttribute('data-formal-view') === (reading ? 'reading' : 'formal');
+      button.classList.toggle('active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (persist) { try { localStorage.setItem(key, reading ? 'reading' : 'formal'); } catch (e) {} }
+    var url = new URL(window.location.href);
+    if (reading) { url.searchParams.delete('view'); }
+    else { url.searchParams.set('view', 'formal'); }
+    history.replaceState(null, '', url);
+  }
+  var query = new URLSearchParams(window.location.search).get('view');
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  apply(query || saved || 'reading', false);
+  buttons.forEach(function(button){
+    button.addEventListener('click', function(){
+      apply(button.getAttribute('data-formal-view'), true);
+    });
+  });
+})();
+</script>
+"""
     body = f"""
 {page_header(
     f"CHAPTER {int(chapter.get('order', 0)):02d} · {chapter.get('part_title', '')}",
@@ -1743,23 +1922,34 @@ def render_chapter(chapter: dict[str, Any], data: dict[str, Any]) -> str:
     [chapter.get("subtitle", ""), f"{len(chapter.get('theorems', []))} theorem IDs", f"{len(declarations)} Lean declarations"],
 )}
 <main class="formal-main formal-article">
+  {view_switch}
   <div class="formal-article-actions">
-    <a href="/formal/condensed-matter/">← 章节列表</a>
-    <a href="/formal/status/">形式化状态 →</a>
+    <a href="/formal/condensed-matter/">← chapters</a>
+    <a href="/formal/book/">Part I reader</a>
+    <a href="/formal/status/">formal status →</a>
     <a href="/formal/data/en/condensed-matter/{html.escape(chapter['slug'])}.json">agent JSON</a>
   </div>
-  <div class="formal-callout formal-callout-top">
-    <b>阅读提示</b>
-    <p>本章正文为英文 canonical；中文用于页面导航、状态和教学提示。形式化状态以 Lean 声明为准。</p>
+  {reading_note}
+  <div class="formal-callout formal-callout-top formal-formal-only">
+    <b>Reading note</b>
+    <p>This is the English canonical chapter. Formal status is controlled by the Lean declarations, not by this page's styling.</p>
   </div>
   {''.join(parts)}
-  <section class="formal-section">
-    <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
-    <p><a href="/formal/mechanisms/{html.escape(chapter['chapter_id'])}/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
+  {render_book_nav(chapter)}
+  <section class="formal-section formal-formal-only">
+    <div class="formal-section-head"><h2>Continue</h2><span>composition</span></div>
+    <p><a href="/formal/mechanisms/{html.escape(chapter['chapter_id'])}/">Open the mechanism card: objects, laws, Lean mapping, and composition edges →</a></p>
   </section>
 </main>
+{view_script}
 """
-    return page_shell(chapter["title"], chapter.get("subtitle", ""), body, lang="en")
+    return page_shell(
+        chapter["title"],
+        chapter.get("subtitle", ""),
+        body,
+        body_class="formal-reading",
+        lang="en",
+    )
 
 
 def stats_html_zh(data: dict[str, Any]) -> str:
@@ -2302,8 +2492,8 @@ def render_language_relay(data: dict[str, Any]) -> str:
 {page_header(
     "LOOMSCI · FORMAL",
     "LoomSci Formal",
-    "选择阅读语言。中文为 C1 人类完整版；英文页面保留 canonical 正文与 E0 agent 数据入口。",
-    ["C1 中文版", "E0 agent data", "Lean verified"],
+    "选择阅读语言。中文为 C1 人类完整版；英文提供 E1 Part I 阅读试点与 E0 全量预览。",
+    ["C1 中文版", "E1 Part I pilot", "E0 agent data", "Lean verified"],
 )}
 <main class="formal-main">
   <div class="formal-chapter-grid">
@@ -2313,17 +2503,23 @@ def render_language_relay(data: dict[str, Any]) -> str:
       <p>中文正文、定义、定理、习题与状态说明；公式由 MathJax 渲染。</p>
       <div class="formal-card-stats"><span>{len(data['chapters'])} 章</span><span>{len(data['theorems']['theorems'])} 个定理</span><span>{len({name for m in data['mechanisms']['mechanisms'] for law in m.get('laws', []) for name in law.get('lean_declarations', [])})} 个 Lean 声明</span></div>
     </a>
+    <a class="formal-chapter-card" href="/formal/book/">
+      <div class="formal-card-top"><span>English</span><span>E1 Part I pilot</span></div>
+      <h3>Spins and finite systems</h3>
+      <p>Three reading chapters with Problem Set 1 and a teaching lab. The first English reading-edition pilot.</p>
+      <div class="formal-card-stats"><span>3 chapters</span><span>Problem Set 1</span><span>Lab 1</span></div>
+    </a>
     <a class="formal-chapter-card" href="/formal/preview/">
-      <div class="formal-card-top"><span>English</span><span>E0 human preview</span></div>
+      <div class="formal-card-top"><span>English</span><span>E0 full preview</span></div>
       <h3>Formal Condensed Matter and Magnetism</h3>
-      <p>English canonical chapter bodies with theorem status and Lean mapping.</p>
-      <div class="formal-card-stats"><span>{len(data['chapters'])} chapters</span><span>{len(data['theorems']['theorems'])} theorem IDs</span><span>{len({name for m in data['mechanisms']['mechanisms'] for law in m.get('laws', []) for name in law.get('lean_declarations', [])})} Lean declarations</span></div>
+      <p>All English canonical chapter bodies with theorem status and Lean mapping.</p>
+      <div class="formal-card-stats"><span>{len(data['chapters'])} chapters</span><span>{len(data['theorems']['theorems'])} theorem IDs</span><span>agent data</span></div>
     </a>
     <a class="formal-chapter-card" href="/formal/numerics/">
-      <div class="formal-card-top"><span>NUMERICAL</span><span>N1 evidence</span></div>
+      <div class="formal-card-top"><span>NUMERICAL</span><span>N1–N3 evidence</span></div>
       <h3>Numerical companion</h3>
       <p>Executable evidence for selected formal claims: run manifests, validation, and reproduction status.</p>
-      <div class="formal-card-stats"><span>SSH exact diagonalization</span><span>run manifest</span><span>agent JSON</span></div>
+      <div class="formal-card-stats"><span>4 models</span><span>run manifests</span><span>agent JSON</span></div>
     </a>
   </div>
   <section class="formal-section">
@@ -2353,6 +2549,10 @@ def render_chapter_index(data: dict[str, Any]) -> str:
     [f"{len(data['chapters'])} chapters", "finite-dimensional", "Lean 4.12.0"],
 )}
 <main class="formal-main">
+  <div class="formal-note">
+    <strong>E1 Part I pilot.</strong> The first English reading edition covers spins, the Heisenberg dimer, and the three-spin triangle.
+    <a href="/formal/book/">Open the Part I reader →</a>
+  </div>
   <div class="formal-chapter-grid">{cards}</div>
   <section class="formal-section">
     <a class="formal-button" href="/formal/">← 返回 Formal 首页</a>
@@ -2731,6 +2931,13 @@ def build(out: Path) -> None:
     # Language relay at /formal/; English preview remains reachable at its
     # existing chapter paths, while C1 lives under /formal/zh/.
     write_page(out / "index.html", render_language_relay(data))
+    write_page(out / "book" / "index.html", render_book_index(data))
+    for book_slug in ("part-1", "problem-set-1", "lab-1"):
+        meta, book_body = load_book_page(book_slug)
+        write_page(
+            out / "book" / book_slug / "index.html",
+            render_book_page(meta, book_body),
+        )
     write_page(out / "preview" / "index.html", render_home(data))
 
     # English canonical preview and agent-facing status pages.

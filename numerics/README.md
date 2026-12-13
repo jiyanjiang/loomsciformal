@@ -97,3 +97,16 @@ and `sigma = 4 sqrt(AK)`. It compares six T = 0 K HCP Co Bloch-wall widths
 from Table II of Moreno et al. (2016) for three parameter sets and the in-plane
 and c-axis exchange stiffnesses. The paper table is reproduced through its
 analytic Bloch-wall relation, not through a full atomistic simulation.
+
+## E1 Part I lab: finite spin exact diagonalization
+
+Run:
+
+```bash
+cd numerics
+make run-spin
+```
+
+This is a teaching lab, not a numerical claim. It diagonalizes the two-spin
+Heisenberg dimer and the symmetric three-spin triangle, and prints the
+singlet/triplet and quartet/doublet spectra used in E1 Part I.

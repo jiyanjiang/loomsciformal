@@ -1,6 +1,6 @@
 PYTHON ?= .venv/bin/python
 
-.PHONY: venv test run run-dmrg run-llg run-co
+.PHONY: venv test run run-dmrg run-llg run-co run-spin
 
 venv:
 	./bootstrap.sh
@@ -19,3 +19,6 @@ run-llg: venv
 
 run-co: venv
 	PYTHONPATH=. $(PYTHON) -m co_domain_wall.run --config co_domain_wall/configs/co_domain_wall.json
+
+run-spin: venv
+	PYTHONPATH=. $(PYTHON) -m spin_finite.ed

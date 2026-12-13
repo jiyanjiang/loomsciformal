@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **N3.2 SI-unit Co domain-wall paper-table reproduction, v0.27.1**.
+Current release node: **E1 Part I reading-edition pilot, v0.28.0**.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -49,8 +49,8 @@ Classical.choice
 Quot.sound
 ```
 
-C1 Chinese human edition and E0 agent data are live. E1 English human edition
-remains future work.
+C1 Chinese human edition and E0 agent data are live. The E1 Part I reading
+edition pilot is live at `/formal/book/`; the full E1 edition remains future work.
 
 ## Milestone M2 — tensor-product many-body spectrum
 
@@ -151,7 +151,7 @@ Counts at N2:
 - no demagnetization, finite temperature, SI material parameters, or paper
   reproduction.
 
-### N3.2 — SI-unit Co domain-wall paper-table reproduction (current node, v0.27.1)
+### N3.2 — SI-unit Co domain-wall paper-table reproduction (v0.27.1)
 
 - source card for Moreno et al. (2016), DOI `10.1103/PhysRevB.94.104433`;
 - SI exchange stiffness `A` and anisotropy density `K = 0.53e6 J/m3`;
@@ -177,6 +177,18 @@ Counts at N3.2:
 
 The current node remains `source_review_status: pending`; numerical agreement
 and `reproduction_status: quantitative` are not `confirmed`.
+
+### E1.1 — Part I reading-edition pilot (current node, v0.28.0)
+
+- frozen writing outline and chapter template;
+- style guide and source-review checklist;
+- English reading mode for the first three chapters;
+- `/formal/book/` Part I reader;
+- Problem Set 1 (analytic, numerical, formal, source-boundary);
+- Lab 1 exact diagonalization of the dimer and triangle;
+- two-source technical audit pilot (Wojtkiewicz 2014; Moreno 2016), with human
+  source review still pending;
+- no new theorem, numerical claim, or source-review status promotion.
 
 ### M2b.2 — global product states and energy additivity (remaining)
 
@@ -220,16 +232,15 @@ The following are release blockers for any claim of physical confirmation:
 
 ## Current stop rule
 
-N3.2 is the current release node. Do not continue adding numerical methods
+E1.1 is the current release node. Do not continue adding numerical methods
 indefinitely without a scope decision. The next step requires an explicit
 choice among:
 
-1. N3.3 demagnetization, shape anisotropy, or a 2D micromagnetics benchmark;
-2. an extended paper reproduction that goes beyond the analytic Bloch-wall
-   table (for example, a coercive-field or defect-pinning figure);
-3. M2b.2 global product states and energy additivity;
-4. source review and E1 English human edition.
+1. E1 Part II (Fock space and the SSH chain);
+2. M2b.2 global product states and energy additivity;
+3. N3.3 demagnetization, shape anisotropy, or a 2D micromagnetics benchmark;
+4. source review sign-off and the full E1 edition.
 
-Until such a choice, the N3.2 release remains frozen. Source review remains
+Until such a choice, the E1.1 release remains frozen. Source review remains
 `pending`; `proved`, numerical `passed`, and reproduction `quantitative` must
 not be promoted to `confirmed`.

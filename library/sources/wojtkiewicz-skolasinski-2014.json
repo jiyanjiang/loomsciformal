@@ -22,5 +22,12 @@
     "snapshot": "sci365/data/sci365.duckdb"
   },
   "review_status": "pending",
-  "notes": "Resolved from local arXiv metadata; OpenAlex enrichment is optional. Source review remains pending."
+  "technical_audit": {
+    "status": "passed",
+    "date": "2026-12-13",
+    "target": "Table I",
+    "reviewer": "technical audit, not human sign-off",
+    "notes": "N=6,8,10 open-chain values transcribed from arXiv:1410.5322 Table I; finite-size scope only."
+  },
+  "notes": "Resolved from local arXiv metadata; OpenAlex enrichment is optional. Technical audit passed on 2026-12-13; human source review remains pending."
 }

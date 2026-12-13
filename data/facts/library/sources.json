@@ -16,11 +16,18 @@
         "openalex_id": "https://openalex.org/W2526327914"
       },
       "license": "publisher copyright; source card only, full text not redistributed",
-      "notes": "Target values are the T = 0 K HCP Co domain-wall widths in Table II: Turek et al. 28.49/29.60 nm, Kvashnin et al. 23.42/23.70 nm, and this work 24.88/25.96 nm for the xy plane and c-axis, using K = 0.53e6 J/m3. Source review remains pending.",
+      "notes": "Target values are the T = 0 K HCP Co domain-wall widths in Table II: Turek et al. 28.49/29.60 nm, Kvashnin et al. 23.42/23.70 nm, and this work 24.88/25.96 nm for the xy plane and c-axis, using K = 0.53e6 J/m3. Technical audit passed on 2026-12-13; human source review remains pending.",
       "review_status": "pending",
       "schema": "loomsci.source.v1",
       "source_id": "moreno-2016-co-domain-wall",
       "source_type": "paper",
+      "technical_audit": {
+        "date": "2026-12-13",
+        "notes": "Six T = 0 K HCP Co widths and K = 0.53e6 J/m3 checked against the table; analytic table reproduction, not a full atomistic simulation.",
+        "reviewer": "technical audit, not human sign-off",
+        "status": "passed",
+        "target": "Table II"
+      },
       "title": "Temperature-dependent exchange stiffness and domain wall width in Co",
       "url": "https://doi.org/10.1103/PhysRevB.94.104433",
       "year": 2016
@@ -42,11 +49,18 @@
         "record_id": "1410.5322",
         "snapshot": "sci365/data/sci365.duckdb"
       },
-      "notes": "Resolved from local arXiv metadata; OpenAlex enrichment is optional. Source review remains pending.",
+      "notes": "Resolved from local arXiv metadata; OpenAlex enrichment is optional. Technical audit passed on 2026-12-13; human source review remains pending.",
       "review_status": "pending",
       "schema": "loomsci.source.v1",
       "source_id": "wojtkiewicz-skolasinski-2014",
       "source_type": "paper",
+      "technical_audit": {
+        "date": "2026-12-13",
+        "notes": "N=6,8,10 open-chain values transcribed from arXiv:1410.5322 Table I; finite-size scope only.",
+        "reviewer": "technical audit, not human sign-off",
+        "status": "passed",
+        "target": "Table I"
+      },
       "title": "Inequalities between ground-state energies of Heisenberg models",
       "url": "https://arxiv.org/abs/1410.5322",
       "year": 2014

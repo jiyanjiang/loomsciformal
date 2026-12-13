@@ -3,13 +3,13 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **N3.2 SI-unit Co domain-wall paper-table reproduction, v0.27.1**.
+Current release node: **E1 Part I reading-edition pilot, v0.28.0**.
 The formal M2b.1 node remains v0.21.1; source review remains pending and the
-English human edition remains future work.
+full English human edition remains future work.
 
 - English is the canonical content language.
 - The Chinese human edition is built under `/formal/zh/`.
-- The English human edition is not built yet.
+- The E1 Part I reading-edition pilot is built at `/formal/book/`; the full English human edition is future work.
 - Lean 4.12.0 and Mathlib `v4.12.0` are installed locally.
 - `lean/LoomSciPhys/Spin.lean` contains definitions and kernel-checked proofs for the six `cm-spin` theorem statements.
 - `lean/LoomSciPhys/HeisenbergDimer.lean` contains the dimer Hamiltonian and its singlet/triplet spectrum.
@@ -33,6 +33,7 @@ status semantics, MathJax support, and the stepwise rollout.
 
 ```text
 content/en/condensed-matter/ English canonical Markdown
+content/en/book/             E1 Part I reading-edition pages
 content/en/mechanisms/       Typed mechanism cards (English)
 content/en/references.json   Shared reference keys
 content/zh/condensed-matter/ C1 Chinese translation overlays by section/block ID
@@ -487,9 +488,20 @@ demagnetization, saturation magnetization, finite temperature, or a device
 geometry. Source review remains pending.
 
 
-## Writing outline
+## Writing system and E1 Part I pilot
 
-The human-edition outline is in `docs/WRITING_OUTLINE_v0.1_20261213.md`. It is a reading order over the existing fact layer, not a new fact layer. It proposes 7 parts / 20 chapters, a standard chapter template, five problem sets, and a paper-reproduction capstone.
+The human-edition outline is in `docs/WRITING_OUTLINE_v0.1_20261213.md` (frozen v0.1). It is a reading order over the existing fact layer, not a new fact layer. It proposes 7 parts / 20 chapters, a standard chapter template, five problem sets, and a paper-reproduction capstone.
+
+The first implementation is live at `/formal/book/`: three English reading chapters (`cm-spin`, `cm-heisenberg-dimer`, `cm-three-spin-heisenberg`), Problem Set 1, and Lab 1. The chapters now default to reading mode with formal details behind `?view=formal`.
+
+Supporting documents:
+
+- `docs/STYLE_GUIDE_v0.1_20261213.md`
+- `docs/CHAPTER_TEMPLATE_v0.1_20261213.md`
+- `docs/SOURCE_REVIEW_CHECKLIST_v0.1_20261213.md`
+- `docs/SOURCE_REVIEW_PILOT_2026-12-13.md`
+
+Source review remains pending. The two numerical sources now carry a `technical_audit: passed` note, which is not a human sign-off.
 
 ## Presentation hotfixes (v0.26.1–v0.27.1)
 

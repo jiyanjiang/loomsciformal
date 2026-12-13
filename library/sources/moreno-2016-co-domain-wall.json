@@ -20,5 +20,12 @@
   "license": "publisher copyright; source card only, full text not redistributed",
   "abstract": "The micromagnetic exchange stiffness is a critical parameter in numerical modeling of magnetization dynamics. The authors evaluate temperature-dependent exchange stiffness parameters for HCP and FCC Co and use the Bloch domain-wall relation to estimate the zero-temperature domain-wall width for several ab initio parameterizations.",
   "review_status": "pending",
-  "notes": "Target values are the T = 0 K HCP Co domain-wall widths in Table II: Turek et al. 28.49/29.60 nm, Kvashnin et al. 23.42/23.70 nm, and this work 24.88/25.96 nm for the xy plane and c-axis, using K = 0.53e6 J/m3. Source review remains pending."
+  "technical_audit": {
+    "status": "passed",
+    "date": "2026-12-13",
+    "target": "Table II",
+    "reviewer": "technical audit, not human sign-off",
+    "notes": "Six T = 0 K HCP Co widths and K = 0.53e6 J/m3 checked against the table; analytic table reproduction, not a full atomistic simulation."
+  },
+  "notes": "Target values are the T = 0 K HCP Co domain-wall widths in Table II: Turek et al. 28.49/29.60 nm, Kvashnin et al. 23.42/23.70 nm, and this work 24.88/25.96 nm for the xy plane and c-axis, using K = 0.53e6 J/m3. Technical audit passed on 2026-12-13; human source review remains pending."
 }

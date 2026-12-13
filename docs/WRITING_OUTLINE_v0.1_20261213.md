@@ -1,8 +1,9 @@
 # LoomSci Formal — writing outline v0.1
 
 Date: 2026-12-13
-Status: draft for scope decision. This is a presentation outline, not a new fact
-layer. It does not change theorem IDs, mechanism IDs, run IDs, or status axes.
+Status: frozen v0.1 for the E1 Part I pilot. This is a presentation outline,
+not a new fact layer. It does not change theorem IDs, mechanism IDs, run IDs,
+or status axes.
 
 Reference for structure (not content): Ben Simons' Quantum Condensed Matter
 Field Theory course page, which separates lectures, lecture notes, problem sets,
@@ -246,15 +247,23 @@ Each problem set should contain:
 - Which comes first after the outline: M2b.2 formalization, N3.3 micromagnetics,
   or the source-review pass?
 
-## 9. Recommended next step
+## 9. Status of the first implementation
 
-The next release should not add a new physical model. It should add:
+The first implementation now exists:
 
-1. this outline;
-2. a style guide and chapter template;
+1. this frozen outline;
+2. `STYLE_GUIDE_v0.1_20261213.md` and `CHAPTER_TEMPLATE_v0.1_20261213.md`;
 3. the corrected N3.2 figure semantics;
-4. a source-review checklist.
+4. `SOURCE_REVIEW_CHECKLIST_v0.1_20261213.md` and the two-source pilot;
+5. an E1 Part I pilot at `/formal/book/` with three chapters, Problem Set 1,
+   and Lab 1.
 
-Then choose between **M2b.2** (formal depth), **N3.3** (2D/demagnetization), and
-**E1** (the English human edition). The outline should be frozen before E1
-writing starts.
+The next decision is no longer "do we need an outline?" It is "which part of
+the system should grow next?" The realistic choices are:
+
+- **M2b.2** for formal depth;
+- **N3.3** for demagnetization / 2D micromagnetics;
+- **E1 Part II** for the next reading block;
+- **source review sign-off** for the two pilot sources.
+
+Do not add a new physical model merely to keep the numerical layer growing.

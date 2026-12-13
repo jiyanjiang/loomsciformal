@@ -15,11 +15,18 @@
     "record_id": "1410.5322",
     "snapshot": "sci365/data/sci365.duckdb"
   },
-  "notes": "Resolved from local arXiv metadata; OpenAlex enrichment is optional. Source review remains pending.",
+  "notes": "Resolved from local arXiv metadata; OpenAlex enrichment is optional. Technical audit passed on 2026-12-13; human source review remains pending.",
   "review_status": "pending",
   "schema": "loomsci.source.v1",
   "source_id": "wojtkiewicz-skolasinski-2014",
   "source_type": "paper",
+  "technical_audit": {
+    "date": "2026-12-13",
+    "notes": "N=6,8,10 open-chain values transcribed from arXiv:1410.5322 Table I; finite-size scope only.",
+    "reviewer": "technical audit, not human sign-off",
+    "status": "passed",
+    "target": "Table I"
+  },
   "title": "Inequalities between ground-state energies of Heisenberg models",
   "url": "https://arxiv.org/abs/1410.5322",
   "year": 2014
