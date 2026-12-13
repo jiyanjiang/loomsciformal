@@ -25,7 +25,9 @@
       "feedback_id": "claim-llg-domain-wall",
       "issue_title_prefix": "[Formal]",
       "model_id": "llg-domain-wall",
-      "run_ids": [],
+      "run_ids": [
+        "llg-domain-wall-ee9359c6b117"
+      ],
       "title": "1D LLG relaxation to an analytic domain wall",
       "type": "numerical_claim",
       "urls": {

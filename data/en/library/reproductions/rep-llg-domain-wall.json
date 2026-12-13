@@ -14,7 +14,9 @@
     "not a source-reviewed paper reproduction"
   ],
   "reproduction_id": "rep-llg-domain-wall",
-  "run_refs": [],
+  "run_refs": [
+    "llg-domain-wall-ee9359c6b117"
+  ],
   "schema": "loomsci.numerical.reproduction.v1",
   "source_refs": [
     "hubert-schafer-1998",

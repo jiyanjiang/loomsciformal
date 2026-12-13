@@ -60,7 +60,9 @@
         "not a source-reviewed paper reproduction"
       ],
       "reproduction_id": "rep-llg-domain-wall",
-      "run_refs": [],
+      "run_refs": [
+        "llg-domain-wall-ee9359c6b117"
+      ],
       "schema": "loomsci.numerical.reproduction.v1",
       "source_refs": [
         "hubert-schafer-1998",
@@ -101,5 +103,5 @@
     }
   ],
   "schema": "loomsci.numerical.reproductions.v1",
-  "updated_at": "2026-12-12"
+  "updated_at": "2026-12-13"
 }

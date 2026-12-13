@@ -6,12 +6,12 @@
   "models": "/formal/data/facts/library/models.json",
   "reproduction_count": 3,
   "reproductions": "/formal/data/facts/library/reproductions.json",
-  "run_count": 2,
+  "run_count": 3,
   "runs": "/formal/data/facts/library/runs.json",
   "schema": "loomsci.facts.index.v1",
   "source_count": 1,
   "sources": "/formal/data/facts/library/sources.json",
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-13",
   "views": {
     "en": "/formal/data/en/library/index.json",
     "zh": "/formal/zh/numerics/"

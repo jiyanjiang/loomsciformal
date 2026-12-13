@@ -117,4 +117,5 @@ A proved formal statement is not a physical confirmation.
 - /formal/data/en/library/claims/claim-llg-domain-wall.json
 - /formal/data/en/library/claims/claim-ssh-chain-spectrum.json
 - /formal/data/en/library/runs/heisenberg-dmrg-6abe2b5b6c45.json
+- /formal/data/en/library/runs/llg-domain-wall-ee9359c6b117.json
 - /formal/data/en/library/runs/ssh-chain-ed-731e674d7adc.json

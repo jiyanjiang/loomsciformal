@@ -131,7 +131,9 @@
           "label": "status"
         }
       ],
-      "run_refs": [],
+      "run_refs": [
+        "llg-domain-wall-ee9359c6b117"
+      ],
       "source_refs": [
         "hubert-schafer-1998",
         "coey-2010",
@@ -140,7 +142,7 @@
       "status_axes": {
         "evidence_status": "open",
         "formal_status": "unstated",
-        "numerical_status": "not_run",
+        "numerical_status": "passed",
         "reproduction_status": "quantitative",
         "source_review_status": "pending"
       },
@@ -235,5 +237,5 @@
     }
   ],
   "schema": "loomsci.facts.claims.v1",
-  "updated_at": "2026-12-12"
+  "updated_at": "2026-12-13"
 }
