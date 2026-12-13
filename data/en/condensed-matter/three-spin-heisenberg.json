@@ -459,7 +459,7 @@
     "hashes": {
       "chapter_markdown_sha256": "425804153339b9a2db5fd37389d7e47755c893b680792827770744b79b727309",
       "mechanism_card_sha256": "69c59fcaa64e0805c2161c5c063adc174d41c79fef5d7eab75aa1548ee484f99",
-      "references_sha256": "03659545a17f33cc3a3da36126722c814ba6a0e7a611d9b3aaf963dad1b22320"
+      "references_sha256": "eabb5d4553a19e566f75f12f99bfb60752bcf1b22ccb9cf442e3fcc6d19837b3"
     }
   }
 }

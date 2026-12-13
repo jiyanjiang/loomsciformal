@@ -1,0 +1,34 @@
+{
+  "schema": "loomsci.numerical.claim.v1",
+  "claim_id": "claim-llg-domain-wall",
+  "model_id": "llg-domain-wall",
+  "title": "1D LLG relaxation to an analytic domain wall",
+  "page_slug": "llg-domain-wall",
+  "statement": "For the reduced-unit 1D LLG model with exchange and easy-axis anisotropy, relaxation from a perturbed wall profile converges to the analytic 180-degree wall m_z = tanh((x-x0)/Delta) with Delta = 1 and energy per area sigma = 4. The result is stable under mesh refinement and time-step refinement.",
+  "observable": "domain-wall width and energy per area",
+  "regime": "N = 64, 128, 256; dt = 0.005, 0.0025, 0.001; alpha = 0.5; reduced units",
+  "formal_refs": {
+    "theorem_ids": [],
+    "lean_declarations": []
+  },
+  "run_refs": [],
+  "reproduction_refs": ["rep-llg-domain-wall"],
+  "source_refs": ["hubert-schafer-1998", "coey-2010", "gilbert-2004"],
+  "limitations": [
+    "one-dimensional and reduced-unit model",
+    "no demagnetization field or finite temperature",
+    "no SI material parameters or device geometry",
+    "numerical agreement is not a Lean proof",
+    "source review remains pending"
+  ],
+  "result_columns": [
+    {"key": "case_id", "label": "case", "format": "text"},
+    {"key": "delta_fit", "label": "Delta_fit", "format": "number"},
+    {"key": "energy_per_area", "label": "sigma", "format": "number"},
+    {"key": "delta_error", "label": "|Delta-1|", "format": "scientific"},
+    {"key": "energy_error", "label": "|sigma-4|", "format": "scientific"},
+    {"key": "status", "label": "status", "format": "status"}
+  ],
+  "source_review_status": "pending",
+  "evidence_status": "open"
+}

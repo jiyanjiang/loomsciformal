@@ -1,10 +1,10 @@
 {
-  "claim_count": 2,
+  "claim_count": 3,
   "claims": "/formal/data/facts/library/claims.json",
   "feedback": "/formal/data/en/feedback/index.json",
-  "model_count": 2,
+  "model_count": 3,
   "models": "/formal/data/facts/library/models.json",
-  "reproduction_count": 2,
+  "reproduction_count": 3,
   "reproductions": "/formal/data/facts/library/reproductions.json",
   "run_count": 2,
   "runs": "/formal/data/facts/library/runs.json",

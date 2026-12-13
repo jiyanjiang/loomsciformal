@@ -46,6 +46,70 @@
     },
     {
       "approximations": [
+        "one-dimensional magnetization",
+        "no demagnetization field",
+        "no thermal noise",
+        "reduced units; not SI material parameters"
+      ],
+      "boundary_conditions": "fixed -z at the left edge and +z at the right edge",
+      "degrees_of_freedom": "normalized magnetization m(x) along a 1D chain, |m| = 1",
+      "formal_refs": [],
+      "model_id": "llg-domain-wall",
+      "parameters": [
+        {
+          "description": "number of discretization cells",
+          "kind": "integer",
+          "name": "N",
+          "symbol": "N",
+          "unit": "1"
+        },
+        {
+          "description": "explicit RK4 time step",
+          "kind": "real",
+          "name": "dt",
+          "symbol": "dt",
+          "unit": "reduced time"
+        },
+        {
+          "description": "number of time steps",
+          "kind": "integer",
+          "name": "steps",
+          "symbol": "n",
+          "unit": "1"
+        },
+        {
+          "description": "Gilbert damping",
+          "kind": "real",
+          "name": "alpha",
+          "symbol": "alpha",
+          "unit": "1"
+        },
+        {
+          "description": "exchange stiffness in reduced units, A = 1",
+          "kind": "real",
+          "name": "A",
+          "symbol": "A",
+          "unit": "exchange stiffness"
+        },
+        {
+          "description": "easy-axis anisotropy in reduced units, K = 1",
+          "kind": "real",
+          "name": "K",
+          "symbol": "K",
+          "unit": "anisotropy density"
+        }
+      ],
+      "regime": "1D, reduced units, exchange + easy-axis anisotropy only",
+      "source_refs": [
+        "hubert-schafer-1998",
+        "coey-2010",
+        "gilbert-2004"
+      ],
+      "system_type": "continuum",
+      "title": "Reduced-unit 1D LLG domain wall"
+    },
+    {
+      "approximations": [
         "single-particle tight-binding",
         "nearest-neighbor hopping only",
         "no disorder, interaction, or external field"

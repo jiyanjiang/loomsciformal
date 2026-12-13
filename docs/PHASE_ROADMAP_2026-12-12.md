@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **N2.1 source adapter and Table I reproduction, v0.25.0**.
+Current release node: **N3.1 reduced-unit 1D LLG domain wall, v0.26.0**.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -141,6 +141,15 @@ Counts at N2:
 - Table I reference values for open-chain Heisenberg energies at N=6,8,10;
 - numerical reproduction record comparing run energies to the paper table;
 - source review remains `pending`.
+
+### N3.1 — reduced-unit 1D LLG domain wall (current node, v0.26.0)
+
+- exchange + easy-axis anisotropy only;
+- fixed boundary spins, explicit RK4 LLG;
+- analytic wall `Delta = 1`, `sigma = 4`;
+- mesh and time-step convergence;
+- no demagnetization, finite temperature, SI material parameters, or paper
+  reproduction.
 
 ### M2b.2 — global product states and energy additivity (remaining)
 

@@ -1,0 +1,36 @@
+{
+  "claim_id": "claim-llg-domain-wall",
+  "title": "一维 LLG 弛豫到解析畴壁",
+  "statement": "对于只含交换和易轴各向异性的一维约化单位 LLG 模型，从扰动畴壁初态出发的弛豫收敛到解析 180 度畴壁 $m_z=\\tanh((x-x_0)/\\Delta)$，其中 $\\Delta=1$，单位面积能量 $\\sigma=4$。结果在网格加密和时间步细化下稳定。",
+  "observable": "畴壁宽度与单位面积能量",
+  "limitations": [
+    "只做一维约化单位模型",
+    "不含退磁场或有限温度",
+    "不含 SI 材料参数或器件几何",
+    "数值一致不是 Lean 证明",
+    "来源审阅仍为 pending"
+  ],
+  "reproduction_title": "解析 180 度畴壁基准",
+  "reproduction_target": "解析畴壁：$\\Delta=1$、$\\sigma=4$、$\\tanh$ 剖面",
+  "reproduction_limitations": [
+    "只做一维约化单位基准",
+    "不含退磁场或材料特定单位",
+    "不是经过来源审阅的论文复现"
+  ],
+  "labels": {
+    "status": "状态轴",
+    "claim": "主张",
+    "model": "模型",
+    "method": "方法与运行",
+    "results": "数值结果",
+    "validation": "验证",
+    "reproduction": "复现",
+    "outputs": "输出",
+    "limitations": "限制",
+    "formal_links": "形式化链接",
+    "what_not": "本页不声称什么",
+    "entrypoint": "复现入口",
+    "agent": "agent JSON",
+    "english": "英文 canonical 页"
+  }
+}

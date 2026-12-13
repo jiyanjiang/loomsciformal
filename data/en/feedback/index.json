@@ -20,6 +20,19 @@
         "zh": "/formal/zh/numerics/heisenberg-dmrg/"
       }
     },
+    "claim-llg-domain-wall": {
+      "claim_id": "claim-llg-domain-wall",
+      "feedback_id": "claim-llg-domain-wall",
+      "issue_title_prefix": "[Formal]",
+      "model_id": "llg-domain-wall",
+      "run_ids": [],
+      "title": "1D LLG relaxation to an analytic domain wall",
+      "type": "numerical_claim",
+      "urls": {
+        "en": "/formal/data/en/library/claims/claim-llg-domain-wall.json",
+        "zh": "/formal/zh/numerics/llg-domain-wall/"
+      }
+    },
     "claim-ssh-chain-spectrum": {
       "claim_id": "claim-ssh-chain-spectrum",
       "feedback_id": "claim-ssh-chain-spectrum",

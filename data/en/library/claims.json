@@ -80,6 +80,78 @@
       "title": "Ground-state energy of the open Heisenberg chain"
     },
     {
+      "claim_id": "claim-llg-domain-wall",
+      "evidence_status": "open",
+      "formal_refs": {
+        "lean_declarations": [],
+        "theorem_ids": []
+      },
+      "limitations": [
+        "one-dimensional and reduced-unit model",
+        "no demagnetization field or finite temperature",
+        "no SI material parameters or device geometry",
+        "numerical agreement is not a Lean proof",
+        "source review remains pending"
+      ],
+      "model_id": "llg-domain-wall",
+      "model_title": "Reduced-unit 1D LLG domain wall",
+      "observable": "domain-wall width and energy per area",
+      "page_slug": "llg-domain-wall",
+      "regime": "N = 64, 128, 256; dt = 0.005, 0.0025, 0.001; alpha = 0.5; reduced units",
+      "reproduction_refs": [
+        "rep-llg-domain-wall"
+      ],
+      "result_columns": [
+        {
+          "format": "text",
+          "key": "case_id",
+          "label": "case"
+        },
+        {
+          "format": "number",
+          "key": "delta_fit",
+          "label": "Delta_fit"
+        },
+        {
+          "format": "number",
+          "key": "energy_per_area",
+          "label": "sigma"
+        },
+        {
+          "format": "scientific",
+          "key": "delta_error",
+          "label": "|Delta-1|"
+        },
+        {
+          "format": "scientific",
+          "key": "energy_error",
+          "label": "|sigma-4|"
+        },
+        {
+          "format": "status",
+          "key": "status",
+          "label": "status"
+        }
+      ],
+      "run_refs": [],
+      "schema": "loomsci.numerical.claim.v1",
+      "source_refs": [
+        "hubert-schafer-1998",
+        "coey-2010",
+        "gilbert-2004"
+      ],
+      "source_review_status": "pending",
+      "statement": "For the reduced-unit 1D LLG model with exchange and easy-axis anisotropy, relaxation from a perturbed wall profile converges to the analytic 180-degree wall m_z = tanh((x-x0)/Delta) with Delta = 1 and energy per area sigma = 4. The result is stable under mesh refinement and time-step refinement.",
+      "status_axes": {
+        "evidence_status": "open",
+        "formal_status": "unstated",
+        "numerical_status": "not_run",
+        "reproduction_status": "quantitative",
+        "source_review_status": "pending"
+      },
+      "title": "1D LLG relaxation to an analytic domain wall"
+    },
+    {
       "claim_id": "claim-ssh-chain-spectrum",
       "evidence_status": "open",
       "formal_refs": {

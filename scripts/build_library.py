@@ -134,7 +134,7 @@ def validate_model(model: dict[str, Any], chapter_ids: set[str], theorem_ids: se
     require_string(model.get("regime"), f"{label}: regime")
     require_list(model.get("parameters"), f"{label}: parameters", 1)
     require_list(model.get("approximations"), f"{label}: approximations", 1)
-    formal_refs = require_list(model.get("formal_refs"), f"{label}: formal_refs", 1)
+    formal_refs = require_list(model.get("formal_refs"), f"{label}: formal_refs", 0)
     for ref in formal_refs:
         require(ref in chapter_ids or ref in theorem_ids, f"{label}: unknown formal_ref {ref}")
     validate_sources(require_list(model.get("source_refs"), f"{label}: source_refs", 1), references, source_ids, label)

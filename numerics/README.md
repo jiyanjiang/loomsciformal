@@ -67,3 +67,18 @@ This compares TeNPy finite-system DMRG with dense exact diagonalization for
 The run manifest records the TeNPy / SciPy / NumPy versions, the code commit,
 the truncation error, and the output hashes. The numerical result is evidence,
 not a formal proof.
+
+
+## N3.1: reduced-unit 1D LLG domain wall
+
+Run:
+
+```bash
+cd numerics
+make run-llg
+```
+
+This relaxes a 180-degree wall with exchange and easy-axis anisotropy only and
+compares the width and energy per area with the analytic values `Delta = 1`
+and `sigma = 4`. Demagnetization, finite temperature, and SI material
+parameters are excluded.

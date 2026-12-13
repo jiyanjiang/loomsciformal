@@ -128,6 +128,35 @@
       "volume": "326",
       "pages": "96",
       "year": 2011
+    },
+    "hubert-schafer-1998": {
+      "authors": [
+        "A. Hubert",
+        "R. Schäfer"
+      ],
+      "title": "Magnetic Domains: The Analysis of Magnetic Microstructures",
+      "publisher": "Springer",
+      "year": 1998,
+      "locator": "Ch. 2"
+    },
+    "coey-2010": {
+      "authors": [
+        "J. M. D. Coey"
+      ],
+      "title": "Magnetism and Magnetic Materials",
+      "publisher": "Cambridge University Press",
+      "year": 2010,
+      "locator": "Ch. 5"
+    },
+    "gilbert-2004": {
+      "authors": [
+        "T. L. Gilbert"
+      ],
+      "title": "A phenomenological theory of damping in ferromagnetic materials",
+      "journal": "IEEE Transactions on Magnetics",
+      "volume": "40",
+      "pages": "3443",
+      "year": 2004
     }
   }
 }

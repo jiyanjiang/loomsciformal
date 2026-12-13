@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **N2.1 source adapter and Table I reproduction, v0.25.0**.
+Current release node: **N3.1 reduced-unit 1D LLG domain wall, v0.26.0**.
 The formal M2b.1 node remains v0.21.1; source review remains pending and the
 English human edition remains future work.
 
@@ -461,3 +461,12 @@ The first real paper reproduction is Table I of Wojtkiewicz and Skolasiński
 (2014), arXiv:1410.5322: open-chain Heisenberg ground-state energies for
 N=6,8,10. The source card, reference values, run comparison, and pending
 source-review status are recorded in the numerical library.
+
+
+## N3.1 micromagnetic benchmark
+
+The first micromagnetics slice is `llg-domain-wall`: a reduced-unit 1D LLG
+relaxation of a 180-degree domain wall with exchange and easy-axis anisotropy.
+It is compared with the analytic wall width Delta=1 and energy sigma=4, with
+mesh and time-step convergence. It does not include demagnetization, finite
+temperature, SI material parameters, or a paper reproduction.

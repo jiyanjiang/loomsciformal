@@ -13,3 +13,6 @@ run: venv
 
 run-dmrg: venv
 	PYTHONPATH=. $(PYTHON) -m heisenberg_dmrg.run --config heisenberg_dmrg/configs/heisenberg_dmrg.json
+
+run-llg: venv
+	PYTHONPATH=. $(PYTHON) -m llg_domain_wall.run --config llg_domain_wall/configs/llg_domain_wall.json

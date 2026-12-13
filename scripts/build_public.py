@@ -31,7 +31,7 @@ ZH = ROOT / "content" / "zh"
 ZH_NUMERICS = ZH / "numerics"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.25.0"
+SITE_VERSION = "v0.26.0"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -765,6 +765,67 @@ def heisenberg_dmrg_svg(claim: dict[str, Any], runs: list[dict[str, Any]]) -> st
     return "".join(parts)
 
 
+def llg_domain_wall_svg(claim: dict[str, Any], runs: list[dict[str, Any]]) -> str:
+    if claim.get("claim_id") != "claim-llg-domain-wall":
+        return ""
+    cases = [case for run in runs for case in run.get("results", [])]
+    profile = next(
+        (case for case in cases if int(case.get("n_cells", 0)) == 128 and abs(float(case.get("dt", 0.0)) - 0.005) < 1e-12),
+        next((case for case in cases if int(case.get("n_cells", 0)) == 128), cases[0] if cases else None),
+    )
+    if not profile:
+        return ""
+    width, height = 760, 330
+    left, right, top, bottom = 58, 360, 46, 270
+    xs = [float(value) for value in profile["x"]]
+    mz = [float(value) for value in profile["mz"]]
+    analytic = [float(value) for value in profile["analytic_mz"]]
+    xmin, xmax = min(xs), max(xs)
+    def lx(value: float) -> float:
+        return left + (value - xmin) / (xmax - xmin) * (right - left)
+    def ly(value: float) -> float:
+        return top + (1.0 - (value + 1.0) / 2.0) * (bottom - top)
+    parts = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-labelledby="llg-title llg-desc">',
+        '<title id="llg-title">LLG domain-wall profile and convergence</title>',
+        '<desc id="llg-desc">Left: relaxed m_z profile at N=128 compared with the analytic tanh wall. Right: width and energy error versus N.</desc>',
+        f'<rect x="0" y="0" width="{width}" height="{height}" fill="#ffffff"/>',
+        f'<line x1="{left}" y1="{top}" x2="{left}" y2="{bottom}" stroke="#8a96a3"/>',
+        f'<line x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}" stroke="#8a96a3"/>',
+        f'<line x1="{left}" y1="{ly(0):.2f}" x2="{right}" y2="{ly(0):.2f}" stroke="#c8d2dc" stroke-dasharray="4 4"/>',
+        f'<text x="{left}" y="24" font-size="12" fill="#17212b">m_z(x), N=128</text>',
+    ]
+    for tick in (-1, 0, 1):
+        parts.append(f'<text x="{left-10}" y="{ly(tick)+4:.2f}" text-anchor="end" font-size="11" fill="#5b6b78">{tick}</text>')
+    for index in range(0, len(xs), max(1, len(xs)//80)):
+        parts.append(f'<circle cx="{lx(xs[index]):.2f}" cy="{ly(mz[index]):.2f}" r="1.6" fill="#155eef"/>')
+    path_points = " ".join(f"{lx(xs[i]):.2f},{ly(analytic[i]):.2f}" for i in range(len(xs)))
+    parts.append(f'<polyline points="{path_points}" fill="none" stroke="#a51d2d" stroke-width="1.5" stroke-dasharray="5 4"/>')
+    # right panel: errors vs N
+    bx0, bx1 = 470, 736
+    ns = sorted({int(case["n_cells"]) for case in cases})
+    errors = {int(case["n_cells"]): max(float(case["delta_error"]), float(case["energy_error"])) for case in cases}
+    max_error = max(errors.values()) if errors else 1.0
+    def bx(index: int) -> float:
+        return bx0 + (bx1 - bx0) * index / max(len(ns) - 1, 1)
+    def by(value: float) -> float:
+        return bottom - (value / max(max_error, 1e-12)) * (bottom - top)
+    parts.extend([
+        f'<line x1="{bx0}" y1="{top}" x2="{bx0}" y2="{bottom}" stroke="#8a96a3"/>',
+        f'<line x1="{bx0}" y1="{bottom}" x2="{bx1}" y2="{bottom}" stroke="#8a96a3"/>',
+        f'<text x="{bx0}" y="24" font-size="12" fill="#17212b">max(width, energy) error</text>',
+    ])
+    for index, n_sites in enumerate(ns):
+        x = bx(index)
+        parts.append(f'<text x="{x:.2f}" y="{bottom+22}" text-anchor="middle" font-size="12" fill="#5b6b78">N={n_sites}</text>')
+        parts.append(f'<circle cx="{x:.2f}" cy="{by(errors[n_sites]):.2f}" r="5" fill="#155eef"/>')
+        parts.append(f'<text x="{x:.2f}" y="{by(errors[n_sites])-10:.2f}" text-anchor="middle" font-size="10" fill="#5b6b78">{errors[n_sites]:.1e}</text>')
+    parts.append(f'<circle cx="{left}" cy="316" r="3" fill="#155eef"/><text x="{left+8}" y="320" font-size="11" fill="#5b6b78">LLG</text>')
+    parts.append(f'<line x1="{left+48}" y1="312" x2="{left+58}" y2="320" stroke="#a51d2d" stroke-width="1.5" stroke-dasharray="5 4"/><text x="{left+64}" y="320" font-size="11" fill="#5b6b78">analytic</text>')
+    parts.append('</svg>')
+    return "".join(parts)
+
+
 def feedback_section(claim: dict[str, Any], lang: str) -> str:
     feedback_id = claim["claim_id"]
     page_url = (
@@ -809,6 +870,7 @@ def numerical_code_section(claim: dict[str, Any], runs: list[dict[str, Any]]) ->
     packages = {
         "claim-ssh-chain-spectrum": ("ssh_chain_ed", ["model.py", "ed.py", "run.py"], "model.py"),
         "claim-heisenberg-chain-ground-energy": ("heisenberg_dmrg", ["model.py", "dmrg.py", "run.py"], "dmrg.py"),
+        "claim-llg-domain-wall": ("llg_domain_wall", ["model.py", "llg.py", "run.py"], "llg.py"),
     }
     if claim.get("claim_id") not in packages or not runs:
         return ""
@@ -953,11 +1015,16 @@ def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str
         f'<span>what and why</span></div><div class="formal-prose">{render_markdown(narrative)}</div></section>'
         if narrative else ""
     )
-    figure_svg = ssh_spectrum_svg(claim, runs) or heisenberg_dmrg_svg(claim, runs)
+    figure_svg = ssh_spectrum_svg(claim, runs) or heisenberg_dmrg_svg(claim, runs) or llg_domain_wall_svg(claim, runs)
     if claim.get("claim_id") == "claim-heisenberg-chain-ground-energy":
         figure_caption = (
             "Left: DMRG and exact ground-state energy versus N. "
             "Right: absolute energy error versus bond dimension at N=10."
+        )
+    elif claim.get("claim_id") == "claim-llg-domain-wall":
+        figure_caption = (
+            "Left: relaxed m_z profile at N=128 compared with the analytic tanh wall. "
+            "Right: maximum width/energy error versus N."
         )
     else:
         figure_caption = (
@@ -1255,9 +1322,11 @@ def render_numerical_page_zh(
         f'<span>算什么、为什么</span></div><div class="formal-prose">{render_markdown(narrative)}</div></section>'
         if narrative else ""
     )
-    figure_svg = ssh_spectrum_svg(claim, runs) or heisenberg_dmrg_svg(claim, runs)
+    figure_svg = ssh_spectrum_svg(claim, runs) or heisenberg_dmrg_svg(claim, runs) or llg_domain_wall_svg(claim, runs)
     if claim.get("claim_id") == "claim-heisenberg-chain-ground-energy":
         figure_caption = "左：DMRG 与精确对角化的基态能量随 $N$ 变化；右：$N=10$ 时能量误差随 bond dimension 变化。"
+    elif claim.get("claim_id") == "claim-llg-domain-wall":
+        figure_caption = "左：$N=128$ 时弛豫后的 $m_z$ 剖面与解析 $\\tanh$ 畴壁；右：宽度/能量误差随 $N$ 变化。"
     else:
         figure_caption = "$v=0$ 时 $M=1$ 到 $4$ 的单粒子本征值。红点是零模，蓝点是二聚体模。"
     figure_html = (

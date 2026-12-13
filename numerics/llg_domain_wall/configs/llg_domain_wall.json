@@ -1,0 +1,12 @@
+{
+  "model_id": "llg-domain-wall",
+  "claim_ids": [
+    "claim-llg-domain-wall"
+  ],
+  "cases": [
+    {"N": 64, "dt": 0.005, "steps": 4000},
+    {"N": 128, "dt": 0.005, "steps": 4000},
+    {"N": 256, "dt": 0.001, "steps": 20000},
+    {"N": 128, "dt": 0.0025, "steps": 8000}
+  ]
+}

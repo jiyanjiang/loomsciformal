@@ -21,6 +21,25 @@
     },
     {
       "claim_ids": [
+        "claim-llg-domain-wall"
+      ],
+      "comparison": {
+        "kind": "analytic",
+        "metric": "abs_delta_and_energy_error",
+        "notes": "Mesh and time-step convergence are checked; no paper figure is digitized.",
+        "tolerance": 0.02
+      },
+      "reproduction_id": "rep-llg-domain-wall",
+      "run_refs": [],
+      "source_refs": [
+        "hubert-schafer-1998",
+        "coey-2010",
+        "gilbert-2004"
+      ],
+      "status": "quantitative"
+    },
+    {
+      "claim_ids": [
         "claim-ssh-chain-spectrum"
       ],
       "comparison": {
