@@ -21,6 +21,7 @@ import re
 import shutil
 import tarfile
 from pathlib import Path
+from urllib.parse import urlencode
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +31,7 @@ ZH = ROOT / "content" / "zh"
 ZH_NUMERICS = ZH / "numerics"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.23.0"
+SITE_VERSION = "v0.24.0"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -614,6 +615,135 @@ def numerical_result_table(claim: dict[str, Any], runs: list[dict[str, Any]]) ->
     return head, "".join(rows)
 
 
+def numerical_narrative(claim: dict[str, Any], lang: str = "en") -> str:
+    if lang == "zh":
+        path = ZH / "numerics" / f"{claim['page_slug']}-narrative.md"
+    else:
+        path = ROOT / "content" / "en" / "numerics" / f"{claim['page_slug']}.md"
+    if not path.exists():
+        return ""
+    return path.read_text(encoding="utf-8")
+
+
+def ssh_spectrum_svg(claim: dict[str, Any], runs: list[dict[str, Any]]) -> str:
+    if claim.get("claim_id") != "claim-ssh-chain-spectrum":
+        return ""
+    cases = [
+        case
+        for run in runs
+        for case in run.get("results", [])
+        if abs(float(case.get("v", 0.0))) <= 1e-12
+    ]
+    cases.sort(key=lambda case: int(case["M"]))
+    if not cases:
+        return ""
+    width, height = 680, 300
+    left, right, top, bottom = 64, 24, 28, 54
+    plot_w, plot_h = width - left - right, height - top - bottom
+    energies = [float(value) for case in cases for value in case.get("eigenvalues", [])]
+    y_min = min(energies + [-0.2])
+    y_max = max(energies + [0.2])
+    span = max(y_max - y_min, 1.0)
+
+    def x_at(index: int) -> float:
+        if len(cases) == 1:
+            return left + plot_w / 2
+        return left + plot_w * index / (len(cases) - 1)
+
+    def y_at(value: float) -> float:
+        return top + (y_max - value) / span * plot_h
+
+    parts = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-labelledby="ssh-spectrum-title ssh-spectrum-desc">',
+        '<title id="ssh-spectrum-title">SSH chain v=0 spectrum</title>',
+        '<desc id="ssh-spectrum-desc">Sorted single-particle eigenvalues for M=1 to 4 at v=0; zero modes and dimer modes are shown.</desc>',
+        f'<rect x="0" y="0" width="{width}" height="{height}" fill="#ffffff"/>',
+        f'<line x1="{left}" y1="{top}" x2="{left}" y2="{top + plot_h}" stroke="#8a96a3"/>',
+        f'<line x1="{left}" y1="{top + plot_h}" x2="{left + plot_w}" y2="{top + plot_h}" stroke="#8a96a3"/>',
+        f'<line x1="{left}" y1="{y_at(0):.2f}" x2="{left + plot_w}" y2="{y_at(0):.2f}" stroke="#c8d2dc" stroke-dasharray="4 4"/>',
+    ]
+    for tick in (-1.0, 0.0, 1.0):
+        if y_min <= tick <= y_max:
+            y = y_at(tick)
+            parts.append(f'<text x="{left - 12}" y="{y + 5:.2f}" text-anchor="end" font-size="12" fill="#5b6b78">{tick:g}</text>')
+    for index, case in enumerate(cases):
+        x = x_at(index)
+        parts.append(f'<text x="{x:.2f}" y="{height - 22}" text-anchor="middle" font-size="12" fill="#5b6b78">M={case["M"]}</text>')
+        for value in case.get("eigenvalues", []):
+            energy = float(value)
+            fill = "#155eef" if abs(energy) > 1e-12 else "#a51d2d"
+            parts.append(f'<circle cx="{x:.2f}" cy="{y_at(energy):.2f}" r="5" fill="{fill}"/>')
+    parts.extend([
+        f'<text x="{left}" y="18" font-size="12" fill="#17212b">SSH chain: v = 0 spectrum</text>',
+        f'<circle cx="{width - 160}" cy="16" r="4" fill="#a51d2d"/><text x="{width - 150}" y="20" font-size="11" fill="#5b6b78">zero mode</text>',
+        f'<circle cx="{width - 80}" cy="16" r="4" fill="#155eef"/><text x="{width - 70}" y="20" font-size="11" fill="#5b6b78">dimer</text>',
+        '</svg>',
+    ])
+    return "".join(parts)
+
+
+def feedback_section(claim: dict[str, Any], lang: str) -> str:
+    feedback_id = claim["claim_id"]
+    page_url = (
+        f"https://www.loomsci.com/formal/zh/numerics/{claim['page_slug']}/"
+        if lang == "zh"
+        else f"https://www.loomsci.com/formal/numerics/{claim['page_slug']}/"
+    )
+    body = "\n".join(
+        [
+            f"Page: {page_url}",
+            f"Version: {SITE_VERSION}",
+            f"Language: {lang}",
+            f"Feedback ID: {feedback_id}",
+            f"Claim: {claim['claim_id']}",
+            f"Runs: {', '.join(claim.get('run_refs', []))}",
+            "",
+            "Observed:",
+            "",
+            "Expected:",
+            "",
+            "Evidence / source:",
+        ]
+    )
+    issue_url = "https://github.com/jiyanjiang/loomsciformal/issues/new?" + urlencode(
+        {"title": f"[Formal][{feedback_id}] Feedback", "body": body, "labels": "formal-feedback"}
+    )
+    discussions_url = "https://github.com/jiyanjiang/loomsciformal/discussions/categories/numerical-reproduction"
+    title = "反馈" if lang == "zh" else "Feedback"
+    issue_label = "报告问题 / Open an issue" if lang == "zh" else "Report an issue"
+    discuss_label = "参与讨论 / Open discussion" if lang == "zh" else "Discuss this claim"
+    return f'''
+<section class="formal-section formal-feedback">
+  <div class="formal-section-head"><h2>{title}</h2><span>{html.escape(feedback_id)}</span></div>
+  <p class="formal-small">English and Chinese pages point to the same claim feedback target. Language is metadata.</p>
+  <p><a class="formal-button" href="{html.escape(issue_url)}" target="_blank" rel="noopener">{issue_label}</a>
+  <a class="formal-button" href="{html.escape(discussions_url)}" target="_blank" rel="noopener">{discuss_label}</a></p>
+</section>
+'''
+
+
+def numerical_code_section(claim: dict[str, Any], runs: list[dict[str, Any]]) -> str:
+    if claim.get("claim_id") != "claim-ssh-chain-spectrum" or not runs:
+        return ""
+    run = runs[0]
+    commit = run["code"]["commit"].replace("-dirty", "")
+    base = f"https://github.com/jiyanjiang/loomsciformal/blob/{commit}/numerics/ssh_chain_ed"
+    model_path = ROOT / "numerics" / "ssh_chain_ed" / "model.py"
+    excerpt = ""
+    if model_path.exists():
+        excerpt = "\n".join(model_path.read_text(encoding="utf-8").splitlines()[:36])
+    return f'''
+<section class="formal-section">
+  <div class="formal-section-head"><h2>Code</h2><span>agent-readable</span></div>
+  <p><a href="{html.escape(base)}/model.py" target="_blank" rel="noopener">model.py</a> ·
+  <a href="{html.escape(base)}/ed.py" target="_blank" rel="noopener">ed.py</a> ·
+  <a href="{html.escape(base)}/run.py" target="_blank" rel="noopener">run.py</a></p>
+  <details class="formal-details"><summary>View model.py excerpt</summary>
+  <pre class="formal-code"><code>{html.escape(excerpt)}</code></pre></details>
+</section>
+'''
+
+
 def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str:
     model = library["model_by_id"][claim["model_id"]]
     runs = [library["run_by_id"][run_id] for run_id in claim.get("run_refs", [])]
@@ -686,6 +816,22 @@ def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str
         f"<li><code>{html.escape(item)}</code></li>" for item in claim.get("source_refs", [])
     )
     limitations = "".join(f"<li>{html.escape(item)}</li>" for item in claim.get("limitations", []))
+    narrative = numerical_narrative(claim, "en")
+    narrative_html = (
+        f'<section class="formal-section"><div class="formal-section-head"><h2>Narrative</h2>'
+        f'<span>what and why</span></div><div class="formal-prose">{render_markdown(narrative)}</div></section>'
+        if narrative else ""
+    )
+    figure_svg = ssh_spectrum_svg(claim, runs)
+    figure_html = (
+        f'<section class="formal-section"><div class="formal-section-head"><h2>Figure</h2>'
+        f'<span>generated from run data</span></div><figure class="formal-figure">{figure_svg}'
+        f'<figcaption>Sorted single-particle eigenvalues at v=0 for M=1 to 4. '
+        f'Red points are zero modes; blue points are dimer modes.</figcaption></figure></section>'
+        if figure_svg else ""
+    )
+    code_html = numerical_code_section(claim, runs)
+    feedback_html = feedback_section(claim, "en")
     body = f"""
 {page_header(
     "NUMERICAL MODULE · EVIDENCE",
@@ -706,6 +852,8 @@ def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str
     <p class="formal-small">Formal theorem refs: {', '.join(f'<code>{html.escape(item)}</code>' for item in claim.get('formal_refs', {}).get('theorem_ids', []))}</p>
     <p class="formal-small">Source refs: {', '.join(f'<code>{html.escape(item)}</code>' for item in claim.get('source_refs', []))}. Source review remains pending.</p>
   </section>
+  {narrative_html}
+  {figure_html}
   <section class="formal-section">
     <div class="formal-section-head"><h2>Model</h2><span>{html.escape(model['system_type'])}</span></div>
     <div class="formal-table-wrap"><table class="formal-table"><tbody>
@@ -721,6 +869,7 @@ def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str
     <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>Run</th><th>Commit</th><th>Status</th><th>Manifest</th></tr></thead><tbody>{''.join(manifest_rows)}</tbody></table></div>
     <p class="formal-small">Entrypoint: <code>{html.escape(runs[0]['code']['entrypoint'] if runs else 'not available')}</code></p>
   </section>
+  {code_html}
   <section class="formal-section">
     <div class="formal-section-head"><h2>Results</h2><span>sampled finite sizes</span></div>
     <div class="formal-table-wrap"><table class="formal-table"><thead><tr>{result_head}</tr></thead><tbody>{result_body}</tbody></table></div>
@@ -737,6 +886,7 @@ def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str
     <div class="formal-section-head"><h2>Outputs</h2><span>content-addressed</span></div>
     <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>Path</th><th>SHA-256</th></tr></thead><tbody>{''.join(output_rows)}</tbody></table></div>
   </section>
+  {feedback_html}
   <section class="formal-section formal-two-col">
     <div>
       <h2>Limitations</h2>
@@ -917,6 +1067,21 @@ def render_numerical_page_zh(
         for item in claim.get("formal_refs", {}).get("theorem_ids", [])
     )
     limitations_html = "".join(f"<li>{html.escape(str(item))}</li>" for item in limitations)
+    narrative = numerical_narrative(claim, "zh")
+    narrative_html = (
+        f'<section class="formal-section"><div class="formal-section-head"><h2>说明</h2>'
+        f'<span>算什么、为什么</span></div><div class="formal-prose">{render_markdown(narrative)}</div></section>'
+        if narrative else ""
+    )
+    figure_svg = ssh_spectrum_svg(claim, runs)
+    figure_html = (
+        f'<section class="formal-section"><div class="formal-section-head"><h2>图</h2>'
+        f'<span>由 run 数据生成</span></div><figure class="formal-figure">{figure_svg}'
+        f'<figcaption>$v=0$ 时 $M=1$ 到 $4$ 的单粒子本征值。红点是零模，蓝点是二聚体模。</figcaption></figure></section>'
+        if figure_svg else ""
+    )
+    code_html = numerical_code_section(claim, runs)
+    feedback_html = feedback_section(claim, "zh")
     body = f"""
 {page_header(
     "数值模块 · 证据",
@@ -937,6 +1102,8 @@ def render_numerical_page_zh(
     <p class="formal-small">形式定理：{', '.join(f'<code>{html.escape(item)}</code>' for item in claim.get('formal_refs', {}).get('theorem_ids', []))}</p>
     <p class="formal-small">来源：{', '.join(f'<code>{html.escape(item)}</code>' for item in claim.get('source_refs', []))}。来源审阅仍为 pending。</p>
   </section>
+  {narrative_html}
+  {figure_html}
   <section class="formal-section">
     <div class="formal-section-head"><h2>{html.escape(labels.get('model', '模型'))}</h2><span>{html.escape(model['system_type'])}</span></div>
     <div class="formal-table-wrap"><table class="formal-table"><tbody>
@@ -952,6 +1119,7 @@ def render_numerical_page_zh(
     <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>运行</th><th>Commit</th><th>状态</th><th>Manifest</th></tr></thead><tbody>{''.join(manifest_rows)}</tbody></table></div>
     <p class="formal-small">{html.escape(labels.get('entrypoint', '复现入口'))}：<code>{html.escape(runs[0]['code']['entrypoint'] if runs else 'not available')}</code></p>
   </section>
+  {code_html}
   <section class="formal-section">
     <div class="formal-section-head"><h2>{html.escape(labels.get('results', '数值结果'))}</h2><span>有限尺寸抽样</span></div>
     <div class="formal-table-wrap"><table class="formal-table"><thead><tr>{result_head}</tr></thead><tbody>{result_body}</tbody></table></div>
@@ -968,6 +1136,7 @@ def render_numerical_page_zh(
     <div class="formal-section-head"><h2>{html.escape(labels.get('outputs', '输出'))}</h2><span>内容寻址</span></div>
     <div class="formal-table-wrap"><table class="formal-table"><thead><tr><th>路径</th><th>SHA-256</th></tr></thead><tbody>{''.join(output_rows)}</tbody></table></div>
   </section>
+  {feedback_html}
   <section class="formal-section formal-two-col">
     <div>
       <h2>{html.escape(labels.get('limitations', '限制'))}</h2>
@@ -1983,6 +2152,12 @@ def copy_agent_data(out: Path) -> None:
     if target.exists():
         shutil.rmtree(target)
     shutil.copytree(DATA, target)
+    facts = ROOT / "data" / "facts"
+    if facts.exists():
+        facts_target = out / "data" / "facts"
+        if facts_target.exists():
+            shutil.rmtree(facts_target)
+        shutil.copytree(facts, facts_target)
     shutil.copy2(ROOT / "llms.txt", out / "llms.txt")
 
 
@@ -2067,6 +2242,7 @@ def build_numerical_artifact(out: Path) -> Path:
     files = [
         "README.md",
         "docs/NUMERICAL_FRAMEWORK_SPEC_v0.1.md",
+        "docs/DESIGN_AND_SELF_CHECK_v0.1.md",
         "scripts/build_library.py",
         "scripts/verify_numerics.sh",
     ]
@@ -2092,7 +2268,7 @@ def build_numerical_artifact(out: Path) -> Path:
             path = ROOT / rel
             if path.exists():
                 tar.add(path, arcname=rel)
-        for rel in ("schemas", "library", "numerics", "content/zh/numerics"):
+        for rel in ("schemas", "library", "numerics", "content/zh/numerics", "data/facts", "data/en/feedback"):
             path = ROOT / rel
             if path.exists():
                 include(path, rel)

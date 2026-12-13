@@ -1,0 +1,41 @@
+{
+  "discussions_url": "https://github.com/jiyanjiang/loomsciformal/discussions",
+  "issue_url": "https://github.com/jiyanjiang/loomsciformal/issues/new",
+  "labels": [
+    "formal-feedback"
+  ],
+  "pages": {
+    "claim-heisenberg-chain-ground-energy": {
+      "claim_id": "claim-heisenberg-chain-ground-energy",
+      "feedback_id": "claim-heisenberg-chain-ground-energy",
+      "issue_title_prefix": "[Formal]",
+      "model_id": "heisenberg-chain",
+      "run_ids": [
+        "heisenberg-dmrg-6abe2b5b6c45"
+      ],
+      "title": "Ground-state energy of the open Heisenberg chain",
+      "type": "numerical_claim",
+      "urls": {
+        "en": "/formal/data/en/library/claims/claim-heisenberg-chain-ground-energy.json",
+        "zh": "/formal/zh/numerics/heisenberg-dmrg/"
+      }
+    },
+    "claim-ssh-chain-spectrum": {
+      "claim_id": "claim-ssh-chain-spectrum",
+      "feedback_id": "claim-ssh-chain-spectrum",
+      "issue_title_prefix": "[Formal]",
+      "model_id": "ssh-chain",
+      "run_ids": [
+        "ssh-chain-ed-731e674d7adc"
+      ],
+      "title": "Finite SSH chain spectrum and edge zero modes",
+      "type": "numerical_claim",
+      "urls": {
+        "en": "/formal/data/en/library/claims/claim-ssh-chain-spectrum.json",
+        "zh": "/formal/zh/numerics/ssh-chain-ed/"
+      }
+    }
+  },
+  "repo": "jiyanjiang/loomsciformal",
+  "schema": "loomsci.feedback.index.v1"
+}

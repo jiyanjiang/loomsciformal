@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **N2 DMRG/MPS pilot, v0.23.0**.
+Current release node: **N1.2 minimal numerical template, v0.24.0**.
 The formal M2b.1 node remains v0.21.1; source review remains pending and the
 English human edition remains future work.
 
@@ -436,3 +436,12 @@ theorem. The numerical layer keeps `numerical_status`, `reproduction_status`,
 - Release artifacts: GitHub Releases of `jiyanjiang/loomsciformal`.
 
 The fact layer is language-neutral; see `docs/FACT_LAYER_SPEC_v0.1.md`.
+
+
+## N1.2 minimal template
+
+- canonical fact export: `/formal/data/facts/`;
+- unified feedback index: `/formal/data/en/feedback/index.json`;
+- `ssh-chain-ed` now has a natural-language narrative, an inline SVG figure,
+a code section, and one claim-level feedback target shared by English and
+Chinese pages.

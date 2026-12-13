@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **N2 DMRG/MPS pilot, v0.23.0**.
+Current release node: **N1.2 minimal numerical template, v0.24.0**.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -123,6 +123,15 @@ Counts at N2:
 2 numerical runs
 2 reproduction records
 ```
+
+### N1.2 — minimal numerical template (current node, v0.24.0)
+
+- `data/facts/` language-neutral fact export;
+- `data/en/feedback/index.json` unified feedback index;
+- `ssh-chain-ed` natural-language narrative;
+- inline SVG spectrum figure;
+- code section with GitHub permalinks;
+- one claim-level feedback target shared by English and Chinese pages.
 
 ### M2b.2 — global product states and energy additivity (remaining)
 

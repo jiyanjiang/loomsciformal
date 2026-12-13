@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = ROOT / "library"
 DATA = ROOT / "data" / "en"
 OUT = DATA / "library"
+FACTS = ROOT / "data" / "facts"
+FEEDBACK = DATA / "feedback"
 CONTENT = ROOT / "content" / "en"
 LLMS = ROOT / "llms.txt"
 
@@ -321,6 +323,120 @@ def enrich(
         reproduction["run_refs"] = linked_runs
 
 
+def write_fact_layer(
+    models_list: list[dict[str, Any]],
+    claims_list: list[dict[str, Any]],
+    runs_list: list[dict[str, Any]],
+    reproductions_list: list[dict[str, Any]],
+    updated_at: str,
+) -> None:
+    if FACTS.exists():
+        shutil.rmtree(FACTS)
+    if FEEDBACK.exists():
+        shutil.rmtree(FEEDBACK)
+
+    fact_models = []
+    for model in models_list:
+        fact_models.append(
+            {
+                "model_id": model["model_id"],
+                "title": model["title"],
+                "system_type": model["system_type"],
+                "degrees_of_freedom": model["degrees_of_freedom"],
+                "parameters": model["parameters"],
+                "boundary_conditions": model["boundary_conditions"],
+                "regime": model["regime"],
+                "approximations": model["approximations"],
+                "formal_refs": model["formal_refs"],
+                "source_refs": model["source_refs"],
+            }
+        )
+
+    fact_claims = []
+    feedback_pages: dict[str, Any] = {}
+    for claim in claims_list:
+        feedback_id = claim["claim_id"]
+        views = {
+            "en": f"/formal/data/en/library/claims/{claim['claim_id']}.json",
+            "zh": f"/formal/zh/numerics/{claim['page_slug']}/",
+        }
+        fact_claims.append(
+            {
+                "claim_id": claim["claim_id"],
+                "model_id": claim["model_id"],
+                "page_slug": claim["page_slug"],
+                "observable": claim["observable"],
+                "regime": claim["regime"],
+                "formal_refs": claim["formal_refs"],
+                "run_refs": claim["run_refs"],
+                "reproduction_refs": claim["reproduction_refs"],
+                "source_refs": claim["source_refs"],
+                "status_axes": claim["status_axes"],
+                "limitations": claim["limitations"],
+                "result_columns": claim.get("result_columns", []),
+                "feedback_id": feedback_id,
+                "views": views,
+            }
+        )
+        feedback_pages[feedback_id] = {
+            "feedback_id": feedback_id,
+            "type": "numerical_claim",
+            "title": claim["title"],
+            "model_id": claim["model_id"],
+            "claim_id": claim["claim_id"],
+            "run_ids": claim["run_refs"],
+            "urls": views,
+            "issue_title_prefix": "[Formal]",
+        }
+
+    fact_reproductions = []
+    for reproduction in reproductions_list:
+        fact_reproductions.append(
+            {
+                "reproduction_id": reproduction["reproduction_id"],
+                "source_refs": reproduction["source_refs"],
+                "claim_ids": reproduction["claim_ids"],
+                "run_refs": reproduction["run_refs"],
+                "comparison": reproduction["comparison"],
+                "status": reproduction["status"],
+            }
+        )
+
+    index = {
+        "schema": "loomsci.facts.index.v1",
+        "updated_at": updated_at,
+        "model_count": len(fact_models),
+        "claim_count": len(fact_claims),
+        "run_count": len(runs_list),
+        "reproduction_count": len(fact_reproductions),
+        "models": "/formal/data/facts/library/models.json",
+        "claims": "/formal/data/facts/library/claims.json",
+        "runs": "/formal/data/facts/library/runs.json",
+        "reproductions": "/formal/data/facts/library/reproductions.json",
+        "views": {
+            "en": "/formal/data/en/library/index.json",
+            "zh": "/formal/zh/numerics/",
+        },
+        "feedback": "/formal/data/en/feedback/index.json",
+    }
+    write_json(FACTS / "index.json", index)
+    write_json(FACTS / "library" / "models.json", {"schema": "loomsci.facts.models.v1", "updated_at": updated_at, "models": fact_models})
+    write_json(FACTS / "library" / "claims.json", {"schema": "loomsci.facts.claims.v1", "updated_at": updated_at, "claims": fact_claims})
+    write_json(FACTS / "library" / "runs.json", {"schema": "loomsci.facts.runs.v1", "updated_at": updated_at, "runs": runs_list})
+    write_json(FACTS / "library" / "reproductions.json", {"schema": "loomsci.facts.reproductions.v1", "updated_at": updated_at, "reproductions": fact_reproductions})
+    write_json(
+        FEEDBACK / "index.json",
+        {
+            "schema": "loomsci.feedback.index.v1",
+            "repo": "jiyanjiang/loomsciformal",
+            "issue_url": "https://github.com/jiyanjiang/loomsciformal/issues/new",
+            "discussions_url": "https://github.com/jiyanjiang/loomsciformal/discussions",
+            "labels": ["formal-feedback"],
+            "pages": feedback_pages,
+        },
+    )
+
+
 def build() -> int:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -386,6 +502,8 @@ def build() -> int:
     for reproduction in reproductions_list:
         write_json(OUT / "reproductions" / f"{reproduction['reproduction_id']}.json", reproduction)
 
+    write_fact_layer(models_list, claims_list, runs_list, reproductions_list, updated_at)
+
     llms = LLMS.read_text(encoding="utf-8")
     marker = "## Numerical layer"
     if marker not in llms:
@@ -403,9 +521,10 @@ def build() -> int:
             llms += f"- /formal/data/en/library/claims/{claim['claim_id']}.json\n"
         for run in runs_list:
             llms += f"- /formal/data/en/library/runs/{run['run_id']}.json\n"
-        ensure_no_cjk(llms, str(LLMS))
-        LLMS.write_text(llms, encoding="utf-8")
+    ensure_no_cjk(llms, str(LLMS))
+    LLMS.write_text(llms, encoding="utf-8")
 
+    print(f"fact claims: {len(claims_list)}")
     print(f"numerical models: {index['model_count']}")
     print(f"numerical claims: {index['claim_count']}")
     print(f"numerical runs: {index['run_count']}")

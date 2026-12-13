@@ -46,3 +46,18 @@ class NumericalLibraryTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FactLayerTest(unittest.TestCase):
+    def test_fact_layer_and_feedback_index(self) -> None:
+        facts = json.loads((ROOT / "data" / "facts" / "index.json").read_text(encoding="utf-8"))
+        library = json.loads((ROOT / "data" / "en" / "library" / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual(facts["claim_count"], library["claim_count"])
+        self.assertEqual(facts["run_count"], library["run_count"])
+        claims = json.loads((ROOT / "data" / "facts" / "library" / "claims.json").read_text(encoding="utf-8"))["claims"]
+        for claim in claims:
+            self.assertEqual(claim["feedback_id"], claim["claim_id"])
+            self.assertNotIn("statement", claim)
+            self.assertIn("views", claim)
+        feedback = json.loads((ROOT / "data" / "en" / "feedback" / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(feedback["pages"]), {claim["claim_id"] for claim in claims})

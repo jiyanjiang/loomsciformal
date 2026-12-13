@@ -1,0 +1,96 @@
+{
+  "models": [
+    {
+      "approximations": [
+        "spin-1/2 local Hilbert space",
+        "nearest-neighbor exchange only",
+        "no disorder, anisotropy, or external field"
+      ],
+      "boundary_conditions": "open",
+      "degrees_of_freedom": "spin-1/2 local moments on N sites",
+      "formal_refs": [
+        "cm-heisenberg-dimer"
+      ],
+      "model_id": "heisenberg-chain",
+      "parameters": [
+        {
+          "description": "number of sites; the pilot uses even N",
+          "kind": "integer",
+          "name": "N",
+          "symbol": "N",
+          "unit": "1"
+        },
+        {
+          "description": "isotropic nearest-neighbor exchange coupling",
+          "kind": "real",
+          "name": "J",
+          "symbol": "J",
+          "unit": "energy"
+        },
+        {
+          "description": "maximum MPS bond dimension used by DMRG",
+          "kind": "integer",
+          "name": "chi_max",
+          "symbol": "chi",
+          "unit": "1"
+        }
+      ],
+      "regime": "finite, isotropic, nearest-neighbor, zero field",
+      "source_refs": [
+        "heisenberg-1928",
+        "white-1992-dmrg",
+        "schollwock-2011-dmrg"
+      ],
+      "system_type": "quantum_lattice",
+      "title": "Open spin-1/2 Heisenberg chain"
+    },
+    {
+      "approximations": [
+        "single-particle tight-binding",
+        "nearest-neighbor hopping only",
+        "no disorder, interaction, or external field"
+      ],
+      "boundary_conditions": "open",
+      "degrees_of_freedom": "single-particle tight-binding on 2M+2 sites",
+      "formal_refs": [
+        "cm-ssh-chain",
+        "thm-ssh-chain-hamiltonian-hermitian",
+        "thm-ssh-chain-chiral-symmetry",
+        "thm-ssh-chain-zero-modes"
+      ],
+      "model_id": "ssh-chain",
+      "parameters": [
+        {
+          "description": "number of dimers; the chain has 2M+2 sites",
+          "kind": "integer",
+          "name": "M",
+          "symbol": "M",
+          "unit": "1"
+        },
+        {
+          "description": "outer alternating hopping amplitude",
+          "kind": "real",
+          "name": "v",
+          "symbol": "v",
+          "unit": "energy"
+        },
+        {
+          "description": "inner alternating hopping amplitude",
+          "kind": "real",
+          "name": "w",
+          "symbol": "w",
+          "unit": "energy"
+        }
+      ],
+      "regime": "finite, non-interacting, nearest-neighbor, real hoppings",
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "system_type": "quantum_lattice",
+      "title": "Finite open SSH chain"
+    }
+  ],
+  "schema": "loomsci.facts.models.v1",
+  "updated_at": "2026-12-12"
+}

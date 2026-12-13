@@ -1,0 +1,167 @@
+{
+  "claims": [
+    {
+      "claim_id": "claim-heisenberg-chain-ground-energy",
+      "feedback_id": "claim-heisenberg-chain-ground-energy",
+      "formal_refs": {
+        "lean_declarations": [],
+        "theorem_ids": []
+      },
+      "limitations": [
+        "finite sizes only; no thermodynamic-limit claim",
+        "isotropic nearest-neighbor model only",
+        "DMRG agreement is numerical evidence, not a Lean proof",
+        "the comparison is against exact diagonalization, not a digitized paper figure"
+      ],
+      "model_id": "heisenberg-chain",
+      "observable": "ground-state energy and bond-dimension convergence",
+      "page_slug": "heisenberg-dmrg",
+      "regime": "N = 6, 8, 10; J = 1; chi = 16, 32; open boundary conditions",
+      "reproduction_refs": [
+        "rep-heisenberg-dmrg"
+      ],
+      "result_columns": [
+        {
+          "format": "number",
+          "key": "n_sites",
+          "label": "N"
+        },
+        {
+          "format": "number",
+          "key": "chi_max",
+          "label": "chi"
+        },
+        {
+          "format": "scientific",
+          "key": "energy",
+          "label": "E_DMRG"
+        },
+        {
+          "format": "scientific",
+          "key": "ed_energy",
+          "label": "E_ED"
+        },
+        {
+          "format": "scientific",
+          "key": "abs_energy_error",
+          "label": "|ΔE|"
+        },
+        {
+          "format": "number",
+          "key": "max_bond_dimension",
+          "label": "max chi"
+        },
+        {
+          "format": "status",
+          "key": "status",
+          "label": "status"
+        }
+      ],
+      "run_refs": [
+        "heisenberg-dmrg-6abe2b5b6c45"
+      ],
+      "source_refs": [
+        "heisenberg-1928",
+        "white-1992-dmrg",
+        "schollwock-2011-dmrg"
+      ],
+      "status_axes": {
+        "evidence_status": "open",
+        "formal_status": "unstated",
+        "numerical_status": "passed",
+        "reproduction_status": "quantitative",
+        "source_review_status": "pending"
+      },
+      "views": {
+        "en": "/formal/data/en/library/claims/claim-heisenberg-chain-ground-energy.json",
+        "zh": "/formal/zh/numerics/heisenberg-dmrg/"
+      }
+    },
+    {
+      "claim_id": "claim-ssh-chain-spectrum",
+      "feedback_id": "claim-ssh-chain-spectrum",
+      "formal_refs": {
+        "lean_declarations": [
+          "LoomSciPhys.sshChain_hamiltonian_hermitian",
+          "LoomSciPhys.sshChain_chiral_symmetry",
+          "LoomSciPhys.sshChain_zero_modes"
+        ],
+        "theorem_ids": [
+          "thm-ssh-chain-hamiltonian-hermitian",
+          "thm-ssh-chain-chiral-symmetry",
+          "thm-ssh-chain-zero-modes"
+        ]
+      },
+      "limitations": [
+        "finite sizes only; no thermodynamic-limit claim",
+        "no disorder, interaction, or external field",
+        "the general nonzero-v gap is checked numerically, not proved in Lean",
+        "the reproduction is analytic/formal, not a digitized figure comparison"
+      ],
+      "model_id": "ssh-chain",
+      "observable": "single-particle spectrum and zero-mode count",
+      "page_slug": "ssh-chain-ed",
+      "regime": "M = 1..4; v = 0 and sampled v ≠ 0; w = 1; open boundary conditions",
+      "reproduction_refs": [
+        "rep-ssh-chain-spectrum"
+      ],
+      "result_columns": [
+        {
+          "format": "number",
+          "key": "M",
+          "label": "M"
+        },
+        {
+          "format": "number",
+          "key": "v",
+          "label": "v"
+        },
+        {
+          "format": "number",
+          "key": "w",
+          "label": "w"
+        },
+        {
+          "format": "number",
+          "key": "zero_mode_count",
+          "label": "zero modes"
+        },
+        {
+          "format": "scientific",
+          "key": "min_abs_nonzero_eigenvalue",
+          "label": "min |E|"
+        },
+        {
+          "format": "number",
+          "key": "max_zero_mode_edge_weight",
+          "label": "edge weight"
+        },
+        {
+          "format": "status",
+          "key": "status",
+          "label": "status"
+        }
+      ],
+      "run_refs": [
+        "ssh-chain-ed-731e674d7adc"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "status_axes": {
+        "evidence_status": "open",
+        "formal_status": "proved",
+        "numerical_status": "passed",
+        "reproduction_status": "quantitative",
+        "source_review_status": "pending"
+      },
+      "views": {
+        "en": "/formal/data/en/library/claims/claim-ssh-chain-spectrum.json",
+        "zh": "/formal/zh/numerics/ssh-chain-ed/"
+      }
+    }
+  ],
+  "schema": "loomsci.facts.claims.v1",
+  "updated_at": "2026-12-12"
+}

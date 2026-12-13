@@ -685,3 +685,37 @@
 .formal-prose mjx-container[display="true"] {
   display: block;
 }
+
+.formal-figure {
+  margin: 14px 0 0;
+  border: 1px solid var(--formal-line);
+  background: #fff;
+  padding: 12px;
+}
+
+.formal-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.formal-figure figcaption {
+  margin-top: 10px;
+  color: var(--formal-muted);
+  font-size: .82rem;
+  line-height: 1.55;
+}
+
+.formal-code {
+  background: #f6f8fa;
+  border: 1px solid var(--formal-line);
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-size: .78rem;
+  line-height: 1.55;
+}
+
+.formal-feedback .formal-button {
+  margin-right: 6px;
+  margin-bottom: 6px;
+}

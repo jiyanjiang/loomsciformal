@@ -1,0 +1,47 @@
+{
+  "reproductions": [
+    {
+      "claim_ids": [
+        "claim-heisenberg-chain-ground-energy"
+      ],
+      "comparison": {
+        "kind": "independent_method",
+        "metric": "abs_energy_error",
+        "notes": "DMRG is compared with dense exact diagonalization for N <= 10; the N = 10 chi = 16/32 pair checks bond-dimension stability.",
+        "tolerance": 1e-08
+      },
+      "reproduction_id": "rep-heisenberg-dmrg",
+      "run_refs": [
+        "heisenberg-dmrg-6abe2b5b6c45"
+      ],
+      "source_refs": [
+        "heisenberg-1928",
+        "white-1992-dmrg",
+        "schollwock-2011-dmrg"
+      ],
+      "status": "quantitative"
+    },
+    {
+      "claim_ids": [
+        "claim-ssh-chain-spectrum"
+      ],
+      "comparison": {
+        "kind": "analytic",
+        "metric": "max_abs_error",
+        "notes": "The v=0 spectrum is compared with the analytic multiset; nonzero-v cases are checked for chiral symmetry and absence of zero modes.",
+        "tolerance": 1e-10
+      },
+      "reproduction_id": "rep-ssh-chain-spectrum",
+      "run_refs": [
+        "ssh-chain-ed-731e674d7adc"
+      ],
+      "source_refs": [
+        "su-schrieffer-heeger-1979",
+        "asboth-2016"
+      ],
+      "status": "quantitative"
+    }
+  ],
+  "schema": "loomsci.facts.reproductions.v1",
+  "updated_at": "2026-12-12"
+}
