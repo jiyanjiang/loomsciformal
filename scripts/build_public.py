@@ -31,7 +31,7 @@ ZH = ROOT / "content" / "zh"
 ZH_NUMERICS = ZH / "numerics"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.26.1"
+SITE_VERSION = "v0.26.2"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -424,7 +424,7 @@ def page_shell(
 <link rel="alternate" type="text/plain" href="/formal/llms.txt">
 <link rel="alternate" type="application/json" href="/formal/data/en/index.json">
 <link rel="stylesheet" href="{MAIN_CSS}">
-<link rel="stylesheet" href="/formal/formal.css">
+<link rel="stylesheet" href="/formal/formal.css?v={SITE_VERSION}">
 <script>
 window.MathJax = {{
   tex: {{
