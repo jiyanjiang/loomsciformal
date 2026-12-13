@@ -1,0 +1,67 @@
+{
+  "approximations": [
+    "one-dimensional magnetization",
+    "no demagnetization field",
+    "no thermal noise",
+    "no saturation magnetization or finite sample geometry",
+    "the paper table is compared through its analytic Bloch-wall width relation, not through a full atomistic simulation"
+  ],
+  "boundary_conditions": "fixed -z at the left edge and +z at the right edge",
+  "degrees_of_freedom": "normalized magnetization m(x) along a 1D chain, |m| = 1",
+  "formal_refs": [],
+  "model_id": "co-domain-wall",
+  "notes": "The analytic 180-degree Bloch wall has width delta = pi sqrt(A/K) and energy per area sigma = 4 sqrt(AK). The numerical kernel is the N3.1 reduced-unit LLG solver, rescaled with the SI wall-width unit.",
+  "parameters": [
+    {
+      "description": "number of discretization cells",
+      "kind": "integer",
+      "name": "N",
+      "symbol": "N",
+      "unit": "1"
+    },
+    {
+      "description": "explicit RK4 time step",
+      "kind": "real",
+      "name": "dt",
+      "symbol": "dt",
+      "unit": "reduced time"
+    },
+    {
+      "description": "number of time steps",
+      "kind": "integer",
+      "name": "steps",
+      "symbol": "n",
+      "unit": "1"
+    },
+    {
+      "description": "Gilbert damping",
+      "kind": "real",
+      "name": "alpha",
+      "symbol": "alpha",
+      "unit": "1"
+    },
+    {
+      "description": "exchange stiffness; the xy-plane and c-axis values are treated as separate 1D cases",
+      "kind": "real",
+      "name": "A",
+      "symbol": "A",
+      "unit": "J/m"
+    },
+    {
+      "description": "uniaxial anisotropy density; K = 0.53e6 J/m3 for HCP Co",
+      "kind": "real",
+      "name": "K",
+      "symbol": "K",
+      "unit": "J/m3"
+    }
+  ],
+  "regime": "1D continuum, T = 0 K, SI units, exchange + easy-axis anisotropy only",
+  "schema": "loomsci.numerical.model.v1",
+  "source_refs": [
+    "moreno-2016-co-domain-wall",
+    "hubert-schafer-1998",
+    "coey-2010"
+  ],
+  "system_type": "continuum",
+  "title": "SI-unit 1D Co domain wall (paper-table benchmark)"
+}

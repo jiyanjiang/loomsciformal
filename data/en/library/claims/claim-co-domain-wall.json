@@ -1,0 +1,82 @@
+{
+  "claim_id": "claim-co-domain-wall",
+  "evidence_status": "open",
+  "formal_refs": {
+    "lean_declarations": [],
+    "theorem_ids": []
+  },
+  "limitations": [
+    "one-dimensional continuum model",
+    "no demagnetization field, finite temperature, or saturation magnetization",
+    "compares to an analytic paper table, not a full atomistic or finite-element reproduction",
+    "numerical agreement is not a Lean proof",
+    "source review remains pending"
+  ],
+  "model_id": "co-domain-wall",
+  "model_title": "SI-unit 1D Co domain wall (paper-table benchmark)",
+  "observable": "Bloch domain-wall width delta (nm)",
+  "page_slug": "co-domain-wall",
+  "regime": "T = 0 K; HCP Co; A from 2.95e-11 to 4.73e-11 J/m; K = 0.53e6 J/m3; N = 64, 128, 256; SI units",
+  "reproduction_refs": [
+    "rep-co-domain-wall-2016"
+  ],
+  "result_columns": [
+    {
+      "format": "text",
+      "key": "case_id",
+      "label": "case"
+    },
+    {
+      "format": "text",
+      "key": "parameter_set",
+      "label": "parameter set"
+    },
+    {
+      "format": "text",
+      "key": "direction",
+      "label": "direction"
+    },
+    {
+      "format": "number",
+      "key": "A_1e11",
+      "label": "A (10^-11 J/m)"
+    },
+    {
+      "format": "number",
+      "key": "delta_nm",
+      "label": "delta_num (nm)"
+    },
+    {
+      "format": "number",
+      "key": "delta_paper_nm",
+      "label": "delta_paper (nm)"
+    },
+    {
+      "format": "scientific",
+      "key": "relative_error",
+      "label": "rel. error"
+    },
+    {
+      "format": "status",
+      "key": "status",
+      "label": "status"
+    }
+  ],
+  "run_refs": [],
+  "schema": "loomsci.numerical.claim.v1",
+  "source_refs": [
+    "moreno-2016-co-domain-wall",
+    "hubert-schafer-1998",
+    "coey-2010"
+  ],
+  "source_review_status": "pending",
+  "statement": "For a 1D exchange plus easy-axis anisotropy model with SI parameters A and K, relaxation from a perturbed wall profile converges to a 180-degree Bloch wall. The measured width is delta = pi sqrt(A/K). Using the three T = 0 K HCP Co parameter sets in Moreno et al. (2016), Table II, the computed widths reproduce the six tabulated values within 2%.",
+  "status_axes": {
+    "evidence_status": "open",
+    "formal_status": "unstated",
+    "numerical_status": "not_run",
+    "reproduction_status": "quantitative",
+    "source_review_status": "pending"
+  },
+  "title": "Co domain-wall width from SI material parameters"
+}

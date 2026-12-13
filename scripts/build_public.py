@@ -826,6 +826,72 @@ def llg_domain_wall_svg(claim: dict[str, Any], runs: list[dict[str, Any]]) -> st
     return "".join(parts)
 
 
+def co_domain_wall_svg(claim: dict[str, Any], runs: list[dict[str, Any]]) -> str:
+    if claim.get("claim_id") != "claim-co-domain-wall":
+        return ""
+    cases = [
+        case
+        for run in runs
+        for case in run.get("results", [])
+        if case.get("role") == "paper"
+    ]
+    if not cases:
+        return ""
+    order = {
+        ("Turek et al.", "xy"): 0,
+        ("Turek et al.", "z"): 1,
+        ("Kvashnin et al.", "xy"): 2,
+        ("Kvashnin et al.", "z"): 3,
+        ("This work", "xy"): 4,
+        ("This work", "z"): 5,
+    }
+    cases.sort(key=lambda case: order.get((case.get("parameter_set"), case.get("direction")), 99))
+    width, height = 760, 330
+    left, right, top, bottom = 72, 724, 54, 264
+    values = [float(case["delta_paper_nm"]) for case in cases] + [float(case["delta_nm"]) for case in cases]
+    ymin = min(values) - 1.0
+    ymax = max(values) + 1.0
+    span = max(ymax - ymin, 1.0)
+
+    def x_at(index: int) -> float:
+        return left + (right - left) * (index + 0.5) / len(cases)
+
+    def y_at(value: float) -> float:
+        return top + (ymax - value) / span * (bottom - top)
+
+    parts = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-labelledby="co-dw-title co-dw-desc">',
+        '<title id="co-dw-title">Co domain-wall width: paper table versus SI LLG</title>',
+        '<desc id="co-dw-desc">Red squares are the six Table II zero-temperature HCP Co widths from Moreno et al. 2016; blue circles are the relaxed 1D LLG widths after SI scaling.</desc>',
+        f'<rect x="0" y="0" width="{width}" height="{height}" fill="#ffffff"/>',
+        f'<line x1="{left}" y1="{top}" x2="{left}" y2="{bottom}" stroke="#8a96a3"/>',
+        f'<line x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}" stroke="#8a96a3"/>',
+        f'<text x="{left}" y="24" font-size="12" fill="#17212b">HCP Co Bloch wall width at T = 0 K (nm)</text>',
+    ]
+    for tick in (23, 24, 25, 26, 27, 28, 29, 30, 31):
+        if ymin <= tick <= ymax:
+            y = y_at(tick)
+            parts.append(f'<line x1="{left}" y1="{y:.2f}" x2="{right}" y2="{y:.2f}" stroke="#eef2f6"/>')
+            parts.append(f'<text x="{left - 10}" y="{y + 4:.2f}" text-anchor="end" font-size="11" fill="#5b6b78">{tick}</text>')
+    for index, case in enumerate(cases):
+        x = x_at(index)
+        paper = float(case["delta_paper_nm"])
+        computed = float(case["delta_nm"])
+        label = f'{case["parameter_set"]} {case["direction"]}'
+        parts.append(f'<line x1="{x:.2f}" y1="{y_at(paper):.2f}" x2="{x:.2f}" y2="{y_at(computed):.2f}" stroke="#c8d2dc" stroke-dasharray="3 3"/>')
+        parts.append(f'<rect x="{x - 5:.2f}" y="{y_at(paper) - 4:.2f}" width="10" height="10" fill="#a51d2d"/>')
+        parts.append(f'<circle cx="{x + 5:.2f}" cy="{y_at(computed):.2f}" r="4" fill="#155eef"/>')
+        parts.append(f'<text x="{x:.2f}" y="{bottom + 22}" text-anchor="middle" font-size="11" fill="#5b6b78">{html.escape(label)}</text>')
+        parts.append(f'<text x="{x:.2f}" y="{bottom + 38}" text-anchor="middle" font-size="10" fill="#5b6b78">{computed:.2f}</text>')
+    parts.extend([
+        f'<rect x="{left}" y="306" width="10" height="10" fill="#a51d2d"/><text x="{left + 16}" y="315" font-size="11" fill="#5b6b78">paper Table II</text>',
+        f'<circle cx="{left + 138}" cy="311" r="4" fill="#155eef"/><text x="{left + 148}" y="315" font-size="11" fill="#5b6b78">SI LLG</text>',
+        f'<line x1="{left + 220}" y1="311" x2="{left + 242}" y2="311" stroke="#c8d2dc" stroke-dasharray="3 3"/><text x="{left + 250}" y="315" font-size="11" fill="#5b6b78">difference</text>',
+        '</svg>',
+    ])
+    return "".join(parts)
+
+
 def feedback_section(claim: dict[str, Any], lang: str) -> str:
     feedback_id = claim["claim_id"]
     page_url = (
@@ -871,6 +937,7 @@ def numerical_code_section(claim: dict[str, Any], runs: list[dict[str, Any]]) ->
         "claim-ssh-chain-spectrum": ("ssh_chain_ed", ["model.py", "ed.py", "run.py"], "model.py"),
         "claim-heisenberg-chain-ground-energy": ("heisenberg_dmrg", ["model.py", "dmrg.py", "run.py"], "dmrg.py"),
         "claim-llg-domain-wall": ("llg_domain_wall", ["model.py", "llg.py", "run.py"], "llg.py"),
+        "claim-co-domain-wall": ("co_domain_wall", ["model.py", "llg.py", "run.py"], "model.py"),
     }
     if claim.get("claim_id") not in packages or not runs:
         return ""
@@ -1015,7 +1082,7 @@ def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str
         f'<span>what and why</span></div><div class="formal-prose">{render_markdown(narrative)}</div></section>'
         if narrative else ""
     )
-    figure_svg = ssh_spectrum_svg(claim, runs) or heisenberg_dmrg_svg(claim, runs) or llg_domain_wall_svg(claim, runs)
+    figure_svg = ssh_spectrum_svg(claim, runs) or heisenberg_dmrg_svg(claim, runs) or llg_domain_wall_svg(claim, runs) or co_domain_wall_svg(claim, runs)
     if claim.get("claim_id") == "claim-heisenberg-chain-ground-energy":
         figure_caption = (
             "Left: DMRG and exact ground-state energy versus N. "
@@ -1025,6 +1092,11 @@ def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str
         figure_caption = (
             "Left: relaxed m_z profile at N=128 compared with the analytic tanh wall. "
             "Right: maximum width/energy error versus N."
+        )
+    elif claim.get("claim_id") == "claim-co-domain-wall":
+        figure_caption = (
+            "Co Bloch-wall widths from SI material parameters. Red squares: Moreno et al. (2016) Table II T=0 K values; "
+            "blue circles: relaxed 1D LLG; dashed connectors show the difference. The vertical scale is in nm."
         )
     else:
         figure_caption = (
@@ -1325,11 +1397,13 @@ def render_numerical_page_zh(
         f'<span>算什么、为什么</span></div><div class="formal-prose">{render_markdown(narrative)}</div></section>'
         if narrative else ""
     )
-    figure_svg = ssh_spectrum_svg(claim, runs) or heisenberg_dmrg_svg(claim, runs) or llg_domain_wall_svg(claim, runs)
+    figure_svg = ssh_spectrum_svg(claim, runs) or heisenberg_dmrg_svg(claim, runs) or llg_domain_wall_svg(claim, runs) or co_domain_wall_svg(claim, runs)
     if claim.get("claim_id") == "claim-heisenberg-chain-ground-energy":
         figure_caption = "左：DMRG 与精确对角化的基态能量随 $N$ 变化；右：$N=10$ 时能量误差随 bond dimension 变化。"
     elif claim.get("claim_id") == "claim-llg-domain-wall":
         figure_caption = "左：$N=128$ 时弛豫后的 $m_z$ 剖面与解析 $\\tanh$ 畴壁；右：宽度/能量误差随 $N$ 变化。"
+    elif claim.get("claim_id") == "claim-co-domain-wall":
+        figure_caption = "由 SI 材料参数得到的 Co Bloch 畴壁宽度。红色方块：Moreno 等（2016）表 II 的 0 K 值；蓝色圆点：一维 LLG 弛豫；虚线连接两者以显示差异。纵轴单位 nm。"
     else:
         figure_caption = "$v=0$ 时 $M=1$ 到 $4$ 的单粒子本征值。红点是零模，蓝点是二聚体模。"
     figure_html = (

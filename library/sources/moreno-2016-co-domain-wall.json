@@ -1,0 +1,24 @@
+{
+  "schema": "loomsci.source.v1",
+  "source_id": "moreno-2016-co-domain-wall",
+  "title": "Temperature-dependent exchange stiffness and domain wall width in Co",
+  "authors": [
+    "R. Moreno",
+    "R. F. L. Evans",
+    "S. Khmelevskyi",
+    "M. C. Muñoz",
+    "R. W. Chantrell",
+    "O. Chubykalo-Fesenko"
+  ],
+  "year": 2016,
+  "source_type": "paper",
+  "url": "https://doi.org/10.1103/PhysRevB.94.104433",
+  "identifiers": {
+    "doi": "10.1103/PhysRevB.94.104433",
+    "openalex_id": "https://openalex.org/W2526327914"
+  },
+  "license": "publisher copyright; source card only, full text not redistributed",
+  "abstract": "The micromagnetic exchange stiffness is a critical parameter in numerical modeling of magnetization dynamics. The authors evaluate temperature-dependent exchange stiffness parameters for HCP and FCC Co and use the Bloch domain-wall relation to estimate the zero-temperature domain-wall width for several ab initio parameterizations.",
+  "review_status": "pending",
+  "notes": "Target values are the T = 0 K HCP Co domain-wall widths in Table II: Turek et al. 28.49/29.60 nm, Kvashnin et al. 23.42/23.70 nm, and this work 24.88/25.96 nm for the xy plane and c-axis, using K = 0.53e6 J/m3. Source review remains pending."
+}

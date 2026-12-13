@@ -1,0 +1,37 @@
+{
+  "claim_id": "claim-co-domain-wall",
+  "title": "由 SI 材料参数得到的 Co 畴壁宽度",
+  "statement": "对于含交换和易轴各向异性的一维 SI 模型，从扰动畴壁初态出发的弛豫收敛到 180 度 Bloch 畴壁，宽度为 $\\delta=\\pi\\sqrt{A/K}$。使用 Moreno 等（2016）表 II 中三组 0 K HCP Co 参数，计算得到的六个宽度在 2% 内复现论文表格值。",
+  "observable": "Bloch 畴壁宽度 $\\delta$（nm）",
+  "limitations": [
+    "一维连续模型",
+    "不含退磁场、有限温度或饱和磁化强度",
+    "对照的是解析论文表格，不是完整的原子尺度或有限元复现",
+    "数值一致不是 Lean 证明",
+    "来源审阅仍为 pending"
+  ],
+  "reproduction_title": "HCP Co 0 K 畴壁宽度（Moreno 等 2016，表 II）",
+  "reproduction_target": "表 II 的 0 K Bloch 畴壁宽度：Turek 等 28.49/29.60 nm，Kvashnin 等 23.42/23.70 nm，本文 24.88/25.96 nm（面内 / c 轴）。",
+  "reproduction_limitations": [
+    "只做一维连续模型和 0 K",
+    "不含退磁场、饱和磁化强度或样品几何",
+    "复现的是解析关系的论文表格，不是完整的原子尺度复现",
+    "来源审阅仍为 pending"
+  ],
+  "labels": {
+    "status": "状态轴",
+    "claim": "主张",
+    "model": "模型",
+    "method": "方法与运行",
+    "results": "数值结果",
+    "validation": "验证",
+    "reproduction": "复现",
+    "outputs": "输出",
+    "limitations": "限制",
+    "formal_links": "形式化链接",
+    "what_not": "本页不声称什么",
+    "entrypoint": "复现入口",
+    "agent": "agent JSON",
+    "english": "英文 canonical 页"
+  }
+}

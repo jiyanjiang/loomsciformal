@@ -5,6 +5,19 @@
     "formal-feedback"
   ],
   "pages": {
+    "claim-co-domain-wall": {
+      "claim_id": "claim-co-domain-wall",
+      "feedback_id": "claim-co-domain-wall",
+      "issue_title_prefix": "[Formal]",
+      "model_id": "co-domain-wall",
+      "run_ids": [],
+      "title": "Co domain-wall width from SI material parameters",
+      "type": "numerical_claim",
+      "urls": {
+        "en": "/formal/data/en/library/claims/claim-co-domain-wall.json",
+        "zh": "/formal/zh/numerics/co-domain-wall/"
+      }
+    },
     "claim-heisenberg-chain-ground-energy": {
       "claim_id": "claim-heisenberg-chain-ground-energy",
       "feedback_id": "claim-heisenberg-chain-ground-energy",

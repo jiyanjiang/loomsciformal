@@ -2,6 +2,25 @@
   "reproductions": [
     {
       "claim_ids": [
+        "claim-co-domain-wall"
+      ],
+      "comparison": {
+        "kind": "paper_table",
+        "metric": "max_relative_error",
+        "notes": "The paper table is reproduced through delta = pi sqrt(A/K) with K = 0.53e6 J/m3. The numerical 1D LLG profile provides an independent relaxation-based route to the same width; no full atomistic simulation is attempted.",
+        "tolerance": 0.02
+      },
+      "reproduction_id": "rep-co-domain-wall-2016",
+      "run_refs": [],
+      "source_refs": [
+        "moreno-2016-co-domain-wall",
+        "hubert-schafer-1998",
+        "coey-2010"
+      ],
+      "status": "quantitative"
+    },
+    {
+      "claim_ids": [
         "claim-heisenberg-chain-ground-energy"
       ],
       "comparison": {

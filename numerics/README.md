@@ -82,3 +82,18 @@ This relaxes a 180-degree wall with exchange and easy-axis anisotropy only and
 compares the width and energy per area with the analytic values `Delta = 1`
 and `sigma = 4`. Demagnetization, finite temperature, and SI material
 parameters are excluded.
+
+## N3.2: SI-unit Co domain-wall paper-table reproduction
+
+Run:
+
+```bash
+cd numerics
+make run-co
+```
+
+This reuses the N3.1 RK4 kernel and applies the SI scales `Delta = sqrt(A/K)`
+and `sigma = 4 sqrt(AK)`. It compares six T = 0 K HCP Co Bloch-wall widths
+from Table II of Moreno et al. (2016) for three parameter sets and the in-plane
+and c-axis exchange stiffnesses. The paper table is reproduced through its
+analytic Bloch-wall relation, not through a full atomistic simulation.

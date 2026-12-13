@@ -3,6 +3,30 @@
   "schema": "loomsci.sources.v1",
   "sources": [
     {
+      "abstract": "The micromagnetic exchange stiffness is a critical parameter in numerical modeling of magnetization dynamics. The authors evaluate temperature-dependent exchange stiffness parameters for HCP and FCC Co and use the Bloch domain-wall relation to estimate the zero-temperature domain-wall width for several ab initio parameterizations.",
+      "authors": [
+        "R. Moreno",
+        "R. F. L. Evans",
+        "S. Khmelevskyi",
+        "M. C. Muñoz",
+        "R. W. Chantrell",
+        "O. Chubykalo-Fesenko"
+      ],
+      "identifiers": {
+        "doi": "10.1103/PhysRevB.94.104433",
+        "openalex_id": "https://openalex.org/W2526327914"
+      },
+      "license": "publisher copyright; source card only, full text not redistributed",
+      "notes": "Target values are the T = 0 K HCP Co domain-wall widths in Table II: Turek et al. 28.49/29.60 nm, Kvashnin et al. 23.42/23.70 nm, and this work 24.88/25.96 nm for the xy plane and c-axis, using K = 0.53e6 J/m3. Source review remains pending.",
+      "review_status": "pending",
+      "schema": "loomsci.source.v1",
+      "source_id": "moreno-2016-co-domain-wall",
+      "source_type": "paper",
+      "title": "Temperature-dependent exchange stiffness and domain wall width in Co",
+      "url": "https://doi.org/10.1103/PhysRevB.94.104433",
+      "year": 2016
+    },
+    {
       "abstract": "The Lieb-Schupp inequality is the inequality between ground state en- ergies\nof certain antiferromagnetic Heisenberg spin systems. In our paper, the\nnumerical value of energy difference given by Lieb-Schupp inequality has been\ntested for spin systems in various geometries: chains, ladders and\nquasi-two-dimensional lattices. It turned out that this energy difference was\nstrongly dependent on the class of the system. The relation between this\ndifference and a fall-off of a correlation function has been empirically found\nand formulated as a conjecture.",
       "authors": [
         "Jacek Wojtkiewicz",

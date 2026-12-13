@@ -1,6 +1,6 @@
 PYTHON ?= .venv/bin/python
 
-.PHONY: venv test run run-dmrg
+.PHONY: venv test run run-dmrg run-llg run-co
 
 venv:
 	./bootstrap.sh
@@ -16,3 +16,6 @@ run-dmrg: venv
 
 run-llg: venv
 	PYTHONPATH=. $(PYTHON) -m llg_domain_wall.run --config llg_domain_wall/configs/llg_domain_wall.json
+
+run-co: venv
+	PYTHONPATH=. $(PYTHON) -m co_domain_wall.run --config co_domain_wall/configs/co_domain_wall.json

@@ -1,0 +1,41 @@
+{
+  "model_id": "co-domain-wall",
+  "claim_ids": [
+    "claim-co-domain-wall"
+  ],
+  "anisotropy_K": 530000.0,
+  "material_sets": [
+    {
+      "set_id": "turek",
+      "parameter_set": "Turek et al.",
+      "A_xy": 4.38e-11,
+      "A_z": 4.73e-11,
+      "delta_paper_nm": {"xy": 28.49, "z": 29.60}
+    },
+    {
+      "set_id": "kvashnin",
+      "parameter_set": "Kvashnin et al.",
+      "A_xy": 2.95e-11,
+      "A_z": 3.02e-11,
+      "delta_paper_nm": {"xy": 23.42, "z": 23.70}
+    },
+    {
+      "set_id": "this-work",
+      "parameter_set": "This work",
+      "A_xy": 3.33e-11,
+      "A_z": 3.62e-11,
+      "delta_paper_nm": {"xy": 24.88, "z": 25.96}
+    }
+  ],
+  "cases": [
+    {"case_id": "turek-xy-N128", "set_id": "turek", "direction": "xy", "N": 128, "dt": 0.0025, "steps": 8000, "role": "paper"},
+    {"case_id": "turek-z-N128", "set_id": "turek", "direction": "z", "N": 128, "dt": 0.0025, "steps": 8000, "role": "paper"},
+    {"case_id": "kvashnin-xy-N128", "set_id": "kvashnin", "direction": "xy", "N": 128, "dt": 0.0025, "steps": 8000, "role": "paper"},
+    {"case_id": "kvashnin-z-N128", "set_id": "kvashnin", "direction": "z", "N": 128, "dt": 0.0025, "steps": 8000, "role": "paper"},
+    {"case_id": "this-work-xy-N128", "set_id": "this-work", "direction": "xy", "N": 128, "dt": 0.0025, "steps": 8000, "role": "paper"},
+    {"case_id": "this-work-z-N128", "set_id": "this-work", "direction": "z", "N": 128, "dt": 0.0025, "steps": 8000, "role": "paper"},
+    {"case_id": "turek-xy-N64", "set_id": "turek", "direction": "xy", "N": 64, "dt": 0.0025, "steps": 8000, "role": "mesh"},
+    {"case_id": "turek-xy-N256", "set_id": "turek", "direction": "xy", "N": 256, "dt": 0.001, "steps": 20000, "role": "mesh"},
+    {"case_id": "turek-xy-dt0005", "set_id": "turek", "direction": "xy", "N": 128, "dt": 0.005, "steps": 4000, "role": "time_step"}
+  ]
+}

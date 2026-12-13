@@ -1,0 +1,67 @@
+{
+  "schema": "loomsci.numerical.model.v1",
+  "model_id": "co-domain-wall",
+  "title": "SI-unit 1D Co domain wall (paper-table benchmark)",
+  "system_type": "continuum",
+  "degrees_of_freedom": "normalized magnetization m(x) along a 1D chain, |m| = 1",
+  "parameters": [
+    {
+      "name": "N",
+      "symbol": "N",
+      "kind": "integer",
+      "unit": "1",
+      "description": "number of discretization cells"
+    },
+    {
+      "name": "dt",
+      "symbol": "dt",
+      "kind": "real",
+      "unit": "reduced time",
+      "description": "explicit RK4 time step"
+    },
+    {
+      "name": "steps",
+      "symbol": "n",
+      "kind": "integer",
+      "unit": "1",
+      "description": "number of time steps"
+    },
+    {
+      "name": "alpha",
+      "symbol": "alpha",
+      "kind": "real",
+      "unit": "1",
+      "description": "Gilbert damping"
+    },
+    {
+      "name": "A",
+      "symbol": "A",
+      "kind": "real",
+      "unit": "J/m",
+      "description": "exchange stiffness; the xy-plane and c-axis values are treated as separate 1D cases"
+    },
+    {
+      "name": "K",
+      "symbol": "K",
+      "kind": "real",
+      "unit": "J/m3",
+      "description": "uniaxial anisotropy density; K = 0.53e6 J/m3 for HCP Co"
+    }
+  ],
+  "boundary_conditions": "fixed -z at the left edge and +z at the right edge",
+  "regime": "1D continuum, T = 0 K, SI units, exchange + easy-axis anisotropy only",
+  "approximations": [
+    "one-dimensional magnetization",
+    "no demagnetization field",
+    "no thermal noise",
+    "no saturation magnetization or finite sample geometry",
+    "the paper table is compared through its analytic Bloch-wall width relation, not through a full atomistic simulation"
+  ],
+  "formal_refs": [],
+  "source_refs": [
+    "moreno-2016-co-domain-wall",
+    "hubert-schafer-1998",
+    "coey-2010"
+  ],
+  "notes": "The analytic 180-degree Bloch wall has width delta = pi sqrt(A/K) and energy per area sigma = 4 sqrt(AK). The numerical kernel is the N3.1 reduced-unit LLG solver, rescaled with the SI wall-width unit."
+}
