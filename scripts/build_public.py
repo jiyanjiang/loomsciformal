@@ -31,7 +31,7 @@ ZH = ROOT / "content" / "zh"
 ZH_NUMERICS = ZH / "numerics"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.27.0"
+SITE_VERSION = "v0.27.1"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -889,8 +889,8 @@ def co_domain_wall_svg(claim: dict[str, Any], runs: list[dict[str, Any]]) -> str
         ("This work", "z"): 5,
     }
     cases.sort(key=lambda case: order.get((case.get("parameter_set"), case.get("direction")), 99))
-    width, height = 760, 330
-    left, right, top, bottom = 72, 724, 54, 264
+    width, height = 760, 390
+    left, right, top, bottom = 82, 724, 58, 264
     values = [float(case["delta_paper_nm"]) for case in cases] + [float(case["delta_nm"]) for case in cases]
     ymin = min(values) - 1.0
     ymax = max(values) + 1.0
@@ -904,12 +904,14 @@ def co_domain_wall_svg(claim: dict[str, Any], runs: list[dict[str, Any]]) -> str
 
     parts = [
         f'<svg viewBox="0 0 {width} {height}" role="img" aria-labelledby="co-dw-title co-dw-desc">',
-        '<title id="co-dw-title">Co domain-wall width: paper table versus SI LLG</title>',
-        '<desc id="co-dw-desc">Red squares are the six Table II zero-temperature HCP Co widths from Moreno et al. 2016; blue circles are the relaxed 1D LLG widths after SI scaling.</desc>',
+        '<title id="co-dw-title">Co Bloch-wall width: literature versus this work</title>',
+        '<desc id="co-dw-desc">Red open squares are the six T = 0 K HCP Co widths from Moreno et al. 2016, Table II. Blue filled circles are this work: the N3.1 LLG kernel rescaled to SI units. Markers are offset horizontally only so both remain visible.</desc>',
         f'<rect x="0" y="0" width="{width}" height="{height}" fill="#ffffff"/>',
+        f'<text x="18" y="160" transform="rotate(-90 18 160)" text-anchor="middle" font-size="11" fill="#5b6b78">width (nm)</text>',
         f'<line x1="{left}" y1="{top}" x2="{left}" y2="{bottom}" stroke="#8a96a3"/>',
         f'<line x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}" stroke="#8a96a3"/>',
-        f'<text x="{left}" y="24" font-size="12" fill="#17212b">HCP Co Bloch wall width at T = 0 K (nm)</text>',
+        f'<text x="{left}" y="24" font-size="12" fill="#17212b">HCP Co Bloch wall width at T = 0 K</text>',
+        f'<text x="{left}" y="40" font-size="10" fill="#5b6b78">red = literature; blue = this work</text>',
     ]
     for tick in (23, 24, 25, 26, 27, 28, 29, 30, 31):
         if ymin <= tick <= ymax:
@@ -920,16 +922,18 @@ def co_domain_wall_svg(claim: dict[str, Any], runs: list[dict[str, Any]]) -> str
         x = x_at(index)
         paper = float(case["delta_paper_nm"])
         computed = float(case["delta_nm"])
-        label = f'{case["parameter_set"]} {case["direction"]}'
+        short = str(case["parameter_set"]).replace(" et al.", "")
+        label = f"{short} {case['direction']}"
         parts.append(f'<line x1="{x:.2f}" y1="{y_at(paper):.2f}" x2="{x:.2f}" y2="{y_at(computed):.2f}" stroke="#c8d2dc" stroke-dasharray="3 3"/>')
-        parts.append(f'<rect x="{x - 5:.2f}" y="{y_at(paper) - 4:.2f}" width="10" height="10" fill="#a51d2d"/>')
-        parts.append(f'<circle cx="{x + 5:.2f}" cy="{y_at(computed):.2f}" r="4" fill="#155eef"/>')
-        parts.append(f'<text x="{x:.2f}" y="{bottom + 22}" text-anchor="middle" font-size="11" fill="#5b6b78">{html.escape(label)}</text>')
-        parts.append(f'<text x="{x:.2f}" y="{bottom + 38}" text-anchor="middle" font-size="10" fill="#5b6b78">{computed:.2f}</text>')
+        parts.append(f'<rect x="{x - 6:.2f}" y="{y_at(paper) - 5:.2f}" width="10" height="10" fill="#ffffff" stroke="#a51d2d" stroke-width="2"/>')
+        parts.append(f'<circle cx="{x + 6:.2f}" cy="{y_at(computed):.2f}" r="4.5" fill="#155eef"/>')
+        parts.append(f'<text x="{x:.2f}" y="{bottom + 22}" text-anchor="middle" font-size="11" fill="#17212b">{html.escape(label)}</text>')
+        parts.append(f'<text x="{x:.2f}" y="{bottom + 39}" text-anchor="middle" font-size="10" fill="#a51d2d">paper {paper:.2f}</text>')
+        parts.append(f'<text x="{x:.2f}" y="{bottom + 53}" text-anchor="middle" font-size="10" fill="#155eef">ours {computed:.2f}</text>')
     parts.extend([
-        f'<rect x="{left}" y="306" width="10" height="10" fill="#a51d2d"/><text x="{left + 16}" y="315" font-size="11" fill="#5b6b78">paper Table II</text>',
-        f'<circle cx="{left + 138}" cy="311" r="4" fill="#155eef"/><text x="{left + 148}" y="315" font-size="11" fill="#5b6b78">SI LLG</text>',
-        f'<line x1="{left + 220}" y1="311" x2="{left + 242}" y2="311" stroke="#c8d2dc" stroke-dasharray="3 3"/><text x="{left + 250}" y="315" font-size="11" fill="#5b6b78">difference</text>',
+        f'<rect x="{left}" y="360" width="10" height="10" fill="#ffffff" stroke="#a51d2d" stroke-width="2"/><text x="{left + 16}" y="369" font-size="11" fill="#5b6b78">literature: Moreno 2016 Table II</text>',
+        f'<circle cx="{left + 300}" cy="365" r="4.5" fill="#155eef"/><text x="{left + 310}" y="369" font-size="11" fill="#5b6b78">this work: SI-scaled LLG</text>',
+        f'<line x1="{left + 500}" y1="365" x2="{left + 522}" y2="365" stroke="#c8d2dc" stroke-dasharray="3 3"/><text x="{left + 530}" y="369" font-size="11" fill="#5b6b78">guide</text>',
         '</svg>',
     ])
     return "".join(parts)
@@ -1138,17 +1142,30 @@ def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str
         )
     elif claim.get("claim_id") == "claim-co-domain-wall":
         figure_caption = (
-            "Co Bloch-wall widths from SI material parameters. Red squares: Moreno et al. (2016) Table II T=0 K values; "
-            "blue circles: relaxed 1D LLG; dashed connectors show the difference. The vertical scale is in nm."
+            "Red open squares: literature values from Moreno et al. (2016), Table II (T = 0 K). "
+            "Blue filled circles: this work, the N3.1 LLG kernel rescaled to SI units. "
+            "Dashed connectors are guides only; the markers are offset horizontally so both remain visible."
         )
     else:
         figure_caption = (
             "Sorted single-particle eigenvalues at v=0 for M=1 to 4. "
             "Red points are zero modes; blue points are dimer modes."
         )
+    figure_reading = ""
+    if claim.get("claim_id") == "claim-co-domain-wall":
+        figure_reading = (
+            "Red open square = literature value from Moreno et al. (2016), Table II. "
+            "Blue filled circle = this work, i.e. the N3.1 LLG kernel rescaled to SI units. "
+            "The markers are offset horizontally only so both remain visible; the vertical position is the width."
+        )
+    figure_reading_html = (
+        f'<p class="formal-small"><b>How to read:</b> {html.escape(figure_reading)}</p>'
+        if figure_reading else ""
+    )
     figure_html = (
         f'<section class="formal-section"><div class="formal-section-head"><h2>Figure</h2>'
         f'<span>generated from run data</span></div><figure class="formal-figure">'
+        f'{figure_reading_html}'
         f'<div class="formal-figure-scroll">{figure_svg}</div>'
         f'<figcaption>{html.escape(figure_caption)}</figcaption>'
         f'<p class="formal-small">Scroll horizontally if the figure is wider than the screen.</p>'
@@ -1448,12 +1465,24 @@ def render_numerical_page_zh(
     elif claim.get("claim_id") == "claim-llg-domain-wall":
         figure_caption = "左：$N=128$ 时弛豫后的 $m_z$ 剖面与解析 $\\tanh$ 畴壁；右：宽度/能量误差随 $N$ 变化。"
     elif claim.get("claim_id") == "claim-co-domain-wall":
-        figure_caption = "由 SI 材料参数得到的 Co Bloch 畴壁宽度。红色方块：Moreno 等（2016）表 II 的 0 K 值；蓝色圆点：一维 LLG 弛豫；虚线连接两者以显示差异。纵轴单位 nm。"
+        figure_caption = "红色空心方块：Moreno 等（2016）表 II 的 0 K 文献值；蓝色实心圆点：本工作，即 N3.1 的 LLG 核换算到 SI 单位后的结果。虚线只是引导线；两个标记在水平方向错开，以便同时看见。"
     else:
         figure_caption = "$v=0$ 时 $M=1$ 到 $4$ 的单粒子本征值。红点是零模，蓝点是二聚体模。"
+    figure_reading = ""
+    if claim.get("claim_id") == "claim-co-domain-wall":
+        figure_reading = (
+            "红色空心方块 = Moreno 等（2016）表 II 的文献值；"
+            "蓝色实心圆点 = 本工作，即把 N3.1 的 LLG 核换算到 SI 单位后的结果。"
+            "两个标记只在水平方向错开，以便同时看见；纵向位置才是宽度。"
+        )
+    figure_reading_html = (
+        f'<p class="formal-small"><b>怎么看图：</b>{html.escape(figure_reading)}</p>'
+        if figure_reading else ""
+    )
     figure_html = (
         f'<section class="formal-section"><div class="formal-section-head"><h2>图</h2>'
         f'<span>由 run 数据生成</span></div><figure class="formal-figure">'
+        f'{figure_reading_html}'
         f'<div class="formal-figure-scroll">{figure_svg}</div>'
         f'<figcaption>{figure_caption}</figcaption>'
         f'<p class="formal-small">手机端可横向滚动查看完整图。</p>'

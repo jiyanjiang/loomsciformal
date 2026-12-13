@@ -12,7 +12,7 @@ The target is Table II of Moreno et al. (2016), which lists zero-temperature HCP
 
 ## How to read the figure
 
-The red squares are the six Table II values: three parameter sets and two directions. The blue circles are the relaxed 1D LLG widths after rescaling by `sqrt(A/K)`. The dashed line is the analytic `pi sqrt(A/K)` relation. The vertical scale is in nanometres.
+Red open squares are the literature values: the six Table II entries for three parameter sets and two directions. Blue filled circles are this work: the N3.1 LLG kernel rescaled to SI units. "SI LLG" is not a separate code or solver; it is the same 1D RK4 kernel after applying `Delta = sqrt(A/K)`. Under each label, `paper` is the published value and `ours` is the computed value. The markers are offset horizontally only so both remain visible; the vertical position is the width in nanometres.
 
 ## What was checked
 

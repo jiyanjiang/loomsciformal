@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **N3.2 SI-unit Co domain-wall paper-table reproduction, v0.27.0**.
+Current release node: **N3.2 SI-unit Co domain-wall paper-table reproduction, v0.27.1**.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -151,7 +151,7 @@ Counts at N2:
 - no demagnetization, finite temperature, SI material parameters, or paper
   reproduction.
 
-### N3.2 — SI-unit Co domain-wall paper-table reproduction (current node, v0.27.0)
+### N3.2 — SI-unit Co domain-wall paper-table reproduction (current node, v0.27.1)
 
 - source card for Moreno et al. (2016), DOI `10.1103/PhysRevB.94.104433`;
 - SI exchange stiffness `A` and anisotropy density `K = 0.53e6 J/m3`;

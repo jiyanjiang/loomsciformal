@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **N3.2 SI-unit Co domain-wall paper-table reproduction, v0.27.0**.
+Current release node: **N3.2 SI-unit Co domain-wall paper-table reproduction, v0.27.1**.
 The formal M2b.1 node remains v0.21.1; source review remains pending and the
 English human edition remains future work.
 
@@ -487,6 +487,10 @@ demagnetization, saturation magnetization, finite temperature, or a device
 geometry. Source review remains pending.
 
 
-## Presentation hotfixes (v0.26.1–v0.26.3)
+## Writing outline
 
-Fixed figure sizing so MathJax inside figure captions is not stretched, and wrapped inline SVG charts in a horizontal scroller for phone-width readability.
+The human-edition outline is in `docs/WRITING_OUTLINE_v0.1_20261213.md`. It is a reading order over the existing fact layer, not a new fact layer. It proposes 7 parts / 20 chapters, a standard chapter template, five problem sets, and a paper-reproduction capstone.
+
+## Presentation hotfixes (v0.26.1–v0.27.1)
+
+Fixed figure sizing so MathJax inside figure captions is not stretched, and wrapped inline SVG charts in a horizontal scroller for phone-width readability. v0.27.1 also labels the N3.2 figure explicitly as literature versus this work, adds direct `paper` / `ours` values, and localizes English status pills so English pages no longer show Chinese labels.
