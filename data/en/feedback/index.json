@@ -10,7 +10,9 @@
       "feedback_id": "claim-co-domain-wall",
       "issue_title_prefix": "[Formal]",
       "model_id": "co-domain-wall",
-      "run_ids": [],
+      "run_ids": [
+        "co-domain-wall-1ed62172ec35"
+      ],
       "title": "Co domain-wall width from SI material parameters",
       "type": "numerical_claim",
       "urls": {

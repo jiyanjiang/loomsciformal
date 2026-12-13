@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **N3.1 reduced-unit 1D LLG domain wall, v0.26.3 hotfix**.
+Current release node: **N3.2 SI-unit Co domain-wall paper-table reproduction, v0.27.0**.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -142,7 +142,7 @@ Counts at N2:
 - numerical reproduction record comparing run energies to the paper table;
 - source review remains `pending`.
 
-### N3.1 — reduced-unit 1D LLG domain wall (current node, v0.26.0)
+### N3.1 — reduced-unit 1D LLG domain wall (v0.26.0)
 
 - exchange + easy-axis anisotropy only;
 - fixed boundary spins, explicit RK4 LLG;
@@ -150,6 +150,33 @@ Counts at N2:
 - mesh and time-step convergence;
 - no demagnetization, finite temperature, SI material parameters, or paper
   reproduction.
+
+### N3.2 — SI-unit Co domain-wall paper-table reproduction (current node, v0.27.0)
+
+- source card for Moreno et al. (2016), DOI `10.1103/PhysRevB.94.104433`;
+- SI exchange stiffness `A` and anisotropy density `K = 0.53e6 J/m3`;
+- six T = 0 K HCP Co Bloch-wall widths from Table II, covering three
+  parameter sets and the in-plane / c-axis directions;
+- the N3.1 RK4 kernel is rescaled by `Delta = sqrt(A/K)`;
+- maximum relative error below 0.8% against the table values; mesh and
+  time-step convergence checks;
+- the paper table is reproduced through its analytic Bloch-wall relation, not
+  through a full atomistic or finite-element simulation;
+- no demagnetization, saturation magnetization, finite temperature, or device
+  geometry.
+
+Counts at N3.2:
+
+```text
+4 numerical models
+4 numerical claims
+4 numerical runs
+4 reproduction records
+2 source cards
+```
+
+The current node remains `source_review_status: pending`; numerical agreement
+and `reproduction_status: quantitative` are not `confirmed`.
 
 ### M2b.2 — global product states and energy additivity (remaining)
 

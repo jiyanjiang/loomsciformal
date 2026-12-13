@@ -31,7 +31,7 @@ ZH = ROOT / "content" / "zh"
 ZH_NUMERICS = ZH / "numerics"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.26.3"
+SITE_VERSION = "v0.27.0"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -149,7 +149,7 @@ CHAPTER_INTROS = {
     ),
 }
 
-STATUS_LABELS = {
+STATUS_LABELS_ZH = {
     "proved": "已证明",
     "statement_review": "陈述审阅中",
     "proof_open": "证明开放",
@@ -171,6 +171,46 @@ STATUS_LABELS = {
     "active": "活跃",
     "source": "源内容",
 }
+
+STATUS_LABELS_EN = {
+    "proved": "proved",
+    "statement_review": "statement review",
+    "proof_open": "proof open",
+    "unstated": "unstated",
+    "passed": "passed",
+    "pending": "pending",
+    "flagged": "flagged",
+    "reviewed": "reviewed",
+    "not_run": "not run",
+    "not_applicable": "n/a",
+    "open": "open",
+    "partial": "partial",
+    "supported": "supported",
+    "confirmed": "confirmed",
+    "none": "none",
+    "candidate": "candidate",
+    "typed": "typed",
+    "verified": "verified",
+    "active": "active",
+    "source": "source",
+}
+
+PILL_LANG = "en"
+
+
+def with_pill_lang(lang: str):
+    """Localize status pills inside one render tree without threading a flag."""
+    def decorator(func):
+        def wrapper(*args: Any, **kwargs: Any):
+            global PILL_LANG
+            previous = PILL_LANG
+            PILL_LANG = lang
+            try:
+                return func(*args, **kwargs)
+            finally:
+                PILL_LANG = previous
+        return wrapper
+    return decorator
 
 
 def load_json(path: Path) -> Any:
@@ -371,12 +411,13 @@ def pill(value: str | None, kind: str | None = None) -> str:
         "proof_open": "bad",
         "flagged": "bad",
     }.get(value, "neutral")
-    label = STATUS_LABELS.get(value, value)
+    labels = STATUS_LABELS_ZH if PILL_LANG == "zh" else STATUS_LABELS_EN
+    label = labels.get(value, value)
     return f'<span class="formal-pill {cls}">{html.escape(label)}</span>'
 
 
 def render_declarations(
-    declarations: list[str], hint: str = "左右滑动查看全部"
+    declarations: list[str], hint: str | None = None
 ) -> str:
     """Render Lean names as a horizontally scrollable chip strip.
 
@@ -385,7 +426,9 @@ def render_declarations(
     viewport, so keep each name as a non-wrapping chip inside a bounded scroller.
     """
     if not declarations:
-        return '<span class="formal-muted">未映射</span>'
+        return '<span class="formal-muted">未映射</span>' if PILL_LANG == "zh" else '<span class="formal-muted">unmapped</span>'
+    if hint is None:
+        hint = "左右滑动查看全部" if PILL_LANG == "zh" else "Scroll horizontally to see all"
     chips = "".join(
         f'<code>LoomSciPhys.{html.escape(name.split(".")[-1])}</code>'
         for name in declarations
@@ -1226,6 +1269,7 @@ def numerical_axis_pills_zh(claim: dict[str, Any]) -> str:
     ) + "</div>"
 
 
+@with_pill_lang("zh")
 def render_zh_numerics_index(library: dict[str, Any], overlays: dict[str, dict[str, Any]]) -> str:
     index = library["index"]
     cards = []
@@ -1272,6 +1316,7 @@ def render_zh_numerics_index(library: dict[str, Any], overlays: dict[str, dict[s
     return page_shell("数值模块", "LoomSci Formal 数值证据模块。", body)
 
 
+@with_pill_lang("zh")
 def render_numerical_page_zh(
     claim: dict[str, Any], library: dict[str, Any], overlay: dict[str, Any]
 ) -> str:
@@ -1748,6 +1793,7 @@ def render_definition_zh(definition: dict[str, Any], overlay: dict[str, Any]) ->
 """
 
 
+@with_pill_lang("zh")
 def render_theorem_zh(theorem: dict[str, Any], data: dict[str, Any], overlay: dict[str, Any]) -> str:
     mechanism, law = data["law_by_id"].get(theorem["id"], ({}, {}))
     declarations = law.get("lean_declarations", []) if law else []
@@ -2022,6 +2068,7 @@ def render_zh_chapter_index(data: dict[str, Any], overlays: dict[str, dict[str, 
     return page_shell("章节目录", "LoomSci Formal 中文章节目录。", body)
 
 
+@with_pill_lang("zh")
 def render_zh_status(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) -> str:
     rows = []
     for theorem in data["theorems"]["theorems"]:
@@ -2115,6 +2162,7 @@ def render_zh_reference(data: dict[str, Any]) -> str:
     return page_shell("状态与阅读说明", "LoomSci Formal 中文状态语义。", body)
 
 
+@with_pill_lang("zh")
 def render_zh_mech_index(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) -> str:
     cards = []
     for mechanism in data["mechanisms"]["mechanisms"]:
@@ -2143,6 +2191,7 @@ def render_zh_mech_index(data: dict[str, Any], overlays: dict[str, dict[str, Any
     return page_shell("机制卡", "LoomSci Formal 中文机制卡。", body)
 
 
+@with_pill_lang("zh")
 def render_zh_mechanism(
     mechanism: dict[str, Any], data: dict[str, Any], overlays: dict[str, dict[str, Any]]
 ) -> str:

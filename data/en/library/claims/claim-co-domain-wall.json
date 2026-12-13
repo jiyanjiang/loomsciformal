@@ -62,7 +62,9 @@
       "label": "status"
     }
   ],
-  "run_refs": [],
+  "run_refs": [
+    "co-domain-wall-1ed62172ec35"
+  ],
   "schema": "loomsci.numerical.claim.v1",
   "source_refs": [
     "moreno-2016-co-domain-wall",
@@ -74,7 +76,7 @@
   "status_axes": {
     "evidence_status": "open",
     "formal_status": "unstated",
-    "numerical_status": "not_run",
+    "numerical_status": "passed",
     "reproduction_status": "quantitative",
     "source_review_status": "pending"
   },

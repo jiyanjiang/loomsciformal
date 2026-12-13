@@ -18,12 +18,12 @@
         "source review remains pending"
       ],
       "reproduction_id": "rep-co-domain-wall-2016",
-      "run_refs": [],
+      "run_refs": [
+        "co-domain-wall-1ed62172ec35"
+      ],
       "schema": "loomsci.numerical.reproduction.v1",
       "source_refs": [
-        "moreno-2016-co-domain-wall",
-        "hubert-schafer-1998",
-        "coey-2010"
+        "moreno-2016-co-domain-wall"
       ],
       "status": "quantitative",
       "target": "Table II T = 0 K Bloch domain-wall widths for three HCP Co parameter sets: Turek et al. 28.49/29.60 nm, Kvashnin et al. 23.42/23.70 nm, and this work 24.88/25.96 nm for the xy plane and c-axis.",

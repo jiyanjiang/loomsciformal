@@ -1,0 +1,7 @@
+set_id,parameter_set,direction,A_J_m,K_J_m3,delta_paper_nm
+turek,Turek et al.,xy,4.38e-11,530000.0,28.49
+turek,Turek et al.,z,4.73e-11,530000.0,29.6
+kvashnin,Kvashnin et al.,xy,2.95e-11,530000.0,23.42
+kvashnin,Kvashnin et al.,z,3.02e-11,530000.0,23.7
+this-work,This work,xy,3.33e-11,530000.0,24.88
+this-work,This work,z,3.62e-11,530000.0,25.96

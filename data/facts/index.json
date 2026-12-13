@@ -6,7 +6,7 @@
   "models": "/formal/data/facts/library/models.json",
   "reproduction_count": 4,
   "reproductions": "/formal/data/facts/library/reproductions.json",
-  "run_count": 3,
+  "run_count": 4,
   "runs": "/formal/data/facts/library/runs.json",
   "schema": "loomsci.facts.index.v1",
   "source_count": 2,

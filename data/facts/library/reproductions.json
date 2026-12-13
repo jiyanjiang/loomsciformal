@@ -11,11 +11,11 @@
         "tolerance": 0.02
       },
       "reproduction_id": "rep-co-domain-wall-2016",
-      "run_refs": [],
+      "run_refs": [
+        "co-domain-wall-1ed62172ec35"
+      ],
       "source_refs": [
-        "moreno-2016-co-domain-wall",
-        "hubert-schafer-1998",
-        "coey-2010"
+        "moreno-2016-co-domain-wall"
       ],
       "status": "quantitative"
     },

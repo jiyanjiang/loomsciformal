@@ -3,9 +3,7 @@
   "reproduction_id": "rep-co-domain-wall-2016",
   "title": "HCP Co T=0 domain-wall widths (Moreno et al. 2016, Table II)",
   "source_refs": [
-    "moreno-2016-co-domain-wall",
-    "hubert-schafer-1998",
-    "coey-2010"
+    "moreno-2016-co-domain-wall"
   ],
   "claim_ids": [
     "claim-co-domain-wall"

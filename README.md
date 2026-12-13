@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **N3.1 reduced-unit 1D LLG domain wall, v0.26.3 hotfix**.
+Current release node: **N3.2 SI-unit Co domain-wall paper-table reproduction, v0.27.0**.
 The formal M2b.1 node remains v0.21.1; source review remains pending and the
 English human edition remains future work.
 
@@ -472,6 +472,21 @@ mesh and time-step convergence. It does not include demagnetization, finite
 temperature, SI material parameters, or a paper reproduction.
 
 
-## v0.26.1 presentation hotfix
+## N3.2 SI-unit Co paper-table reproduction
+
+The second micromagnetics slice is `co-domain-wall`: the N3.1 RK4 kernel is
+rescaled with the SI wall-width unit `Delta = sqrt(A/K)` and compared with the
+T = 0 K HCP Co values in Table II of Moreno et al. (2016),
+DOI `10.1103/PhysRevB.94.104433`. The six target widths cover three ab initio
+parameter sets and the in-plane / c-axis exchange stiffnesses. The computed
+widths agree within 2%; the maximum relative error is below 0.8%.
+
+The paper table is reproduced through its analytic Bloch-wall relation, not a
+full atomistic simulation. The model remains 1D and does not include
+demagnetization, saturation magnetization, finite temperature, or a device
+geometry. Source review remains pending.
+
+
+## Presentation hotfixes (v0.26.1–v0.26.3)
 
 Fixed figure sizing so MathJax inside figure captions is not stretched, and wrapped inline SVG charts in a horizontal scroller for phone-width readability.
