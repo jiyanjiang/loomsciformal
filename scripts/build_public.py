@@ -31,7 +31,7 @@ ZH = ROOT / "content" / "zh"
 ZH_NUMERICS = ZH / "numerics"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.26.2"
+SITE_VERSION = "v0.26.3"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -1035,7 +1035,9 @@ def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str
         f'<section class="formal-section"><div class="formal-section-head"><h2>Figure</h2>'
         f'<span>generated from run data</span></div><figure class="formal-figure">'
         f'<div class="formal-figure-scroll">{figure_svg}</div>'
-        f'<figcaption>{html.escape(figure_caption)}</figcaption></figure></section>'
+        f'<figcaption>{html.escape(figure_caption)}</figcaption>'
+        f'<p class="formal-small">Scroll horizontally if the figure is wider than the screen.</p>'
+        f'</figure></section>'
         if figure_svg else ""
     )
     code_html = numerical_code_section(claim, runs)
@@ -1334,7 +1336,9 @@ def render_numerical_page_zh(
         f'<section class="formal-section"><div class="formal-section-head"><h2>图</h2>'
         f'<span>由 run 数据生成</span></div><figure class="formal-figure">'
         f'<div class="formal-figure-scroll">{figure_svg}</div>'
-        f'<figcaption>{figure_caption}</figcaption></figure></section>'
+        f'<figcaption>{figure_caption}</figcaption>'
+        f'<p class="formal-small">手机端可横向滚动查看完整图。</p>'
+        f'</figure></section>'
         if figure_svg else ""
     )
     code_html = numerical_code_section(claim, runs)

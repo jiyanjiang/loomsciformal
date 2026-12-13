@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **N3.1 reduced-unit 1D LLG domain wall, v0.26.2 hotfix**.
+Current release node: **N3.1 reduced-unit 1D LLG domain wall, v0.26.3 hotfix**.
 The formal M2b.1 node remains v0.21.1; source review remains pending and the
 English human edition remains future work.
 
