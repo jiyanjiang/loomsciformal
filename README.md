@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **N3.1 reduced-unit 1D LLG domain wall, v0.26.0**.
+Current release node: **N3.1 reduced-unit 1D LLG domain wall, v0.26.1 hotfix**.
 The formal M2b.1 node remains v0.21.1; source review remains pending and the
 English human edition remains future work.
 
@@ -470,3 +470,8 @@ relaxation of a 180-degree domain wall with exchange and easy-axis anisotropy.
 It is compared with the analytic wall width Delta=1 and energy sigma=4, with
 mesh and time-step convergence. It does not include demagnetization, finite
 temperature, SI material parameters, or a paper reproduction.
+
+
+## v0.26.1 presentation hotfix
+
+Fixed figure sizing so MathJax inside figure captions is not stretched, and wrapped inline SVG charts in a horizontal scroller for phone-width readability.

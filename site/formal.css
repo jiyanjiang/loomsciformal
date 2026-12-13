@@ -693,9 +693,14 @@
   padding: 12px;
 }
 
-.formal-figure svg {
+.formal-figure-scroll {
+  overflow-x: auto;
+}
+
+.formal-figure-scroll > svg {
   display: block;
   width: 100%;
+  min-width: 680px;
   height: auto;
 }
 
