@@ -210,7 +210,7 @@ lean_file: LoomSciPhys/SSHSix.lean
 lean_target: LoomSciPhys/SSHSix.lean
 assumptions:
   - The six-site Fock Hamiltonian is the non-interacting lift of H_6.
-  - N is the total occupation number operator.
+  - \hat N is the total occupation number operator.
 dependencies:
   - def-ssh-six-fock-hamiltonian
 source_refs:
@@ -219,7 +219,7 @@ source_refs:
 **Statement.** The total number operator commutes with the six-site Fock
 Hamiltonian:
 
-`N H_F,6(v,w) = H_F,6(v,w) N`.
+`\hat N H_F,6(v,w) = H_F,6(v,w) \hat N`.
 :::
 
 :::theorem

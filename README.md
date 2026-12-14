@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **Research-library D0 — top design, taxonomy, and reproduction SOP v0.1, v0.34.0**.
+Current release node: **M0 — notation and dimension system v0.1, v0.35.0**.
 The formal M2b.1 node remains v0.21.1. Two target numerical sources are
 reviewed by Agent Alice; mechanisms and other source cards remain pending. The
 public site is C1-only with an English project portal. The full English human
@@ -43,6 +43,7 @@ content/zh/condensed-matter/ C1 Chinese translation overlays by section/block ID
 content/zh/part-1/           C1 Part I teaching layer
 content/zh/part-2/           C1 Part II teaching layer
 content/zh/part-3/           C1 Part III teaching layer
+library/notation/            Notation mother/subsystem/fusion seed and templates
 data/en/                     Generated English agent data
 data/facts/                  Language-neutral fact export
 library/                     Numerical models, claims, runs, reproductions
@@ -537,9 +538,11 @@ The C1 implementation is live at `/formal/zh/part-1/`, `/formal/zh/part-2/`, and
 Research-library design and SOP:
 
 - `docs/design/README.md`
-- `docs/design/RESEARCH_LIBRARY_TOP_DESIGN_v0.1.md`
+- `docs/design/RESEARCH_LIBRARY_TOP_DESIGN_v0.2.md`
 - `docs/design/FRONTIER_TAXONOMY_v0.1.md`
-- `docs/sop/FRONTIER_REPRODUCTION_SOP_v0.1.md`
+- `docs/notation/README.md`
+- `docs/notation/CANONICAL_NOTATION_v0.1.md`
+- `docs/sop/FRONTIER_REPRODUCTION_SOP_v0.2.md`
 - `docs/sop/CHANGELOG.md`
 
 Supporting documents:

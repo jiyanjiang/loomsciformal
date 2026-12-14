@@ -22,7 +22,7 @@
     {
       "id": "TotalNumber",
       "fields": {
-        "N": "sum_i c_i† c_i",
+        "\\hat N": "sum_i c_i† c_i",
         "eigenvalue": "|S| on |S>"
       },
       "domain": "Total occupation number operator."
@@ -55,7 +55,7 @@
       "assumptions": [
         "The chain has four sites with open boundary conditions.",
         "H_F is the second-quantized SSH Hamiltonian.",
-        "N is the total occupation number operator."
+        "\\hat N is the total occupation number operator."
       ],
       "dependencies": [
         "def-ssh-total-number"
@@ -68,7 +68,7 @@
       "statement_audit": "passed",
       "lean_target": "LoomSciPhys/SSHManyBody.lean",
       "lean_file": "LoomSciPhys/SSHManyBody.lean",
-      "statement_markdown": "**Statement.** The total number operator commutes with the second-quantized\nSSH Hamiltonian:\n\n`N H_F(v,w) = H_F(v,w) N`."
+      "statement_markdown": "**Statement.** The total number operator commutes with the second-quantized\nSSH Hamiltonian:\n\n`\\hat N H_F(v,w) = H_F(v,w) \\hat N`."
     },
     {
       "id": "thm-ssh-fock-hermitian",
@@ -109,8 +109,8 @@
   "composition_status": "none",
   "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
   "hashes": {
-    "chapter_markdown_sha256": "23d3f414530914159107480ef25e5921a7c9a7aa471681038bf3254a53b116f0",
-    "mechanism_card_sha256": "6e03e560f013e898f5078249c927e43fa625dc5700eeb3d867dad7affcf85dd5",
+    "chapter_markdown_sha256": "f0cd1fe3b2bcd1af7465ad766d349aceede9c52edfba304f6d7a0ab1d7db5a6c",
+    "mechanism_card_sha256": "a3e3148ba73df1ab2f8849fafc9f6c7eb402da40abb11e5fcc4b14667f2b745a",
     "references_sha256": "eabb5d4553a19e566f75f12f99bfb60752bcf1b22ccb9cf442e3fcc6d19837b3"
   }
 }

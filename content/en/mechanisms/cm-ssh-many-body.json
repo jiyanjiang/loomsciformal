@@ -22,7 +22,7 @@
     {
       "id": "TotalNumber",
       "fields": {
-        "N": "sum_i c_i† c_i",
+        "\\hat N": "sum_i c_i† c_i",
         "eigenvalue": "|S| on |S>"
       },
       "domain": "Total occupation number operator."

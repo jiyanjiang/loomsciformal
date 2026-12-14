@@ -50,9 +50,9 @@ After this chapter, a reader should be able to:
 
 The four-mode Fock space has 16 states. The total number operator is diagonal:
 
-`N |S> = |S| |S>`.
+`\hat N |S> = |S| |S>`.
 
-Since `H_F` commutes with `N`, it cannot mix states with different occupation
+Since `H_F` commutes with `\hat N`, it cannot mix states with different occupation
 numbers. Therefore the 16-dimensional matrix is block diagonal with blocks
 
 `1, 4, 6, 4, 1`
@@ -80,7 +80,7 @@ lean_target: LoomSciPhys/SSHSpectrum.lean
 ---
 For `k ∈ C`, define the `k`-particle sector as the eigenspace
 
-`{ψ : N ψ = k ψ}`
+`{ψ : \hat N ψ = k ψ}`
 
 of the total number operator on the four-mode Fock space.
 :::
@@ -110,8 +110,8 @@ lean_file: LoomSciPhys/SSHSpectrum.lean
 lean_target: LoomSciPhys/SSHSpectrum.lean
 assumptions:
   - The chain has four sites with open boundary conditions.
-  - N is the total occupation number operator.
-  - N ψ = k ψ.
+  - \hat N is the total occupation number operator.
+  - \hat N ψ = k ψ.
 dependencies:
   - def-ssh-fock-number-sector
 source_refs:
@@ -121,7 +121,7 @@ source_refs:
 **Statement.** The second-quantized SSH Hamiltonian preserves every number
 sector:
 
-`N ψ = k ψ  →  N (H_F ψ) = k (H_F ψ)`.
+`\hat N ψ = k ψ  →  \hat N (H_F ψ) = k (H_F ψ)`.
 :::
 
 :::theorem
@@ -186,10 +186,10 @@ In particular, the dimensions are `1, 4, 6, 4, 1` for
 
 ## Proof sketches
 
-**Number sectors.** Since `N H_F = H_F N`, applying both sides to an
-eigenvector `ψ` of `N` with eigenvalue `k` gives
+**Number sectors.** Since `\hat N H_F = H_F \hat N`, applying both sides to an
+eigenvector `ψ` of `\hat N` with eigenvalue `k` gives
 
-`N(H_F ψ) = H_F(Nψ) = k(H_F ψ)`.
+`\hat N(H_F ψ) = H_F(\hat Nψ) = k(H_F ψ)`.
 
 Thus `H_F ψ` remains in the same eigenspace.
 

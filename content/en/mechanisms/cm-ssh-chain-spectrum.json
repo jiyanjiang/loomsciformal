@@ -15,7 +15,7 @@
     {
       "id": "NumberSectors",
       "fields": {
-        "N": "sum_i c_i† c_i",
+        "\\hat N": "sum_i c_i† c_i",
         "block_dimensions": "Nat.choose (2M+2) k"
       },
       "domain": "Particle-number block decomposition."

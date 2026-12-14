@@ -78,7 +78,7 @@ lean_target: LoomSciPhys/SSHChainSpectrum.lean
 ---
 For `k ∈ C`, the `k`-particle sector is the eigenspace
 
-`{ψ : N ψ = k ψ}`
+`{ψ : \hat N ψ = k ψ}`
 
 of the total number operator on the `2M+2`-mode Fock space.
 :::
@@ -104,8 +104,8 @@ lean_file: LoomSciPhys/SSHChainSpectrum.lean
 lean_target: LoomSciPhys/SSHChainSpectrum.lean
 assumptions:
   - The unified chain has 2M+2 sites.
-  - N is the total occupation number operator.
-  - N ψ = k ψ.
+  - \hat N is the total occupation number operator.
+  - \hat N ψ = k ψ.
 dependencies:
   - def-ssh-chain-number-sector
 source_refs:
@@ -113,7 +113,7 @@ source_refs:
 ---
 **Statement.** The unified Fock Hamiltonian preserves every number sector:
 
-`N ψ = k ψ  →  N (H_F ψ) = k (H_F ψ)`.
+`\hat N ψ = k ψ  →  \hat N (H_F ψ) = k (H_F ψ)`.
 :::
 
 :::theorem
@@ -200,8 +200,8 @@ source_refs:
 
 ## Proof sketches
 
-**Number sectors.** From `N H_F = H_F N`, applying both sides to an eigenvector
-of `N` with eigenvalue `k` gives `N(H_F ψ) = k(H_F ψ)`.
+**Number sectors.** From `\hat N H_F = H_F \hat N`, applying both sides to an eigenvector
+of `\hat N` with eigenvalue `k` gives `\hat N(H_F ψ) = k(H_F ψ)`.
 
 **Vacuum.** Every term contains an annihilation operator, and every
 annihilation operator kills `|∅>`.

@@ -39,7 +39,7 @@
     {
       "id": "sec-physical-picture",
       "heading": "Physical picture",
-      "body_markdown": "The four-mode Fock space has 16 states. The total number operator is diagonal:\n\n`N |S> = |S| |S>`.\n\nSince `H_F` commutes with `N`, it cannot mix states with different occupation\nnumbers. Therefore the 16-dimensional matrix is block diagonal with blocks\n\n`1, 4, 6, 4, 1`\n\nfor particle numbers `0,1,2,3,4`.\n\nThe vacuum `|∅>` is annihilated by every term `c_i† c_j`, because every\nannihilator kills the empty state. Thus the vacuum is always a zero mode.\n\nThe fully occupied state `|full>` is also a zero mode for SSH, because the\nsingle-particle SSH matrix has zero diagonal. Creating a particle is impossible\nwhen all modes are occupied, and the only surviving term would be\n`h_ii c_i† c_i`, whose coefficient is zero. Hence\n\n`H_F |full> = 0`.\n\nThis chapter does not compute the full spectra of the four blocks. It gives the\nblock decomposition, the sector dimensions, and two exact zero modes."
+      "body_markdown": "The four-mode Fock space has 16 states. The total number operator is diagonal:\n\n`\\hat N |S> = |S| |S>`.\n\nSince `H_F` commutes with `\\hat N`, it cannot mix states with different occupation\nnumbers. Therefore the 16-dimensional matrix is block diagonal with blocks\n\n`1, 4, 6, 4, 1`\n\nfor particle numbers `0,1,2,3,4`.\n\nThe vacuum `|∅>` is annihilated by every term `c_i† c_j`, because every\nannihilator kills the empty state. Thus the vacuum is always a zero mode.\n\nThe fully occupied state `|full>` is also a zero mode for SSH, because the\nsingle-particle SSH matrix has zero diagonal. Creating a particle is impossible\nwhen all modes are occupied, and the only surviving term would be\n`h_ii c_i† c_i`, whose coefficient is zero. Hence\n\n`H_F |full> = 0`.\n\nThis chapter does not compute the full spectra of the four blocks. It gives the\nblock decomposition, the sector dimensions, and two exact zero modes."
     },
     {
       "id": "sec-definitions",
@@ -52,7 +52,7 @@
     {
       "id": "sec-proof-sketches",
       "heading": "Proof sketches",
-      "body_markdown": "**Number sectors.** Since `N H_F = H_F N`, applying both sides to an\neigenvector `ψ` of `N` with eigenvalue `k` gives\n\n`N(H_F ψ) = H_F(Nψ) = k(H_F ψ)`.\n\nThus `H_F ψ` remains in the same eigenspace.\n\n**Vacuum.** Every term in `H_F` contains an annihilation operator. All\nannihilation operators kill `|∅>`, so every term vanishes.\n\n**Full state.** On `|full>`, a term `c_i† c_j` vanishes when `i ≠ j`, because\nremoving `j` still leaves `i` occupied and creation is blocked. When `i = j`,\nthe term is `h_ii c_i† c_i`, and `h_ii = 0` for SSH. Hence the whole sum\nvanishes.\n\n**Sector dimensions.** Choosing `k` occupied modes out of four gives\n`Nat.choose 4 k`. The standard finite-set count proves this."
+      "body_markdown": "**Number sectors.** Since `\\hat N H_F = H_F \\hat N`, applying both sides to an\neigenvector `ψ` of `\\hat N` with eigenvalue `k` gives\n\n`\\hat N(H_F ψ) = H_F(\\hat Nψ) = k(H_F ψ)`.\n\nThus `H_F ψ` remains in the same eigenspace.\n\n**Vacuum.** Every term in `H_F` contains an annihilation operator. All\nannihilation operators kill `|∅>`, so every term vanishes.\n\n**Full state.** On `|full>`, a term `c_i† c_j` vanishes when `i ≠ j`, because\nremoving `j` still leaves `i` occupied and creation is blocked. When `i = j`,\nthe term is `h_ii c_i† c_i`, and `h_ii = 0` for SSH. Hence the whole sum\nvanishes.\n\n**Sector dimensions.** Choosing `k` occupied modes out of four gives\n`Nat.choose 4 k`. The standard finite-set count proves this."
     },
     {
       "id": "sec-formalization-notes",
@@ -88,7 +88,7 @@
       "id": "def-ssh-fock-number-sector",
       "type": "definition",
       "lean_target": "LoomSciPhys/SSHSpectrum.lean",
-      "body_markdown": "For `k ∈ C`, define the `k`-particle sector as the eigenspace\n\n`{ψ : N ψ = k ψ}`\n\nof the total number operator on the four-mode Fock space."
+      "body_markdown": "For `k ∈ C`, define the `k`-particle sector as the eigenspace\n\n`{ψ : \\hat N ψ = k ψ}`\n\nof the total number operator on the four-mode Fock space."
     },
     {
       "id": "def-ssh-fock-vacuum-full",
@@ -110,8 +110,8 @@
       "lean_target": "LoomSciPhys/SSHSpectrum.lean",
       "assumptions": [
         "The chain has four sites with open boundary conditions.",
-        "N is the total occupation number operator.",
-        "N ψ = k ψ."
+        "\\hat N is the total occupation number operator.",
+        "\\hat N ψ = k ψ."
       ],
       "dependencies": [
         "def-ssh-fock-number-sector"
@@ -120,7 +120,7 @@
         "su-schrieffer-heeger-1979",
         "asboth-2016"
       ],
-      "statement_markdown": "**Statement.** The second-quantized SSH Hamiltonian preserves every number\nsector:\n\n`N ψ = k ψ  →  N (H_F ψ) = k (H_F ψ)`."
+      "statement_markdown": "**Statement.** The second-quantized SSH Hamiltonian preserves every number\nsector:\n\n`\\hat N ψ = k ψ  →  \\hat N (H_F ψ) = k (H_F ψ)`."
     },
     {
       "id": "thm-ssh-fock-vacuum-zero",
@@ -250,7 +250,7 @@
       {
         "id": "TotalNumber",
         "fields": {
-          "N": "sum_i c_i† c_i",
+          "\\hat N": "sum_i c_i† c_i",
           "sectors": "eigenspaces of N"
         },
         "domain": "Total occupation number operator."
@@ -291,8 +291,8 @@
         ],
         "assumptions": [
           "The chain has four sites with open boundary conditions.",
-          "N is the total occupation number operator.",
-          "N ψ = k ψ."
+          "\\hat N is the total occupation number operator.",
+          "\\hat N ψ = k ψ."
         ],
         "dependencies": [
           "def-ssh-fock-number-sector"
@@ -305,7 +305,7 @@
         "statement_audit": "passed",
         "lean_target": "LoomSciPhys/SSHSpectrum.lean",
         "lean_file": "LoomSciPhys/SSHSpectrum.lean",
-        "statement_markdown": "**Statement.** The second-quantized SSH Hamiltonian preserves every number\nsector:\n\n`N ψ = k ψ  →  N (H_F ψ) = k (H_F ψ)`."
+        "statement_markdown": "**Statement.** The second-quantized SSH Hamiltonian preserves every number\nsector:\n\n`\\hat N ψ = k ψ  →  \\hat N (H_F ψ) = k (H_F ψ)`."
       },
       {
         "id": "thm-ssh-fock-vacuum-zero",
@@ -395,8 +395,8 @@
     "composition_status": "none",
     "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
     "hashes": {
-      "chapter_markdown_sha256": "aae090d498766c09646f4ba810ef3afe1c2ec0d7830f148a4aca8a928123be63",
-      "mechanism_card_sha256": "bf1795226faa86939957a94537a6a449ce2360a899c76f7062ce518f3f4ec311",
+      "chapter_markdown_sha256": "1c7c346b7486136f69a2f52cce979fc66462ad1613be9bdd44e79322bf3a7bda",
+      "mechanism_card_sha256": "cd2bbbdb7dcbab99580bda0117b8099d759dcd5c06027369d155de95c6d70683",
       "references_sha256": "eabb5d4553a19e566f75f12f99bfb60752bcf1b22ccb9cf442e3fcc6d19837b3"
     }
   }

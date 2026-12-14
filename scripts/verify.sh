@@ -4,6 +4,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
+echo "== Notation registry =="
+python3 scripts/notation.py validate
+
 echo "== Python build =="
 python3 scripts/build.py
 

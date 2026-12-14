@@ -235,7 +235,7 @@ lean_file: LoomSciPhys/SSHChain.lean
 lean_target: LoomSciPhys/SSHChain.lean
 assumptions:
   - The Fock Hamiltonian is the non-interacting lift of H.
-  - N is the total occupation number operator.
+  - \hat N is the total occupation number operator.
 dependencies:
   - def-ssh-chain-fock-hamiltonian
 source_refs:
@@ -243,7 +243,7 @@ source_refs:
 ---
 **Statement.** The total number operator commutes with `H_F`:
 
-`N H_F(v,w) = H_F(v,w) N`.
+`\hat N H_F(v,w) = H_F(v,w) \hat N`.
 :::
 
 :::theorem

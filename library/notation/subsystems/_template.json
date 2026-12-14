@@ -1,0 +1,44 @@
+{
+  "schema": "loomsci.notation.subsystem.v1",
+  "subsystem_id": "arxiv-XXXX.XXXXX",
+  "mother_version": "v0.1",
+  "paper": {
+    "arxiv_id": "",
+    "version": "",
+    "title": "",
+    "submission_date": "",
+    "datestamp": "",
+    "categories": [],
+    "source_card_id": ""
+  },
+  "target": {
+    "target_type": "",
+    "location": "",
+    "definition": "",
+    "observable": "",
+    "tolerance": ""
+  },
+  "symbols": [
+    {
+      "paper_symbol": "",
+      "meaning": "",
+      "kind": "",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "",
+      "conventions": "",
+      "paper_location": "",
+      "proposed_mapping": "",
+      "mapping_status": "unresolved",
+      "canonical_symbol_id": null,
+      "note": ""
+    }
+  ],
+  "status": "draft"
+}

@@ -1,0 +1,568 @@
+{
+  "schema": "loomsci.notation.mother.v1",
+  "version": "v0.1",
+  "updated_at": "2026-12-14",
+  "dimension_basis": [
+    "M",
+    "L",
+    "T",
+    "I",
+    "Theta",
+    "N"
+  ],
+  "symbols": [
+    {
+      "symbol_id": "mode_or_site_count",
+      "latex": "N",
+      "meaning": "number of single-particle modes or lattice sites",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "1",
+      "unit_conventions": "dimensionless count",
+      "scope": "core",
+      "domain": "finite systems",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [],
+      "aliases": [
+        "N_sites",
+        "N_modes"
+      ],
+      "superseded_by": null,
+      "notes": "For the unified SSH chain, N = 2M + 2."
+    },
+    {
+      "symbol_id": "particle_number_operator",
+      "latex": "\\hat N",
+      "meaning": "total particle-number operator",
+      "kind": "operator",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "1",
+      "unit_conventions": "dimensionless occupation number",
+      "scope": "core",
+      "domain": "fock space",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [],
+      "aliases": [
+        "N_op"
+      ],
+      "superseded_by": null,
+      "notes": "Disambiguated from N in notation v0.1."
+    },
+    {
+      "symbol_id": "dimers",
+      "latex": "M",
+      "meaning": "number of dimers in the unified even-length chain",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "1",
+      "unit_conventions": "dimensionless count",
+      "scope": "core",
+      "domain": "ssh chain",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [],
+      "aliases": [],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "hamiltonian",
+      "latex": "H",
+      "meaning": "Hamiltonian of the stated model",
+      "kind": "operator",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "energy",
+      "unit_conventions": "natural units hbar=1 allowed",
+      "scope": "core",
+      "domain": "quantum mechanics",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [],
+      "aliases": [],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "fock_hamiltonian",
+      "latex": "H_F",
+      "meaning": "Fock-space lift of the single-particle Hamiltonian",
+      "kind": "operator",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "energy",
+      "unit_conventions": "natural units hbar=1 allowed",
+      "scope": "core",
+      "domain": "fock space",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [],
+      "aliases": [],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "annihilation",
+      "latex": "c_i",
+      "meaning": "fermionic annihilation operator in mode i",
+      "kind": "operator",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "1",
+      "unit_conventions": "dimensionless",
+      "scope": "core",
+      "domain": "fock space",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [],
+      "aliases": [
+        "a_i"
+      ],
+      "superseded_by": null,
+      "notes": "Legacy chapters use a_i in Fock CAR chapters; alias must be mapped during fusion."
+    },
+    {
+      "symbol_id": "creation",
+      "latex": "c_i^\\dagger",
+      "meaning": "fermionic creation operator in mode i",
+      "kind": "operator",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "1",
+      "unit_conventions": "dimensionless",
+      "scope": "core",
+      "domain": "fock space",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [],
+      "aliases": [
+        "a_i^\\dagger"
+      ],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "occupation",
+      "latex": "n_i",
+      "meaning": "mode occupation operator",
+      "kind": "operator",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "1",
+      "unit_conventions": "dimensionless",
+      "scope": "core",
+      "domain": "fock space",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [],
+      "aliases": [],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "particle_sector",
+      "latex": "k",
+      "meaning": "particle-number sector label",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "1",
+      "unit_conventions": "dimensionless count",
+      "scope": "core",
+      "domain": "fock space",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [],
+      "aliases": [],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "chiral_operator",
+      "latex": "\\Gamma",
+      "meaning": "single-particle chiral involution",
+      "kind": "operator",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "1",
+      "unit_conventions": "dimensionless",
+      "scope": "core",
+      "domain": "ssh chain",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [],
+      "aliases": [],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "fock_chiral_involution",
+      "latex": "U",
+      "meaning": "Fock-space chiral involution",
+      "kind": "operator",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "1",
+      "unit_conventions": "dimensionless",
+      "scope": "core",
+      "domain": "ssh chain",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [],
+      "aliases": [],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "particle_hole_map",
+      "latex": "C",
+      "meaning": "antiunitary particle-hole map",
+      "kind": "operator",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "1",
+      "unit_conventions": "dimensionless",
+      "scope": "core",
+      "domain": "ssh chain",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [],
+      "aliases": [],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "vacuum_state",
+      "latex": "|\\varnothing\\rangle",
+      "meaning": "Fock vacuum",
+      "kind": "state",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "1",
+      "unit_conventions": "normalized state",
+      "scope": "core",
+      "domain": "fock space",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [],
+      "aliases": [],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "full_state",
+      "latex": "|\\mathrm{full}\\rangle",
+      "meaning": "fully occupied state",
+      "kind": "state",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "1",
+      "unit_conventions": "normalized state",
+      "scope": "core",
+      "domain": "fock space",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [],
+      "aliases": [],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "ssh_hopping_outer",
+      "latex": "v",
+      "meaning": "outer SSH hopping amplitude",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "energy",
+      "unit_conventions": "natural units hbar=1 allowed",
+      "scope": "core",
+      "domain": "ssh chain",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [
+        "su-schrieffer-heeger-1979"
+      ],
+      "aliases": [
+        "t_outer"
+      ],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "ssh_hopping_dimer",
+      "latex": "w",
+      "meaning": "intra-dimer SSH hopping amplitude",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "energy",
+      "unit_conventions": "natural units hbar=1 allowed",
+      "scope": "core",
+      "domain": "ssh chain",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [
+        "su-schrieffer-heeger-1979"
+      ],
+      "aliases": [
+        "t_dimer"
+      ],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "spin_operator",
+      "latex": "S_i^\\alpha",
+      "meaning": "spin operator component on site i",
+      "kind": "operator",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -1,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "action",
+      "unit_conventions": "hbar=1 makes it dimensionless in formulas",
+      "scope": "core",
+      "domain": "spin",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [],
+      "aliases": [],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "exchange_coupling",
+      "latex": "J",
+      "meaning": "exchange coupling",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "energy",
+      "unit_conventions": "natural units hbar=1 allowed",
+      "scope": "core",
+      "domain": "spin",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [],
+      "aliases": [],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "domain_wall_width",
+      "latex": "\\delta",
+      "meaning": "conventional magnetic domain-wall width",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 1,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "m",
+      "unit_conventions": "SI for material chapters",
+      "scope": "core",
+      "domain": "magnetism",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [
+        "moreno-2016-co-domain-wall"
+      ],
+      "aliases": [],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "domain_wall_length",
+      "latex": "\\Delta",
+      "meaning": "sqrt(A/K) domain-wall length scale",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 1,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "m",
+      "unit_conventions": "SI for material chapters",
+      "scope": "core",
+      "domain": "magnetism",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [
+        "moreno-2016-co-domain-wall"
+      ],
+      "aliases": [],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "exchange_stiffness",
+      "latex": "A",
+      "meaning": "micromagnetic exchange stiffness",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 1,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "J/m",
+      "unit_conventions": "SI",
+      "scope": "core",
+      "domain": "magnetism",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [
+        "moreno-2016-co-domain-wall"
+      ],
+      "aliases": [],
+      "superseded_by": null,
+      "notes": ""
+    },
+    {
+      "symbol_id": "anisotropy",
+      "latex": "K",
+      "meaning": "easy-axis anisotropy energy density",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": -1,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "display_unit": "J/m^3",
+      "unit_conventions": "SI",
+      "scope": "core",
+      "domain": "magnetism",
+      "status": "active",
+      "introduced_in": "v0.1",
+      "source_refs": [
+        "moreno-2016-co-domain-wall"
+      ],
+      "aliases": [],
+      "superseded_by": null,
+      "notes": ""
+    }
+  ]
+}

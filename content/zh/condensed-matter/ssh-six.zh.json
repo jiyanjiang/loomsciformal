@@ -40,7 +40,7 @@
     "thm-ssh-six-chiral-symmetry": "**陈述。** 六格点手征算符满足\n\n$\\Gamma_6H_6(v,w)\\Gamma_6=-H_6(v,w)$。",
     "thm-ssh-six-fock-one-particle": "**陈述。** 对每个单粒子向量 $\\psi\\in\\mathbb{C}^6$，\n\n$H_{F,6}(v,w)\\iota(\\psi)=\\iota(H_6(v,w)\\psi)$。\n\n因此单粒子扇区精确等于六格点 SSH 矩阵。",
     "thm-ssh-six-fock-zero-modes": "**陈述。** 当 $v=0$ 时，Fock 态 $|\\{0\\}\\rangle$ 与 $|\\{5\\}\\rangle$ 是精确零模：\n\n$H_{F,6}(0,w)|\\{0\\}\\rangle=0$，$H_{F,6}(0,w)|\\{5\\}\\rangle=0$。",
-    "thm-ssh-six-fock-number-conservation": "**陈述。** 总粒子数算符与六格点 Fock Hamiltonian 对易：\n\n$NH_{F,6}(v,w)=H_{F,6}(v,w)N$。",
+    "thm-ssh-six-fock-number-conservation": "**陈述。** 总粒子数算符与六格点 Fock Hamiltonian 对易：\n\n$\\hat N H_{F,6}(v,w)=H_{F,6}(v,w)\\hat N$。",
     "thm-ssh-six-fock-hermitian": "**陈述。** 对实 $v,w$，六格点 Fock Hamiltonian 是 Hermitian。",
     "thm-ssh-six-fock-sector-dimensions": "**陈述。** $k$ 粒子扇区维数为\n\n$\\dim\\mathcal{F}_6^{(k)}=\\operatorname{Nat.choose}6k$。\n\n特别地，维数为 $1,6,15,20,15,6,1$。"
   },
@@ -64,7 +64,7 @@
     ],
     "thm-ssh-six-fock-number-conservation": [
       "六格点 Fock Hamiltonian 是 $H_6$ 的非相互作用提升。",
-      "$N$ 是总占据数算符。"
+      "$\\hat N$ 是总占据数算符。"
     ],
     "thm-ssh-six-fock-hermitian": [
       "六格点 Fock Hamiltonian 是 $H_6$ 的非相互作用提升。",

@@ -15,7 +15,7 @@
     {
       "id": "NumberSectors",
       "fields": {
-        "N": "sum_i c_i† c_i",
+        "\\hat N": "sum_i c_i† c_i",
         "block_dimensions": "Nat.choose (2M+2) k"
       },
       "domain": "Particle-number block decomposition."
@@ -53,8 +53,8 @@
       ],
       "assumptions": [
         "The unified chain has 2M+2 sites.",
-        "N is the total occupation number operator.",
-        "N ψ = k ψ."
+        "\\hat N is the total occupation number operator.",
+        "\\hat N ψ = k ψ."
       ],
       "dependencies": [
         "def-ssh-chain-number-sector"
@@ -66,7 +66,7 @@
       "statement_audit": "passed",
       "lean_target": "LoomSciPhys/SSHChainSpectrum.lean",
       "lean_file": "LoomSciPhys/SSHChainSpectrum.lean",
-      "statement_markdown": "**Statement.** The unified Fock Hamiltonian preserves every number sector:\n\n`N ψ = k ψ  →  N (H_F ψ) = k (H_F ψ)`."
+      "statement_markdown": "**Statement.** The unified Fock Hamiltonian preserves every number sector:\n\n`\\hat N ψ = k ψ  →  \\hat N (H_F ψ) = k (H_F ψ)`."
     },
     {
       "id": "thm-ssh-chain-fock-vacuum-zero",
@@ -182,8 +182,8 @@
   "composition_status": "none",
   "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
   "hashes": {
-    "chapter_markdown_sha256": "3783c6032da40970a0e70aae264db77ca69584a952cc098cd35cf2a05120f43f",
-    "mechanism_card_sha256": "303c768f6ce0e8f3eb87984e1d4c67bbca3881d11ec40f0442c0a61afcae41b8",
+    "chapter_markdown_sha256": "6e224e235e188fcdb10d6b979cabf647190288e19f94cb5b336ea133ce37fa68",
+    "mechanism_card_sha256": "13da71ebb986923f3dce87877d56c56962db39b63de32cbbb94a2d6c72ee24f1",
     "references_sha256": "eabb5d4553a19e566f75f12f99bfb60752bcf1b22ccb9cf442e3fcc6d19837b3"
   }
 }

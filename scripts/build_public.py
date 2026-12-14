@@ -33,7 +33,7 @@ ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.34.0"
+SITE_VERSION = "v0.35.0"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -3431,6 +3431,16 @@ def build_numerical_artifact(out: Path) -> Path:
     return archive
 
 
+def current_notation_version() -> str | None:
+    path = ROOT / "library" / "notation" / "mother" / "current.json"
+    if not path.exists():
+        return None
+    try:
+        return str(json.loads(path.read_text(encoding="utf-8"))["version"])
+    except (KeyError, json.JSONDecodeError):
+        return None
+
+
 def build_info(
     data: dict[str, Any], artifact: Path | None, numerical_artifact: Path | None
 ) -> dict[str, Any]:
@@ -3454,6 +3464,7 @@ def build_info(
         "numerical_runs": library_index.get("run_count", 0),
         "reproductions": library_index.get("reproduction_count", 0),
         "axioms": list(AXIOMS),
+        "notation_version": current_notation_version(),
         "source_review_status": "reviewed (target numerical sources); pending (mechanisms)",
         "artifact": artifact.name if artifact else None,
         "artifact_url": f"{RELEASE_BASE}/{artifact.name}" if artifact else None,

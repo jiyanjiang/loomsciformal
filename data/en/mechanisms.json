@@ -1253,7 +1253,7 @@
           ],
           "assumptions": [
             "The Fock Hamiltonian is the non-interacting lift of H.",
-            "N is the total occupation number operator."
+            "\\hat N is the total occupation number operator."
           ],
           "dependencies": [
             "def-ssh-chain-fock-hamiltonian"
@@ -1265,7 +1265,7 @@
           "statement_audit": "passed",
           "lean_target": "LoomSciPhys/SSHChain.lean",
           "lean_file": "LoomSciPhys/SSHChain.lean",
-          "statement_markdown": "**Statement.** The total number operator commutes with `H_F`:\n\n`N H_F(v,w) = H_F(v,w) N`."
+          "statement_markdown": "**Statement.** The total number operator commutes with `H_F`:\n\n`\\hat N H_F(v,w) = H_F(v,w) \\hat N`."
         },
         {
           "id": "thm-ssh-chain-fock-hermitian",
@@ -1334,7 +1334,7 @@
       "composition_status": "none",
       "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
       "hashes": {
-        "chapter_markdown_sha256": "a0fd697524ad1d5bd6ba5bc1a161c2bb4e88fdd70742b6b58c7df96dede698f8",
+        "chapter_markdown_sha256": "d547c6d16c6ec447cf2bc5f800d94f3b1be5405fd1be3f8f61cbfeb32a0ede7b",
         "mechanism_card_sha256": "ef03ce562d5459525b464bd250f5304ab1d4b83e8e437c2e3dee5a66c6a28056",
         "references_sha256": "eabb5d4553a19e566f75f12f99bfb60752bcf1b22ccb9cf442e3fcc6d19837b3"
       }
@@ -2094,7 +2094,7 @@
         {
           "id": "NumberSectors",
           "fields": {
-            "N": "sum_i c_i† c_i",
+            "\\hat N": "sum_i c_i† c_i",
             "block_dimensions": "Nat.choose (2M+2) k"
           },
           "domain": "Particle-number block decomposition."
@@ -2132,8 +2132,8 @@
           ],
           "assumptions": [
             "The unified chain has 2M+2 sites.",
-            "N is the total occupation number operator.",
-            "N ψ = k ψ."
+            "\\hat N is the total occupation number operator.",
+            "\\hat N ψ = k ψ."
           ],
           "dependencies": [
             "def-ssh-chain-number-sector"
@@ -2145,7 +2145,7 @@
           "statement_audit": "passed",
           "lean_target": "LoomSciPhys/SSHChainSpectrum.lean",
           "lean_file": "LoomSciPhys/SSHChainSpectrum.lean",
-          "statement_markdown": "**Statement.** The unified Fock Hamiltonian preserves every number sector:\n\n`N ψ = k ψ  →  N (H_F ψ) = k (H_F ψ)`."
+          "statement_markdown": "**Statement.** The unified Fock Hamiltonian preserves every number sector:\n\n`\\hat N ψ = k ψ  →  \\hat N (H_F ψ) = k (H_F ψ)`."
         },
         {
           "id": "thm-ssh-chain-fock-vacuum-zero",
@@ -2261,8 +2261,8 @@
       "composition_status": "none",
       "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
       "hashes": {
-        "chapter_markdown_sha256": "3783c6032da40970a0e70aae264db77ca69584a952cc098cd35cf2a05120f43f",
-        "mechanism_card_sha256": "303c768f6ce0e8f3eb87984e1d4c67bbca3881d11ec40f0442c0a61afcae41b8",
+        "chapter_markdown_sha256": "6e224e235e188fcdb10d6b979cabf647190288e19f94cb5b336ea133ce37fa68",
+        "mechanism_card_sha256": "13da71ebb986923f3dce87877d56c56962db39b63de32cbbb94a2d6c72ee24f1",
         "references_sha256": "eabb5d4553a19e566f75f12f99bfb60752bcf1b22ccb9cf442e3fcc6d19837b3"
       }
     },
@@ -2604,7 +2604,7 @@
         {
           "id": "TotalNumber",
           "fields": {
-            "N": "sum_i c_i† c_i",
+            "\\hat N": "sum_i c_i† c_i",
             "eigenvalue": "|S| on |S>"
           },
           "domain": "Total occupation number operator."
@@ -2637,7 +2637,7 @@
           "assumptions": [
             "The chain has four sites with open boundary conditions.",
             "H_F is the second-quantized SSH Hamiltonian.",
-            "N is the total occupation number operator."
+            "\\hat N is the total occupation number operator."
           ],
           "dependencies": [
             "def-ssh-total-number"
@@ -2650,7 +2650,7 @@
           "statement_audit": "passed",
           "lean_target": "LoomSciPhys/SSHManyBody.lean",
           "lean_file": "LoomSciPhys/SSHManyBody.lean",
-          "statement_markdown": "**Statement.** The total number operator commutes with the second-quantized\nSSH Hamiltonian:\n\n`N H_F(v,w) = H_F(v,w) N`."
+          "statement_markdown": "**Statement.** The total number operator commutes with the second-quantized\nSSH Hamiltonian:\n\n`\\hat N H_F(v,w) = H_F(v,w) \\hat N`."
         },
         {
           "id": "thm-ssh-fock-hermitian",
@@ -2691,8 +2691,8 @@
       "composition_status": "none",
       "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
       "hashes": {
-        "chapter_markdown_sha256": "23d3f414530914159107480ef25e5921a7c9a7aa471681038bf3254a53b116f0",
-        "mechanism_card_sha256": "6e03e560f013e898f5078249c927e43fa625dc5700eeb3d867dad7affcf85dd5",
+        "chapter_markdown_sha256": "f0cd1fe3b2bcd1af7465ad766d349aceede9c52edfba304f6d7a0ab1d7db5a6c",
+        "mechanism_card_sha256": "a3e3148ba73df1ab2f8849fafc9f6c7eb402da40abb11e5fcc4b14667f2b745a",
         "references_sha256": "eabb5d4553a19e566f75f12f99bfb60752bcf1b22ccb9cf442e3fcc6d19837b3"
       }
     },
@@ -3010,7 +3010,7 @@
           ],
           "assumptions": [
             "The six-site Fock Hamiltonian is the non-interacting lift of H_6.",
-            "N is the total occupation number operator."
+            "\\hat N is the total occupation number operator."
           ],
           "dependencies": [
             "def-ssh-six-fock-hamiltonian"
@@ -3022,7 +3022,7 @@
           "statement_audit": "passed",
           "lean_target": "LoomSciPhys/SSHSix.lean",
           "lean_file": "LoomSciPhys/SSHSix.lean",
-          "statement_markdown": "**Statement.** The total number operator commutes with the six-site Fock\nHamiltonian:\n\n`N H_F,6(v,w) = H_F,6(v,w) N`."
+          "statement_markdown": "**Statement.** The total number operator commutes with the six-site Fock\nHamiltonian:\n\n`\\hat N H_F,6(v,w) = H_F,6(v,w) \\hat N`."
         },
         {
           "id": "thm-ssh-six-fock-hermitian",
@@ -3090,7 +3090,7 @@
       "composition_status": "none",
       "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
       "hashes": {
-        "chapter_markdown_sha256": "bc8018f99a96e5620f3cc258a2b9ef2a1ea9f17cd2d28de9b17778dc5c3b66d8",
+        "chapter_markdown_sha256": "fab97c67fc1c60ac7286a3b1f8045da186c3bcd4d0e09c9b8168a36dbf6fb91c",
         "mechanism_card_sha256": "026ce03426ebef5183401f66fa5fa9caca93db4ea57d2b4b89707a84033e03ed",
         "references_sha256": "eabb5d4553a19e566f75f12f99bfb60752bcf1b22ccb9cf442e3fcc6d19837b3"
       }
@@ -3112,7 +3112,7 @@
         {
           "id": "TotalNumber",
           "fields": {
-            "N": "sum_i c_i† c_i",
+            "\\hat N": "sum_i c_i† c_i",
             "sectors": "eigenspaces of N"
           },
           "domain": "Total occupation number operator."
@@ -3153,8 +3153,8 @@
           ],
           "assumptions": [
             "The chain has four sites with open boundary conditions.",
-            "N is the total occupation number operator.",
-            "N ψ = k ψ."
+            "\\hat N is the total occupation number operator.",
+            "\\hat N ψ = k ψ."
           ],
           "dependencies": [
             "def-ssh-fock-number-sector"
@@ -3167,7 +3167,7 @@
           "statement_audit": "passed",
           "lean_target": "LoomSciPhys/SSHSpectrum.lean",
           "lean_file": "LoomSciPhys/SSHSpectrum.lean",
-          "statement_markdown": "**Statement.** The second-quantized SSH Hamiltonian preserves every number\nsector:\n\n`N ψ = k ψ  →  N (H_F ψ) = k (H_F ψ)`."
+          "statement_markdown": "**Statement.** The second-quantized SSH Hamiltonian preserves every number\nsector:\n\n`\\hat N ψ = k ψ  →  \\hat N (H_F ψ) = k (H_F ψ)`."
         },
         {
           "id": "thm-ssh-fock-vacuum-zero",
@@ -3257,8 +3257,8 @@
       "composition_status": "none",
       "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
       "hashes": {
-        "chapter_markdown_sha256": "aae090d498766c09646f4ba810ef3afe1c2ec0d7830f148a4aca8a928123be63",
-        "mechanism_card_sha256": "bf1795226faa86939957a94537a6a449ce2360a899c76f7062ce518f3f4ec311",
+        "chapter_markdown_sha256": "1c7c346b7486136f69a2f52cce979fc66462ad1613be9bdd44e79322bf3a7bda",
+        "mechanism_card_sha256": "cd2bbbdb7dcbab99580bda0117b8099d759dcd5c06027369d155de95c6d70683",
         "references_sha256": "eabb5d4553a19e566f75f12f99bfb60752bcf1b22ccb9cf442e3fcc6d19837b3"
       }
     },

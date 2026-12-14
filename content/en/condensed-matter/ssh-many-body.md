@@ -35,7 +35,7 @@ After this chapter, a reader should be able to:
 
 1. write the total number operator on the finite Fock space;
 2. explain why every `c_i† c_j` preserves occupation cardinality;
-3. state `[N, H_F] = 0`;
+3. state `[\hat N, H_F] = 0`;
 4. explain why `(c_i† c_j)† = c_j† c_i`;
 5. state the Hermiticity theorem for real SSH hoppings.
 
@@ -58,13 +58,13 @@ particles does not change.
 
 The total number operator is diagonal in the occupation basis:
 
-`N |S> = |S| |S>`.
+`\hat N |S> = |S| |S>`.
 
-Since every bilinear preserves the occupation cardinality, `N` commutes with
+Since every bilinear preserves the occupation cardinality, `\hat N` commutes with
 every `c_i† c_j`, and therefore with the whole second-quantized SSH
 Hamiltonian:
 
-`N H_F = H_F N`.
+`\hat N H_F = H_F \hat N`.
 
 Hermiticity has a parallel algebraic origin. The adjoint of `c_i† c_j` is
 `c_j† c_i`. If the single-particle matrix is Hermitian, summing these
@@ -88,11 +88,11 @@ lean_target: LoomSciPhys/SecondQuantizationProperties.lean
 ---
 The total number operator on the four-mode Fock space is
 
-`N = ∑_{i=0}^3 c_i† c_i`.
+`\hat N = ∑_{i=0}^3 c_i† c_i`.
 
 In the occupation basis it is diagonal:
 
-`N |S> = |S| |S>`,
+`\hat N |S> = |S| |S>`,
 
 where `|S|` is the number of occupied modes.
 :::
@@ -120,7 +120,7 @@ lean_target: LoomSciPhys/SSHManyBody.lean
 assumptions:
   - The chain has four sites with open boundary conditions.
   - H_F is the second-quantized SSH Hamiltonian.
-  - N is the total occupation number operator.
+  - \hat N is the total occupation number operator.
 dependencies:
   - def-ssh-total-number
 source_refs:
@@ -130,7 +130,7 @@ source_refs:
 **Statement.** The total number operator commutes with the second-quantized
 SSH Hamiltonian:
 
-`N H_F(v,w) = H_F(v,w) N`.
+`\hat N H_F(v,w) = H_F(v,w) \hat N`.
 :::
 
 :::theorem
@@ -160,8 +160,8 @@ Hermitian:
 **Number conservation.** The total number operator is diagonal with eigenvalue
 `|S|` on `|S>`. The bilinear `c_i† c_j` either vanishes or replaces one
 occupied mode by another, so the output occupation state has the same
-cardinality. Therefore `N` and `c_i† c_j` commute. Summing over `i` and `j`
-with coefficients `H_ij` gives `[N, H_F] = 0`.
+cardinality. Therefore `\hat N` and `c_i† c_j` commute. Summing over `i` and `j`
+with coefficients `H_ij` gives `[\hat N, H_F] = 0`.
 
 **Hermiticity.** On matrix entries,
 

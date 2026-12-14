@@ -21,28 +21,28 @@
   },
   "sections": {
     "sec-what-this-chapter-asks": "二次量子化 SSH Hamiltonian 是否守恒总粒子数？当单粒子跃迁为实数时，它是否是 Hermitian？这些性质为什么由费米子双线性结构直接推出？\n\n本章为 SSH 二次量子化层增加两条结构定理。本章不计算多体谱，也不引入相互作用。",
-    "sec-learning-objectives": "读完本章，读者应能：\n\n1. 写出有限 Fock 空间上的总粒子数算符；\n2. 解释为什么每个 $c_i^\\dagger c_j$ 保持占据基数；\n3. 陈述 $[N,H_F]=0$；\n4. 解释为什么 $(c_i^\\dagger c_j)^\\dagger=c_j^\\dagger c_i$；\n5. 陈述实 SSH 跃迁下的 Hermiticity 定理。",
+    "sec-learning-objectives": "读完本章，读者应能：\n\n1. 写出有限 Fock 空间上的总粒子数算符；\n2. 解释为什么每个 $c_i^\\dagger c_j$ 保持占据基数；\n3. 陈述 $[\\hat N,H_F]=0$；\n4. 解释为什么 $(c_i^\\dagger c_j)^\\dagger=c_j^\\dagger c_i$；\n5. 陈述实 SSH 跃迁下的 Hermiticity 定理。",
     "sec-prerequisites": "- `cm-ssh-second-quantized` 的二次量子化 SSH Hamiltonian；\n- `cm-fock-n` 的有限 CAR 表示；\n- 实跃迁下单粒子 SSH 矩阵的 Hermiticity。",
-    "sec-physical-picture": "非相互作用费米子 Hamiltonian 只在模式之间移动粒子。每一项\n\n$c_i^\\dagger c_j$\n\n从模式 $j$ 删除一个粒子，在模式 $i$ 产生一个粒子。若 $i=j$，它只是数模式 $i$ 的占据数。无论哪种情形，总粒子数都不变。\n\n总粒子数算符在占据基中是对角的：\n\n$N|S\\rangle=|S||S\\rangle$。\n\n由于每个双线性都保持占据基数，$N$ 与每个 $c_i^\\dagger c_j$ 对易，从而与整个二次量子化 SSH Hamiltonian 对易：\n\n$NH_F=H_FN$。\n\nHermiticity 有平行的代数来源：$c_i^\\dagger c_j$ 的伴随是 $c_j^\\dagger c_i$。若单粒子矩阵 Hermitian，则用相同系数对这些双线性求和得到的 Fock 空间算符也 Hermitian。\n\n对实数 $v,w$，四格点 SSH 矩阵 Hermitian，因此 $H_F(v,w)$ 在 16 维 Fock 空间上 Hermitian。\n\n本章仍然不做：\n\n- 对角化多体 Hamiltonian；\n- 构造完整的 Fock 空间手征或粒子-空穴算符；\n- 加入相互作用；\n- 取热力学极限。",
-    "sec-proof-sketches": "**粒子数守恒。** 总粒子数算符在 $|S\\rangle$ 上是对角的，本征值为 $|S|$。双线性 $c_i^\\dagger c_j$ 要么为零，要么把一个占据模式替换为另一个，因此输出占据态的基数不变。于是 $N$ 与 $c_i^\\dagger c_j$ 对易。按系数 $H_{ij}$ 对 $i,j$ 求和即得 $[N,H_F]=0$。\n\n**Hermiticity。** 在矩阵元素层面，\n\n$(c_i^\\dagger c_j)^\\dagger=c_j^\\dagger c_i$。\n\n因此\n\n$\\left(\\sum_{i,j}H_{ij}c_i^\\dagger c_j\\right)^\\dagger=\\sum_{i,j}\\overline{H_{ij}}c_j^\\dagger c_i$。\n\n若 $H$ Hermitian，则 $\\overline{H_{ij}}=H_{ji}$。重新索引求和即回到 $H_F$。实 $v,w$ 下单粒子 SSH 矩阵 Hermitian，所以二次量子化矩阵也 Hermitian。",
+    "sec-physical-picture": "非相互作用费米子 Hamiltonian 只在模式之间移动粒子。每一项\n\n$c_i^\\dagger c_j$\n\n从模式 $j$ 删除一个粒子，在模式 $i$ 产生一个粒子。若 $i=j$，它只是数模式 $i$ 的占据数。无论哪种情形，总粒子数都不变。\n\n总粒子数算符在占据基中是对角的：\n\n$\\hat N|S\\rangle=|S||S\\rangle$。\n\n由于每个双线性都保持占据基数，$\\hat N$ 与每个 $c_i^\\dagger c_j$ 对易，从而与整个二次量子化 SSH Hamiltonian 对易：\n\n$\\hat N H_F=H_F\\hat N$。\n\nHermiticity 有平行的代数来源：$c_i^\\dagger c_j$ 的伴随是 $c_j^\\dagger c_i$。若单粒子矩阵 Hermitian，则用相同系数对这些双线性求和得到的 Fock 空间算符也 Hermitian。\n\n对实数 $v,w$，四格点 SSH 矩阵 Hermitian，因此 $H_F(v,w)$ 在 16 维 Fock 空间上 Hermitian。\n\n本章仍然不做：\n\n- 对角化多体 Hamiltonian；\n- 构造完整的 Fock 空间手征或粒子-空穴算符；\n- 加入相互作用；\n- 取热力学极限。",
+    "sec-proof-sketches": "**粒子数守恒。** 总粒子数算符在 $|S\\rangle$ 上是对角的，本征值为 $|S|$。双线性 $c_i^\\dagger c_j$ 要么为零，要么把一个占据模式替换为另一个，因此输出占据态的基数不变。于是 $\\hat N$ 与 $c_i^\\dagger c_j$ 对易。按系数 $H_{ij}$ 对 $i,j$ 求和即得 $[\\hat N,H_F]=0$。\n\n**Hermiticity。** 在矩阵元素层面，\n\n$(c_i^\\dagger c_j)^\\dagger=c_j^\\dagger c_i$。\n\n因此\n\n$\\left(\\sum_{i,j}H_{ij}c_i^\\dagger c_j\\right)^\\dagger=\\sum_{i,j}\\overline{H_{ij}}c_j^\\dagger c_i$。\n\n若 $H$ Hermitian，则 $\\overline{H_{ij}}=H_{ji}$。重新索引求和即回到 $H_F$。实 $v,w$ 下单粒子 SSH 矩阵 Hermitian，所以二次量子化矩阵也 Hermitian。",
     "sec-formalization-notes": "通用结果位于 `LoomSciPhys/SecondQuantizationProperties.lean`：\n\n- `totalNumber`，对角总占据数算符；\n- `secondQuantized_number_conservation`；\n- `fockCreate_conjTranspose`、`fockAnnihilate_conjTranspose`；\n- `secondQuantized_isHermitian`。\n\nSSH 专用包装位于 `LoomSciPhys/SSHManyBody.lean`：\n\n- `ssh_fock_number_conservation`；\n- `ssh_fock_hermitian`。\n\n证明是有限维的，使用占据基与 CAR 表示；不涉及热力学极限或泛函分析定义域理论。",
     "sec-common-misconceptions": "- **粒子数守恒不等于固定粒子数。** Hamiltonian 保持每个粒子数扇区，但不选择其中一个。\n- **复跃迁下 Hermiticity 不是自动的。** 它要求单粒子矩阵 Hermitian。\n- **Fock 空间矩阵是 16 乘 16。** 这里的 Hermiticity 是有限矩阵陈述。\n- **这不是完整多体解。** 它给出结构性质，而不是谱。",
     "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\n\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.",
     "sec-related-nodes": "本章扩展 `cm-ssh-second-quantized`，增加两条结构定理。下一步自然是把单粒子手征/粒子-空穴对称提升到多体层，然后研究多体谱，再进入相互作用或更长链模型。"
   },
   "definitions": {
-    "def-ssh-total-number": "四模 Fock 空间上的总粒子数算符为\n\n$N=\\sum_{i=0}^3c_i^\\dagger c_i$。\n\n在占据基中它是对角的：\n\n$N|S\\rangle=|S||S\\rangle$，\n\n其中 $|S|$ 是已占据模式数。",
+    "def-ssh-total-number": "四模 Fock 空间上的总粒子数算符为\n\n$\\hat N=\\sum_{i=0}^3c_i^\\dagger c_i$。\n\n在占据基中它是对角的：\n\n$\\hat N|S\\rangle=|S||S\\rangle$，\n\n其中 $|S|$ 是已占据模式数。",
     "def-ssh-fock-hermitian": "Fock 空间矩阵 $A$ 为 Hermitian，是指\n\n$A^\\dagger=A$。\n\n对 $H_F(v,w)$，Hermiticity 意味着这个二次量子化算符作为有限矩阵具有实期望值和实谱。"
   },
   "theorems": {
-    "thm-ssh-fock-number-conservation": "**陈述。** 总粒子数算符与二次量子化 SSH Hamiltonian 对易：\n\n$NH_F(v,w)=H_F(v,w)N$。",
+    "thm-ssh-fock-number-conservation": "**陈述。** 总粒子数算符与二次量子化 SSH Hamiltonian 对易：\n\n$\\hat N H_F(v,w)=H_F(v,w)\\hat N$。",
     "thm-ssh-fock-hermitian": "**陈述。** 对实数 $v,w$，二次量子化 SSH Hamiltonian 是 Hermitian：\n\n$H_F(v,w)^\\dagger=H_F(v,w)$。"
   },
   "theorem_assumptions": {
     "thm-ssh-fock-number-conservation": [
       "链有四格点，开边界条件。",
       "$H_F$ 是二次量子化 SSH Hamiltonian。",
-      "$N$ 是总占据数算符。"
+      "$\\hat N$ 是总占据数算符。"
     ],
     "thm-ssh-fock-hermitian": [
       "链有四格点，开边界条件。",

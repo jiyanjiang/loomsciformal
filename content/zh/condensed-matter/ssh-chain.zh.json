@@ -41,7 +41,7 @@
     "thm-ssh-chain-zero-modes": "**陈述。** 当 $v=0$ 时，左右边缘一粒子态是精确零模：\n\n$H(0,w)|0\\rangle=0$，$H(0,w)|2M+1\\rangle=0$。",
     "thm-ssh-chain-fock-one-particle": "**陈述。** 在单粒子扇区上，\n\n$H_F(v,w)\\iota(\\psi)=\\iota(H(v,w)\\psi)$\n\n对每个 $\\psi\\in\\mathbb{C}^{2M+2}$ 成立。",
     "thm-ssh-chain-fock-zero-modes": "**陈述。** 当 $v=0$ 时，边缘一粒子 Fock 态是精确零模：\n\n$H_F(0,w)|\\{0\\}\\rangle=0$，$H_F(0,w)|\\{2M+1\\}\\rangle=0$。",
-    "thm-ssh-chain-fock-number-conservation": "**陈述。** 总粒子数算符与 $H_F$ 对易：\n\n$NH_F(v,w)=H_F(v,w)N$。",
+    "thm-ssh-chain-fock-number-conservation": "**陈述。** 总粒子数算符与 $H_F$ 对易：\n\n$\\hat N H_F(v,w)=H_F(v,w)\\hat N$。",
     "thm-ssh-chain-fock-hermitian": "**陈述。** 对实 $v,w$，统一 Fock Hamiltonian 是 Hermitian。",
     "thm-ssh-chain-fock-sector-dimensions": "**陈述。** $k$ 粒子扇区维数为\n\n$\\dim\\mathcal{F}_{2M+2}^{(k)}=\\operatorname{Nat.choose}(2M+2)k$。"
   },
@@ -69,7 +69,7 @@
     ],
     "thm-ssh-chain-fock-number-conservation": [
       "Fock Hamiltonian 是 $H$ 的非相互作用提升。",
-      "$N$ 是总占据数算符。"
+      "$\\hat N$ 是总占据数算符。"
     ],
     "thm-ssh-chain-fock-hermitian": [
       "Fock Hamiltonian 是 $H$ 的非相互作用提升。",

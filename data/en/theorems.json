@@ -655,7 +655,7 @@
       "lean_target": "LoomSciPhys/SSHChain.lean",
       "assumptions": [
         "The Fock Hamiltonian is the non-interacting lift of H.",
-        "N is the total occupation number operator."
+        "\\hat N is the total occupation number operator."
       ],
       "dependencies": [
         "def-ssh-chain-fock-hamiltonian"
@@ -663,7 +663,7 @@
       "source_refs": [
         "negele-ormsby-1988"
       ],
-      "statement_markdown": "**Statement.** The total number operator commutes with `H_F`:\n\n`N H_F(v,w) = H_F(v,w) N`."
+      "statement_markdown": "**Statement.** The total number operator commutes with `H_F`:\n\n`\\hat N H_F(v,w) = H_F(v,w) \\hat N`."
     },
     {
       "id": "thm-ssh-chain-fock-one-particle",
@@ -1194,8 +1194,8 @@
       "lean_target": "LoomSciPhys/SSHChainSpectrum.lean",
       "assumptions": [
         "The unified chain has 2M+2 sites.",
-        "N is the total occupation number operator.",
-        "N ψ = k ψ."
+        "\\hat N is the total occupation number operator.",
+        "\\hat N ψ = k ψ."
       ],
       "dependencies": [
         "def-ssh-chain-number-sector"
@@ -1203,7 +1203,7 @@
       "source_refs": [
         "negele-ormsby-1988"
       ],
-      "statement_markdown": "**Statement.** The unified Fock Hamiltonian preserves every number sector:\n\n`N ψ = k ψ  →  N (H_F ψ) = k (H_F ψ)`."
+      "statement_markdown": "**Statement.** The unified Fock Hamiltonian preserves every number sector:\n\n`\\hat N ψ = k ψ  →  \\hat N (H_F ψ) = k (H_F ψ)`."
     },
     {
       "id": "thm-ssh-chain-fock-vacuum-zero",
@@ -1434,7 +1434,7 @@
       "assumptions": [
         "The chain has four sites with open boundary conditions.",
         "H_F is the second-quantized SSH Hamiltonian.",
-        "N is the total occupation number operator."
+        "\\hat N is the total occupation number operator."
       ],
       "dependencies": [
         "def-ssh-total-number"
@@ -1443,7 +1443,7 @@
         "su-schrieffer-heeger-1979",
         "asboth-2016"
       ],
-      "statement_markdown": "**Statement.** The total number operator commutes with the second-quantized\nSSH Hamiltonian:\n\n`N H_F(v,w) = H_F(v,w) N`."
+      "statement_markdown": "**Statement.** The total number operator commutes with the second-quantized\nSSH Hamiltonian:\n\n`\\hat N H_F(v,w) = H_F(v,w) \\hat N`."
     },
     {
       "id": "thm-ssh-fock-one-particle",
@@ -1577,7 +1577,7 @@
       "lean_target": "LoomSciPhys/SSHSix.lean",
       "assumptions": [
         "The six-site Fock Hamiltonian is the non-interacting lift of H_6.",
-        "N is the total occupation number operator."
+        "\\hat N is the total occupation number operator."
       ],
       "dependencies": [
         "def-ssh-six-fock-hamiltonian"
@@ -1585,7 +1585,7 @@
       "source_refs": [
         "negele-ormsby-1988"
       ],
-      "statement_markdown": "**Statement.** The total number operator commutes with the six-site Fock\nHamiltonian:\n\n`N H_F,6(v,w) = H_F,6(v,w) N`."
+      "statement_markdown": "**Statement.** The total number operator commutes with the six-site Fock\nHamiltonian:\n\n`\\hat N H_F,6(v,w) = H_F,6(v,w) \\hat N`."
     },
     {
       "id": "thm-ssh-six-fock-one-particle",
@@ -1713,8 +1713,8 @@
       "lean_target": "LoomSciPhys/SSHSpectrum.lean",
       "assumptions": [
         "The chain has four sites with open boundary conditions.",
-        "N is the total occupation number operator.",
-        "N ψ = k ψ."
+        "\\hat N is the total occupation number operator.",
+        "\\hat N ψ = k ψ."
       ],
       "dependencies": [
         "def-ssh-fock-number-sector"
@@ -1723,7 +1723,7 @@
         "su-schrieffer-heeger-1979",
         "asboth-2016"
       ],
-      "statement_markdown": "**Statement.** The second-quantized SSH Hamiltonian preserves every number\nsector:\n\n`N ψ = k ψ  →  N (H_F ψ) = k (H_F ψ)`."
+      "statement_markdown": "**Statement.** The second-quantized SSH Hamiltonian preserves every number\nsector:\n\n`\\hat N ψ = k ψ  →  \\hat N (H_F ψ) = k (H_F ψ)`."
     },
     {
       "id": "thm-ssh-fock-sector-dimensions",

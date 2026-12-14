@@ -1,6 +1,6 @@
 # LoomSci Formal — design and SOP index
 
-Version: 0.1
+Version: 0.2
 Status: active
 Last updated: 2026-12-14
 Scope: current research-library direction, taxonomy, and frontier-reproduction
@@ -15,10 +15,12 @@ numerical claims, runs, sources, and statuses remain in the database and
 
 | Document | Version | Status | Purpose |
 |---|---:|---|---|
-| `RESEARCH_LIBRARY_TOP_DESIGN_v0.1.md` | 0.1 | active | Goal, layers, endpoint, scope boundaries |
+| `RESEARCH_LIBRARY_TOP_DESIGN_v0.2.md` | 0.2 | active | Goal, layers, notation core, endpoint, scope boundaries |
 | `FRONTIER_TAXONOMY_v0.1.md` | 0.1 | active | Condensed-matter and magnetism intake categories |
-| `../sop/FRONTIER_REPRODUCTION_SOP_v0.1.md` | 0.1 | active | Paper-to-library reproduction workflow |
-| `../sop/CHANGELOG.md` | 0.1 | active | SOP change log |
+| `../notation/README.md` | 0.1 | active | Mother/subsystem/fusion notation governance |
+| `../notation/CANONICAL_NOTATION_v0.1.md` | 0.1 | active | Canonical notation and dimension snapshot |
+| `../sop/FRONTIER_REPRODUCTION_SOP_v0.2.md` | 0.2 | active | Paper-to-library workflow including notation fusion |
+| `../sop/CHANGELOG.md` | 0.2 | active | SOP change log |
 
 Related frozen documents:
 
@@ -52,6 +54,7 @@ Related frozen documents:
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-14 | 0.1 | Initial research-library top design, taxonomy, and frontier-reproduction SOP. Textbook base is treated as a minimal readable foundation, not the endpoint. |
+| 2026-12-14 | 0.2 | Add notation/dimension layer as core; mother/subsystem/fusion workflow; bidirectional fusion and rollback; update frontier SOP to v0.2. |
 
 ## Relationship to the design freeze
 

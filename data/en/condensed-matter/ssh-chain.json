@@ -234,7 +234,7 @@
       "lean_target": "LoomSciPhys/SSHChain.lean",
       "assumptions": [
         "The Fock Hamiltonian is the non-interacting lift of H.",
-        "N is the total occupation number operator."
+        "\\hat N is the total occupation number operator."
       ],
       "dependencies": [
         "def-ssh-chain-fock-hamiltonian"
@@ -242,7 +242,7 @@
       "source_refs": [
         "negele-ormsby-1988"
       ],
-      "statement_markdown": "**Statement.** The total number operator commutes with `H_F`:\n\n`N H_F(v,w) = H_F(v,w) N`."
+      "statement_markdown": "**Statement.** The total number operator commutes with `H_F`:\n\n`\\hat N H_F(v,w) = H_F(v,w) \\hat N`."
     },
     {
       "id": "thm-ssh-chain-fock-hermitian",
@@ -524,7 +524,7 @@
         ],
         "assumptions": [
           "The Fock Hamiltonian is the non-interacting lift of H.",
-          "N is the total occupation number operator."
+          "\\hat N is the total occupation number operator."
         ],
         "dependencies": [
           "def-ssh-chain-fock-hamiltonian"
@@ -536,7 +536,7 @@
         "statement_audit": "passed",
         "lean_target": "LoomSciPhys/SSHChain.lean",
         "lean_file": "LoomSciPhys/SSHChain.lean",
-        "statement_markdown": "**Statement.** The total number operator commutes with `H_F`:\n\n`N H_F(v,w) = H_F(v,w) N`."
+        "statement_markdown": "**Statement.** The total number operator commutes with `H_F`:\n\n`\\hat N H_F(v,w) = H_F(v,w) \\hat N`."
       },
       {
         "id": "thm-ssh-chain-fock-hermitian",
@@ -605,7 +605,7 @@
     "composition_status": "none",
     "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
     "hashes": {
-      "chapter_markdown_sha256": "a0fd697524ad1d5bd6ba5bc1a161c2bb4e88fdd70742b6b58c7df96dede698f8",
+      "chapter_markdown_sha256": "d547c6d16c6ec447cf2bc5f800d94f3b1be5405fd1be3f8f61cbfeb32a0ede7b",
       "mechanism_card_sha256": "ef03ce562d5459525b464bd250f5304ab1d4b83e8e437c2e3dee5a66c6a28056",
       "references_sha256": "eabb5d4553a19e566f75f12f99bfb60752bcf1b22ccb9cf442e3fcc6d19837b3"
     }

@@ -24,18 +24,18 @@
     "sec-learning-objectives": "读完本章，读者应能：\n\n1. 定义统一链的 $k$ 粒子扇区；\n2. 解释为什么 $H_F$ 保持每个粒子数扇区；\n3. 陈述块维数 $\\operatorname{Nat.choose}(2M+2)k$；\n4. 识别真空与全占据零模；\n5. 定义 $v=0$ 时的边缘支撑子空间；\n6. 列出四个基态零模。",
     "sec-prerequisites": "- `cm-ssh-chain` 的统一链；\n- `cm-ssh-chain-chiral` 的手征/粒子-空穴层；\n- `cm-ssh-spectrum` 的粒子数扇区构造。",
     "sec-physical-picture": "总粒子数算符在占据基中是对角的。由于它与 $H_F$ 对易，Fock Hamiltonian 按粒子数块对角化。$k$ 粒子块的维数为\n\n$\\dim\\mathcal{F}_{2M+2}^{(k)}=\\operatorname{Nat.choose}(2M+2)k$。\n\n真空 $|\\varnothing\\rangle$ 与全占据态 $|\\mathrm{full}\\rangle$ 是精确零模。真空被所有湮灭算符杀死；全占据态只可能通过对角双线性存活，而 SSH 矩阵对角元为零。\n\n当 $v=0$ 时，两个边缘格点与链其余部分解耦。因此所有只支撑在边缘格点上的 Fock 态都被湮灭。特别地，四个基态\n\n$|\\varnothing\\rangle$，$|\\{0\\}\\rangle$，$|\\{2M+1\\}\\rangle$，$|\\{0,2M+1\\}\\rangle$\n\n都是精确零模。\n\n本章不计算各粒子数块的完整谱，只给出块分解与零模结构的下界。",
-    "sec-proof-sketches": "**粒子数扇区。** 由 $NH_F=H_FN$，把两边作用在 $N$ 的本征向量上，得到 $N(H_F\\psi)=k(H_F\\psi)$。\n\n**真空。** 每一项都含湮灭算符，而所有湮灭算符都杀死 $|\\varnothing\\rangle$。\n\n**全占据态。** 在 $|\\mathrm{full}\\rangle$ 上，$i\\neq j$ 时 $c_i^\\dagger c_j$ 为零，因为删除 $j$ 后 $i$ 仍被占据；$i=j$ 时 $H_{ii}=0$。\n\n**边缘子空间。** 当 $v=0$ 时，唯一非零 hopping 都在非边缘格点之间。对边缘支撑态，非边缘湮灭算符将其杀死；边缘湮灭算符的系数为零。因此整个 Hamiltonian 在边缘子空间上为零。\n\n**四个零模。** 把边缘子空间定理应用于 $\\{0,2M+1\\}$ 的四个子集。",
+    "sec-proof-sketches": "**粒子数扇区。** 由 $\\hat N H_F=H_F\\hat N$，把两边作用在 $\\hat N$ 的本征向量上，得到 $\\hat N(H_F\\psi)=k(H_F\\psi)$。\n\n**真空。** 每一项都含湮灭算符，而所有湮灭算符都杀死 $|\\varnothing\\rangle$。\n\n**全占据态。** 在 $|\\mathrm{full}\\rangle$ 上，$i\\neq j$ 时 $c_i^\\dagger c_j$ 为零，因为删除 $j$ 后 $i$ 仍被占据；$i=j$ 时 $H_{ii}=0$。\n\n**边缘子空间。** 当 $v=0$ 时，唯一非零 hopping 都在非边缘格点之间。对边缘支撑态，非边缘湮灭算符将其杀死；边缘湮灭算符的系数为零。因此整个 Hamiltonian 在边缘子空间上为零。\n\n**四个零模。** 把边缘子空间定理应用于 $\\{0,2M+1\\}$ 的四个子集。",
     "sec-formalization-notes": "Lean 文件为 `LoomSciPhys/SSHChainSpectrum.lean`。它证明粒子数扇区保持、真空与全占据零模、边缘子空间湮灭定理与四个边缘零模。\n\n块维数由 `cm-ssh-chain` 中的 `LoomSciPhys.sshChain_fock_sector_dimensions` 提供；本章不重复证明，只使用同一粒子数框架。",
     "sec-common-misconceptions": "- **块保持不是完整对角化。** 每个粒子数块仍需各自求谱。\n- **边缘子空间只有四维。** 它给出四个零模，而不是整个零模空间。\n- **全占据零模不是边缘模。** 它涉及所有格点。\n- **没有取热力学极限。** $M$ 是有限参数。",
     "sec-references": "本章使用的参考条目如下（书目信息保留原文）：\n\n- `su-schrieffer-heeger-1979` — W. P. Su, J. R. Schrieffer, and A. J. Heeger, “Solitons in polyacetylene,” *Physical Review Letters* 42, 1698 (1979).\n- `asboth-2016` — J. K. Asbóth, L. Oroszlány, and A. Pályi, *A Short Course on Topological Insulators*, Lecture Notes in Physics 919, Springer, 2016.\n- `negele-ormsby-1988` — J. W. Negele and H. Orland, *Quantum Many-Particle Systems*, Addison-Wesley, 1988, Ch. 1.",
     "sec-related-nodes": "本章扩展 `cm-ssh-chain` 与 `cm-ssh-chain-chiral`，补上粒子数块结构与边缘零子空间。下一步是块内部谱或相互作用扩展。"
   },
   "definitions": {
-    "def-ssh-chain-number-sector": "对 $k\\in\\mathbb{C}$，$k$ 粒子扇区是 $2M+2$ 模 Fock 空间上总粒子数算符的本征空间：\n\n$\\{\\psi: N\\psi=k\\psi\\}$。",
+    "def-ssh-chain-number-sector": "对 $k\\in\\mathbb{C}$，$k$ 粒子扇区是 $2M+2$ 模 Fock 空间上总粒子数算符的本征空间：\n\n$\\{\\psi: \\hat N\\psi=k\\psi\\}$。",
     "def-ssh-chain-edge-subspace": "边缘支撑子空间由满足\n\n$S\\subseteq\\{0,2M+1\\}$\n\n的占据态 $S$ 张成。它有四个基态：$|\\varnothing\\rangle$，$|\\{0\\}\\rangle$，$|\\{2M+1\\}\\rangle$，$|\\{0,2M+1\\}\\rangle$。"
   },
   "theorems": {
-    "thm-ssh-chain-fock-number-sector": "**陈述。** 统一 Fock Hamiltonian 保持每个粒子数扇区：\n\n$N\\psi=k\\psi\\;\\Rightarrow\\;N(H_F\\psi)=k(H_F\\psi)$。",
+    "thm-ssh-chain-fock-number-sector": "**陈述。** 统一 Fock Hamiltonian 保持每个粒子数扇区：\n\n$\\hat N\\psi=k\\psi\\;\\Rightarrow\\;\\hat N(H_F\\psi)=k(H_F\\psi)$。",
     "thm-ssh-chain-fock-vacuum-zero": "**陈述。** 真空是精确零模：\n\n$H_F(v,w)|\\varnothing\\rangle=0$。",
     "thm-ssh-chain-fock-full-zero": "**陈述。** 全占据态是精确零模：\n\n$H_F(v,w)|\\mathrm{full}\\rangle=0$。",
     "thm-ssh-chain-fock-edge-subspace-zero": "**陈述。** 当 $v=0$ 时，所有只支撑在 $\\{0,2M+1\\}$ 上的占据基态都被湮灭：\n\n$S\\subseteq\\{0,2M+1\\}\\;\\Rightarrow\\;H_F(0,w)|S\\rangle=0$。",
@@ -44,8 +44,8 @@
   "theorem_assumptions": {
     "thm-ssh-chain-fock-number-sector": [
       "统一链有 $2M+2$ 个格点。",
-      "$N$ 是总占据数算符。",
-      "$N\\psi=k\\psi$。"
+      "$\\hat N$ 是总占据数算符。",
+      "$\\hat N\\psi=k\\psi$。"
     ],
     "thm-ssh-chain-fock-vacuum-zero": [
       "统一链有 $2M+2$ 个格点。",

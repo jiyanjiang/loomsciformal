@@ -15,7 +15,7 @@
     {
       "id": "TotalNumber",
       "fields": {
-        "N": "sum_i c_i† c_i",
+        "\\hat N": "sum_i c_i† c_i",
         "sectors": "eigenspaces of N"
       },
       "domain": "Total occupation number operator."

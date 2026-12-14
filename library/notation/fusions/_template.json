@@ -1,0 +1,25 @@
+{
+  "schema": "loomsci.notation.fusion.v1",
+  "fusion_id": "",
+  "arxiv_id": "",
+  "subsystem_version": "",
+  "from_mother_version": "v0.1",
+  "to_mother_version": "",
+  "at": "",
+  "reproduction_verdict": "",
+  "changes": [
+    {
+      "paper_symbol": "",
+      "canonical_symbol_id": "",
+      "change_type": "no_change|alias|compose|add|modify|deprecate",
+      "reason": "",
+      "impacted_files": [],
+      "migration_note": ""
+    }
+  ],
+  "new_mother_symbols": [],
+  "deprecated_symbols": [],
+  "impact_report": {},
+  "rollback": "",
+  "status": "draft"
+}

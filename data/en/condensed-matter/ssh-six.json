@@ -210,7 +210,7 @@
       "lean_target": "LoomSciPhys/SSHSix.lean",
       "assumptions": [
         "The six-site Fock Hamiltonian is the non-interacting lift of H_6.",
-        "N is the total occupation number operator."
+        "\\hat N is the total occupation number operator."
       ],
       "dependencies": [
         "def-ssh-six-fock-hamiltonian"
@@ -218,7 +218,7 @@
       "source_refs": [
         "negele-ormsby-1988"
       ],
-      "statement_markdown": "**Statement.** The total number operator commutes with the six-site Fock\nHamiltonian:\n\n`N H_F,6(v,w) = H_F,6(v,w) N`."
+      "statement_markdown": "**Statement.** The total number operator commutes with the six-site Fock\nHamiltonian:\n\n`\\hat N H_F,6(v,w) = H_F,6(v,w) \\hat N`."
     },
     {
       "id": "thm-ssh-six-fock-hermitian",
@@ -474,7 +474,7 @@
         ],
         "assumptions": [
           "The six-site Fock Hamiltonian is the non-interacting lift of H_6.",
-          "N is the total occupation number operator."
+          "\\hat N is the total occupation number operator."
         ],
         "dependencies": [
           "def-ssh-six-fock-hamiltonian"
@@ -486,7 +486,7 @@
         "statement_audit": "passed",
         "lean_target": "LoomSciPhys/SSHSix.lean",
         "lean_file": "LoomSciPhys/SSHSix.lean",
-        "statement_markdown": "**Statement.** The total number operator commutes with the six-site Fock\nHamiltonian:\n\n`N H_F,6(v,w) = H_F,6(v,w) N`."
+        "statement_markdown": "**Statement.** The total number operator commutes with the six-site Fock\nHamiltonian:\n\n`\\hat N H_F,6(v,w) = H_F,6(v,w) \\hat N`."
       },
       {
         "id": "thm-ssh-six-fock-hermitian",
@@ -554,7 +554,7 @@
     "composition_status": "none",
     "statement_audit_ref": "docs/STATEMENT_AUDIT_2026-12-12.md",
     "hashes": {
-      "chapter_markdown_sha256": "bc8018f99a96e5620f3cc258a2b9ef2a1ea9f17cd2d28de9b17778dc5c3b66d8",
+      "chapter_markdown_sha256": "fab97c67fc1c60ac7286a3b1f8045da186c3bcd4d0e09c9b8168a36dbf6fb91c",
       "mechanism_card_sha256": "026ce03426ebef5183401f66fa5fa9caca93db4ea57d2b4b89707a84033e03ed",
       "references_sha256": "eabb5d4553a19e566f75f12f99bfb60752bcf1b22ccb9cf442e3fcc6d19837b3"
     }
