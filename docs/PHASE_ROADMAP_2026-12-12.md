@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **M0 — notation and dimension system v0.1, v0.35.0**.
+Current release node: **R1a.2/R1a.3 — five-paper PDF intake and notation subsystems, v0.36.0**.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -244,16 +244,16 @@ target sources; mechanisms remain pending.
 ### D0 — Research-library top design and SOP v0.1 (v0.34.0)
 
 - `docs/design/RESEARCH_LIBRARY_TOP_DESIGN_v0.1.md`;
-- `docs/design/FRONTIER_TAXONOMY_v0.1.md`;
+- `docs/design/FRONTIER_TAXONOMY_v0.1.0.md`;
 - `docs/sop/FRONTIER_REPRODUCTION_SOP_v0.1.md`;
 - `docs/design/README.md` and `docs/sop/CHANGELOG.md` version rules;
 - human-reader minimum self-check in `docs/READER_SELF_CHECK_2026-12-14.md`;
 - endpoint defined as R1/R2/R3 frontier reproduction loop, not textbook completion;
 - no new fact IDs, claims, runs, source cards, or English human pages.
 
-### M0 — Notation and dimension system v0.1 (current node, v0.35.0)
+### M0 — Notation and dimension system v0.1.0 (v0.35.0)
 
-- `library/notation/mother/versions/v0.1.json` immutable seed;
+- `library/notation/mother/versions/v0.1.0.json` immutable seed;
 - mother registry with symbol identity, kind, SI dimension vector, unit
   conventions, aliases, status, provenance;
 - `scripts/notation.py` validate/show/diff/impact/check;
@@ -263,6 +263,17 @@ target sources; mechanisms remain pending.
   operator becomes `\hat N`;
 - top design and frontier SOP updated to v0.2 with M/S/F model;
 - no new fact claims, runs, sources, or English human pages.
+
+### R1a.2/R1a.3 — five-paper PDF intake and local notation subsystems (current node, v0.36.0)
+
+- five PDFs downloaded sequentially from arXiv IDs and validated;
+- each paper has a local subsystem `S_i` under `library/notation/subsystems/`;
+- each paper has an impact-only notation fusion report under
+  `library/notation/fusions/`;
+- PDF-confirmed target locks recorded in
+  `docs/research/R1A_2_3_INTAKE_2026-12-14.md`;
+- notation mother unchanged at `v0.1.0`; no fusion applied yet;
+- recommended R1 paper remains `2608.11021`.
 
 ### P0 — database-first fact layer (started, not cut over)
 
@@ -319,14 +330,15 @@ The following are release blockers for any claim of physical confirmation:
 
 ## Current stop rule
 
-M0 is the current release node. The next step is R1a.2/R1a.3: sequentially
-intake the five candidate preprints, build a local notation subsystem for each,
-and fuse notation only after the target and reproduction are reviewed. Do not
-add a speculative model, a new numerical method, or an English human surface
-without an explicit scope decision.
+R1a.3 is the current release node. The next step is R1b for the selected
+primary paper (`2608.11021`): fuse its local subsystem into a new notation
+version, reproduce the zero-mode scaling target, and update the library only
+after the result verdict and source review. Do not add a speculative model, a
+new numerical method, or an English human surface without an explicit scope
+decision.
 
 C1 textbook base remains frozen at the minimal readable state. Notation is an
-open, versioned mother subsystem; no symbol is frozen merely because v0.1
+open, versioned mother subsystem; no symbol is frozen merely because v0.1.0
 exists. Mechanism source review remains `pending`; `proved`, numerical
 `passed`, reproduction `quantitative`, and agent `reviewed` must not be
 promoted to `confirmed`.

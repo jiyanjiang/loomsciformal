@@ -1,0 +1,358 @@
+{
+  "schema": "loomsci.notation.subsystem.v1",
+  "subsystem_id": "arxiv-2612.14696",
+  "mother_version": "v0.1.0",
+  "paper": {
+    "arxiv_id": "2612.14696",
+    "version": "v1",
+    "title": "Resolving the Criticality of the Long-Range Antiferromagnetic Ising Chain by Finite-Size Scaling with Infinite Boundary Conditions",
+    "submission_date": "2026-12-09",
+    "datestamp": "2026-12-10",
+    "categories": [
+      "cond-mat.stat-mech",
+      "cond-mat.str-el"
+    ],
+    "authors": [
+      "Qi Yang",
+      "Hong-Hao Tu",
+      "Youjin Deng",
+      "Philippe Corboz"
+    ],
+    "source_card_id": ""
+  },
+  "target": {
+    "target_type": "critical data table / finite-size scaling numerical reproduction",
+    "location": "Eq. (1), Eq. (2), Eq. (3), Table I (sigma=1 row), Fig. 2",
+    "definition": "Long-range antiferromagnetic transverse-field Ising chain H = J sum_i sum_{r>=1} X_i X_{i+r}/r^{1+sigma} - Gamma sum_i Z_i, with J=+1, critical field Gamma_c, interval Binder cumulant U*, correlation-length exponent nu, anomalous dimension eta, central charge c.",
+    "observable": "Table I values for sigma=1: Gamma_c, nu, eta, c, U*",
+    "tolerance": "paper-reported error bars or predeclared tolerance; primary check Gamma_c and U* against Table I",
+    "paper_values": {
+      "sigma": "1",
+      "Gamma_c": "0.7169120(9)",
+      "nu": "0.995(11)",
+      "eta": "0.25003(9)",
+      "c": "0.498(4)",
+      "U_star": "0.504280(17)",
+      "U_Ising_star": "0.504303"
+    },
+    "verdict": "pending"
+  },
+  "symbols": [
+    {
+      "paper_symbol": "H",
+      "meaning": "long-range transverse-field Ising Hamiltonian",
+      "kind": "operator",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "energy",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (1)",
+      "proposed_mapping": "hamiltonian",
+      "mapping_status": "alias",
+      "canonical_symbol_id": "hamiltonian",
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "J",
+      "meaning": "antiferromagnetic Ising exchange coupling, fixed J=+1",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "energy",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (1)",
+      "proposed_mapping": "exchange_coupling",
+      "mapping_status": "alias",
+      "canonical_symbol_id": "exchange_coupling",
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "X_i, Z_i",
+      "meaning": "Pauli operators on site i",
+      "kind": "operator",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (1)",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "r",
+      "meaning": "distance between sites in the long-range interaction",
+      "kind": "index",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (1)",
+      "proposed_mapping": "lattice_distance",
+      "mapping_status": "proposed_new",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "lattice_distance",
+      "note": ""
+    },
+    {
+      "paper_symbol": "sigma",
+      "meaning": "long-range decay exponent, coupling r^{-(1+sigma)}",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (1)",
+      "proposed_mapping": "long_range_exponent",
+      "mapping_status": "proposed_new",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "long_range_exponent",
+      "note": ""
+    },
+    {
+      "paper_symbol": "Gamma",
+      "meaning": "transverse field strength",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "energy",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (1)",
+      "proposed_mapping": "transverse_field",
+      "mapping_status": "modify_required",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "transverse_field",
+      "note": ""
+    },
+    {
+      "paper_symbol": "L",
+      "meaning": "number of sites in the finite interval",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (2)",
+      "proposed_mapping": "interval_length",
+      "mapping_status": "proposed_new",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "interval_length",
+      "note": ""
+    },
+    {
+      "paper_symbol": "U",
+      "meaning": "Binder cumulant of the interval",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (2)",
+      "proposed_mapping": "binder_cumulant",
+      "mapping_status": "modify_required",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "binder_cumulant",
+      "note": ""
+    },
+    {
+      "paper_symbol": "M_L",
+      "meaning": "staggered magnetization of an interval of L sites",
+      "kind": "operator",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (1)",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "chi",
+      "meaning": "iMPS bond dimension",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II / Sec. II A",
+      "proposed_mapping": "bond_dimension",
+      "mapping_status": "proposed_new",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "bond_dimension",
+      "note": ""
+    },
+    {
+      "paper_symbol": "xi_chi",
+      "meaning": "finite-bond-dimension correlation length",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (2)",
+      "proposed_mapping": "correlation_length",
+      "mapping_status": "proposed_new",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "correlation_length",
+      "note": ""
+    },
+    {
+      "paper_symbol": "eta",
+      "meaning": "anomalous dimension",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Table I",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "nu",
+      "meaning": "correlation-length exponent",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Table I",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "c",
+      "meaning": "central charge",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Table I",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "S",
+      "meaning": "entanglement entropy",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (2)",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    }
+  ],
+  "status": "draft"
+}

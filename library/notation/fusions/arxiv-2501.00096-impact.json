@@ -1,0 +1,195 @@
+{
+  "schema": "loomsci.notation.fusion.v1",
+  "fusion_id": "impact-arxiv-2501.00096-v0.1.0",
+  "arxiv_id": "2501.00096",
+  "subsystem_version": "arxiv-2501.00096",
+  "from_mother_version": "v0.1.0",
+  "to_mother_version": null,
+  "at": "2026-12-14",
+  "reproduction_verdict": "pending",
+  "impact_only": true,
+  "status": "impact_draft",
+  "changes": [
+    {
+      "paper_symbol": "J_s, J_d",
+      "change_type": "add",
+      "proposed_symbol_id": "j_square / j_dimer",
+      "proposed_latex": "J_s, J_d",
+      "reason": "two inequivalent exchange couplings; canonical J alone is too coarse",
+      "impacted_files": [
+        "library/notation/mother/events.jsonl (future fusion)"
+      ],
+      "migration_note": "add subscripted exchange symbols if fused."
+    },
+    {
+      "paper_symbol": "J_1, J_2",
+      "change_type": "add",
+      "proposed_symbol_id": "j1_square / j2_square",
+      "proposed_latex": "J_1, J_2",
+      "reason": "square-lattice interpolation introduces J1-J2",
+      "impacted_files": [],
+      "migration_note": "add provisional if square-lattice interpolation enters reading."
+    },
+    {
+      "paper_symbol": "N",
+      "change_type": "alias",
+      "proposed_symbol_id": "mode_or_site_count",
+      "proposed_latex": "N",
+      "reason": "number of lattice sites/cluster size",
+      "impacted_files": [],
+      "migration_note": "none; matches canonical N."
+    },
+    {
+      "paper_symbol": "L",
+      "change_type": "add",
+      "proposed_symbol_id": "linear_size",
+      "proposed_latex": "L",
+      "reason": "linear cluster dimension, not total site count N",
+      "impacted_files": [],
+      "migration_note": "resolve with L proposals from papers 2/3 at fusion."
+    },
+    {
+      "paper_symbol": "S",
+      "change_type": "add",
+      "proposed_symbol_id": "spin_length",
+      "proposed_latex": "S",
+      "reason": "spin quantum number; distinct from spin operator S_i",
+      "impacted_files": [],
+      "migration_note": "add provisional if spin models expand."
+    },
+    {
+      "paper_symbol": "D",
+      "change_type": "add",
+      "proposed_symbol_id": "bond_dimension",
+      "proposed_latex": "\\chi or D",
+      "reason": "DMRG bond dimension; paper uses D",
+      "impacted_files": [],
+      "migration_note": "reuse bond_dimension proposed in 2612.14696; choose latex at fusion."
+    },
+    {
+      "paper_symbol": "T",
+      "change_type": "alias",
+      "proposed_symbol_id": "temperature",
+      "proposed_latex": "T",
+      "reason": "temperature in pf-FRG",
+      "impacted_files": [],
+      "migration_note": "reuse temperature proposal from 2612.09703."
+    },
+    {
+      "paper_symbol": "H_hat, S_hat_i",
+      "change_type": "alias",
+      "proposed_symbol_id": "hamiltonian / spin_operator",
+      "proposed_latex": "H / S_i",
+      "reason": "hatted spin notation in paper",
+      "impacted_files": [],
+      "migration_note": "drop hats in canonical reading unless operator convention changes globally."
+    },
+    {
+      "paper_symbol": "Delta_square, d_i, u_ij, a_gamma_i, Z3000, Z2Azz13, m^2(L), z+eta, E_inf/J_d",
+      "change_type": "no_change",
+      "proposed_symbol_id": null,
+      "proposed_latex": null,
+      "reason": "paper-local PSG/VMC/order-parameter symbols",
+      "impacted_files": [],
+      "migration_note": "local-only; do not add until a spin-liquid reader section is planned."
+    }
+  ],
+  "new_mother_symbols": [
+    {
+      "symbol_id": "j_square",
+      "proposed_latex": "J_s",
+      "meaning": "square-lattice nearest-neighbor exchange",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "status": "proposed"
+    },
+    {
+      "symbol_id": "j_dimer",
+      "proposed_latex": "J_d",
+      "meaning": "Shastry-Sutherland dimer diagonal exchange",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "status": "proposed"
+    },
+    {
+      "symbol_id": "j1_square",
+      "proposed_latex": "J_1",
+      "meaning": "square-lattice nearest-neighbor coupling",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "status": "proposed"
+    },
+    {
+      "symbol_id": "j2_square",
+      "proposed_latex": "J_2",
+      "meaning": "square-lattice next-nearest coupling",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "status": "proposed"
+    },
+    {
+      "symbol_id": "spin_length",
+      "proposed_latex": "S",
+      "meaning": "spin quantum number",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "status": "proposed"
+    },
+    {
+      "symbol_id": "linear_size",
+      "proposed_latex": "L",
+      "meaning": "linear dimension of a finite cluster",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "status": "proposed"
+    }
+  ],
+  "deprecated_symbols": [],
+  "impact_report": {
+    "summary": "High scientific value but poor R1 fit: 2D DMRG/VMC/PSG/pf-FRG stack and 58 pages. Notation mostly extends with J_s/J_d/J1/J2 and spin length; main collisions are L (linear size) and D (bond dimension) with other papers/ proposed symbols. Do not select for R1.",
+    "not_applied": true
+  },
+  "rollback": "impact only; mother unchanged; no migration commit"
+}

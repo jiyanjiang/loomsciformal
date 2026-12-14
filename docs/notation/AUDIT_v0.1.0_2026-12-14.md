@@ -1,4 +1,4 @@
-# M0 notation audit — v0.1
+# M0 notation audit — v0.1.0
 
 Date: 2026-12-14
 Scope: existing 21 chapters, Chinese overlays, mechanism cards, and current
@@ -19,7 +19,7 @@ card field keys (`N` in total-number objects).
 
 ## 2. Canonical decision
 
-The v0.1 mother registry resolves the collision without forcing a new
+The v0.1.0 mother registry resolves the collision without forcing a new
 site-count symbol:
 
 ```text
@@ -75,7 +75,7 @@ number operator.
 
 ## 5. Checks
 
-- `python3 scripts/notation.py validate` passes for v0.1.
+- `python3 scripts/notation.py validate` passes for v0.1.0.
 - `tests/test_notation.py` checks registry validation, `N` vs `\hat N`, and
   templates.
 - `scripts/verify.sh` runs `notation.py validate` as a gate.

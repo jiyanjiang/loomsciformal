@@ -1,0 +1,441 @@
+{
+  "schema": "loomsci.notation.subsystem.v1",
+  "subsystem_id": "arxiv-2612.09703",
+  "mother_version": "v0.1.0",
+  "paper": {
+    "arxiv_id": "2612.09703",
+    "version": "v1",
+    "title": "Magnon topology in dice-lattice Kitaev magnets: Flat-band constraints and distinct transverse responses",
+    "submission_date": "2026-12-06",
+    "datestamp": "2026-12-08",
+    "categories": [
+      "cond-mat.str-el"
+    ],
+    "authors": [
+      "Houlin Li",
+      "Zhongfu Hou",
+      "Qiang Luo"
+    ],
+    "source_card_id": ""
+  },
+  "target": {
+    "target_type": "Chern number tuple from finite-momentum BdG Berry curvature",
+    "location": "Fig. 3, Fig. 5, Sec. III A-C; sector IV point J=0, (K,Gamma,Gamma')/E0 ~ (0, 0.8570, -0.5153), hbar=8",
+    "definition": "[111]-polarized dice-lattice J-K-Gamma-Gamma' spin model in linear spin-wave theory; six-mode Bogoliubov Hamiltonian H_k; Chern numbers from Berry curvature. Sector IV ordered tuple is (C1,C2,C3)=(2,-3,1).",
+    "observable": "Chern tuple (2,-3,1) and middle-band C2=-3 at the stated point; optionally Cfb=+1 at hopping cancellation",
+    "tolerance": "integer Chern numbers; momentum grid convergence must reproduce exact integers",
+    "paper_values": {
+      "J_over_E0": 0.0,
+      "K_over_E0": 0.857,
+      "Gamma_over_E0": -0.5153,
+      "Gamma_prime_over_E0": 0.0,
+      "hbar": 8,
+      "C1": 2,
+      "C2": -3,
+      "C3": 1
+    },
+    "verdict": "pending"
+  },
+  "symbols": [
+    {
+      "paper_symbol": "H",
+      "meaning": "spin Hamiltonian",
+      "kind": "operator",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "energy",
+      "conventions": "",
+      "paper_location": "Sec. II A / Eq. (1)",
+      "proposed_mapping": "hamiltonian",
+      "mapping_status": "alias",
+      "canonical_symbol_id": "hamiltonian",
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "S_i",
+      "meaning": "spin operator",
+      "kind": "operator",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II A / Eq. (1)",
+      "proposed_mapping": "spin_operator",
+      "mapping_status": "alias",
+      "canonical_symbol_id": "spin_operator",
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "J",
+      "meaning": "Heisenberg exchange coupling",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "energy",
+      "conventions": "",
+      "paper_location": "Sec. II A / Eq. (1)",
+      "proposed_mapping": "exchange_coupling",
+      "mapping_status": "alias",
+      "canonical_symbol_id": "exchange_coupling",
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "K",
+      "meaning": "Kitaev bond-directional exchange",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "energy",
+      "conventions": "",
+      "paper_location": "Sec. II A / Eq. (1)",
+      "proposed_mapping": "kitaev_exchange",
+      "mapping_status": "modify_required",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "kitaev_exchange",
+      "note": ""
+    },
+    {
+      "paper_symbol": "Gamma",
+      "meaning": "symmetric off-diagonal exchange",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "energy",
+      "conventions": "",
+      "paper_location": "Sec. II A / Eq. (1)",
+      "proposed_mapping": "offdiag_exchange_gamma",
+      "mapping_status": "modify_required",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "offdiag_exchange_gamma",
+      "note": ""
+    },
+    {
+      "paper_symbol": "Gamma_prime",
+      "meaning": "second off-diagonal exchange",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "energy",
+      "conventions": "",
+      "paper_location": "Sec. II A / Eq. (1)",
+      "proposed_mapping": "offdiag_exchange_gamma_prime",
+      "mapping_status": "proposed_new",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "offdiag_exchange_gamma_prime",
+      "note": ""
+    },
+    {
+      "paper_symbol": "h",
+      "meaning": "Zeeman energy / magnetic field strength",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "energy",
+      "conventions": "",
+      "paper_location": "Sec. II A / Eq. (1)",
+      "proposed_mapping": "zeeman_energy",
+      "mapping_status": "proposed_new",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "zeeman_energy",
+      "note": ""
+    },
+    {
+      "paper_symbol": "E_0",
+      "meaning": "exchange energy scale sqrt(J^2+K^2+Gamma^2+Gamma'^2)",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "energy",
+      "conventions": "",
+      "paper_location": "Sec. II A / Eq. (3)",
+      "proposed_mapping": "exchange_energy_scale",
+      "mapping_status": "proposed_new",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "exchange_energy_scale",
+      "note": ""
+    },
+    {
+      "paper_symbol": "a",
+      "meaning": "nearest-neighbor distance",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 1,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "length",
+      "conventions": "",
+      "paper_location": "Sec. II A",
+      "proposed_mapping": "lattice_spacing",
+      "mapping_status": "alias_proposed",
+      "canonical_symbol_id": "lattice_spacing",
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "N_c",
+      "meaning": "number of unit cells",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II B / Eq. (6)",
+      "proposed_mapping": "unit_cell_count",
+      "mapping_status": "alias_proposed",
+      "canonical_symbol_id": "unit_cell_count",
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "d_i",
+      "meaning": "magnon annihilation operator",
+      "kind": "operator",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II B / Holstein-Primakoff",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "n_i = d_i^dagger d_i",
+      "meaning": "magnon occupation",
+      "kind": "operator",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II B",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "k",
+      "meaning": "crystal momentum",
+      "kind": "index",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II B / Eq. (6)",
+      "proposed_mapping": "crystal_momentum",
+      "mapping_status": "proposed_new",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "crystal_momentum",
+      "note": ""
+    },
+    {
+      "paper_symbol": "C_n",
+      "meaning": "Chern number of positive-energy magnon band n",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II C / Eq. (11)",
+      "proposed_mapping": "chern_number",
+      "mapping_status": "modify_required",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "chern_number",
+      "note": ""
+    },
+    {
+      "paper_symbol": "H_k, A_k, B_k",
+      "meaning": "Bogoliubov dynamical matrix and blocks",
+      "kind": "operator",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "energy",
+      "conventions": "",
+      "paper_location": "Sec. II B / Eq. (7)",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "f_k, g_k",
+      "meaning": "dice-lattice structure factors",
+      "kind": "field",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II B",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "kappa_xy, Upsilon_xy",
+      "meaning": "thermal Hall and spin Nernst coefficients",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II C / Eq. (12)-(14)",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "T",
+      "meaning": "temperature",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 1,
+        "N": 0
+      },
+      "units": "K",
+      "conventions": "",
+      "paper_location": "Sec. II C",
+      "proposed_mapping": "temperature",
+      "mapping_status": "proposed_new",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "temperature",
+      "note": ""
+    },
+    {
+      "paper_symbol": "theta, phi, psi",
+      "meaning": "hyperspherical exchange parametrization angles",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II A / Eq. (3)",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    }
+  ],
+  "status": "draft"
+}

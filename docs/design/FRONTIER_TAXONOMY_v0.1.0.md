@@ -1,6 +1,6 @@
 # LoomSci Formal — frontier taxonomy
 
-Version: 0.1
+Version: 0.1.0
 Status: active
 Last updated: 2026-12-14
 Scope: intake taxonomy for condensed-matter theory and magnetism preprints.

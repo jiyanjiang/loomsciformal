@@ -1,7 +1,7 @@
 {
   "schema": "loomsci.notation.subsystem.v1",
   "subsystem_id": "arxiv-XXXX.XXXXX",
-  "mother_version": "v0.1",
+  "mother_version": "v0.1.0",
   "paper": {
     "arxiv_id": "",
     "version": "",

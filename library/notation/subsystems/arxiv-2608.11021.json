@@ -1,0 +1,393 @@
+{
+  "schema": "loomsci.notation.subsystem.v1",
+  "subsystem_id": "arxiv-2608.11021",
+  "mother_version": "v0.1.0",
+  "paper": {
+    "arxiv_id": "2608.11021",
+    "version": "v2",
+    "title": "Universal scaling of spatially extended zero modes in inhomogeneous SSH chains",
+    "submission_date": "2026-12-10",
+    "datestamp": "2026-12-11",
+    "categories": [
+      "cond-mat.str-el",
+      "cond-mat.stat-mech",
+      "quant-ph"
+    ],
+    "authors": [
+      "Gilles Parez",
+      "Nicolas Crampé",
+      "Quentin Labriet",
+      "Lucia Morey",
+      "Luc Vinet"
+    ],
+    "source_card_id": ""
+  },
+  "target": {
+    "target_type": "scaling law / equation + finite-size numerical check",
+    "location": "Eq. (7), Eq. (6), Eq. (13a), Fig. 1, Fig. 3",
+    "definition": "Exact lattice zero mode of an inhomogeneous open SSH chain of size 2N+1 with N unit cells and hopping profiles v_n, w_n; spatial extension xi from Gaussian envelope in Eq. (6), scaling xi ~ N^(1/2) in Eq. (7).",
+    "observable": "xi and fitted exponent alpha in log xi = alpha log N + const",
+    "tolerance": "predeclared |alpha - 1/2| <= 0.05 unless paper gives tighter fit; compare Eq. (6) prediction to fitted xi",
+    "verdict": "pending"
+  },
+  "symbols": [
+    {
+      "paper_symbol": "N",
+      "meaning": "number of unit cells in an odd chain of 2N+1 sites",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (1)",
+      "proposed_mapping": "unit_cell_count",
+      "mapping_status": "proposed_new",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "unit_cell_count",
+      "note": ""
+    },
+    {
+      "paper_symbol": "n",
+      "meaning": "unit-cell index",
+      "kind": "index",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (1)",
+      "proposed_mapping": "unit_cell_index",
+      "mapping_status": "proposed_new",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "unit_cell_index",
+      "note": ""
+    },
+    {
+      "paper_symbol": "v_n",
+      "meaning": "intra-cell hopping amplitude in unit cell n",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "energy",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (1)",
+      "proposed_mapping": "ssh_hopping_outer",
+      "mapping_status": "proposed_modify",
+      "canonical_symbol_id": "ssh_hopping_outer",
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "w_n",
+      "meaning": "inter-cell hopping amplitude between cells n and n+1",
+      "kind": "parameter",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "energy",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (1)",
+      "proposed_mapping": "ssh_hopping_dimer",
+      "mapping_status": "proposed_modify",
+      "canonical_symbol_id": "ssh_hopping_dimer",
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "H",
+      "meaning": "second-quantized free-fermion Hamiltonian",
+      "kind": "operator",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "energy",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (1)",
+      "proposed_mapping": "fock_hamiltonian",
+      "mapping_status": "alias_requires_rewrite",
+      "canonical_symbol_id": "fock_hamiltonian",
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "h",
+      "meaning": "single-particle SSH matrix / first-quantized Hamiltonian",
+      "kind": "operator",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "energy",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (2)",
+      "proposed_mapping": "hamiltonian",
+      "mapping_status": "alias_requires_rewrite",
+      "canonical_symbol_id": "hamiltonian",
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "c_{X,n}, c_{X,n}^\\dagger",
+      "meaning": "fermionic operators on sublattice X and cell n",
+      "kind": "operator",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (1)",
+      "proposed_mapping": "annihilation",
+      "mapping_status": "compose",
+      "canonical_symbol_id": "annihilation",
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "\\Gamma",
+      "meaning": "chiral operator diag(1,-1,1,-1,...,1)",
+      "kind": "operator",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (2)",
+      "proposed_mapping": "chiral_operator",
+      "mapping_status": "alias",
+      "canonical_symbol_id": "chiral_operator",
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "m(x) = v(x)-w(x)",
+      "meaning": "effective Dirac mass profile",
+      "kind": "field",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "energy",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (3)",
+      "proposed_mapping": "effective_mass",
+      "mapping_status": "proposed_new",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "effective_mass",
+      "note": ""
+    },
+    {
+      "paper_symbol": "\\xi",
+      "meaning": "zero-mode spatial extension in lattice cells",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. III / Eq. (6)",
+      "proposed_mapping": "zero_mode_extension",
+      "mapping_status": "proposed_new",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "zero_mode_extension",
+      "note": ""
+    },
+    {
+      "paper_symbol": "a",
+      "meaning": "lattice spacing",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 1,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "m",
+      "conventions": "",
+      "paper_location": "Sec. III / Eq. (3)",
+      "proposed_mapping": "lattice_spacing",
+      "mapping_status": "proposed_new",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "lattice_spacing",
+      "note": ""
+    },
+    {
+      "paper_symbol": "\\ell = aN",
+      "meaning": "physical system length",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 1,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "m",
+      "conventions": "",
+      "paper_location": "Sec. II / Sec. III",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "x, x_0",
+      "meaning": "continuous coordinate and interface position",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 1,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "m",
+      "conventions": "",
+      "paper_location": "Sec. III / Eq. (5)",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "q",
+      "meaning": "order of first nonvanishing derivative of the mass profile",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. VII / Eq. (17)",
+      "proposed_mapping": "mass_vanishing_order",
+      "mapping_status": "proposed_new",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": "mass_vanishing_order",
+      "note": ""
+    },
+    {
+      "paper_symbol": "\\alpha, \\beta, p",
+      "meaning": "hopping-profile parameters",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. VI / Eq. (13)",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "N_{\\mathrm{latt}}",
+      "meaning": "normalisation constant of the exact lattice zero mode",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. II / Eq. (2)",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    },
+    {
+      "paper_symbol": "S(n)",
+      "meaning": "entanglement entropy of a bipartition at cell n",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "units": "1",
+      "conventions": "",
+      "paper_location": "Sec. VI / Eq. (14)",
+      "proposed_mapping": "",
+      "mapping_status": "local_only",
+      "canonical_symbol_id": null,
+      "proposed_canonical_symbol_id": null,
+      "note": ""
+    }
+  ],
+  "status": "draft"
+}

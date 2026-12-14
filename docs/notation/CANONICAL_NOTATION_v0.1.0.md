@@ -1,10 +1,10 @@
-# LoomSci Formal — canonical notation v0.1
+# LoomSci Formal — canonical notation v0.1.0
 
-Version: 0.1
+Version: 0.1.0
 Status: active
 Last updated: 2026-12-14
 
-This is a human-readable snapshot of `library/notation/mother/versions/v0.1.json`.
+This is a human-readable snapshot of `library/notation/mother/versions/v0.1.0.json`.
 The JSON registry is authoritative for machine checks.
 
 ## Core finite-system and Fock symbols

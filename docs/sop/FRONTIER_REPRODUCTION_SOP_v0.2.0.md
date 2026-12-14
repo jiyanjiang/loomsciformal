@@ -1,6 +1,6 @@
 # LoomSci Formal — frontier reproduction SOP
 
-Version: 0.2
+Version: 0.2.0
 Status: active
 Last updated: 2026-12-14
 Scope: R1/R2 reproduction of a recent condensed-matter or magnetism preprint
@@ -8,8 +8,8 @@ and update of the fact layer.
 
 Related documents:
 
-- `../design/RESEARCH_LIBRARY_TOP_DESIGN_v0.2.md`
-- `../design/FRONTIER_TAXONOMY_v0.1.md`
+- `../design/RESEARCH_LIBRARY_TOP_DESIGN_v0.2.0.md`
+- `../design/FRONTIER_TAXONOMY_v0.1.0.md`
 - `../notation/README.md`
 - `../SOP_CONTENT_AND_EVIDENCE_v1.0_20261214.md`
 - `../SOP_RELEASE_AND_OPERATIONS_v1.0_20261214.md`

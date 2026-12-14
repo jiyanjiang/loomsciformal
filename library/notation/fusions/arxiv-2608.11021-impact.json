@@ -1,0 +1,238 @@
+{
+  "schema": "loomsci.notation.fusion.v1",
+  "fusion_id": "impact-arxiv-2608.11021-v0.1.0",
+  "arxiv_id": "2608.11021",
+  "subsystem_version": "arxiv-2608.11021",
+  "from_mother_version": "v0.1.0",
+  "to_mother_version": null,
+  "at": "2026-12-14",
+  "reproduction_verdict": "pending",
+  "impact_only": true,
+  "status": "impact_draft",
+  "changes": [
+    {
+      "paper_symbol": "N",
+      "change_type": "add",
+      "proposed_symbol_id": "unit_cell_count",
+      "proposed_latex": "N_c",
+      "reason": "paper N counts unit cells of a 2N+1-site odd chain; mother N counts single-particle modes or sites",
+      "impacted_files": [
+        "library/notation/mother/events.jsonl (future fusion)",
+        "content/.../ssh-*.md if adopted"
+      ],
+      "migration_note": "keep canonical N; add N_c only if this paper is fused. No automatic merge."
+    },
+    {
+      "paper_symbol": "n",
+      "change_type": "add",
+      "proposed_symbol_id": "unit_cell_index",
+      "proposed_latex": "r",
+      "reason": "paper n indexes unit cells and collides visually with occupation n_i",
+      "impacted_files": [
+        "library/notation/mother/events.jsonl (future fusion)"
+      ],
+      "migration_note": "local map n -> r in paper page; no old content rewrite."
+    },
+    {
+      "paper_symbol": "v_n, w_n",
+      "change_type": "modify",
+      "proposed_symbol_id": "ssh_hopping_outer / ssh_hopping_dimer",
+      "proposed_latex": "v_r, w_r",
+      "reason": "uniform scalar hoppings become smooth profiles",
+      "impacted_files": [
+        "library/notation/mother/versions/v0.1.0.json (if fused)",
+        "content/en/condensed-matter/ssh-*.md"
+      ],
+      "migration_note": "broaden symbol meaning from constant to constant-or-profile; do not change existing uniform formulas."
+    },
+    {
+      "paper_symbol": "H",
+      "change_type": "alias",
+      "proposed_symbol_id": "fock_hamiltonian",
+      "proposed_latex": "H_F",
+      "reason": "paper H is the second-quantized free-fermion Hamiltonian",
+      "impacted_files": [
+        "paper reader page only"
+      ],
+      "migration_note": "paper H -> canonical H_F; rewrite formulas on reading page."
+    },
+    {
+      "paper_symbol": "h",
+      "change_type": "alias",
+      "proposed_symbol_id": "hamiltonian",
+      "proposed_latex": "H",
+      "reason": "paper h is the first-quantized/single-particle matrix",
+      "impacted_files": [
+        "paper reader page only"
+      ],
+      "migration_note": "paper h -> canonical H; rewrite formulas on reading page."
+    },
+    {
+      "paper_symbol": "c_{X,n}",
+      "change_type": "compose",
+      "proposed_symbol_id": "annihilation / creation",
+      "proposed_latex": "c_i, c_i^\\dagger",
+      "reason": "sub lattice X and cell n form a composite site index",
+      "impacted_files": [],
+      "migration_note": "use canonical c_i with a sublattice label in reading."
+    },
+    {
+      "paper_symbol": "\\Gamma",
+      "change_type": "alias",
+      "proposed_symbol_id": "chiral_operator",
+      "proposed_latex": "\\Gamma",
+      "reason": "same alternating chiral involution",
+      "impacted_files": [],
+      "migration_note": "none."
+    },
+    {
+      "paper_symbol": "m(x)",
+      "change_type": "add",
+      "proposed_symbol_id": "effective_mass",
+      "proposed_latex": "m_{\\mathrm{eff}}",
+      "reason": "paper effective Dirac mass v-w; lowercase m is not in mother registry",
+      "impacted_files": [
+        "library/notation/mother/events.jsonl (future fusion)"
+      ],
+      "migration_note": "map m(x) -> m_eff in continuum reading."
+    },
+    {
+      "paper_symbol": "\\xi",
+      "change_type": "add",
+      "proposed_symbol_id": "zero_mode_extension",
+      "proposed_latex": "\\xi",
+      "reason": "primary observable: zero-mode spatial extension",
+      "impacted_files": [
+        "library/notation/mother/events.jsonl (future fusion)"
+      ],
+      "migration_note": "add provisional if R1 selects this paper."
+    },
+    {
+      "paper_symbol": "a",
+      "change_type": "add",
+      "proposed_symbol_id": "lattice_spacing",
+      "proposed_latex": "a",
+      "reason": "continuum limit introduces lattice spacing",
+      "impacted_files": [
+        "library/notation/mother/events.jsonl (future fusion)"
+      ],
+      "migration_note": "add provisional if continuum content is written."
+    },
+    {
+      "paper_symbol": "q",
+      "change_type": "add",
+      "proposed_symbol_id": "mass_vanishing_order",
+      "proposed_latex": "q",
+      "reason": "generalized odd-order mass vanishing",
+      "impacted_files": [],
+      "migration_note": "defer unless secondary target is pursued."
+    },
+    {
+      "paper_symbol": "\\ell, x, x_0, \\alpha, \\beta, p, N_{\\mathrm{latt}}, S(n)",
+      "change_type": "no_change",
+      "proposed_symbol_id": null,
+      "proposed_latex": null,
+      "reason": "paper-local coordinates/profile parameters; keep in subsystem only",
+      "impacted_files": [],
+      "migration_note": "local-only symbols."
+    }
+  ],
+  "new_mother_symbols": [
+    {
+      "symbol_id": "unit_cell_count",
+      "proposed_latex": "N_c",
+      "meaning": "number of unit cells in an odd open chain",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "status": "proposed"
+    },
+    {
+      "symbol_id": "unit_cell_index",
+      "proposed_latex": "r",
+      "meaning": "unit-cell index",
+      "kind": "index",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "status": "proposed"
+    },
+    {
+      "symbol_id": "effective_mass",
+      "proposed_latex": "m_{\\mathrm{eff}}",
+      "meaning": "effective Dirac mass profile v-w",
+      "kind": "field",
+      "dimension": {
+        "M": 1,
+        "L": 2,
+        "T": -2,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "status": "proposed"
+    },
+    {
+      "symbol_id": "zero_mode_extension",
+      "proposed_latex": "\\xi",
+      "meaning": "zero-mode spatial extension in lattice cells",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "status": "proposed"
+    },
+    {
+      "symbol_id": "lattice_spacing",
+      "proposed_latex": "a",
+      "meaning": "lattice spacing",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 1,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "status": "proposed"
+    },
+    {
+      "symbol_id": "mass_vanishing_order",
+      "proposed_latex": "q",
+      "meaning": "order of first nonvanishing derivative of mass profile",
+      "kind": "parameter",
+      "dimension": {
+        "M": 0,
+        "L": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0
+      },
+      "status": "proposed"
+    }
+  ],
+  "deprecated_symbols": [],
+  "impact_report": {
+    "summary": "Strong fit for R1. Notation requires 6 proposed additions and 2 meaning broadenings (v,w). Paper H/h convention is swapped relative to canonical H/H_F and must be rewritten in reading.",
+    "not_applied": true
+  },
+  "rollback": "impact only; mother unchanged; no migration commit"
+}

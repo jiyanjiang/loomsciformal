@@ -1,6 +1,6 @@
 {
   "schema": "loomsci.notation.mother.v1",
-  "version": "v0.1",
+  "version": "v0.1.0",
   "updated_at": "2026-12-14",
   "dimension_basis": [
     "M",
@@ -29,7 +29,7 @@
       "scope": "core",
       "domain": "finite systems",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [],
       "aliases": [
         "N_sites",
@@ -56,13 +56,13 @@
       "scope": "core",
       "domain": "fock space",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [],
       "aliases": [
         "N_op"
       ],
       "superseded_by": null,
-      "notes": "Disambiguated from N in notation v0.1."
+      "notes": "Disambiguated from N in notation v0.1.0."
     },
     {
       "symbol_id": "dimers",
@@ -82,7 +82,7 @@
       "scope": "core",
       "domain": "ssh chain",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [],
       "aliases": [],
       "superseded_by": null,
@@ -106,7 +106,7 @@
       "scope": "core",
       "domain": "quantum mechanics",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [],
       "aliases": [],
       "superseded_by": null,
@@ -130,7 +130,7 @@
       "scope": "core",
       "domain": "fock space",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [],
       "aliases": [],
       "superseded_by": null,
@@ -154,7 +154,7 @@
       "scope": "core",
       "domain": "fock space",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [],
       "aliases": [
         "a_i"
@@ -180,7 +180,7 @@
       "scope": "core",
       "domain": "fock space",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [],
       "aliases": [
         "a_i^\\dagger"
@@ -206,7 +206,7 @@
       "scope": "core",
       "domain": "fock space",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [],
       "aliases": [],
       "superseded_by": null,
@@ -230,7 +230,7 @@
       "scope": "core",
       "domain": "fock space",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [],
       "aliases": [],
       "superseded_by": null,
@@ -254,7 +254,7 @@
       "scope": "core",
       "domain": "ssh chain",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [],
       "aliases": [],
       "superseded_by": null,
@@ -278,7 +278,7 @@
       "scope": "core",
       "domain": "ssh chain",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [],
       "aliases": [],
       "superseded_by": null,
@@ -302,7 +302,7 @@
       "scope": "core",
       "domain": "ssh chain",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [],
       "aliases": [],
       "superseded_by": null,
@@ -326,7 +326,7 @@
       "scope": "core",
       "domain": "fock space",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [],
       "aliases": [],
       "superseded_by": null,
@@ -350,7 +350,7 @@
       "scope": "core",
       "domain": "fock space",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [],
       "aliases": [],
       "superseded_by": null,
@@ -374,7 +374,7 @@
       "scope": "core",
       "domain": "ssh chain",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [
         "su-schrieffer-heeger-1979"
       ],
@@ -402,7 +402,7 @@
       "scope": "core",
       "domain": "ssh chain",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [
         "su-schrieffer-heeger-1979"
       ],
@@ -430,7 +430,7 @@
       "scope": "core",
       "domain": "spin",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [],
       "aliases": [],
       "superseded_by": null,
@@ -454,7 +454,7 @@
       "scope": "core",
       "domain": "spin",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [],
       "aliases": [],
       "superseded_by": null,
@@ -478,7 +478,7 @@
       "scope": "core",
       "domain": "magnetism",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [
         "moreno-2016-co-domain-wall"
       ],
@@ -504,7 +504,7 @@
       "scope": "core",
       "domain": "magnetism",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [
         "moreno-2016-co-domain-wall"
       ],
@@ -530,7 +530,7 @@
       "scope": "core",
       "domain": "magnetism",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [
         "moreno-2016-co-domain-wall"
       ],
@@ -556,7 +556,7 @@
       "scope": "core",
       "domain": "magnetism",
       "status": "active",
-      "introduced_in": "v0.1",
+      "introduced_in": "v0.1.0",
       "source_refs": [
         "moreno-2016-co-domain-wall"
       ],

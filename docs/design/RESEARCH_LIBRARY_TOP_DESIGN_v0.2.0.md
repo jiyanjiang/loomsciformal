@@ -1,6 +1,6 @@
 # LoomSci Formal — research-library top design
 
-Version: 0.2
+Version: 0.2.0
 Status: active
 Last updated: 2026-12-14
 Owner: project scope owner (human); execution by agent/operator
@@ -112,7 +112,7 @@ reader must state its question, model, evidence, and limits.
 ## 5. Research loop
 
 The loop is defined in
-`../sop/FRONTIER_REPRODUCTION_SOP_v0.2.md`.
+`../sop/FRONTIER_REPRODUCTION_SOP_v0.2.0.md`.
 
 At a high level:
 

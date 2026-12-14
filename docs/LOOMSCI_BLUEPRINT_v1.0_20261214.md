@@ -148,7 +148,7 @@ Rules:
 | C1 Part II teaching layer | live | `/formal/zh/part-2/` |
 | C1 Part III teaching layer | live | `/formal/zh/part-3/` |
 | Research-library design/SOP | active | `docs/design/`, `docs/sop/` |
-| Notation & dimension system M0 | active | `library/notation/`, `docs/notation/`, `scripts/notation.py` |
+| Notation & dimension system M0 | active | `library/notation/`, `docs/notation/`, `scripts/notation.py`; 5 local subsystems + impact drafts |
 | Agent contract | live | `llms.txt`, `data/en/**` |
 | GitHub feedback | live | Issues, Discussions, templates |
 | Static release pipeline | live | CI verify/release, GitHub Releases |
@@ -283,6 +283,7 @@ No prose may collapse these into one badge or upgrade one to another.
 - C1 Part III: symmetry, zero modes, dimer decomposition.
 - Research-library D0: R1/R2/R3 frontier reproduction loop and versioned SOP.
 - M0 notation mother system: dimension vectors, subsystem/fusion templates, first `\hat N` migration.
+- R1a.2/R1a.3: five PDFs intake, five local subsystems S_i, five impact-only fusion reports.
 - C1 numerical labs and problem sets.
 - Chinese source review notes.
 

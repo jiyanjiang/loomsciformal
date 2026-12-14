@@ -8,6 +8,8 @@ Current records:
 
 - `R1A_CANDIDATE_SCREENING_2026-12-14.md` — R1a candidate screen and proposed
   target lock.
+- `R1A_2_3_INTAKE_2026-12-14.md` — five-paper PDF intake, local notation
+  subsystems, and notation impact reports.
 
 Rules:
 
