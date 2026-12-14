@@ -35,14 +35,17 @@ status semantics, MathJax support, and the stepwise rollout.
 
 ```text
 content/en/condensed-matter/ English canonical Markdown
-content/en/book/             E1 Part I reading-edition pages
+content/en/book/             frozen E1 derivative artifact (out of current scope)
 content/en/mechanisms/       Typed mechanism cards (English)
 content/en/references.json   Shared reference keys
 content/zh/condensed-matter/ C1 Chinese translation overlays by section/block ID
 content/zh/part-1/           C1 Part I teaching layer
 data/en/                     Generated English agent data
+data/facts/                  Language-neutral fact export
 library/                     Numerical models, claims, runs, reproductions
 numerics/                    Executable numerical evidence (separate env)
+db/                          SQLite schema, migrations, snapshots
+scripts/fact_db.py           Fact-database lifecycle commands
 schemas/                     JSON Schemas for the numerical layer
 lean/                        Lean 4.12 package (LoomSciPhys)
 data/en/mechanisms/          Per-mechanism JSON
@@ -50,11 +53,34 @@ scripts/build.py             Build and validation
 scripts/build_public.py      Public preview and agent data mirror
 scripts/check_lean.py        Lean declaration and axiom audit
 scripts/build_library.py     Numerical library validation and export
-scripts/verify.sh            Full formal build, test, and Lean verification gate
+scripts/verify.sh            Full formal build, test, DB, and Lean gate
 scripts/verify_numerics.sh   Numerical smoke tests and SSH ED run
 site/formal.css              Public preview stylesheet
 llms.txt                     Agent navigation, English only
 ```
+
+## Database-first fact layer
+
+The production direction is a SQLite fact layer that exports agent JSON/TXT and
+renders the Chinese edition. The schema and CLI foundation are in `db/` and
+`scripts/fact_db.py`:
+
+```bash
+python3 scripts/fact_db.py init
+python3 scripts/fact_db.py validate
+python3 scripts/fact_db.py status
+python3 scripts/fact_db.py backup
+python3 scripts/fact_db.py snapshot
+```
+
+The importer, export parity gate, and renderer cutover are the next phase. The
+current JSON files remain the import seed until that gate passes. See:
+
+- `docs/LOOMSCI_BLUEPRINT_v1.0_20261214.md`
+- `docs/DATABASE_ARCHITECTURE_v1.0_20261214.md`
+- `docs/SOP_CONTENT_AND_EVIDENCE_v1.0_20261214.md`
+- `docs/SOP_RELEASE_AND_OPERATIONS_v1.0_20261214.md`
+- `db/README.md`
 
 ## Build and verify
 

@@ -9,3 +9,9 @@ lean/build/
 
 # Numerical environment
 numerics/.venv/
+
+# Local fact database and backups
+var/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

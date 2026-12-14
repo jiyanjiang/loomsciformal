@@ -1,0 +1,342 @@
+# LoomSci Formal — system blueprint v1.0
+
+Date: 2026-12-14
+Status: working blueprint. This document describes the product, its current
+implemented layers, and the production direction. It does not change frozen
+fact IDs or status values.
+
+## 1. Positioning
+
+LoomSci is an AI-era knowledge base for physics.
+
+The starting domain is condensed-matter theory and magnetism, the author's
+professional field. The long-term ambition is broader: an AI-era Hyperphysics,
+or an AI-era Wikipedia for formal, numerical, and source-grounded physics.
+
+The difference from a normal wiki is the evidence contract:
+
+```text
+natural-language theory
+  + Lean formalization
+  + executable numerical evidence
+  + source provenance
+  + agent-readable fact layer
+  + human feedback
+```
+
+The product is not a news site, a social network, a betting market, or a
+leaderboard. It is a knowledge system whose claims expose their evidence and
+their limits.
+
+## 2. One fact layer, language views
+
+The invariant is one fact layer.
+
+```text
+fact database
+  language-neutral IDs
+  status axes
+  English technical canonical fields
+  source references
+  Lean mappings
+  numerical run records
+        │
+        ├── agent exports: JSON / TXT
+        ├── Chinese human edition
+        └── English human edition (future, last)
+```
+
+Rules:
+
+- IDs and statuses are language-neutral.
+- The fact layer is the only source of truth.
+- Chinese is the first human reading view because the author can review and
+  give feedback in Chinese fastest.
+- English is a derivative human view. It may lag or be partial.
+- No page-level bilingual parity is required.
+- English technical canonical in the fact layer does not authorize an English
+  human edition.
+- Current scope: fact layer + Chinese human edition. English human edition is
+  future work.
+
+## 3. What is implemented today
+
+### 3.1 Content and formal layer
+
+- 21 chapters.
+- 21 mechanism cards.
+- 80 theorem IDs.
+- 104 Lean declarations.
+- 80 theorems with `formal_status: proved`.
+- 3 allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+- Statement mapping audit is `passed` for the proved set.
+- Lean source is under `lean/LoomSciPhys/`.
+- Axiom audit runs in CI.
+
+### 3.2 Numerical layer
+
+- 4 numerical models.
+- 4 numerical claims.
+- 4 numerical runs.
+- 4 reproduction records.
+- 2 source cards.
+- Numerical evidence includes:
+  - finite SSH exact diagonalization;
+  - DMRG versus ED for the Heisenberg chain;
+  - reduced-unit 1D LLG domain wall;
+  - SI-unit HCP Co domain-wall paper-table reproduction.
+- Every run has a manifest, environment, commit, parameters, validation, and
+  content-addressed output hashes.
+- Numerical status is derived from run records, not hand-written.
+- Reproduction status is separate from numerical status and source review.
+- Inline SVG figures are generated from run data.
+- Paper-table figures state literature vs computed values explicitly.
+
+### 3.3 Agent layer
+
+- `/formal/llms.txt` is the agent contract.
+- `/formal/data/facts/**` is the language-neutral fact export.
+- `/formal/data/en/**` is the English agent view.
+- JSON and Markdown mirrors are generated from the source layer.
+- Agents are told to use JSON fields, not HTML styling, for status.
+- `proved` is explicitly not `confirmed`.
+
+### 3.4 Chinese human edition
+
+- `/formal/zh/` is the current human reading edition.
+- 21 Chinese chapter pages with reading/formal modes.
+- Chinese mechanism cards, status page, reference page, and numerical pages.
+- MathJax supports `$...$`, `$$...$$`, `\(...\)`, and `\[...\]`.
+- Long Lean declaration lists scroll inside their cards.
+- C1 Part I teaching layer is at `/formal/zh/part-1/`.
+- Chinese pages are generated from the fact layer and Chinese overlays.
+
+### 3.5 Feedback and community
+
+- GitHub Issues for structured corrections and reproduction reports.
+- GitHub Discussions categories for Q&A, corrections, source requests,
+  numerical reproduction, announcements, and general discussion.
+- One claim-level feedback target per numerical claim.
+- English and Chinese pages share the same feedback target.
+- Issue templates, PR template, code of conduct, contributing guide, security
+  policy, and citation metadata exist.
+- Git is the contribution channel: branches, commits, issues, pull requests.
+
+### 3.6 Release and operations
+
+- CI `verify` workflow.
+- `release` workflow publishes Lean and numerical artifacts to GitHub Releases.
+- Static site build with release artifact cache busting.
+- Local and remote release checks.
+- Design freeze and incident records exist.
+- Source review remains `pending` for all mechanisms and claims.
+
+### 3.7 Feature status matrix
+
+| Capability | Status | Evidence |
+|---|---|---|
+| Fact IDs and status axes | implemented | `data/facts/`, generated JSON |
+| Natural-language theory | implemented | 21 chapters |
+| Lean formalization | implemented | 104 declarations, 3 axioms |
+| Numerical simulation | implemented | 4 models / 4 runs |
+| Paper-table reproduction | implemented | 2 source-backed tests |
+| Source cards | implemented | 2 cards, technical audit pending human sign-off |
+| Chinese human edition | live | `/formal/zh/` |
+| C1 Part I teaching layer | live | `/formal/zh/part-1/` |
+| Agent contract | live | `llms.txt`, `data/en/**` |
+| GitHub feedback | live | Issues, Discussions, templates |
+| Static release pipeline | live | CI verify/release, GitHub Releases |
+| Database foundation | started | SQLite schema, migration CLI |
+| JSON/TXT from DB | planned | importer/exporter/parity gate |
+| Renderer from DB | planned | cutover after parity |
+| English human edition | not authorized | future, last step |
+
+## 4. Current gaps and cleanup
+
+The current public site still contains an English human-reading pilot and
+legacy English human routes from earlier work. This is out of the current
+scope and must be cleaned up according to an explicit instruction.
+
+Target public surface:
+
+```text
+/formal/                 English project portal
+/formal/zh/              Chinese human edition
+/formal/llms.txt         agent entry
+/formal/data/**          fact layer and agent exports
+```
+
+The English project portal is allowed; English human edition pages are not.
+
+## 5. Product layers
+
+### 5.1 Fact database
+
+SQLite is the local operational fact store. It owns:
+
+- entity IDs;
+- status axes;
+- source references;
+- Lean mappings;
+- numerical manifests;
+- translations and editorial pages;
+- build and route metadata.
+
+JSON/TXT are deterministic exports, not hand-edited sources.
+
+### 5.2 Human editions
+
+- Chinese edition: current, generated from the fact database.
+- English edition: future, generated from the same fact database after explicit
+  authorization.
+- The root portal is a project entry, not an edition.
+
+### 5.3 AI-assisted editorial generation
+
+The production ambition is not hand-writing every page. The pipeline should
+assist with:
+
+- source ingestion and metadata extraction;
+- candidate fact extraction;
+- cross-reference and dependency checks;
+- draft Chinese prose and exercise generation;
+- numerical figure/table candidate generation;
+- Lean statement drafts where appropriate;
+- consistency checks across IDs, units, and statuses.
+
+The guardrails are non-negotiable:
+
+- generated content is a proposal, not a published fact;
+- every fact needs an ID and source provenance;
+- source review and formal status remain separate;
+- no auto-promotion to `proved`, `passed`, `reviewed`, or `confirmed`;
+- human review is required before publication when the evidence axis requires it;
+- generated English human content is still out of scope until authorized.
+
+### 5.4 Agent layer
+
+Agents read stable files:
+
+- `/formal/llms.txt`
+- `/formal/data/facts/index.json`
+- `/formal/data/en/index.json`
+- `/formal/data/en/theorems.json`
+- `/formal/data/en/mechanisms.json`
+- `/formal/data/en/library/**`
+
+HTML is for human narrative context only.
+
+## 6. Editorial and evidence model
+
+Every human-facing claim must expose separate axes:
+
+```text
+formal_status
+statement_audit
+source_review_status
+numerical_status
+reproduction_status
+composition_status
+evidence_status
+```
+
+Definitions:
+
+- `proved`: Lean kernel accepted the current formal statement.
+- `statement_audit: passed`: the formal statement and English statement were
+  mapped and audited.
+- `source_review_status: pending`: no human source sign-off has been recorded.
+- `numerical_status: passed`: run manifest and validations passed.
+- `reproduction_status: quantitative`: a target was matched within tolerance.
+- `evidence_status: open`: physical evidence is not confirmed.
+
+No prose may collapse these into one badge or upgrade one to another.
+
+## 7. Roadmap
+
+### P0 — Fact database foundation
+
+- SQLite schema and migrations.
+- Fact database CLI.
+- Import from current JSON/Markdown.
+- Export parity.
+- Chinese page renderer cutover.
+- Route and page registry.
+- Backup, restore, snapshot, and CI gates.
+
+### P1 — Chinese edition completeness
+
+- C1 Part I teaching layer.
+- C1 Part II: Fock space and SSH.
+- C1 Part III: symmetry, zero modes, dimer decomposition.
+- C1 numerical labs and problem sets.
+- Chinese source review notes.
+
+### P2 — Source review
+
+- Human sign-off for numerical paper sources.
+- Review of formal mechanism sources.
+- Source review status updates only after sign-off.
+
+### P3 — English edition
+
+- Only after explicit authorization.
+- Generated from the same fact database.
+- Complete or partial; parity with Chinese is not required.
+- Root portal activates the English entry only when the edition exists.
+
+### P4 — Broader physics
+
+- More models, more formalization, more numerical evidence.
+- New domains require the same fact, source, and evidence contracts.
+- No domain is added by copying prose without IDs and provenance.
+
+## 8. Success metrics
+
+- Percentage of mechanisms with human source review.
+- Percentage of numerical claims with reproducible run manifests.
+- Number of theorem IDs with Lean declarations and axiom audit.
+- Number of paper reproductions with stated tolerances.
+- Agent export completeness and schema stability.
+- Human page quality: no broken links, no raw LaTeX, no overflow, no MathJax
+  errors.
+- Contribution responsiveness: issues and discussions triaged within a stated
+  window.
+- Backup and restore drill success.
+- No unauthorized language editions.
+
+## 9. Risks and controls
+
+| Risk | Control |
+|---|---|
+| Hallucinated claims | Source refs, human review, status axes |
+| Status inflation | Separate axes, no `confirmed` by prose |
+| English scope drift | Current scope guard, design freeze, explicit authorization |
+| Binary database corruption | Backups, SQL snapshots, restore drills |
+| Export drift | Deterministic export and parity tests |
+| Unauthorized pages | Route table and build from routes only |
+| Model/version drift | Run manifests, code commit, environment lock |
+| Source licensing | Source card license field, no unauthorized redistribution |
+| Contributor confusion | `llms.txt`, `README`, SOPs, templates |
+
+## 10. Governance
+
+- `DESIGN_FREEZE_v1.0_20261214.md` controls language and route decisions.
+- Any English human page requires explicit authorization.
+- Any URL change requires a written v1.1 decision.
+- Any new fact must enter the database and the evidence pipeline.
+- The incident record `INCIDENT_2026-12-14_E1_ENGLISH.md` is part of project
+  history and is not erased.
+
+## 11. Immediate next steps
+
+1. Finish the fact-database foundation:
+   - migration and CLI are present;
+   - next: importer, exporter, parity report.
+2. Freeze the current Chinese edition as the only human edition.
+3. Clean up out-of-scope English human pages under explicit instruction.
+4. Build the English project portal only as a project entry, not an edition.
+5. Continue Chinese content and source review.
+
+The database is not a cosmetic refactor. It is the condition for scaling from a
+curated set of chapters to a production knowledge system.

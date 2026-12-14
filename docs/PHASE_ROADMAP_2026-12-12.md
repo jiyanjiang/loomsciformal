@@ -199,6 +199,17 @@ and `reproduction_status: quantitative` are not `confirmed`.
 - English `/formal/book/` frozen as a derivative pilot, not expanded;
 - no new fact IDs, claims, runs, or status promotions.
 
+### P0 — database-first fact layer (started, not cut over)
+
+- SQLite schema and migration runner;
+- `scripts/fact_db.py` init/validate/status/backup/snapshot/restore-test;
+- `db/migrations/0001_init.sql`;
+- design and SOPs in `LOOMSCI_BLUEPRINT_v1.0_20261214.md`,
+  `DATABASE_ARCHITECTURE_v1.0_20261214.md`,
+  `SOP_CONTENT_AND_EVIDENCE_v1.0_20261214.md`,
+  `SOP_RELEASE_AND_OPERATIONS_v1.0_20261214.md`;
+- importer, exporter, parity gate, and renderer cutover remain future work.
+
 ### M2b.2 — global product states and energy additivity (remaining)
 
 Targets:
