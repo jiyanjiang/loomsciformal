@@ -33,7 +33,7 @@ ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.30.0"
+SITE_VERSION = "v0.31.0"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -150,6 +150,20 @@ CHAPTER_INTROS = {
         "得到单态与三重态能量和自旋能隙。它也是当前第一条 typed 组合边。"
     ),
 }
+
+READING_PARTS = {
+    "part-1": {
+        "title": "第一部分 — 自旋与有限系统",
+        "chapter_ids": ["cm-spin", "cm-heisenberg-dimer", "cm-three-spin-heisenberg"],
+        "resources": [("problem-set-1", "习题集 1"), ("lab-1", "实验 1")],
+    },
+    "part-2": {
+        "title": "第二部分 — 费米子与 Fock 空间",
+        "chapter_ids": ["cm-fock-car", "cm-fock-n", "cm-ssh-second-quantized"],
+        "resources": [("problem-set-2", "习题集 2"), ("lab-2", "实验 2")],
+    },
+}
+
 
 STATUS_LABELS_ZH = {
     "proved": "已证明",
@@ -1608,8 +1622,8 @@ def load_book_page(slug: str) -> tuple[dict[str, str], str]:
     return meta, body
 
 
-def load_zh_part_page(slug: str) -> tuple[dict[str, str], str]:
-    path = ZH_PART / f"{slug}.md"
+def load_zh_part_page(slug: str, part: str = "part-1") -> tuple[dict[str, str], str]:
+    path = ZH / part / f"{slug}.md"
     text = path.read_text(encoding="utf-8")
     meta: dict[str, str] = {}
     body = text
@@ -1714,6 +1728,76 @@ def render_zh_part_index(
     return page_shell(title, lead, body, lang="zh-CN")
 
 
+def render_zh_part_two_index(
+    data: dict[str, Any],
+    overlays: dict[str, dict[str, Any]],
+    editorial_pages: dict[str, dict[str, Any]] | None = None,
+) -> str:
+    part = READING_PARTS["part-2"]
+    chapters = [data["chapters"][chapter_id] for chapter_id in part["chapter_ids"] if chapter_id in data["chapters"]]
+    chapter_cards = "".join(chapter_card_zh(chapter, data, overlays) for chapter in chapters)
+    stored = (editorial_pages or {}).get("zh-part-2-overview")
+    if stored:
+        title = stored["title"]
+        lead = stored["lead"]
+        overview_body = stored["body_markdown"]
+    else:
+        overview_meta, overview_body = load_zh_part_page("overview", "part-2")
+        title = overview_meta.get("title", part["title"])
+        lead = overview_meta.get("lead", "")
+    body = f"""
+{page_header(
+    "C1 中文阅读版 · 第二部分",
+    title,
+    lead,
+    [f"{len(chapters)} 章", "习题集 2", "实验 2"],
+)}
+<main class="formal-main">
+  <div class="formal-note">
+    <strong>C1 中文优先。</strong> 本部分从占据数出发，进入有限 Fock 空间和 SSH 二次量子化。事实层只有一套，页面与数值证据使用同一组 ID。
+  </div>
+  <div class="formal-prose formal-book-prose">{render_markdown(overview_body)}</div>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>章节目录</h2><span>按顺序阅读</span></div>
+    <div class="formal-chapter-grid">{chapter_cards}</div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>练习与代码</h2><span>C1 教学层</span></div>
+    <div class="formal-chapter-grid">
+      <a class="formal-chapter-card" href="/formal/zh/part-2/problem-set-2/">
+        <div class="formal-card-top"><span>习题集 2</span><span>C1 中文</span></div>
+        <h3>费米子、Fock 空间与 SSH</h3>
+        <p>CAR、粒子数、二次量子化与谱比较。</p>
+        <div class="formal-card-stats"><span>5 个问题</span><span>三层难度</span><span>提示</span></div>
+      </a>
+      <a class="formal-chapter-card" href="/formal/zh/part-2/lab-2/">
+        <div class="formal-card-top"><span>实验 2</span><span>教学实验</span></div>
+        <h3>Fock 空间与 SSH 二次量子化</h3>
+        <p>构造占据基、验证 CAR，并检查一粒子扇区。</p>
+        <div class="formal-card-stats"><span>4 个模式</span><span>16 个态</span><span>不是 claim</span></div>
+      </a>
+    </div>
+  </section>
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>本部分检验什么</h2>
+      <ul class="formal-list">
+        <li>占据基与费米子符号是否一致；</li>
+        <li>CAR 是否在有限矩阵中成立；</li>
+        <li>一粒子扇区是否回到单粒子 SSH 谱；</li>
+        <li>教学实验是否明确不冒充 numerical claim。</li>
+      </ul>
+    </div>
+    <div class="formal-callout">
+      <b>边界</b>
+      <p>本部分不建立热力学极限，不引入材料参数，也不改变来源审阅状态。</p>
+    </div>
+  </section>
+</main>
+"""
+    return page_shell(title, lead, body, lang="zh-CN")
+
+
 def render_zh_navigation(chapter: dict[str, Any], data: dict[str, Any], overlays: dict[str, dict[str, Any]]) -> str:
     chapters = sorted(
         data["chapters"].values(),
@@ -1754,7 +1838,15 @@ def render_zh_navigation(chapter: dict[str, Any], data: dict[str, Any], overlays
         mechanism_overlay.get("mechanism_title", mechanism.get("title", chapter["chapter_id"])),
         "对象、定律、Lean 映射与组合边",
     )
-    if int(chapter.get("part", 0)) == 1:
+    part_key = next(
+        (
+            key
+            for key, part in READING_PARTS.items()
+            if chapter["chapter_id"] in part["chapter_ids"]
+        ),
+        None,
+    )
+    if part_key == "part-1":
         add_card(
             "/formal/zh/part-1/",
             "第一部分",
@@ -1771,6 +1863,25 @@ def render_zh_navigation(chapter: dict[str, Any], data: dict[str, Any], overlays
             "/formal/zh/part-1/lab-1/",
             "实验 1",
             "二聚体与三角形的精确对角化",
+            "一段可运行的教学代码",
+        )
+    elif part_key == "part-2":
+        add_card(
+            "/formal/zh/part-2/",
+            "第二部分",
+            "费米子与 Fock 空间",
+            "占据数、CAR 与二次量子化",
+        )
+        add_card(
+            "/formal/zh/part-2/problem-set-2/",
+            "习题集 2",
+            "费米子、Fock 空间与 SSH",
+            "CAR、粒子数与谱比较",
+        )
+        add_card(
+            "/formal/zh/part-2/lab-2/",
+            "实验 2",
+            "Fock 空间与 SSH 二次量子化",
             "一段可运行的教学代码",
         )
     add_card(
@@ -2410,6 +2521,11 @@ def render_zh_home(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) ->
     <p><a class="formal-button" href="/formal/zh/part-1/">进入第一部分阅读版 →</a></p>
   </section>
   <section class="formal-section">
+    <div class="formal-section-head"><h2>第二部分教学层</h2><span>Fermions / Fock</span></div>
+    <p>从两模与 N 模 Fock 空间到 SSH 二次量子化，配习题集 2 和实验 2。</p>
+    <p><a class="formal-button" href="/formal/zh/part-2/">进入第二部分阅读版 →</a></p>
+  </section>
+  <section class="formal-section">
     <div class="formal-section-head"><h2>阅读路径</h2><span>自旋 → 二聚体 → 三角形</span></div>
     <div class="formal-chapter-grid">{cards}</div>
   </section>
@@ -2474,8 +2590,9 @@ def render_zh_chapter_index(data: dict[str, Any], overlays: dict[str, dict[str, 
 )}
 <main class="formal-main">
   <div class="formal-note">
-    <strong>第一部分教学层。</strong> 中文优先的阅读路径、习题集 1 和实验 1 已上线。
-    <a href="/formal/zh/part-1/">进入第一部分阅读版 →</a>
+    <strong>中文教学层。</strong> 第一部分：自旋与有限系统；第二部分：费米子与 Fock 空间。
+    <a href="/formal/zh/part-1/">第一部分 →</a>
+    <a href="/formal/zh/part-2/">第二部分 →</a>
   </div>
   <div class="formal-chapter-grid">{cards}</div>
   <section class="formal-section"><a class="formal-button" href="/formal/zh/">← 返回中文首页</a></section>
@@ -2711,8 +2828,8 @@ def render_project_root(data: dict[str, Any], library: dict[str, Any] | None) ->
     <div class="formal-section-head"><h2>Editions</h2><span>current availability</span></div>
     <div class="formal-chapter-grid">
       <a class="formal-chapter-card" href="/formal/zh/">
-        <div class="formal-card-top"><span>CHINESE EDITION</span><span>AVAILABLE</span></div>
-        <h3>LoomSci Formal · 中文版</h3>
+        <div class="formal-card-top"><span>CHINESE VERSION</span><span>AVAILABLE</span></div>
+        <h3>Chinese Version</h3>
         <p>Definitions, theorems, exercises, numerical evidence, and status axes in Chinese.</p>
         <div class="formal-card-stats"><span>{chapters} chapters</span><span>{theorems} theorem IDs</span><span>reading mode</span></div>
       </a>
@@ -3182,6 +3299,25 @@ def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
             part_meta, part_body = load_zh_part_page(part_slug)
         write_page(
             zh / "part-1" / part_slug / "index.html",
+            render_zh_part_page(part_meta, part_body),
+        )
+    write_page(
+        zh / "part-2" / "index.html",
+        render_zh_part_two_index(data, overlays, editorial_pages),
+    )
+    for part_slug in ("problem-set-2", "lab-2"):
+        stored = editorial_pages.get(f"zh-part-2-{part_slug}")
+        if stored:
+            part_meta = {
+                "title": stored["title"],
+                "lead": stored["lead"],
+                "kicker": (stored.get("meta") or {}).get("kicker", "C1 中文阅读版"),
+            }
+            part_body = stored["body_markdown"]
+        else:
+            part_meta, part_body = load_zh_part_page(part_slug, "part-2")
+        write_page(
+            zh / "part-2" / part_slug / "index.html",
             render_zh_part_page(part_meta, part_body),
         )
     write_page(zh / "condensed-matter" / "index.html", render_zh_chapter_index(data, overlays))

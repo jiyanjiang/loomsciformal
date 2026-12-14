@@ -1,6 +1,6 @@
 PYTHON ?= .venv/bin/python
 
-.PHONY: venv test run run-dmrg run-llg run-co run-spin
+.PHONY: venv test run run-dmrg run-llg run-co run-spin run-fock
 
 venv:
 	./bootstrap.sh
@@ -22,3 +22,6 @@ run-co: venv
 
 run-spin: venv
 	PYTHONPATH=. $(PYTHON) -m spin_finite.ed
+
+run-fock: venv
+	PYTHONPATH=. $(PYTHON) -m fock_space.car

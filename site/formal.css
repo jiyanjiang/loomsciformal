@@ -427,6 +427,11 @@
 
 .formal-callout-top { margin-top: 0; }
 
+.formal-prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .formal-prose {
   color: #393939;
   font-size: .95rem;
@@ -723,4 +728,11 @@
 .formal-feedback .formal-button {
   margin-right: 6px;
   margin-bottom: 6px;
+}
+
+@media (max-width: 600px) {
+  .formal-prose pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
 }

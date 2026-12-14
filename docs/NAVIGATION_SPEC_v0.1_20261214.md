@@ -2,7 +2,7 @@
 
 Date: 2026-12-14
 Scope: human reading layer, current Chinese edition.
-Status: design decision for implementation after the database cutover.
+Status: first implementation in v0.31.0; dedicated navigation-edge table remains future work.
 
 ## 1. Decision
 

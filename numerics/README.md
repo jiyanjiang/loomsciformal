@@ -110,3 +110,17 @@ make run-spin
 This is a teaching lab, not a numerical claim. It diagonalizes the two-spin
 Heisenberg dimer and the symmetric three-spin triangle, and prints the
 singlet/triplet and quartet/doublet spectra used in E1 Part I.
+
+
+## C1 Part II lab: Fock space and SSH second quantization
+
+Run:
+
+```bash
+cd numerics
+make run-fock
+```
+
+This is a teaching lab, not a numerical claim. It builds the occupation basis,
+checks the CAR, and compares the one-particle sector of the SSH Fock
+Hamiltonian with the single-particle SSH spectrum.

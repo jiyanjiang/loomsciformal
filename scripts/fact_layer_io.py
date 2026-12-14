@@ -689,28 +689,40 @@ def import_routes(connection: sqlite3.Connection) -> None:
             "numerical_claim",
             claim["claim_id"],
         )
-    part_pages = (
-        ("overview", "/formal/zh/part-1/", "part"),
-        ("problem-set-1", "/formal/zh/part-1/problem-set-1/", "problem_set"),
-        ("lab-1", "/formal/zh/part-1/lab-1/", "lab"),
-    )
-    for slug, route, page_type in part_pages:
-        meta, body = load_front_matter(ZH / "part-1" / f"{slug}.md")
-        add_route(route, page_type)
-        connection.execute(
-            "INSERT OR REPLACE INTO editorial_pages"
-            "(page_id, route, title, lead, body_markdown, page_type, meta_json)"
-            " VALUES (?,?,?,?,?,?,?)",
-            (
-                f"zh-part-1-{slug}",
-                route,
-                meta.get("title", slug),
-                meta.get("lead", ""),
-                body,
-                page_type,
-                json_text({"kicker": meta.get("kicker", "")}),
-            ),
-        )
+    for part_dir in sorted(ZH.glob("part-*")):
+        if not part_dir.is_dir():
+            continue
+        part_name = part_dir.name
+        base_route = f"/formal/zh/{part_name}/"
+        for path in sorted(part_dir.glob("*.md")):
+            slug = path.stem
+            if slug == "overview":
+                route = base_route
+                page_type = "part"
+            elif slug.startswith("problem-set-"):
+                route = f"{base_route}{slug}/"
+                page_type = "problem_set"
+            elif slug.startswith("lab-"):
+                route = f"{base_route}{slug}/"
+                page_type = "lab"
+            else:
+                continue
+            meta, body = load_front_matter(path)
+            add_route(route, page_type)
+            connection.execute(
+                "INSERT OR REPLACE INTO editorial_pages"
+                "(page_id, route, title, lead, body_markdown, page_type, meta_json)"
+                " VALUES (?,?,?,?,?,?,?)",
+                (
+                    f"zh-{part_name}-{slug}",
+                    route,
+                    meta.get("title", slug),
+                    meta.get("lead", ""),
+                    body,
+                    page_type,
+                    json_text({"kicker": meta.get("kicker", "")}),
+                ),
+            )
 
 
 def import_legacy(db_path: Path, replace: bool = False) -> dict[str, int]:

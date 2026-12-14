@@ -143,6 +143,7 @@ Rules:
 | Source cards | implemented | 2 cards, technical audit pending human sign-off |
 | Chinese human edition | live | `/formal/zh/` |
 | C1 Part I teaching layer | live | `/formal/zh/part-1/` |
+| C1 Part II teaching layer | live | `/formal/zh/part-2/` |
 | Agent contract | live | `llms.txt`, `data/en/**` |
 | GitHub feedback | live | Issues, Discussions, templates |
 | Static release pipeline | live | CI verify/release, GitHub Releases |

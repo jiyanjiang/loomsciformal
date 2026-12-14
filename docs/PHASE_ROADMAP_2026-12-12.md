@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **C1 database cutover and project portal, v0.30.0**.
+Current release node: **C1 Part II Fock space / SSH, v0.31.0**.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -200,7 +200,7 @@ and `reproduction_status: quantitative` are not `confirmed`.
 - English `/formal/book/` frozen as a derivative pilot, not expanded;
 - no new fact IDs, claims, runs, or status promotions.
 
-### C1.2 — SQLite cutover, C1-only site, project portal (current node, v0.30.0)
+### C1.2 — SQLite cutover, C1-only site, project portal (v0.30.0)
 
 - fact database import/export parity;
 - Chinese pages render from SQLite;
@@ -209,6 +209,14 @@ and `reproduction_status: quantitative` are not `confirmed`.
   English edition marked under construction;
 - Chinese chapter navigation: Continue + 3–6 related cards;
 - no English human edition content published.
+
+### C1.3 — Part II Fock space / SSH (current node, v0.31.0)
+
+- C1 Part II reader at `/formal/zh/part-2/`;
+- 习题集 2 and 实验 2;
+- Fock-space teaching lab: occupation basis, CAR, SSH Fock one-particle sector;
+- Chinese navigation cards for Part II chapters;
+- source-review sign-off packet prepared; status remains pending.
 
 ### P0 — database-first fact layer (started, not cut over)
 
@@ -263,16 +271,16 @@ The following are release blockers for any claim of physical confirmation:
 
 ## Current stop rule
 
-C1.2 is the current release node. Do not continue adding numerical methods
+C1.3 is the current release node. Do not continue adding numerical methods
 indefinitely without a scope decision. The next step requires an explicit
 choice among:
 
-1. C1 Part II (Fock space and the SSH chain);
+1. C1 Part III (symmetry, zero modes, dimer decomposition);
 2. M2b.2 global product states and energy additivity;
 3. N3.3 demagnetization, shape anisotropy, or a 2D micromagnetics benchmark;
 4. source review sign-off and the full E1 edition.
 
-Until such a choice, the C1.2 release remains frozen; English content remains
+Until such a choice, the C1.3 release remains frozen; English content remains
 frozen as a derivative artifact. Source review remains
 `pending`; `proved`, numerical `passed`, and reproduction `quantitative` must
 not be promoted to `confirmed`.

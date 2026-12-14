@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **C1 database cutover and project portal, v0.30.0**.
+Current release node: **C1 Part II Fock space / SSH, v0.31.0**.
 The formal M2b.1 node remains v0.21.1; source review remains pending. The
 public site is now C1-only with an English project portal. The full English
 human edition remains future work.
@@ -40,6 +40,7 @@ content/en/mechanisms/       Typed mechanism cards (English)
 content/en/references.json   Shared reference keys
 content/zh/condensed-matter/ C1 Chinese translation overlays by section/block ID
 content/zh/part-1/           C1 Part I teaching layer
+content/zh/part-2/           C1 Part II teaching layer
 data/en/                     Generated English agent data
 data/facts/                  Language-neutral fact export
 library/                     Numerical models, claims, runs, reproductions
@@ -529,7 +530,7 @@ geometry. Source review remains pending.
 
 The human-edition outline is in `docs/WRITING_OUTLINE_v0.1_20261213.md` (frozen v0.1). It is a reading order over the existing fact layer, not a new fact layer. It proposes 7 parts / 20 chapters, a standard chapter template, five problem sets, and a paper-reproduction capstone.
 
-The C1 implementation is live at `/formal/zh/part-1/`: three Chinese reading chapters, 习题集 1, and 实验 1. The public site is now built from SQLite, with a stable English project portal and no English human edition pages. The English `/formal/book/` source artifact is frozen but not published. The design freeze and incident record are in `docs/DESIGN_FREEZE_v1.0_20261214.md` and `docs/INCIDENT_2026-12-14_E1_ENGLISH.md`.
+The C1 implementation is live at `/formal/zh/part-1/` and `/formal/zh/part-2/`: Part I covers spins and finite systems; Part II covers Fock space and SSH second quantization. The public site is built from SQLite, with a stable English project portal and no English human edition pages. The English `/formal/book/` source artifact is frozen but not published. The design freeze and incident record are in `docs/DESIGN_FREEZE_v1.0_20261214.md` and `docs/INCIDENT_2026-12-14_E1_ENGLISH.md`.
 
 Supporting documents:
 
@@ -537,6 +538,7 @@ Supporting documents:
 - `docs/CHAPTER_TEMPLATE_v0.1_20261213.md`
 - `docs/SOURCE_REVIEW_CHECKLIST_v0.1_20261213.md`
 - `docs/SOURCE_REVIEW_PILOT_2026-12-13.md`
+- `docs/SOURCE_REVIEW_SIGNOFF_2026-12-14.md`
 
 Source review remains pending. The two numerical sources now carry a `technical_audit: passed` note, which is not a human sign-off.
 
