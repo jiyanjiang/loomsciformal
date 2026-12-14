@@ -33,7 +33,7 @@ ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.33.0"
+SITE_VERSION = "v0.34.0"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -2738,7 +2738,8 @@ def render_zh_home(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) ->
     <p><a class="formal-button" href="/formal/zh/part-3/">进入第三部分阅读版 →</a></p>
   </section>
   <section class="formal-section">
-    <div class="formal-section-head"><h2>阅读路径</h2><span>自旋 → Fock → SSH</span></div>
+    <div class="formal-section-head"><h2>全部章节</h2><span>21 章 · 自旋 → Fock → SSH</span></div>
+    <p class="formal-small">第一次阅读建议从第一部分开始；本目录用于按顺序阅读或查阅全部章节。</p>
     <div class="formal-chapter-grid">{cards}</div>
   </section>
   <section class="formal-section formal-two-col">
@@ -2775,13 +2776,13 @@ def render_zh_home(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) ->
     </div>
     <div class="formal-callout">
       <b>下一阶段</b>
-      <p>C1 已覆盖全部章节的中文阅读体验；下一步可以补完来源审阅，或继续新的有限维模型。</p>
+      <p>C1 已覆盖全部章节的中文阅读体验；下一步按研究型库设计，围绕近期预印本复现与证据沉淀推进。</p>
       <p><a href="/formal/zh/reference/">先看状态语义 →</a></p>
     </div>
   </section>
   <section class="formal-section">
-    <div class="formal-section-head"><h2>数值证据</h2><span>N1</span></div>
-    <p><a class="formal-button" href="/formal/zh/numerics/">SSH 精确对角化 →</a> 一个可运行的数值证据页：模型、run manifest、验证、复现命令和 agent JSON。</p>
+    <div class="formal-section-head"><h2>数值证据</h2><span>Models &amp; reproductions</span></div>
+    <p><a class="formal-button" href="/formal/zh/numerics/">数值证据总览 →</a> SSH 精确对角化、Heisenberg DMRG、LLG 与 Co 畴壁复现；每个 claim 包含模型、run manifest、验证、复现命令和 agent JSON。</p>
   </section>
 </main>
 """

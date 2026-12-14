@@ -1,0 +1,60 @@
+# LoomSci Formal — design and SOP index
+
+Version: 0.1
+Status: active
+Last updated: 2026-12-14
+Scope: current research-library direction, taxonomy, and frontier-reproduction
+SOP.
+
+This directory is the index for the **current** top-level design and SOP
+documents. It is not a second fact layer. Factual content, theorem IDs,
+numerical claims, runs, sources, and statuses remain in the database and
+`data/` exports.
+
+## Active documents
+
+| Document | Version | Status | Purpose |
+|---|---:|---|---|
+| `RESEARCH_LIBRARY_TOP_DESIGN_v0.1.md` | 0.1 | active | Goal, layers, endpoint, scope boundaries |
+| `FRONTIER_TAXONOMY_v0.1.md` | 0.1 | active | Condensed-matter and magnetism intake categories |
+| `../sop/FRONTIER_REPRODUCTION_SOP_v0.1.md` | 0.1 | active | Paper-to-library reproduction workflow |
+| `../sop/CHANGELOG.md` | 0.1 | active | SOP change log |
+
+Related frozen documents:
+
+- `../DESIGN_FREEZE_v1.0_20261214.md`
+- `../DESIGN_FREEZE_v1.1_20261214.md`
+- `../INCIDENT_2026-12-14_E1_ENGLISH.md`
+- `../SOP_CONTENT_AND_EVIDENCE_v1.0_20261214.md`
+- `../SOP_RELEASE_AND_OPERATIONS_v1.0_20261214.md`
+- `../READER_SELF_CHECK_2026-12-14.md`
+
+## Versioning rules
+
+1. A design or SOP document carries `Version`, `Status`, `Last updated`, and a
+   short change note.
+2. Statuses are `draft`, `active`, or `superseded`.
+3. A small clarification increments the minor version (`0.1` → `0.2`). A
+   change to endpoint, scope, or human/agent authority creates a new version
+   document and updates this index.
+4. Old versions remain available through git history. Do not maintain a second
+   hand-edited copy of an old version.
+5. Software release versions (`v0.34.0`, ...) are separate from design/SOP
+   versions (`RP-0.1`, `SOP-FR-0.1`). A software release records which design
+   and SOP versions were active.
+6. After every R1/R2 frontier reproduction, or after a failed reproduction that
+   reveals a workflow gap, the operator must either:
+   - confirm the current design/SOP still applies, or
+   - open a new version with a change note.
+
+## Design change log
+
+| Date | Version | Change |
+|---|---|---|
+| 2026-12-14 | 0.1 | Initial research-library top design, taxonomy, and frontier-reproduction SOP. Textbook base is treated as a minimal readable foundation, not the endpoint. |
+
+## Relationship to the design freeze
+
+The v1.1 freeze amendment controls public routes and language order. The
+research-library design controls how new frontier results enter the fact layer.
+Neither document authorizes an English human edition or a new public route.

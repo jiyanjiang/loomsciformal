@@ -147,6 +147,7 @@ Rules:
 | C1 Part I teaching layer | live | `/formal/zh/part-1/` |
 | C1 Part II teaching layer | live | `/formal/zh/part-2/` |
 | C1 Part III teaching layer | live | `/formal/zh/part-3/` |
+| Research-library design/SOP | active | `docs/design/`, `docs/sop/` |
 | Agent contract | live | `llms.txt`, `data/en/**` |
 | GitHub feedback | live | Issues, Discussions, templates |
 | Static release pipeline | live | CI verify/release, GitHub Releases |
@@ -279,6 +280,7 @@ No prose may collapse these into one badge or upgrade one to another.
 - C1 Part I teaching layer.
 - C1 Part II: Fock space and SSH.
 - C1 Part III: symmetry, zero modes, dimer decomposition.
+- Research-library D0: R1/R2/R3 frontier reproduction loop and versioned SOP.
 - C1 numerical labs and problem sets.
 - Chinese source review notes.
 

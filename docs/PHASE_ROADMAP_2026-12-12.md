@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **C1 Part III — SSH symmetry, zero modes, and dimer decomposition, v0.33.0**.
+Current release node: **Research-library D0 — top design and SOP v0.1, v0.34.0**.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -230,7 +230,7 @@ target sources; mechanisms remain pending.
 - background references are metadata-audited, not blockers;
 - human review remains optional governance.
 
-### C1.5 — Part III SSH chain, symmetry, zero modes, dimer decomposition (current node, v0.33.0)
+### C1.5 — Part III SSH chain, symmetry, zero modes, dimer decomposition (v0.33.0)
 
 - C1 Part III reader at `/formal/zh/part-3/`;
 - 15 SSH chapters grouped into three sections;
@@ -240,6 +240,16 @@ target sources; mechanisms remain pending.
 - Part III chapter cards show `第三部分`;
 - no new fact IDs, claims, runs, or status promotions;
 - mechanism source review remains `pending`.
+
+### D0 — Research-library top design and SOP v0.1 (current node, v0.34.0)
+
+- `docs/design/RESEARCH_LIBRARY_TOP_DESIGN_v0.1.md`;
+- `docs/design/FRONTIER_TAXONOMY_v0.1.md`;
+- `docs/sop/FRONTIER_REPRODUCTION_SOP_v0.1.md`;
+- `docs/design/README.md` and `docs/sop/CHANGELOG.md` version rules;
+- human-reader minimum self-check in `docs/READER_SELF_CHECK_2026-12-14.md`;
+- endpoint defined as R1/R2/R3 frontier reproduction loop, not textbook completion;
+- no new fact IDs, claims, runs, source cards, or English human pages.
 
 ### P0 — database-first fact layer (started, not cut over)
 
@@ -296,16 +306,11 @@ The following are release blockers for any claim of physical confirmation:
 
 ## Current stop rule
 
-C1.5 is the current release node. Do not continue adding numerical methods
-indefinitely without a scope decision. The next step requires an explicit
-choice among:
+D0 is the current release node. The next research step is R1: select one
+recent condensed-matter/magnetism preprint and run the paper-to-library
+reproduction loop. Do not add a speculative model, a new numerical method, or
+an English human surface without an explicit scope decision.
 
-1. M2b.2 global product states and energy additivity;
-2. N3.3 demagnetization, shape anisotropy, or a 2D micromagnetics benchmark;
-3. agent source review for mechanisms;
-4. the full E1 edition, only with explicit authorization.
-
-Until such a choice, the C1.5 release remains frozen; English content remains
-frozen as a derivative artifact. Mechanism source review remains `pending`;
-`proved`, numerical `passed`, and reproduction `quantitative` must not be
-promoted to `confirmed`.
+C1 textbook base remains frozen at the minimal readable state. Mechanism source
+review remains `pending`; `proved`, numerical `passed`, reproduction
+`quantitative`, and agent `reviewed` must not be promoted to `confirmed`.

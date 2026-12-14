@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **C1 Part III — SSH symmetry, zero modes, and dimer decomposition, v0.33.0**.
+Current release node: **Research-library D0 — top design, taxonomy, and reproduction SOP v0.1, v0.34.0**.
 The formal M2b.1 node remains v0.21.1. Two target numerical sources are
 reviewed by Agent Alice; mechanisms and other source cards remain pending. The
 public site is C1-only with an English project portal. The full English human
@@ -533,6 +533,14 @@ geometry. The target source is reviewed by Agent Alice; background references ar
 The human-edition outline is in `docs/WRITING_OUTLINE_v0.1_20261213.md` (frozen v0.1). It is a reading order over the existing fact layer, not a new fact layer. It proposes 7 parts / 20 chapters, a standard chapter template, five problem sets, and a paper-reproduction capstone.
 
 The C1 implementation is live at `/formal/zh/part-1/`, `/formal/zh/part-2/`, and `/formal/zh/part-3/`: Part I covers spins and finite systems; Part II covers Fock space and SSH second quantization; Part III covers the SSH chain, chiral symmetry, zero modes, and dimer Fock blocks. The public site is built from SQLite, with a stable English project portal and no English human edition pages. The English `/formal/book/` source artifact is frozen but not published. The design freeze, its v1.1 route clarification, and the incident record are in `docs/DESIGN_FREEZE_v1.0_20261214.md`, `docs/DESIGN_FREEZE_v1.1_20261214.md`, and `docs/INCIDENT_2026-12-14_E1_ENGLISH.md`.
+
+Research-library design and SOP:
+
+- `docs/design/README.md`
+- `docs/design/RESEARCH_LIBRARY_TOP_DESIGN_v0.1.md`
+- `docs/design/FRONTIER_TAXONOMY_v0.1.md`
+- `docs/sop/FRONTIER_REPRODUCTION_SOP_v0.1.md`
+- `docs/sop/CHANGELOG.md`
 
 Supporting documents:
 
