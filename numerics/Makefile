@@ -1,6 +1,6 @@
 PYTHON ?= .venv/bin/python
 
-.PHONY: venv test run run-dmrg run-llg run-co run-spin run-fock run-ssh-lab
+.PHONY: venv test run run-dmrg run-llg run-co run-spin run-fock run-ssh-lab run-dice-magnon
 
 venv:
 	./bootstrap.sh
@@ -28,3 +28,6 @@ run-fock: venv
 
 run-ssh-lab: venv
 	PYTHONPATH=. $(PYTHON) -m ssh_chain_lab.spectrum
+
+run-dice-magnon: venv
+	PYTHONPATH=. $(PYTHON) -m dice_magnon.run --config dice_magnon/configs/dice_magnon.json

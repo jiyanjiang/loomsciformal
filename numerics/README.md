@@ -139,3 +139,21 @@ This is a teaching lab, not a numerical claim. It diagonalizes the six-site
 open SSH chain at `v = 0` and `v = 0.25`, checks the chiral residual, counts
 single-particle zero modes, checks their edge localization, and prints the
 four eigenvalues of the local dimer Fock block.
+
+## R2a: dice-lattice Kitaev magnet magnon Chern numbers
+
+Run:
+
+```bash
+cd numerics
+make run-dice-magnon
+```
+
+This constructs the six-mode bosonic Bogoliubov Hamiltonian from
+arXiv:2612.09703v1 Eq. (6)-(7), evaluates the Berry curvature Eq. (10) on
+periodic momentum meshes, and integrates the three positive-band Chern
+numbers Eq. (11). It also runs a gauge-invariant FHS link-variable
+cross-check with metric-normalized overlaps. The bounded target is the ordered
+tuple `(2, -3, 1)` at `J=0`, `(K, Gamma, Gamma_prime)/E0 = (0, 0.8570,
+-0.5153)`, `hbar = 8`; the run records mesh convergence and band-gap
+diagnostics.

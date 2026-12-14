@@ -1,0 +1,17 @@
+{
+  "model_id": "dice-magnon-chern",
+  "claim_ids": [
+    "claim-dice-magnon-chern-numbers"
+  ],
+  "params": {
+    "J": 0.0,
+    "K": 0.0,
+    "Gamma": 0.857,
+    "Gamma_prime": -0.5153,
+    "hbar": 8.0
+  },
+  "meshes": [12, 18, 24, 32, 48],
+  "target_chern": [2, -3, 1],
+  "tolerance": 0.05,
+  "fhs_mesh": 24
+}
