@@ -10,6 +10,10 @@ Current records:
   target lock.
 - `R1A_2_3_INTAKE_2026-12-14.md` — five-paper PDF intake, local notation
   subsystems, and notation impact reports.
+- `R1B_2608.11021_REPRODUCTION_2026-12-14.md` — R1b reproduction and notation
+  fusion for arXiv:2608.11021.
+- `R2_2612.09703_EVALUATION_2026-12-14.md` — R2 candidate assessment and
+  planned v0.1.2 notation fusion.
 
 Rules:
 

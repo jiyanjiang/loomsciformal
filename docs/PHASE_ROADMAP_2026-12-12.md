@@ -342,12 +342,13 @@ The following are release blockers for any claim of physical confirmation:
 
 ## Current stop rule
 
-R1b is the current release node. R1 is complete: one recent preprint source
-was reproduced, reviewed, fused into notation v0.1.1, and added to the library.
-The next step is an explicit R2 decision: choose the next paper/target (for
-example `2612.09703` or `2611.37172`) and repeat the loop. Do not add a
-speculative model, a new numerical method, or an English human surface without
-an explicit scope decision.
+R1b remains the current release node. R1 is complete; the R2 candidate
+`2612.09703` has been evaluated and accepted (medium cost, bounded target
+`(C1,C2,C3)=(2,-3,1)`), with an additive notation fusion planned for
+`v0.1.2`. The next execution step is R2a: apply the planned fusion and run the
+dice-lattice BdG/Chern reproduction. Do not add a speculative model, a new
+numerical method, or an English human surface without an explicit scope
+decision.
 
 C1 textbook base remains frozen at the minimal readable state. Notation is an
 open, versioned mother subsystem; no symbol is frozen merely because v0.1.0

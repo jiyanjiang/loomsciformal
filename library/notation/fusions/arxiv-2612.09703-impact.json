@@ -232,5 +232,7 @@
     "summary": "Good finite-size momentum-space calculation (3-band BdG Berry curvature) with clear integer target (2,-3,1). Notational collisions are serious: K vs anisotropy, Gamma vs chiral operator, C_n vs particle-hole C, k vs particle-number sector. No fusion until collisions resolved globally.",
     "not_applied": true
   },
-  "rollback": "impact only; mother unchanged; no migration commit"
+  "rollback": "impact only; mother unchanged; no migration commit",
+  "planned_fusion_version": "v0.1.2",
+  "planned_fusion_note": "Additive-only planned fusion: keep mother K (anisotropy), Gamma (chiral), C (particle-hole), k (particle sector); add distinct domain symbols K_K, Gamma_od, Gamma_od_prime, mathcal C_n, bold k, h_Z, E_0, T. No existing symbol redefinition; patch bump if selected."
 }
