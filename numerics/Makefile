@@ -1,6 +1,6 @@
 PYTHON ?= .venv/bin/python
 
-.PHONY: venv test run run-dmrg run-llg run-co run-spin run-fock
+.PHONY: venv test run run-dmrg run-llg run-co run-spin run-fock run-ssh-lab
 
 venv:
 	./bootstrap.sh
@@ -25,3 +25,6 @@ run-spin: venv
 
 run-fock: venv
 	PYTHONPATH=. $(PYTHON) -m fock_space.car
+
+run-ssh-lab: venv
+	PYTHONPATH=. $(PYTHON) -m ssh_chain_lab.spectrum

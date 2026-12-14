@@ -108,7 +108,8 @@ Rules:
 - Chinese mechanism cards, status page, reference page, and numerical pages.
 - MathJax supports `$...$`, `$$...$$`, `\(...\)`, and `\[...\]`.
 - Long Lean declaration lists scroll inside their cards.
-- C1 Part I teaching layer is at `/formal/zh/part-1/`.
+- C1 Parts I, II, and III teaching layers are at `/formal/zh/part-1/`,
+  `/formal/zh/part-2/`, and `/formal/zh/part-3/`.
 - Chinese pages are generated from the fact layer and Chinese overlays.
 
 ### 3.5 Feedback and community
@@ -145,6 +146,7 @@ Rules:
 | Chinese human edition | live | `/formal/zh/` |
 | C1 Part I teaching layer | live | `/formal/zh/part-1/` |
 | C1 Part II teaching layer | live | `/formal/zh/part-2/` |
+| C1 Part III teaching layer | live | `/formal/zh/part-3/` |
 | Agent contract | live | `llms.txt`, `data/en/**` |
 | GitHub feedback | live | Issues, Discussions, templates |
 | Static release pipeline | live | CI verify/release, GitHub Releases |
@@ -153,7 +155,7 @@ Rules:
 | Fact export from DB | implemented | deterministic JSON export in `dist/fact_layer/` |
 | Export parity | implemented | entity-level parity report; byte-level still pending |
 | Renderer from DB | implemented | C1 pages built from SQLite |
-| C1-only public site | implemented | 59 pages, no English human routes |
+| C1-only public site | implemented | 62 pages, no English human routes |
 | Project portal | implemented | English intro, Chinese entry, English disabled |
 | English human edition | not authorized | future, last step |
 

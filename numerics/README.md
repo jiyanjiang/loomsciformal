@@ -124,3 +124,18 @@ make run-fock
 This is a teaching lab, not a numerical claim. It builds the occupation basis,
 checks the CAR, and compares the one-particle sector of the SSH Fock
 Hamiltonian with the single-particle SSH spectrum.
+
+
+## C1 Part III lab: SSH symmetry, zero modes, and dimer blocks
+
+Run:
+
+```bash
+cd numerics
+make run-ssh-lab
+```
+
+This is a teaching lab, not a numerical claim. It diagonalizes the six-site
+open SSH chain at `v = 0` and `v = 0.25`, checks the chiral residual, counts
+single-particle zero modes, checks their edge localization, and prints the
+four eigenvalues of the local dimer Fock block.

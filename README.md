@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **Agent-first source review, v0.32.0**.
+Current release node: **C1 Part III — SSH symmetry, zero modes, and dimer decomposition, v0.33.0**.
 The formal M2b.1 node remains v0.21.1. Two target numerical sources are
 reviewed by Agent Alice; mechanisms and other source cards remain pending. The
 public site is C1-only with an English project portal. The full English human
@@ -11,7 +11,7 @@ edition remains future work.
 
 - English is the canonical content language.
 - The Chinese human edition is built under `/formal/zh/`.
-- The C1 Chinese Part I teaching layer is built at `/formal/zh/part-1/`.
+- The C1 Chinese teaching layers are built at `/formal/zh/part-1/`, `/formal/zh/part-2/`, and `/formal/zh/part-3/`.
 - The English E1 Part I source artifact is frozen, but it is not published as a public route in this phase.
 - Lean 4.12.0 and Mathlib `v4.12.0` are installed locally.
 - `lean/LoomSciPhys/Spin.lean` contains definitions and kernel-checked proofs for the six `cm-spin` theorem statements.
@@ -42,6 +42,7 @@ content/en/references.json   Shared reference keys
 content/zh/condensed-matter/ C1 Chinese translation overlays by section/block ID
 content/zh/part-1/           C1 Part I teaching layer
 content/zh/part-2/           C1 Part II teaching layer
+content/zh/part-3/           C1 Part III teaching layer
 data/en/                     Generated English agent data
 data/facts/                  Language-neutral fact export
 library/                     Numerical models, claims, runs, reproductions
@@ -527,11 +528,11 @@ demagnetization, saturation magnetization, finite temperature, or a device
 geometry. The target source is reviewed by Agent Alice; background references are metadata-audited.
 
 
-## Writing system, C1 Part I, and frozen E1 pilot
+## Writing system, C1 Parts I–III, and frozen E1 pilot
 
 The human-edition outline is in `docs/WRITING_OUTLINE_v0.1_20261213.md` (frozen v0.1). It is a reading order over the existing fact layer, not a new fact layer. It proposes 7 parts / 20 chapters, a standard chapter template, five problem sets, and a paper-reproduction capstone.
 
-The C1 implementation is live at `/formal/zh/part-1/` and `/formal/zh/part-2/`: Part I covers spins and finite systems; Part II covers Fock space and SSH second quantization. The public site is built from SQLite, with a stable English project portal and no English human edition pages. The English `/formal/book/` source artifact is frozen but not published. The design freeze and incident record are in `docs/DESIGN_FREEZE_v1.0_20261214.md` and `docs/INCIDENT_2026-12-14_E1_ENGLISH.md`.
+The C1 implementation is live at `/formal/zh/part-1/`, `/formal/zh/part-2/`, and `/formal/zh/part-3/`: Part I covers spins and finite systems; Part II covers Fock space and SSH second quantization; Part III covers the SSH chain, chiral symmetry, zero modes, and dimer Fock blocks. The public site is built from SQLite, with a stable English project portal and no English human edition pages. The English `/formal/book/` source artifact is frozen but not published. The design freeze, its v1.1 route clarification, and the incident record are in `docs/DESIGN_FREEZE_v1.0_20261214.md`, `docs/DESIGN_FREEZE_v1.1_20261214.md`, and `docs/INCIDENT_2026-12-14_E1_ENGLISH.md`.
 
 Supporting documents:
 

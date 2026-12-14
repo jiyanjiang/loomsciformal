@@ -2,7 +2,7 @@
 
 Date: 2026-12-14
 Scope: human reading layer, current Chinese edition.
-Status: first implementation in v0.31.0; dedicated navigation-edge table remains future work.
+Status: first implementation in v0.31.0; sectioned part hubs and simplified card intros in v0.33.0; dedicated navigation-edge table remains future work.
 
 ## 1. Decision
 

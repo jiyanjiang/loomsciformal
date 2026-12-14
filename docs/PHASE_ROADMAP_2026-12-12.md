@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **Agent-first source review, v0.32.0**.
+Current release node: **C1 Part III — SSH symmetry, zero modes, and dimer decomposition, v0.33.0**.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -49,9 +49,10 @@ Classical.choice
 Quot.sound
 ```
 
-C1 Chinese human edition and E0 agent data are live. The C1 Part I teaching
-layer is live at `/formal/zh/part-1/`. The public site is now generated from
-SQLite and contains only C1 human pages plus the English project portal. The
+C1 Chinese human edition and E0 agent data are live. The C1 teaching layers are
+live at `/formal/zh/part-1/`, `/formal/zh/part-2/`, and `/formal/zh/part-3/`.
+The public site is now generated from SQLite and contains only C1 human pages
+plus the English project portal. The
 English `/formal/book/` source artifact is frozen but not published.
 
 ## Milestone M2 — tensor-product many-body spectrum
@@ -220,7 +221,7 @@ and `reproduction_status: quantitative` are not `confirmed`.
 - source-review sign-off packet prepared and signed by Agent Alice for the two
 target sources; mechanisms remain pending.
 
-### C1.4 — Agent-first source review (current node, v0.32.0)
+### C1.4 — Agent-first source review (v0.32.0)
 
 - append-only source review events;
 - Alice (agent) reviewed the two target sources;
@@ -228,6 +229,17 @@ target sources; mechanisms remain pending.
 - claim-level source review is aggregated from target sources;
 - background references are metadata-audited, not blockers;
 - human review remains optional governance.
+
+### C1.5 — Part III SSH chain, symmetry, zero modes, dimer decomposition (current node, v0.33.0)
+
+- C1 Part III reader at `/formal/zh/part-3/`;
+- 15 SSH chapters grouped into three sections;
+- 习题集 3 and 实验 3;
+- `numerics/ssh_chain_lab/spectrum.py` teaching lab, not a numerical claim;
+- Part II chapter cards show `第二部分`; resource pages return to the correct part;
+- Part III chapter cards show `第三部分`;
+- no new fact IDs, claims, runs, or status promotions;
+- mechanism source review remains `pending`.
 
 ### P0 — database-first fact layer (started, not cut over)
 
@@ -284,17 +296,16 @@ The following are release blockers for any claim of physical confirmation:
 
 ## Current stop rule
 
-C1.4 is the current release node. Do not continue adding numerical methods
+C1.5 is the current release node. Do not continue adding numerical methods
 indefinitely without a scope decision. The next step requires an explicit
 choice among:
 
-1. C1 Part III (symmetry, zero modes, dimer decomposition);
-2. M2b.2 global product states and energy additivity;
-3. N3.3 demagnetization, shape anisotropy, or a 2D micromagnetics benchmark;
-4. agent source review for mechanisms and the full E1 edition.
+1. M2b.2 global product states and energy additivity;
+2. N3.3 demagnetization, shape anisotropy, or a 2D micromagnetics benchmark;
+3. agent source review for mechanisms;
+4. the full E1 edition, only with explicit authorization.
 
-Until such a choice, the C1.4 release remains frozen; English content remains
-frozen as a derivative artifact. Mechanism source review remains
-`pending` for mechanisms; `proved`, numerical `passed`, and reproduction
-`quantitative` must
-not be promoted to `confirmed`.
+Until such a choice, the C1.5 release remains frozen; English content remains
+frozen as a derivative artifact. Mechanism source review remains `pending`;
+`proved`, numerical `passed`, and reproduction `quantitative` must not be
+promoted to `confirmed`.

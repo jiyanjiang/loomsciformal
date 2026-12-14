@@ -33,7 +33,7 @@ ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.32.0"
+SITE_VERSION = "v0.33.0"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -163,6 +163,58 @@ READING_PARTS = {
         "title": "第二部分 — 费米子与 Fock 空间",
         "chapter_ids": ["cm-fock-car", "cm-fock-n", "cm-ssh-second-quantized"],
         "resources": [("problem-set-2", "习题集 2"), ("lab-2", "实验 2")],
+    },
+    "part-3": {
+        "label": "第三部分",
+        "title": "第三部分 — SSH 链：对称性、零模与二聚体分解",
+        "chapter_ids": [
+            "cm-ssh",
+            "cm-ssh-many-body",
+            "cm-ssh-chiral",
+            "cm-ssh-spectrum",
+            "cm-ssh-six",
+            "cm-ssh-chain",
+            "cm-ssh-chain-chiral",
+            "cm-ssh-chain-spectrum",
+            "cm-ssh-chain-zero-modes",
+            "cm-ssh-chain-dimer-spectrum",
+            "cm-ssh-chain-fock-dimer",
+            "cm-ssh-chain-fock-dimer-block",
+            "cm-ssh-chain-global-zero",
+            "cm-ssh-chain-local-block",
+            "cm-ssh-chain-decomposition",
+        ],
+        "sections": [
+            (
+                "ssh-foundations",
+                "SSH 开链与多体结构",
+                ["cm-ssh", "cm-ssh-many-body", "cm-ssh-chiral", "cm-ssh-spectrum"],
+            ),
+            (
+                "ssh-unified",
+                "统一偶数长度链：对称性、谱与零模",
+                [
+                    "cm-ssh-six",
+                    "cm-ssh-chain",
+                    "cm-ssh-chain-chiral",
+                    "cm-ssh-chain-spectrum",
+                    "cm-ssh-chain-zero-modes",
+                ],
+            ),
+            (
+                "ssh-dimer",
+                "二聚体分解、Fock 块与可加性",
+                [
+                    "cm-ssh-chain-dimer-spectrum",
+                    "cm-ssh-chain-fock-dimer",
+                    "cm-ssh-chain-fock-dimer-block",
+                    "cm-ssh-chain-global-zero",
+                    "cm-ssh-chain-local-block",
+                    "cm-ssh-chain-decomposition",
+                ],
+            ),
+        ],
+        "resources": [("problem-set-3", "习题集 3"), ("lab-3", "实验 3")],
     },
 }
 
@@ -1843,6 +1895,89 @@ def render_zh_part_two_index(
     return page_shell(title, lead, body, lang="zh-CN")
 
 
+def render_zh_part_three_index(
+    data: dict[str, Any],
+    overlays: dict[str, dict[str, Any]],
+    editorial_pages: dict[str, dict[str, Any]] | None = None,
+) -> str:
+    part = READING_PARTS["part-3"]
+    chapters = [
+        data["chapters"][chapter_id]
+        for chapter_id in part["chapter_ids"]
+        if chapter_id in data["chapters"]
+    ]
+    stored = (editorial_pages or {}).get("zh-part-3-overview")
+    if stored:
+        title = stored["title"]
+        lead = stored["lead"]
+        overview_body = stored["body_markdown"]
+    else:
+        overview_meta, overview_body = load_zh_part_page("overview", "part-3")
+        title = overview_meta.get("title", part["title"])
+        lead = overview_meta.get("lead", "")
+    sections_html = []
+    for anchor, heading, chapter_ids in part["sections"]:
+        section_cards = "".join(
+            chapter_card_zh(data["chapters"][chapter_id], data, overlays)
+            for chapter_id in chapter_ids
+            if chapter_id in data["chapters"]
+        )
+        sections_html.append(
+            f'''<section class="formal-section" id="{html.escape(anchor)}">
+    <div class="formal-section-head"><h2>{html.escape(heading)}</h2><span>{len(chapter_ids)} 章</span></div>
+    <div class="formal-chapter-grid">{section_cards}</div>
+  </section>'''
+        )
+    body = f"""
+{page_header(
+    "C1 中文阅读版 · 第三部分",
+    title,
+    lead,
+    [f"{len(chapters)} 章", "习题集 3", "实验 3"],
+)}
+<main class="formal-main">
+  <div class="formal-note">
+    <strong>C1 中文优先。</strong> 本部分从 SSH 开链走到统一偶数长度链，再把手征对称性、零模计数和二聚体 Fock 块连成一条有限维阅读路径。事实层只有一套，页面与教学实验使用同一组 ID。
+  </div>
+  <div class="formal-prose formal-book-prose">{render_markdown(overview_body)}</div>
+  {''.join(sections_html)}
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>练习与代码</h2><span>C1 教学层</span></div>
+    <div class="formal-chapter-grid">
+      <a class="formal-chapter-card" href="/formal/zh/part-3/problem-set-3/">
+        <div class="formal-card-top"><span>习题集 3</span><span>C1 中文</span></div>
+        <h3>SSH 链、对称性、零模与二聚体分解</h3>
+        <p>手征配对、零模计数、二聚体 Fock 块与证据边界。</p>
+        <div class="formal-card-stats"><span>5 个问题</span><span>三层难度</span><span>提示</span></div>
+      </a>
+      <a class="formal-chapter-card" href="/formal/zh/part-3/lab-3/">
+        <div class="formal-card-top"><span>实验 3</span><span>教学实验</span></div>
+        <h3>SSH 链的谱、零模与手征检查</h3>
+        <p>运行六格点谱、手征残差、零模计数和局域 Fock 块实验。</p>
+        <div class="formal-card-stats"><span>6 个格点</span><span>64 个 Fock 态</span><span>不是 claim</span></div>
+      </a>
+    </div>
+  </section>
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>本部分检验什么</h2>
+      <ul class="formal-list">
+        <li>手征残差和谱配对是否在有限矩阵中成立；</li>
+        <li>零模计数和边缘局域化是否一致；</li>
+        <li>二聚体谱与局域 Fock 块是否分清单粒子和多体；</li>
+        <li>教学实验是否明确不冒充 numerical claim。</li>
+      </ul>
+    </div>
+    <div class="formal-callout">
+      <b>边界</b>
+      <p>本部分不建立热力学极限、绕数或体-边对应，也不声称所有全局乘积态的张量积分解和能量可加性已经证明；机制来源审阅仍为 pending。</p>
+    </div>
+  </section>
+</main>
+"""
+    return page_shell(title, lead, body, lang="zh-CN")
+
+
 def render_zh_navigation(chapter: dict[str, Any], data: dict[str, Any], overlays: dict[str, dict[str, Any]]) -> str:
     chapters = sorted(
         data["chapters"].values(),
@@ -1927,6 +2062,25 @@ def render_zh_navigation(chapter: dict[str, Any], data: dict[str, Any], overlays
             "/formal/zh/part-2/lab-2/",
             "实验 2",
             "Fock 空间与 SSH 二次量子化",
+            "一段可运行的教学代码",
+        )
+    elif part_key == "part-3":
+        add_card(
+            "/formal/zh/part-3/",
+            "第三部分",
+            "SSH 链：对称性、零模与二聚体分解",
+            "从开链到二聚体 Fock 块",
+        )
+        add_card(
+            "/formal/zh/part-3/problem-set-3/",
+            "习题集 3",
+            "SSH 链、对称性、零模与二聚体分解",
+            "手征、零模与块谱练习",
+        )
+        add_card(
+            "/formal/zh/part-3/lab-3/",
+            "实验 3",
+            "SSH 链的谱、零模与手征检查",
             "一段可运行的教学代码",
         )
     add_card(
@@ -2579,7 +2733,12 @@ def render_zh_home(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) ->
     <p><a class="formal-button" href="/formal/zh/part-2/">进入第二部分阅读版 →</a></p>
   </section>
   <section class="formal-section">
-    <div class="formal-section-head"><h2>阅读路径</h2><span>自旋 → 二聚体 → 三角形</span></div>
+    <div class="formal-section-head"><h2>第三部分教学层</h2><span>SSH / Symmetry</span></div>
+    <p>从 SSH 开链走到统一偶数长度链，再检查手征对称性、零模计数和二聚体 Fock 块，配习题集 3 和实验 3。</p>
+    <p><a class="formal-button" href="/formal/zh/part-3/">进入第三部分阅读版 →</a></p>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>阅读路径</h2><span>自旋 → Fock → SSH</span></div>
     <div class="formal-chapter-grid">{cards}</div>
   </section>
   <section class="formal-section formal-two-col">
@@ -2643,9 +2802,10 @@ def render_zh_chapter_index(data: dict[str, Any], overlays: dict[str, dict[str, 
 )}
 <main class="formal-main">
   <div class="formal-note">
-    <strong>中文教学层。</strong> 第一部分：自旋与有限系统；第二部分：费米子与 Fock 空间。
+    <strong>中文教学层。</strong> 第一部分：自旋与有限系统；第二部分：费米子与 Fock 空间；第三部分：SSH 链的对称性、零模与二聚体分解。
     <a href="/formal/zh/part-1/">第一部分 →</a>
     <a href="/formal/zh/part-2/">第二部分 →</a>
+    <a href="/formal/zh/part-3/">第三部分 →</a>
   </div>
   <div class="formal-chapter-grid">{cards}</div>
   <section class="formal-section"><a class="formal-button" href="/formal/zh/">← 返回中文首页</a></section>
@@ -3335,44 +3495,31 @@ def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
     # C1 Chinese human edition only.
     zh = out / "zh"
     write_page(zh / "index.html", render_zh_home(data, overlays))
-    write_page(
-        zh / "part-1" / "index.html",
-        render_zh_part_index(data, overlays, editorial_pages),
-    )
-    for part_slug in ("problem-set-1", "lab-1"):
-        stored = editorial_pages.get(f"zh-part-1-{part_slug}")
-        if stored:
-            part_meta = {
-                "title": stored["title"],
-                "lead": stored["lead"],
-                "kicker": (stored.get("meta") or {}).get("kicker", "C1 中文阅读版"),
-            }
-            part_body = stored["body_markdown"]
-        else:
-            part_meta, part_body = load_zh_part_page(part_slug)
+    part_renderers = {
+        "part-1": render_zh_part_index,
+        "part-2": render_zh_part_two_index,
+        "part-3": render_zh_part_three_index,
+    }
+    for part_key, part in READING_PARTS.items():
         write_page(
-            zh / "part-1" / part_slug / "index.html",
-            render_zh_part_page(part_meta, part_body, part="part-1"),
+            zh / part_key / "index.html",
+            part_renderers[part_key](data, overlays, editorial_pages),
         )
-    write_page(
-        zh / "part-2" / "index.html",
-        render_zh_part_two_index(data, overlays, editorial_pages),
-    )
-    for part_slug in ("problem-set-2", "lab-2"):
-        stored = editorial_pages.get(f"zh-part-2-{part_slug}")
-        if stored:
-            part_meta = {
-                "title": stored["title"],
-                "lead": stored["lead"],
-                "kicker": (stored.get("meta") or {}).get("kicker", "C1 中文阅读版"),
-            }
-            part_body = stored["body_markdown"]
-        else:
-            part_meta, part_body = load_zh_part_page(part_slug, "part-2")
-        write_page(
-            zh / "part-2" / part_slug / "index.html",
-            render_zh_part_page(part_meta, part_body, part="part-2"),
-        )
+        for part_slug, _label in part["resources"]:
+            stored = editorial_pages.get(f"zh-{part_key}-{part_slug}")
+            if stored:
+                part_meta = {
+                    "title": stored["title"],
+                    "lead": stored["lead"],
+                    "kicker": (stored.get("meta") or {}).get("kicker", "C1 中文阅读版"),
+                }
+                part_body = stored["body_markdown"]
+            else:
+                part_meta, part_body = load_zh_part_page(part_slug, part_key)
+            write_page(
+                zh / part_key / part_slug / "index.html",
+                render_zh_part_page(part_meta, part_body, part=part_key),
+            )
     write_page(zh / "condensed-matter" / "index.html", render_zh_chapter_index(data, overlays))
     for chapter in data["chapters"].values():
         write_page(
