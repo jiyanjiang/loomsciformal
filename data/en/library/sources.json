@@ -3,6 +3,40 @@
   "schema": "loomsci.sources.v1",
   "sources": [
     {
+      "abstract": "The authors study the [111]-polarized dice-lattice J-K-Gamma-Gamma' spin model in linear spin-wave theory, identify five magnon Chern sectors, and analyze flat-band constraints and transverse responses. The representative sector IV point has ordered positive-energy Chern tuple (C1, C2, C3) = (2, -3, 1).",
+      "authors": [
+        "Houlin Li",
+        "Zhongfu Hou",
+        "Qiang Luo"
+      ],
+      "identifiers": {
+        "arxiv_id": "2612.09703"
+      },
+      "license": "arXiv preprint; source card only, full text not redistributed",
+      "notes": "arXiv:2612.09703v1. Primary R2 target reviewed; K0 readiness gate decision after knowledge cards is footnote. Technical audit passed 2026-12-14; Reviewed by Agent Alice 2026-12-14.",
+      "review_report": "reports/source_review/li-2026-dice-magnon/2026-12-14-agent-review.md",
+      "review_report_sha256": "3a9ed574c0f8cf0c9b224eb1da3afd78809e8236c07ff9d2eb9f2f11bcc989ea",
+      "review_scope": "target",
+      "review_status": "reviewed",
+      "reviewed_at": "2026-12-14T00:00:00Z",
+      "reviewer_id": "Alice",
+      "reviewer_runtime": "DeepSeek V4.1 Flash 1017",
+      "reviewer_type": "agent",
+      "schema": "loomsci.source.v1",
+      "source_id": "li-2026-dice-magnon",
+      "source_type": "paper",
+      "technical_audit": {
+        "date": "2026-12-14",
+        "notes": "PDF equations (6)-(7), (10)-(11) and Figs. 3/5 target checked. R2a run reproduces ordered tuple (2,-3,1) at J=0, (K,Gamma,Gamma')/E0=(0,0.8570,-0.5153), hbar=8; direct gaps and middle-band width match paper diagnostics.",
+        "reviewer": "technical audit, not human sign-off",
+        "status": "passed",
+        "target": "Eq. (6)-(7), Eq. (10)-(11), Fig. 5 Sec. III C sector IV"
+      },
+      "title": "Magnon topology in dice-lattice Kitaev magnets: Flat-band constraints and distinct transverse responses",
+      "url": "https://arxiv.org/abs/2612.09703",
+      "year": 2026
+    },
+    {
       "abstract": "The micromagnetic exchange stiffness is a critical parameter in numerical modeling of magnetization dynamics. The authors evaluate temperature-dependent exchange stiffness parameters for HCP and FCC Co and use the Bloch domain-wall relation to estimate the zero-temperature domain-wall width for several ab initio parameterizations.",
       "authors": [
         "R. Moreno",

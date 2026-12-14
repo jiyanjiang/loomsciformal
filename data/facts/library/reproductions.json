@@ -21,6 +21,25 @@
     },
     {
       "claim_ids": [
+        "claim-dice-magnon-chern-numbers"
+      ],
+      "comparison": {
+        "kind": "paper_figure",
+        "metric": "max_abs_error",
+        "notes": "Integrate Eq. (10) Berry curvature over the Brillouin zone on periodic meshes up to 48x48; compare the ordered positive-band tuple with (2,-3,1), require zero sum, and cross-check with gauge-invariant FHS link variables using metric-normalized overlaps.",
+        "tolerance": 0.05
+      },
+      "reproduction_id": "rep-dice-magnon-chern-numbers",
+      "run_refs": [
+        "dice-magnon-9d0fc6a41e41"
+      ],
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "quantitative"
+    },
+    {
+      "claim_ids": [
         "claim-heisenberg-chain-ground-energy"
       ],
       "comparison": {

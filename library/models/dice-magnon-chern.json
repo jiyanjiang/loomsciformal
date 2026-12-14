@@ -1,0 +1,57 @@
+{
+  "schema": "loomsci.numerical.model.v1",
+  "model_id": "dice-magnon-chern",
+  "title": "Dice-lattice Kitaev magnet magnon Chern numbers",
+  "system_type": "quantum_lattice",
+  "degrees_of_freedom": "three-site dice-lattice unit cell (rim A, hub B, rim C) with six-mode Nambu spinor and three positive-energy magnon bands",
+  "boundary_conditions": "infinite bulk lattice; periodic Brillouin zone in momentum space",
+  "regime": "J=0; (K, Gamma, Gamma_prime)/E0 = (0, 0.8570, -0.5153); hbar = h/(E0 S) = 8; [111]-polarized state; a=1 in position vertices",
+  "parameters": [
+    {
+      "description": "Heisenberg exchange coupling, normalized by E0",
+      "kind": "real",
+      "name": "J",
+      "symbol": "J",
+      "unit": "E0"
+    },
+    {
+      "description": "Kitaev bond-directional exchange coupling, normalized by E0",
+      "kind": "real",
+      "name": "K",
+      "symbol": "K_K",
+      "unit": "E0"
+    },
+    {
+      "description": "symmetric off-diagonal exchange coupling, normalized by E0",
+      "kind": "real",
+      "name": "Gamma",
+      "symbol": "Gamma_od",
+      "unit": "E0"
+    },
+    {
+      "description": "second symmetric off-diagonal exchange coupling, normalized by E0",
+      "kind": "real",
+      "name": "Gamma_prime",
+      "symbol": "Gamma_od_prime",
+      "unit": "E0"
+    },
+    {
+      "description": "dimensionless Zeeman energy h/(E0 S)",
+      "kind": "real",
+      "name": "hbar",
+      "symbol": "h_Z / (E_0 S)",
+      "unit": "1"
+    }
+  ],
+  "approximations": [
+    "linear spin-wave theory / quadratic Holstein-Primakoff order",
+    "[111]-polarized ferromagnetic state",
+    "nearest-neighbor J-K-Gamma-Gamma-prime exchange",
+    "full six-mode bosonic Bogoliubov problem with paraunitary normalization"
+  ],
+  "formal_refs": [],
+  "source_refs": [
+    "li-2026-dice-magnon"
+  ],
+  "notes": "Finite-momentum 6x6 bosonic BdG model from arXiv:2612.09703 Eq. (6)-(7); Berry curvature Eq. (10) and Chern number Eq. (11)."
+}

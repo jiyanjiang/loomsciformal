@@ -1,6 +1,6 @@
 # LoomSci Formal — notation and dimension system
 
-Version: 0.1.1
+Version: 0.1.2
 Status: active
 Last updated: 2026-12-14
 
@@ -29,7 +29,7 @@ and its notation fusion has completed.
 
 ```text
 library/notation/
-  mother/versions/v0.1.1.json
+  mother/versions/v0.1.2.json
   mother/current.json
   mother/events.jsonl
   subsystems/_template.json
@@ -39,7 +39,7 @@ library/notation/
 
 Documentation:
 
-- `CANONICAL_NOTATION_v0.1.1.md` — human-readable snapshot;
+- `CANONICAL_NOTATION_v0.1.2.md` — human-readable snapshot;
 - `CHANGELOG.md` — notation version history;
 - `subsystems/<arxiv_id>.json` — paper-local maps (S_i);
 - `AUDIT_v0.1.0_2026-12-14.md` — M0 audit of the existing 21 chapters.

@@ -16,6 +16,8 @@ Current records:
   planned v0.1.2 notation fusion.
 - `K0_2612.09703_READINESS_GATE_2026-12-14.md` — K0 readiness gate,
   standard knowledge cards, chronological feed check, and post-card decision.
+- `R2A_2612.09703_REPRODUCTION_2026-12-14.md` — R2a reproduction brief,
+  dice-lattice BdG/Chern run, notation v0.1.2 fusion, and footnote decision.
 
 Rules:
 

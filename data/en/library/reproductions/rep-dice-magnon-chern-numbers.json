@@ -1,0 +1,28 @@
+{
+  "claim_ids": [
+    "claim-dice-magnon-chern-numbers"
+  ],
+  "comparison": {
+    "kind": "paper_figure",
+    "metric": "max_abs_error",
+    "notes": "Integrate Eq. (10) Berry curvature over the Brillouin zone on periodic meshes up to 48x48; compare the ordered positive-band tuple with (2,-3,1), require zero sum, and cross-check with gauge-invariant FHS link variables using metric-normalized overlaps.",
+    "tolerance": 0.05
+  },
+  "limitations": [
+    "single parameter point in sector IV only",
+    "no full phase diagram, flat-band manifolds, ribbon edge spectrum, thermal Hall, or spin Nernst",
+    "equation and value reproduction, not digitized figure reproduction",
+    "numerical agreement is not a Lean proof or physical confirmation"
+  ],
+  "reproduction_id": "rep-dice-magnon-chern-numbers",
+  "run_refs": [
+    "dice-magnon-9d0fc6a41e41"
+  ],
+  "schema": "loomsci.numerical.reproduction.v1",
+  "source_refs": [
+    "li-2026-dice-magnon"
+  ],
+  "status": "quantitative",
+  "target": "arXiv:2612.09703 Eq. (6)-(7), Eq. (10)-(11), and Fig. 5 / Sec. III C: ordered positive-energy magnon Chern tuple (C1,C2,C3)=(2,-3,1) at J=0, (K,Gamma,Gamma_prime)/E0=(0,0.8570,-0.5153), hbar=8.",
+  "title": "Dice-lattice Kitaev magnet magnon Chern tuple (2,-3,1)"
+}

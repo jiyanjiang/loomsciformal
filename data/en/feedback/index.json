@@ -20,6 +20,21 @@
         "zh": "/formal/zh/numerics/co-domain-wall/"
       }
     },
+    "claim-dice-magnon-chern-numbers": {
+      "claim_id": "claim-dice-magnon-chern-numbers",
+      "feedback_id": "claim-dice-magnon-chern-numbers",
+      "issue_title_prefix": "[Formal]",
+      "model_id": "dice-magnon-chern",
+      "run_ids": [
+        "dice-magnon-9d0fc6a41e41"
+      ],
+      "title": "Dice-lattice Kitaev magnet magnon Chern tuple (2,-3,1)",
+      "type": "numerical_claim",
+      "urls": {
+        "en": "/formal/data/en/library/claims/claim-dice-magnon-chern-numbers.json",
+        "zh": "/formal/zh/numerics/dice-magnon-chern-numbers/"
+      }
+    },
     "claim-heisenberg-chain-ground-energy": {
       "claim_id": "claim-heisenberg-chain-ground-energy",
       "feedback_id": "claim-heisenberg-chain-ground-energy",

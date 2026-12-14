@@ -1,0 +1,22 @@
+{
+  "checklist": {
+    "metadata": "passed",
+    "scope": "passed",
+    "target": "passed",
+    "values": "passed"
+  },
+  "created_at": "2026-12-14T00:00:00Z",
+  "decision": "passed",
+  "evidence_ref": "https://arxiv.org/abs/2612.09703",
+  "notes": "Primary Chern tuple (2,-3,1) reproduced on 48x48 mesh: max error 8.29e-5; FHS cross-check exact; direct/global gaps and middle bandwidth match paper diagnostics. Bounded sector IV target only.",
+  "report_path": "reports/source_review/li-2026-dice-magnon/2026-12-14-agent-review.md",
+  "report_sha256": "3a9ed574c0f8cf0c9b224eb1da3afd78809e8236c07ff9d2eb9f2f11bcc989ea",
+  "review_id": "review-li-2026-dice-magnon-2026-12-14-alice",
+  "review_scope": "target",
+  "reviewer_id": "Alice",
+  "reviewer_runtime": "DeepSeek V4.1 Flash 1017",
+  "reviewer_type": "agent",
+  "schema": "loomsci.source_review.v1",
+  "source_id": "li-2026-dice-magnon",
+  "target": "Eq. (6)-(7), Eq. (10)-(11), Fig. 5 Sec. III C sector IV (C1,C2,C3)=(2,-3,1)"
+}

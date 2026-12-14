@@ -1,0 +1,269 @@
+{
+  "arxiv_id": "2612.09703",
+  "at": "2026-12-14",
+  "changes": [
+    {
+      "change_type": "modify",
+      "impacted_files": [
+        "library/notation/mother/events.jsonl (future fusion)"
+      ],
+      "migration_note": "map paper K -> K_K; keep mother K unchanged.",
+      "paper_symbol": "K",
+      "proposed_latex": "K_{\\mathrm{K}}",
+      "proposed_symbol_id": "kitaev_exchange",
+      "reason": "paper K is Kitaev exchange; mother K is easy-axis anisotropy density"
+    },
+    {
+      "change_type": "modify",
+      "impacted_files": [
+        "library/notation/mother/events.jsonl (future fusion)"
+      ],
+      "migration_note": "map to subscripted offdiag symbols; never reuse mother Gamma.",
+      "paper_symbol": "Gamma, Gamma_prime",
+      "proposed_latex": "\\Gamma_{\\mathrm{od}}, \\Gamma'_{\\mathrm{od}}",
+      "proposed_symbol_id": "offdiag_exchange_gamma / offdiag_exchange_gamma_prime",
+      "reason": "paper Gamma/Gamma' are off-diagonal exchanges; mother Gamma is chiral operator"
+    },
+    {
+      "change_type": "modify",
+      "impacted_files": [],
+      "migration_note": "add mathcal C_n if fused; keep mother C.",
+      "paper_symbol": "C_n",
+      "proposed_latex": "\\mathcal{C}_n",
+      "proposed_symbol_id": "chern_number",
+      "reason": "paper C_n is a Chern number; mother C is particle-hole map"
+    },
+    {
+      "change_type": "add",
+      "impacted_files": [],
+      "migration_note": "bold momentum vector in reading.",
+      "paper_symbol": "k",
+      "proposed_latex": "\\mathbf{k}",
+      "proposed_symbol_id": "crystal_momentum",
+      "reason": "paper k is momentum; mother k is particle-number sector label"
+    },
+    {
+      "change_type": "add",
+      "impacted_files": [],
+      "migration_note": "resolve with other papers at fusion.",
+      "paper_symbol": "h",
+      "proposed_latex": "h_{\\mathrm{Z}}",
+      "proposed_symbol_id": "zeeman_energy",
+      "reason": "paper h is Zeeman energy; may collide with paper2/3 h candidates"
+    },
+    {
+      "change_type": "add",
+      "impacted_files": [],
+      "migration_note": "add provisional if thermal transport content is added.",
+      "paper_symbol": "T",
+      "proposed_latex": "T",
+      "proposed_symbol_id": "temperature",
+      "reason": "paper T is temperature; does not collide with drive period if subscripted"
+    },
+    {
+      "change_type": "add",
+      "impacted_files": [],
+      "migration_note": "add provisional if fused.",
+      "paper_symbol": "E_0",
+      "proposed_latex": "E_0",
+      "proposed_symbol_id": "exchange_energy_scale",
+      "reason": "exchange normalization scale"
+    },
+    {
+      "change_type": "alias",
+      "impacted_files": [],
+      "migration_note": "resolve with 2608.11021 at fusion.",
+      "paper_symbol": "a, N_c",
+      "proposed_latex": "a / N_c",
+      "proposed_symbol_id": "lattice_spacing / unit_cell_count",
+      "reason": "reuse proposals from 2608.11021"
+    },
+    {
+      "change_type": "alias",
+      "impacted_files": [],
+      "migration_note": "none.",
+      "paper_symbol": "H, S_i, J",
+      "proposed_latex": "H / S_i / J",
+      "proposed_symbol_id": "hamiltonian / spin_operator / exchange_coupling",
+      "reason": "standard symbols"
+    },
+    {
+      "change_type": "no_change",
+      "impacted_files": [],
+      "migration_note": "local-only unless magnon section is added.",
+      "paper_symbol": "d_i, n_i, H_k, A_k, B_k, f_k, g_k, kappa_xy, Upsilon_xy, angles",
+      "proposed_latex": null,
+      "proposed_symbol_id": null,
+      "reason": "paper-local magnon/transport symbols"
+    }
+  ],
+  "deprecated_symbols": [],
+  "from_mother_version": "v0.1.1",
+  "fusion_id": "fusion-arxiv-2612.09703-v0.1.2",
+  "impact_only": false,
+  "impact_report": {
+    "applied": true,
+    "reproduction_run_id": "dice-magnon-9d0fc6a41e41",
+    "summary": "R2a fused arXiv:2612.09703 into mother v0.1.2 additively. Existing K (anisotropy), Gamma (chiral operator), C (particle-hole map), and k (particle sector) meanings remain untouched. Added K_K, Gamma_od, Gamma_od_prime, h_Z, E_0, mathbf{k}, mathcal{C}_n, and provisional T. Target (2,-3,1) reproduced; no old content migration required."
+  },
+  "new_mother_symbols": [
+    {
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "introduced_in": "v0.1.2",
+      "kind": "parameter",
+      "meaning": "Kitaev bond-directional exchange",
+      "proposed_latex": "K_{\\mathrm{K}}",
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "active",
+      "symbol_id": "kitaev_exchange"
+    },
+    {
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "introduced_in": "v0.1.2",
+      "kind": "parameter",
+      "meaning": "symmetric off-diagonal exchange Gamma",
+      "proposed_latex": "\\Gamma_{\\mathrm{od}}",
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "active",
+      "symbol_id": "offdiag_exchange_gamma"
+    },
+    {
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "introduced_in": "v0.1.2",
+      "kind": "parameter",
+      "meaning": "second symmetric off-diagonal exchange Gamma prime",
+      "proposed_latex": "\\Gamma'_{\\mathrm{od}}",
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "active",
+      "symbol_id": "offdiag_exchange_gamma_prime"
+    },
+    {
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "introduced_in": "v0.1.2",
+      "kind": "parameter",
+      "meaning": "Zeeman energy scale",
+      "proposed_latex": "h_{\\mathrm{Z}}",
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "active",
+      "symbol_id": "zeeman_energy"
+    },
+    {
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "introduced_in": "v0.1.2",
+      "kind": "parameter",
+      "meaning": "exchange energy normalization scale",
+      "proposed_latex": "E_0",
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "active",
+      "symbol_id": "exchange_energy_scale"
+    },
+    {
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "introduced_in": "v0.1.2",
+      "kind": "index",
+      "meaning": "crystal momentum vector",
+      "proposed_latex": "\\mathbf{k}",
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "active",
+      "symbol_id": "crystal_momentum"
+    },
+    {
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "introduced_in": "v0.1.2",
+      "kind": "parameter",
+      "meaning": "Chern number of isolated band n",
+      "proposed_latex": "\\mathcal{C}_n",
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "active",
+      "symbol_id": "chern_number"
+    },
+    {
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 1
+      },
+      "introduced_in": "v0.1.2",
+      "kind": "parameter",
+      "meaning": "temperature",
+      "proposed_latex": "T",
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "provisional",
+      "symbol_id": "temperature"
+    }
+  ],
+  "reproduction_verdict": "reproduced_primary",
+  "rollback": "Restore library/notation/mother/current.json to v0.1.1, remove v0.1.2 from current, append no further events; all old content remains valid because changes are additive.",
+  "schema": "loomsci.notation.fusion.v1",
+  "status": "fused",
+  "subsystem_version": "arxiv-2612.09703",
+  "to_mother_version": "v0.1.2"
+}

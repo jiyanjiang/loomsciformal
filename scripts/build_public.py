@@ -33,7 +33,7 @@ ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.38.0"
+SITE_VERSION = "v0.39.0"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -1069,6 +1069,7 @@ def numerical_code_section(claim: dict[str, Any], runs: list[dict[str, Any]]) ->
         "claim-heisenberg-chain-ground-energy": ("heisenberg_dmrg", ["model.py", "dmrg.py", "run.py"], "dmrg.py"),
         "claim-llg-domain-wall": ("llg_domain_wall", ["model.py", "llg.py", "run.py"], "llg.py"),
         "claim-co-domain-wall": ("co_domain_wall", ["model.py", "llg.py", "run.py"], "model.py"),
+        "claim-dice-magnon-chern-numbers": ("dice_magnon", ["model.py", "run.py"], "model.py"),
     }
     if claim.get("claim_id") not in packages or not runs:
         return ""

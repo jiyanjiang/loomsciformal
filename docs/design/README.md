@@ -17,8 +17,8 @@ numerical claims, runs, sources, and statuses remain in the database and
 |---|---:|---|---|
 | `RESEARCH_LIBRARY_TOP_DESIGN_v0.3.0.md` | 0.3.0 | active | Goal, layers, notation core, research log, knowledge cards, feed, endpoint |
 | `FRONTIER_TAXONOMY_v0.1.0.md` | 0.1.0 | active | Condensed-matter and magnetism intake categories |
-| `../notation/README.md` | 0.1.0 | active | Mother/subsystem/fusion notation governance |
-| `../notation/CANONICAL_NOTATION_v0.1.1.md` | 0.1.1 | active | Canonical notation and dimension snapshot |
+| `../notation/README.md` | 0.1.2 | active | Mother/subsystem/fusion notation governance |
+| `../notation/CANONICAL_NOTATION_v0.1.2.md` | 0.1.2 | active | Canonical notation and dimension snapshot |
 | `../sop/FRONTIER_REPRODUCTION_SOP_v0.3.0.md` | 0.3.0 | active | Paper-to-library workflow including readiness gate, knowledge cards, research log, and fusion |
 | `../sop/CHANGELOG.md` | 0.3.0 | active | SOP change log |
 

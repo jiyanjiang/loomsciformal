@@ -1,0 +1,938 @@
+{
+  "dimension_basis": [
+    "M",
+    "L",
+    "T",
+    "I",
+    "Theta",
+    "N"
+  ],
+  "schema": "loomsci.notation.mother.v1",
+  "symbols": [
+    {
+      "aliases": [
+        "N_sites",
+        "N_modes"
+      ],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "finite systems",
+      "introduced_in": "v0.1.0",
+      "kind": "parameter",
+      "latex": "N",
+      "meaning": "number of single-particle modes or lattice sites",
+      "notes": "For the unified SSH chain, N = 2M + 2.",
+      "scope": "core",
+      "source_refs": [],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "mode_or_site_count",
+      "unit_conventions": "dimensionless count"
+    },
+    {
+      "aliases": [
+        "N_op"
+      ],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "fock space",
+      "introduced_in": "v0.1.0",
+      "kind": "operator",
+      "latex": "\\hat N",
+      "meaning": "total particle-number operator",
+      "notes": "Disambiguated from N in notation v0.1.0.",
+      "scope": "core",
+      "source_refs": [],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "particle_number_operator",
+      "unit_conventions": "dimensionless occupation number"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "ssh chain",
+      "introduced_in": "v0.1.0",
+      "kind": "parameter",
+      "latex": "M",
+      "meaning": "number of dimers in the unified even-length chain",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "dimers",
+      "unit_conventions": "dimensionless count"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "display_unit": "energy",
+      "domain": "quantum mechanics",
+      "introduced_in": "v0.1.0",
+      "kind": "operator",
+      "latex": "H",
+      "meaning": "Hamiltonian of the stated model",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "hamiltonian",
+      "unit_conventions": "natural units hbar=1 allowed"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "display_unit": "energy",
+      "domain": "fock space",
+      "introduced_in": "v0.1.0",
+      "kind": "operator",
+      "latex": "H_F",
+      "meaning": "Fock-space lift of the single-particle Hamiltonian",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "fock_hamiltonian",
+      "unit_conventions": "natural units hbar=1 allowed"
+    },
+    {
+      "aliases": [
+        "a_i"
+      ],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "fock space",
+      "introduced_in": "v0.1.0",
+      "kind": "operator",
+      "latex": "c_i",
+      "meaning": "fermionic annihilation operator in mode i",
+      "notes": "Legacy chapters use a_i in Fock CAR chapters; alias must be mapped during fusion.",
+      "scope": "core",
+      "source_refs": [],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "annihilation",
+      "unit_conventions": "dimensionless"
+    },
+    {
+      "aliases": [
+        "a_i^\\dagger"
+      ],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "fock space",
+      "introduced_in": "v0.1.0",
+      "kind": "operator",
+      "latex": "c_i^\\dagger",
+      "meaning": "fermionic creation operator in mode i",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "creation",
+      "unit_conventions": "dimensionless"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "fock space",
+      "introduced_in": "v0.1.0",
+      "kind": "operator",
+      "latex": "n_i",
+      "meaning": "mode occupation operator",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "occupation",
+      "unit_conventions": "dimensionless"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "fock space",
+      "introduced_in": "v0.1.0",
+      "kind": "parameter",
+      "latex": "k",
+      "meaning": "particle-number sector label",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "particle_sector",
+      "unit_conventions": "dimensionless count"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "ssh chain",
+      "introduced_in": "v0.1.0",
+      "kind": "operator",
+      "latex": "\\Gamma",
+      "meaning": "single-particle chiral involution",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "chiral_operator",
+      "unit_conventions": "dimensionless"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "ssh chain",
+      "introduced_in": "v0.1.0",
+      "kind": "operator",
+      "latex": "U",
+      "meaning": "Fock-space chiral involution",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "fock_chiral_involution",
+      "unit_conventions": "dimensionless"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "ssh chain",
+      "introduced_in": "v0.1.0",
+      "kind": "operator",
+      "latex": "C",
+      "meaning": "antiunitary particle-hole map",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "particle_hole_map",
+      "unit_conventions": "dimensionless"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "fock space",
+      "introduced_in": "v0.1.0",
+      "kind": "state",
+      "latex": "|\\varnothing\\rangle",
+      "meaning": "Fock vacuum",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "vacuum_state",
+      "unit_conventions": "normalized state"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "fock space",
+      "introduced_in": "v0.1.0",
+      "kind": "state",
+      "latex": "|\\mathrm{full}\\rangle",
+      "meaning": "fully occupied state",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "full_state",
+      "unit_conventions": "normalized state"
+    },
+    {
+      "aliases": [
+        "t_outer"
+      ],
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "display_unit": "energy",
+      "domain": "ssh chain",
+      "introduced_in": "v0.1.0",
+      "kind": "parameter",
+      "latex": "v",
+      "meaning": "outer SSH hopping amplitude (constant or cell-dependent profile)",
+      "notes": "R1 fusion arXiv:2608.11021 allows v_r as a smooth profile; uniform v is the constant case. Alias t_outer.",
+      "scope": "core",
+      "source_refs": [
+        "su-schrieffer-heeger-1979"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "ssh_hopping_outer",
+      "unit_conventions": "natural units hbar=1 allowed"
+    },
+    {
+      "aliases": [
+        "t_dimer"
+      ],
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "display_unit": "energy",
+      "domain": "ssh chain",
+      "introduced_in": "v0.1.0",
+      "kind": "parameter",
+      "latex": "w",
+      "meaning": "intra-dimer SSH hopping amplitude (constant or cell-dependent profile)",
+      "notes": "R1 fusion arXiv:2608.11021 allows w_r as a smooth profile; uniform w is the constant case. Alias t_dimer.",
+      "scope": "core",
+      "source_refs": [
+        "su-schrieffer-heeger-1979"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "ssh_hopping_dimer",
+      "unit_conventions": "natural units hbar=1 allowed"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -1,
+        "Theta": 0
+      },
+      "display_unit": "action",
+      "domain": "spin",
+      "introduced_in": "v0.1.0",
+      "kind": "operator",
+      "latex": "S_i^\\alpha",
+      "meaning": "spin operator component on site i",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "spin_operator",
+      "unit_conventions": "hbar=1 makes it dimensionless in formulas"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "display_unit": "energy",
+      "domain": "spin",
+      "introduced_in": "v0.1.0",
+      "kind": "parameter",
+      "latex": "J",
+      "meaning": "exchange coupling",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "exchange_coupling",
+      "unit_conventions": "natural units hbar=1 allowed"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 1,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "m",
+      "domain": "magnetism",
+      "introduced_in": "v0.1.0",
+      "kind": "parameter",
+      "latex": "\\delta",
+      "meaning": "conventional magnetic domain-wall width",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [
+        "moreno-2016-co-domain-wall"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "domain_wall_width",
+      "unit_conventions": "SI for material chapters"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 1,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "m",
+      "domain": "magnetism",
+      "introduced_in": "v0.1.0",
+      "kind": "parameter",
+      "latex": "\\Delta",
+      "meaning": "sqrt(A/K) domain-wall length scale",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [
+        "moreno-2016-co-domain-wall"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "domain_wall_length",
+      "unit_conventions": "SI for material chapters"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 1,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "display_unit": "J/m",
+      "domain": "magnetism",
+      "introduced_in": "v0.1.0",
+      "kind": "parameter",
+      "latex": "A",
+      "meaning": "micromagnetic exchange stiffness",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [
+        "moreno-2016-co-domain-wall"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "exchange_stiffness",
+      "unit_conventions": "SI"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": -1,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "display_unit": "J/m^3",
+      "domain": "magnetism",
+      "introduced_in": "v0.1.0",
+      "kind": "parameter",
+      "latex": "K",
+      "meaning": "easy-axis anisotropy energy density",
+      "notes": "",
+      "scope": "core",
+      "source_refs": [
+        "moreno-2016-co-domain-wall"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "anisotropy",
+      "unit_conventions": "SI"
+    },
+    {
+      "aliases": [
+        "N_paper"
+      ],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "ssh chain",
+      "introduced_in": "v0.1.1",
+      "kind": "parameter",
+      "latex": "N_c",
+      "meaning": "number of unit cells in an odd open chain of 2N_c+1 sites",
+      "notes": "Disambiguated from canonical N (site/mode count) and introduced by arXiv:2608.11021.",
+      "scope": "domain",
+      "source_refs": [
+        "parez-2026-inhomogeneous-ssh"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "unit_cell_count",
+      "unit_conventions": "dimensionless count"
+    },
+    {
+      "aliases": [
+        "n_paper"
+      ],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "ssh chain",
+      "introduced_in": "v0.1.1",
+      "kind": "index",
+      "latex": "r",
+      "meaning": "unit-cell index in a chain profile",
+      "notes": "Paper index n maps to canonical r to avoid collision with occupation n_i.",
+      "scope": "domain",
+      "source_refs": [
+        "parez-2026-inhomogeneous-ssh"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "unit_cell_index",
+      "unit_conventions": "dimensionless index"
+    },
+    {
+      "aliases": [
+        "m(x)_paper"
+      ],
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "display_unit": "energy",
+      "domain": "ssh chain",
+      "introduced_in": "v0.1.1",
+      "kind": "field",
+      "latex": "m_{\\mathrm{eff}}",
+      "meaning": "effective Dirac mass profile v-w",
+      "notes": "Continuum description; provisional until used in a reader page.",
+      "scope": "domain",
+      "source_refs": [
+        "parez-2026-inhomogeneous-ssh"
+      ],
+      "status": "provisional",
+      "superseded_by": null,
+      "symbol_id": "effective_mass",
+      "unit_conventions": "natural units hbar=1 allowed"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "cell units (a=1)",
+      "domain": "ssh chain",
+      "introduced_in": "v0.1.1",
+      "kind": "parameter",
+      "latex": "\\xi",
+      "meaning": "zero-mode spatial extension in unit cells",
+      "notes": "Primary R1 observable; Gaussian envelope variance gives xi=sqrt(2 Var(n)).",
+      "scope": "domain",
+      "source_refs": [
+        "parez-2026-inhomogeneous-ssh"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "zero_mode_extension",
+      "unit_conventions": "a=1 for lattice count; physical length is a*xi"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 1,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "m",
+      "domain": "ssh chain",
+      "introduced_in": "v0.1.1",
+      "kind": "parameter",
+      "latex": "a",
+      "meaning": "lattice spacing",
+      "notes": "Continuum limit introduces x=na.",
+      "scope": "domain",
+      "source_refs": [
+        "parez-2026-inhomogeneous-ssh"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "lattice_spacing",
+      "unit_conventions": "explicit length parameter; a=1 allowed"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "ssh chain",
+      "introduced_in": "v0.1.1",
+      "kind": "parameter",
+      "latex": "q",
+      "meaning": "order of first nonvanishing derivative of the mass profile",
+      "notes": "Secondary/generalized target; not required for R1.",
+      "scope": "domain",
+      "source_refs": [
+        "parez-2026-inhomogeneous-ssh"
+      ],
+      "status": "provisional",
+      "superseded_by": null,
+      "symbol_id": "mass_vanishing_order",
+      "unit_conventions": "dimensionless odd integer"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "display_unit": "energy",
+      "domain": "topological magnetism",
+      "introduced_in": "v0.1.2",
+      "kind": "parameter",
+      "latex": "K_{\\mathrm{K}}",
+      "meaning": "Kitaev bond-directional exchange",
+      "notes": "Paper K for Kitaev exchange; disambiguated from mother anisotropy K. R2a reproduction passed.",
+      "scope": "domain",
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "kitaev_exchange",
+      "unit_conventions": "natural units hbar=1 allowed"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "display_unit": "energy",
+      "domain": "topological magnetism",
+      "introduced_in": "v0.1.2",
+      "kind": "parameter",
+      "latex": "\\Gamma_{\\mathrm{od}}",
+      "meaning": "symmetric off-diagonal exchange Gamma",
+      "notes": "Paper Gamma for off-diagonal exchange; disambiguated from chiral operator Gamma.",
+      "scope": "domain",
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "offdiag_exchange_gamma",
+      "unit_conventions": "natural units hbar=1 allowed"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "display_unit": "energy",
+      "domain": "topological magnetism",
+      "introduced_in": "v0.1.2",
+      "kind": "parameter",
+      "latex": "\\Gamma'_{\\mathrm{od}}",
+      "meaning": "second symmetric off-diagonal exchange Gamma prime",
+      "notes": "Paper Gamma prime off-diagonal exchange; new symbol for arXiv:2612.09703.",
+      "scope": "domain",
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "offdiag_exchange_gamma_prime",
+      "unit_conventions": "natural units hbar=1 allowed"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "display_unit": "energy",
+      "domain": "topological magnetism",
+      "introduced_in": "v0.1.2",
+      "kind": "parameter",
+      "latex": "h_{\\mathrm{Z}}",
+      "meaning": "Zeeman energy scale",
+      "notes": "Paper h for Zeeman energy; normalized field hbar = h/(E0 S) used in R2a.",
+      "scope": "domain",
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "zeeman_energy",
+      "unit_conventions": "natural units hbar=1 allowed; hbar = h/(E0 S) is dimensionless"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "display_unit": "energy",
+      "domain": "topological magnetism",
+      "introduced_in": "v0.1.2",
+      "kind": "parameter",
+      "latex": "E_0",
+      "meaning": "exchange energy normalization scale",
+      "notes": "E_0 = sqrt(J^2 + K^2 + Gamma^2 + Gamma_prime^2) in arXiv:2612.09703.",
+      "scope": "domain",
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "exchange_energy_scale",
+      "unit_conventions": "natural units hbar=1 allowed"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "lattice momentum space",
+      "introduced_in": "v0.1.2",
+      "kind": "index",
+      "latex": "\\mathbf{k}",
+      "meaning": "crystal momentum vector",
+      "notes": "Disambiguated from mother k (particle-number sector label).",
+      "scope": "domain",
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "crystal_momentum",
+      "unit_conventions": "dimensionless k in units of 1/a when q_i = k . a_i"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "display_unit": "1",
+      "domain": "topological band theory",
+      "introduced_in": "v0.1.2",
+      "kind": "parameter",
+      "latex": "\\mathcal{C}_n",
+      "meaning": "Chern number of isolated band n",
+      "notes": "Disambiguated from mother C (antiunitary particle-hole map); R2a target (2,-3,1).",
+      "scope": "domain",
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "active",
+      "superseded_by": null,
+      "symbol_id": "chern_number",
+      "unit_conventions": "dimensionless integer"
+    },
+    {
+      "aliases": [],
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 1
+      },
+      "display_unit": "K",
+      "domain": "thermal transport",
+      "introduced_in": "v0.1.2",
+      "kind": "parameter",
+      "latex": "T",
+      "meaning": "temperature",
+      "notes": "Added provisionally for the paper subsystem; R2a does not evaluate thermal Hall or spin Nernst.",
+      "scope": "domain",
+      "source_refs": [
+        "li-2026-dice-magnon"
+      ],
+      "status": "provisional",
+      "superseded_by": null,
+      "symbol_id": "temperature",
+      "unit_conventions": "Kelvin in transport formulas"
+    }
+  ],
+  "updated_at": "2026-12-14",
+  "version": "v0.1.2"
+}

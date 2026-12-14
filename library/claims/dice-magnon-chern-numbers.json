@@ -1,0 +1,62 @@
+{
+  "claim_id": "claim-dice-magnon-chern-numbers",
+  "evidence_status": "open",
+  "formal_refs": {
+    "lean_declarations": [],
+    "theorem_ids": []
+  },
+  "limitations": [
+    "single parameter point in sector IV only; the full phase diagram and Table I/Fig. 2 are not reproduced",
+    "no flat-band cancellation manifolds, ribbon edge spectra, thermal Hall conductivity, or spin Nernst response",
+    "equation/value reproduction, not a digitized figure or independent proof of the band-isolation constraints",
+    "finite-grid numerical convergence; no thermodynamic-limit theorem or physical confirmation",
+    "target source reviewed by Agent Alice; numerical agreement is not a Lean proof"
+  ],
+  "model_id": "dice-magnon-chern",
+  "observable": "ordered Chern tuple (C1,C2,C3) obtained by integrating the six-mode bosonic BdG Berry curvature Eq. (10) over the Brillouin zone",
+  "page_slug": "dice-magnon-chern-numbers",
+  "regime": "J=0; (K,Gamma,Gamma_prime)/E0=(0,0.8570,-0.5153); hbar=8; sector IV; periodic momentum mesh up to 48x48; a=1",
+  "reproduction_refs": [
+    "rep-dice-magnon-chern-numbers"
+  ],
+  "result_columns": [
+    {
+      "format": "number",
+      "key": "mesh_size",
+      "label": "mesh N"
+    },
+    {
+      "format": "number",
+      "key": "chern_1",
+      "label": "C1"
+    },
+    {
+      "format": "number",
+      "key": "chern_2",
+      "label": "C2"
+    },
+    {
+      "format": "number",
+      "key": "chern_3",
+      "label": "C3"
+    },
+    {
+      "format": "scientific",
+      "key": "max_abs_error_vs_target",
+      "label": "max |C - target|"
+    },
+    {
+      "format": "scientific",
+      "key": "chern_sum",
+      "label": "C1+C2+C3"
+    }
+  ],
+  "run_refs": [],
+  "schema": "loomsci.numerical.claim.v1",
+  "source_refs": [
+    "li-2026-dice-magnon"
+  ],
+  "source_review_status": "reviewed",
+  "statement": "For the [111]-polarized dice-lattice J-K-Gamma-Gamma-prime magnet in linear spin-wave theory at J=0, (K,Gamma,Gamma_prime)/E0=(0,0.8570,-0.5153), and hbar=h/(E0 S)=8, the three isolated positive-energy magnon bands have ordered Chern numbers (C1,C2,C3)=(2,-3,1), with C1+C2+C3=0.",
+  "title": "Dice-lattice Kitaev magnet magnon Chern tuple (2,-3,1)"
+}

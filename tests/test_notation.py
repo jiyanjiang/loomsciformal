@@ -31,6 +31,23 @@ class NotationSystemTest(unittest.TestCase):
         self.assertEqual(by_id["particle_number_operator"]["latex"], r"\hat N")
         self.assertEqual(by_id["particle_number_operator"]["kind"], "operator")
 
+    def test_r2a_fusion_disambiguates_symbols_additively(self) -> None:
+        current = json.loads((NOTATION / "mother" / "current.json").read_text())
+        self.assertEqual(current["version"], "v0.1.2")
+        registry = json.loads(
+            (NOTATION / "mother" / "versions" / "v0.1.2.json").read_text()
+        )
+        by_id = {item["symbol_id"]: item for item in registry["symbols"]}
+        self.assertEqual(by_id["anisotropy"]["latex"], "K")
+        self.assertEqual(by_id["chiral_operator"]["latex"], r"\Gamma")
+        self.assertEqual(by_id["particle_hole_map"]["latex"], "C")
+        self.assertEqual(by_id["particle_sector"]["latex"], "k")
+        self.assertEqual(by_id["kitaev_exchange"]["latex"], r"K_{\mathrm{K}}")
+        self.assertEqual(by_id["offdiag_exchange_gamma"]["latex"], r"\Gamma_{\mathrm{od}}")
+        self.assertEqual(by_id["chern_number"]["latex"], r"\mathcal{C}_n")
+        self.assertEqual(by_id["crystal_momentum"]["latex"], r"\mathbf{k}")
+        self.assertEqual(by_id["temperature"]["status"], "provisional")
+
     def test_templates_are_valid_json(self) -> None:
         json.loads((NOTATION / "subsystems" / "_template.json").read_text())
         json.loads((NOTATION / "fusions" / "_template.json").read_text())

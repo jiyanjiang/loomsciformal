@@ -4523,6 +4523,348 @@
     },
     {
       "claim_ids": [
+        "claim-dice-magnon-chern-numbers"
+      ],
+      "code": {
+        "commit": "b5650d84c1d361b21a0453ffeba59bace523971b",
+        "entrypoint": "cd numerics && PYTHONPATH=. .venv/bin/python -m dice_magnon.run --config dice_magnon/configs/dice_magnon.json",
+        "repo": "loomsciformal"
+      },
+      "convergence": {
+        "criterion": "integer Chern tuple stable on increasing periodic q-meshes and FHS link-variable cross-check",
+        "status": "converged",
+        "value": {
+          "chern": [
+            2.0000460835126357,
+            -3.0000828610137926,
+            1.0000367775011398
+          ],
+          "fhs_chern": [
+            2.000000000000001,
+            -2.999999999999998,
+            0.9999999999999989
+          ],
+          "fhs_mesh": 24,
+          "finest_mesh": 48,
+          "max_abs_error_vs_target": 8.286101379262334e-05,
+          "rounded": [
+            2,
+            -3,
+            1
+          ]
+        }
+      },
+      "created_at": "2026-12-14T14:20:18.995412+00:00",
+      "environment": {
+        "dependency_lock_sha256": "77798dff659db0943a7629fa7976cbf7ee59d63140acc4e8c4c7c6f073f9d316",
+        "numpy": "2.5.5",
+        "platform": "macOS-26.2-arm64-arm-64bit",
+        "python": "3.12.13",
+        "scipy": "1.18.1"
+      },
+      "method": {
+        "implementation": "6x6 bosonic BdG D_k=eta H_k; analytic velocity vertices Eq. (9); Eq. (10) Berry curvature integrated on periodic q1,q2 meshes; FHS metric-normalized link-variable cross-check",
+        "method_family": "exact_diagonalization",
+        "method_id": "dice-magnon-bdg-chern"
+      },
+      "model_id": "dice-magnon-chern",
+      "outputs": [
+        {
+          "path": "numerics/dice_magnon/runs/dice-magnon-9d0fc6a41e41/chern_convergence.json",
+          "sha256": "3d7e433317fffda39f16b7b38a82ebeda5cdb8135d778df3775ce19e741b3780"
+        },
+        {
+          "path": "numerics/dice_magnon/runs/dice-magnon-9d0fc6a41e41/chern_convergence.csv",
+          "sha256": "f4f9b0bf85f034565bfd8ece81b6f825d65ee232d0301da4bc1ff687f181e6fd"
+        }
+      ],
+      "parameters": {
+        "Gamma": 0.857,
+        "Gamma_prime": -0.5153,
+        "J": 0.0,
+        "K": 0.0,
+        "fhs_mesh": 24,
+        "hbar": 8.0,
+        "meshes": [
+          12,
+          18,
+          24,
+          32,
+          48
+        ],
+        "target_chern": [
+          2,
+          -3,
+          1
+        ],
+        "tolerance": 0.05
+      },
+      "results": [
+        {
+          "band_max": [
+            8.220166812111438,
+            8.347202935613227,
+            8.82149096592944
+          ],
+          "band_min": [
+            7.893067679929883,
+            8.239038094026515,
+            8.347202935613224
+          ],
+          "chern_1": 1.6668136743864133,
+          "chern_2": -3.0869288295977646,
+          "chern_3": 1.42011515521135,
+          "chern_integrals": [
+            1.6668136743864133,
+            -3.0869288295977646,
+            1.42011515521135
+          ],
+          "chern_rounded": [
+            2,
+            -3,
+            1
+          ],
+          "chern_sum": -1.3322676295501878e-15,
+          "curvature_max_abs": [
+            7.882736461915527,
+            19.76009898230105,
+            19.94787888233001
+          ],
+          "direct_gaps": [
+            0.04622132720750294,
+            0.035172503605013006
+          ],
+          "global_gaps": [
+            0.01887128191507692,
+            0.0
+          ],
+          "max_abs_error_vs_target": 0.42011515521135,
+          "mesh_size": 12,
+          "middle_band_width": 0.1081648415867118,
+          "target_rounded_match": true
+        },
+        {
+          "band_max": [
+            8.220195068832018,
+            8.347202935613227,
+            8.82149096592944
+          ],
+          "band_min": [
+            7.893067679929883,
+            8.238084129550467,
+            8.347202935613224
+          ],
+          "chern_1": 1.9691714794013777,
+          "chern_2": -3.048684318291214,
+          "chern_3": 1.0795128388898387,
+          "chern_integrals": [
+            1.9691714794013777,
+            -3.048684318291214,
+            1.0795128388898387
+          ],
+          "chern_rounded": [
+            2,
+            -3,
+            1
+          ],
+          "chern_sum": 2.4424906541753444e-15,
+          "curvature_max_abs": [
+            11.689043207952114,
+            19.76009898230105,
+            19.94787888233001
+          ],
+          "direct_gaps": [
+            0.045242796870583746,
+            0.035172503605013006
+          ],
+          "global_gaps": [
+            0.0178890607184492,
+            0.0
+          ],
+          "max_abs_error_vs_target": 0.07951283888983873,
+          "mesh_size": 18,
+          "middle_band_width": 0.10911880606276014,
+          "target_rounded_match": true
+        },
+        {
+          "band_max": [
+            8.220202380425004,
+            8.347202935613227,
+            8.82149096592944
+          ],
+          "band_min": [
+            7.893067679929883,
+            8.237978490689867,
+            8.347202935613224
+          ],
+          "chern_1": 2.017874929392212,
+          "chern_2": -3.03433110303151,
+          "chern_3": 1.0164561736392983,
+          "chern_integrals": [
+            2.017874929392212,
+            -3.03433110303151,
+            1.0164561736392983
+          ],
+          "chern_rounded": [
+            2,
+            -3,
+            1
+          ],
+          "chern_sum": 4.440892098500626e-16,
+          "curvature_max_abs": [
+            12.495554972298736,
+            19.76009898230105,
+            19.94787888233001
+          ],
+          "direct_gaps": [
+            0.0424807135119174,
+            0.035172503605013006
+          ],
+          "global_gaps": [
+            0.017776110264863476,
+            0.0
+          ],
+          "max_abs_error_vs_target": 0.03433110303150988,
+          "mesh_size": 24,
+          "middle_band_width": 0.1092244449233597,
+          "target_rounded_match": true
+        },
+        {
+          "band_max": [
+            8.220202212965667,
+            8.347202935613227,
+            8.82149096592944
+          ],
+          "band_min": [
+            7.893564988752237,
+            8.237747342764848,
+            8.347202935613224
+          ],
+          "chern_1": 1.9980688939357252,
+          "chern_2": -3.000180530149662,
+          "chern_3": 1.0021116362139362,
+          "chern_integrals": [
+            1.9980688939357252,
+            -3.000180530149662,
+            1.0021116362139362
+          ],
+          "chern_rounded": [
+            2,
+            -3,
+            1
+          ],
+          "chern_sum": -4.440892098500626e-16,
+          "curvature_max_abs": [
+            12.016832775768904,
+            19.76009898230105,
+            19.94787888233001
+          ],
+          "direct_gaps": [
+            0.04435768418463759,
+            0.035172503605013006
+          ],
+          "global_gaps": [
+            0.017545129799181325,
+            0.0
+          ],
+          "max_abs_error_vs_target": 0.0021116362139361744,
+          "mesh_size": 32,
+          "middle_band_width": 0.10945559284837891,
+          "target_rounded_match": true
+        },
+        {
+          "band_max": [
+            8.220202380425004,
+            8.347202935613227,
+            8.82149096592944
+          ],
+          "band_min": [
+            7.893067679929883,
+            8.237665852838012,
+            8.347202935613224
+          ],
+          "chern_1": 2.0000460835126357,
+          "chern_2": -3.0000828610137926,
+          "chern_3": 1.0000367775011398,
+          "chern_integrals": [
+            2.0000460835126357,
+            -3.0000828610137926,
+            1.0000367775011398
+          ],
+          "chern_rounded": [
+            2,
+            -3,
+            1
+          ],
+          "chern_sum": -1.709743457922741e-14,
+          "curvature_max_abs": [
+            12.727672631929641,
+            19.76009898230105,
+            19.94787888233001
+          ],
+          "direct_gaps": [
+            0.04200519994045848,
+            0.035172503605013006
+          ],
+          "global_gaps": [
+            0.017463472413007608,
+            0.0
+          ],
+          "max_abs_error_vs_target": 8.286101379262334e-05,
+          "mesh_size": 48,
+          "middle_band_width": 0.10953708277521557,
+          "target_rounded_match": true
+        }
+      ],
+      "run_id": "dice-magnon-9d0fc6a41e41",
+      "schema": "loomsci.numerical.run.v1",
+      "seeds": [
+        0
+      ],
+      "status": "passed",
+      "units": {
+        "Chern_number": "1",
+        "Gamma": "E0",
+        "Gamma_prime": "E0",
+        "J": "E0",
+        "K": "E0",
+        "a": "1 in R_mu",
+        "hbar": "E0 S (dimensionless)",
+        "k": "1/a"
+      },
+      "validation": [
+        {
+          "against": "paper Fig. 5 / Sec. III C ordered magnon Chern tuple (2,-3,1)",
+          "metric": "max_abs_error",
+          "status": "passed",
+          "tolerance": 0.05,
+          "value": 8.286101379262334e-05
+        },
+        {
+          "against": "positive-band Chern sum zero",
+          "metric": "abs_chern_sum",
+          "status": "passed",
+          "tolerance": 1e-06,
+          "value": 1.709743457922741e-14
+        },
+        {
+          "against": "gauge-invariant FHS metric-normalized link-variable cross-check",
+          "metric": "max_abs_error",
+          "status": "passed",
+          "tolerance": 1e-06,
+          "value": 2.220446049250313e-15
+        },
+        {
+          "against": "Bogoliubov matrix Hermiticity H_k = H_k^dagger",
+          "metric": "max_abs_error",
+          "status": "passed",
+          "tolerance": 1e-12,
+          "value": 0.0
+        }
+      ]
+    },
+    {
+      "claim_ids": [
         "claim-heisenberg-chain-ground-energy"
       ],
       "code": {

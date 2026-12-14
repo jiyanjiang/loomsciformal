@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **K0 — knowledge cards, chronological feed, and 2612.09703 readiness gate, v0.38.0**, notation `v0.1.1`.
+Current release node: **R2a — dice-lattice magnon Chern reproduction, v0.39.0**, notation `v0.1.2`.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -287,7 +287,7 @@ target sources; mechanisms remain pending.
   `evidence_status: open`, `formal_status: unstated`;
 - new C1 numeric page at `/formal/zh/numerics/inhomogeneous-ssh-zero-mode/`.
 
-### K0 — knowledge cards, chronological feed, and readiness gate (current node, v0.38.0)
+### K0 — knowledge cards, chronological feed, and readiness gate (v0.38.0)
 
 - research-library design/SOP updated to v0.3.0 with research log, knowledge
   cards, readiness-gate outcomes, and chronological feed;
@@ -300,6 +300,24 @@ target sources; mechanisms remain pending.
   the textbook-style chapter directory;
 - `2612.09703` R2a reproduction is allowed as the next bounded step but not yet
   executed; no claim status changed.
+
+### R2a — arXiv:2612.09703 dice-lattice magnon Chern reproduction (current node, v0.39.0)
+
+- `numerics/dice_magnon/` six-mode bosonic BdG + Berry curvature Eq. (10) +
+  periodic momentum-mesh Chern integration;
+- primary target reproduced: `(C1,C2,C3) = (2,-3,1)` at `J=0`,
+  `(K,Gamma,Gamma')/E0 = (0,0.8570,-0.5153)`, `hbar=8`; N=48 raw tuple
+  `(2.000046, -3.000083, 1.000037)`, max error `8.29e-5`; FHS cross-check exact;
+  direct/global gaps and middle bandwidth match paper diagnostics;
+- notation mother fused `v0.1.1 -> v0.1.2`; additive domain-disambiguated
+  symbols for Kitaev/off-diagonal exchanges, Zeeman energy, E0, momentum,
+  Chern number, provisional temperature;
+- source card `li-2026-dice-magnon`, claim
+  `claim-dice-magnon-chern-numbers`, run `dice-magnon-9d0fc6a41e41`,
+  reproduction `rep-dice-magnon-chern-numbers`;
+- Agent Alice source review passed; claim `source_review_status: reviewed`,
+  `evidence_status: open`, `formal_status: unstated`; final gate `footnote`;
+- new C1 numeric page at `/formal/zh/numerics/dice-magnon-chern-numbers/`.
 
 ### P0 — database-first fact layer (started, not cut over)
 
@@ -356,13 +374,12 @@ The following are release blockers for any claim of physical confirmation:
 
 ## Current stop rule
 
-K0 is the current release node. R1 is complete; the R2 candidate `2612.09703`
-has passed its post-card readiness gate as `footnote` (bounded target
-`(C1,C2,C3)=(2,-3,1)`), with an additive notation fusion still planned for
-`v0.1.2`. The next execution step is R2a: apply the planned fusion and run the
-dice-lattice BdG/Chern reproduction. Do not add a speculative model, a new
-numerical method, or an English human surface without an explicit scope
-decision.
+R2a is the current release node. R1 and R2a are complete; the bounded
+`2612.09703` sector IV Chern target `(C1,C2,C3)=(2,-3,1)` is reproduced and
+recorded as a `footnote`, with notation at `v0.1.2`. The next frontier
+reproduction must be selected by a new scope decision and readiness gate. Do
+not add a speculative model, a new numerical method, or an English human
+surface without an explicit scope decision.
 
 C1 textbook base remains frozen at the minimal readable state. Notation is an
 open, versioned mother subsystem; no symbol is frozen merely because v0.1.0
