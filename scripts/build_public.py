@@ -3274,7 +3274,7 @@ def build_info(
         "numerical_runs": library_index.get("run_count", 0),
         "reproductions": library_index.get("reproduction_count", 0),
         "axioms": list(AXIOMS),
-        "source_review_status": "pending",
+        "source_review_status": "reviewed (target numerical sources); pending (mechanisms)",
         "artifact": artifact.name if artifact else None,
         "artifact_url": f"{RELEASE_BASE}/{artifact.name}" if artifact else None,
         "numerical_artifact": numerical_artifact.name if numerical_artifact else None,

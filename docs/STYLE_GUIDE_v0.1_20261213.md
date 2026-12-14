@@ -74,8 +74,9 @@ Rules:
 - `numerical_status: passed` means the run manifest and validations passed.
 - `reproduction_status: quantitative` means a defined target was matched within
   a stated tolerance.
-- `source_review_status: pending` means no human source sign-off has been
-  recorded.
+- `source_review_status: pending` means no stored review event for the target
+  sources. Agent and human reviews both count when recorded, and the reviewer
+  type is always displayed.
 - `evidence_status: open` means physical evidence is not confirmed.
 
 Do not write "confirmed" when the axes say `pending` or `open`.

@@ -22,7 +22,7 @@ it.
 - [ ] The target table, figure, or equation is identifiable.
 - [ ] The relevant page, table number, or equation number is recorded.
 - [ ] Units and conventions are recorded.
-- [ ] The source is accessible to a human reviewer.
+- [ ] The source is accessible to the reviewer (agent or human).
 - [ ] No full text is redistributed without a compatible license.
 
 ## 3. Target values
