@@ -18,7 +18,7 @@ The reader should always know:
 
 - where they are;
 - what comes next;
-- why a related card is related;
+- what optional pages or resources are available;
 - how to return to the part or chapter.
 
 ## 2. Why not pure linear
@@ -53,7 +53,7 @@ Continue
   → next chapter or next section
 
 Related
-  [3–6 cards, each with a type label and one-sentence reason]
+  [3–6 cards, each with a type label, title, and one-sentence intro]
 
 Part hub
   → Part I overview
@@ -70,12 +70,14 @@ The primary next step is always singular. The related cards are optional.
 
 - Minimum: 3 cards on a chapter page.
 - Maximum: 6 cards on a chapter page.
-- Maximum: 8 cards on a part hub.
+- Maximum: 8 cards per section on a part hub; a flat part hub without
+  sections has at most 8 cards. Large parts may be divided into sections,
+  each with at most 8 chapter cards.
 - Each card has:
   - type badge: `next`, `prerequisite`, `numerical`, `mechanism`, `source`,
     `exercise`, `lab`, `part`, `feedback`;
   - title;
-  - one sentence explaining why it is related.
+  - one short intro sentence. Do not add a separate “why related” explanation.
 - No tag cloud.
 - No “random pages”.
 - No duplicate card.
@@ -115,7 +117,7 @@ navigation_edges(
   to_route TEXT,
   relation TEXT,
   label TEXT,
-  reason TEXT,
+  intro TEXT,
   priority INTEGER,
   enabled INTEGER,
   PRIMARY KEY (from_route, to_route, relation)

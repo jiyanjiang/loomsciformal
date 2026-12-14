@@ -9,7 +9,7 @@ edition, feedback.
 - **Author/editor**: owns the fact and Chinese prose.
 - **Formal reviewer**: owns Lean declarations, statement audit, axiom audit.
 - **Numerical reviewer**: owns model, run, reproduction, and output hashes.
-- **Source reviewer**: owns human source sign-off.
+- **Source reviewer**: owns an agent or human source-review event with explicit reviewer type and report hash.
 - **Release operator**: owns database snapshot, build, publish, and rollback.
 - **Contributor**: uses GitHub issues, discussions, and pull requests.
 
@@ -136,7 +136,7 @@ re-audited.
 3. Record the tolerance before comparing.
 4. State what is not reproduced.
 5. Use `quantitative` only when the stated metric passes.
-6. Do not promote to `source_confirmed` without human sign-off.
+6. Do not promote to `source_confirmed` from agent source review alone; `source_confirmed` is a reproduction-status decision, not a synonym for `reviewed`.
 
 ### 6.4 Figure contract
 

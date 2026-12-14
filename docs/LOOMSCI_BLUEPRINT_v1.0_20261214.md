@@ -153,7 +153,7 @@ Rules:
 | Fact export from DB | implemented | deterministic JSON export in `dist/fact_layer/` |
 | Export parity | implemented | entity-level parity report; byte-level still pending |
 | Renderer from DB | implemented | C1 pages built from SQLite |
-| C1-only public site | implemented | 56 pages, no English human routes |
+| C1-only public site | implemented | 59 pages, no English human routes |
 | Project portal | implemented | English intro, Chinese entry, English disabled |
 | English human edition | not authorized | future, last step |
 
@@ -282,9 +282,9 @@ No prose may collapse these into one badge or upgrade one to another.
 
 ### P2 — Source review
 
-- Human sign-off for numerical paper sources.
+- Agent-first review events for the numerical paper sources.
 - Review of formal mechanism sources.
-- Source review status updates only after sign-off.
+- Source review status updates only from a stored review event and report hash.
 
 ### P3 — English edition
 

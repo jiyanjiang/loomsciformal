@@ -123,7 +123,9 @@ question.
 
 ## 9. Chinese overlay
 
-- Translate after the English chapter is frozen.
+- This section applies only to E1 derivative overlays. C1 Chinese is the primary
+  human view and is written first.
+- For E1, translate after the English chapter is frozen.
 - Keep theorem IDs, definition IDs, and equation labels unchanged.
 - Translate captions and "how to read" notes.
 - Figure axis labels may remain English in the canonical SVG; if so, the

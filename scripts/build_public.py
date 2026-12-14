@@ -153,16 +153,25 @@ CHAPTER_INTROS = {
 
 READING_PARTS = {
     "part-1": {
+        "label": "第一部分",
         "title": "第一部分 — 自旋与有限系统",
         "chapter_ids": ["cm-spin", "cm-heisenberg-dimer", "cm-three-spin-heisenberg"],
         "resources": [("problem-set-1", "习题集 1"), ("lab-1", "实验 1")],
     },
     "part-2": {
+        "label": "第二部分",
         "title": "第二部分 — 费米子与 Fock 空间",
         "chapter_ids": ["cm-fock-car", "cm-fock-n", "cm-ssh-second-quantized"],
         "resources": [("problem-set-2", "习题集 2"), ("lab-2", "实验 2")],
     },
 }
+
+
+def reading_part_for_chapter(chapter_id: str) -> str | None:
+    for part_key, part in READING_PARTS.items():
+        if chapter_id in part["chapter_ids"]:
+            return part_key
+    return None
 
 
 STATUS_LABELS_ZH = {
@@ -1672,15 +1681,17 @@ def load_zh_part_page(slug: str, part: str = "part-1") -> tuple[dict[str, str], 
     return meta, body
 
 
-def render_zh_part_page(meta: dict[str, str], body: str) -> str:
-    title = meta.get("title", "第一部分")
+def render_zh_part_page(meta: dict[str, str], body: str, part: str = "part-1") -> str:
+    part_config = READING_PARTS.get(part, READING_PARTS["part-1"])
+    part_label = part_config.get("label", "第一部分")
+    title = meta.get("title", part_label)
     lead = meta.get("lead", "")
     kicker = meta.get("kicker", "C1 中文阅读版")
     content = f"""
 {page_header(kicker, title, lead, ["C1 中文优先", "派生英文视图", "source review pending"])}
 <main class="formal-main formal-article">
   <div class="formal-article-actions">
-    <a href="/formal/zh/part-1/">← 第一部分</a>
+    <a href="/formal/zh/{html.escape(part)}/">← {html.escape(part_label)}</a>
     <a href="/formal/zh/condensed-matter/">中文章节</a>
     <a href="/formal/zh/status/">形式化状态 →</a>
   </div>
@@ -2318,7 +2329,11 @@ def chapter_card_zh(chapter: dict[str, Any], data: dict[str, Any], overlays: dic
     declarations = {name for law in laws for name in law.get("lean_declarations", [])}
     title = overlay.get("title", chapter["title"])
     subtitle = overlay.get("subtitle", chapter.get("subtitle", ""))
-    part_title = overlay.get("part_title", chapter.get("part_title", ""))
+    part_key = reading_part_for_chapter(chapter["chapter_id"])
+    if part_key:
+        part_title = READING_PARTS[part_key].get("label", overlay.get("part_title", chapter.get("part_title", "")))
+    else:
+        part_title = overlay.get("part_title", chapter.get("part_title", ""))
     return f"""
 <a class="formal-chapter-card" href="/formal/zh/condensed-matter/{chapter['slug']}/">
   <div class="formal-card-top"><span>第 {int(chapter.get('order', 0)):02d} 章</span><span>{html.escape(part_title)}</span></div>
@@ -2411,7 +2426,11 @@ def render_chapter_zh(
     title = overlay.get("title", chapter["title"])
     subtitle = overlay.get("subtitle", chapter.get("subtitle", ""))
     lead = overlay.get("lead", subtitle)
-    part_title = overlay.get("part_title", chapter.get("part_title", ""))
+    part_key = reading_part_for_chapter(chapter["chapter_id"])
+    if part_key:
+        part_title = READING_PARTS[part_key].get("label", overlay.get("part_title", chapter.get("part_title", "")))
+    else:
+        part_title = overlay.get("part_title", chapter.get("part_title", ""))
     section_titles = overlay.get("section_titles", {})
     section_bodies = overlay.get("sections", {})
     enable_view_toggle = True
@@ -3333,7 +3352,7 @@ def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
             part_meta, part_body = load_zh_part_page(part_slug)
         write_page(
             zh / "part-1" / part_slug / "index.html",
-            render_zh_part_page(part_meta, part_body),
+            render_zh_part_page(part_meta, part_body, part="part-1"),
         )
     write_page(
         zh / "part-2" / "index.html",
@@ -3352,7 +3371,7 @@ def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
             part_meta, part_body = load_zh_part_page(part_slug, "part-2")
         write_page(
             zh / "part-2" / part_slug / "index.html",
-            render_zh_part_page(part_meta, part_body),
+            render_zh_part_page(part_meta, part_body, part="part-2"),
         )
     write_page(zh / "condensed-matter" / "index.html", render_zh_chapter_index(data, overlays))
     for chapter in data["chapters"].values():
