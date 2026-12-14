@@ -169,15 +169,15 @@ At the time of this document:
 
 - formal: 21 chapters / 80 theorem IDs / 104 mapped declarations / 80 proved;
 - numerical: 4 models / 4 claims / 4 runs / 4 reproductions / 2 source cards;
-- site: 109 pages, 0 broken internal links, 0 responsive overflow;
-- release: v0.28.0 with Lean and numerical assets on GitHub Releases;
+- site: 112 pages, 0 broken internal links, 0 responsive overflow;
+- release: v0.29.0 with Lean and numerical assets on GitHub Releases;
 - GitHub: Issues/Discussions/categories/templates/labels/ruleset/security configured;
 - source: `jiyanjiang/loomsciformal` public, CI `verify` passing;
 - N1.2 minimal template: `data/facts`, unified feedback index, narrative, inline SVG, code links.
 
 ## 5. Stop rule
 
-N1.2, N2.1, N3.2, and the E1 Part I pilot are complete. Do not add
-demagnetization, 2D micromagnetics, or a new paper reproduction without an
-explicit scope decision. Source review and the full E1 English human edition
-remain open.
+N1.2, N2.1, N3.2, the E1 Part I English pilot, and the C1 Part I teaching layer
+are complete. Do not add English content, demagnetization, 2D micromagnetics,
+or a new paper reproduction without an explicit scope decision. Source review
+and the full E1 English human edition remain open.

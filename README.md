@@ -3,13 +3,15 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **E1 Part I reading-edition pilot, v0.28.0**.
-The formal M2b.1 node remains v0.21.1; source review remains pending and the
-full English human edition remains future work.
+Current release node: **C1 Part I teaching layer, v0.29.0**.
+The formal M2b.1 node remains v0.21.1; source review remains pending. The
+English E1 Part I pilot is a frozen derivative view; the full English human
+edition remains future work.
 
 - English is the canonical content language.
 - The Chinese human edition is built under `/formal/zh/`.
-- The E1 Part I reading-edition pilot is built at `/formal/book/`; the full English human edition is future work.
+- The C1 Chinese Part I teaching layer is built at `/formal/zh/part-1/`.
+- The English E1 Part I pilot at `/formal/book/` is frozen as a derivative view; it is not expanded in this phase.
 - Lean 4.12.0 and Mathlib `v4.12.0` are installed locally.
 - `lean/LoomSciPhys/Spin.lean` contains definitions and kernel-checked proofs for the six `cm-spin` theorem statements.
 - `lean/LoomSciPhys/HeisenbergDimer.lean` contains the dimer Hamiltonian and its singlet/triplet spectrum.
@@ -37,6 +39,7 @@ content/en/book/             E1 Part I reading-edition pages
 content/en/mechanisms/       Typed mechanism cards (English)
 content/en/references.json   Shared reference keys
 content/zh/condensed-matter/ C1 Chinese translation overlays by section/block ID
+content/zh/part-1/           C1 Part I teaching layer
 data/en/                     Generated English agent data
 library/                     Numerical models, claims, runs, reproductions
 numerics/                    Executable numerical evidence (separate env)
@@ -488,11 +491,11 @@ demagnetization, saturation magnetization, finite temperature, or a device
 geometry. Source review remains pending.
 
 
-## Writing system and E1 Part I pilot
+## Writing system, C1 Part I, and frozen E1 pilot
 
 The human-edition outline is in `docs/WRITING_OUTLINE_v0.1_20261213.md` (frozen v0.1). It is a reading order over the existing fact layer, not a new fact layer. It proposes 7 parts / 20 chapters, a standard chapter template, five problem sets, and a paper-reproduction capstone.
 
-The first implementation is live at `/formal/book/`: three English reading chapters (`cm-spin`, `cm-heisenberg-dimer`, `cm-three-spin-heisenberg`), Problem Set 1, and Lab 1. The chapters now default to reading mode with formal details behind `?view=formal`.
+The C1 implementation is live at `/formal/zh/part-1/`: three Chinese reading chapters, 习题集 1, and 实验 1. The English `/formal/book/` pilot is frozen as a derivative view and is not expanded in this phase. The design freeze and incident record are in `docs/DESIGN_FREEZE_v1.0_20261214.md` and `docs/INCIDENT_2026-12-14_E1_ENGLISH.md`.
 
 Supporting documents:
 

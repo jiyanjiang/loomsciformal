@@ -29,10 +29,11 @@ DATA = ROOT / "data" / "en"
 LIBRARY = DATA / "library"
 ZH = ROOT / "content" / "zh"
 ZH_NUMERICS = ZH / "numerics"
+ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.28.0"
+SITE_VERSION = "v0.29.0"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -1608,6 +1609,116 @@ def load_book_page(slug: str) -> tuple[dict[str, str], str]:
     return meta, body
 
 
+def load_zh_part_page(slug: str) -> tuple[dict[str, str], str]:
+    path = ZH_PART / f"{slug}.md"
+    text = path.read_text(encoding="utf-8")
+    meta: dict[str, str] = {}
+    body = text
+    if text.startswith("---"):
+        parts = text.split("---", 2)
+        if len(parts) == 3:
+            _, front_matter, body = parts
+            for line in front_matter.splitlines():
+                if ":" in line:
+                    key, value = line.split(":", 1)
+                    meta[key.strip()] = value.strip().strip('"')
+    return meta, body
+
+
+def render_zh_part_page(meta: dict[str, str], body: str) -> str:
+    title = meta.get("title", "第一部分")
+    lead = meta.get("lead", "")
+    kicker = meta.get("kicker", "C1 中文阅读版")
+    content = f"""
+{page_header(kicker, title, lead, ["C1 中文优先", "派生英文视图", "source review pending"])}
+<main class="formal-main formal-article">
+  <div class="formal-article-actions">
+    <a href="/formal/zh/part-1/">← 第一部分</a>
+    <a href="/formal/zh/condensed-matter/">中文章节</a>
+    <a href="/formal/zh/status/">形式化状态 →</a>
+  </div>
+  <div class="formal-prose formal-book-prose">{render_markdown(body)}</div>
+</main>
+"""
+    return page_shell(title, lead, content, lang="zh-CN")
+
+
+def render_zh_part_index(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) -> str:
+    part_one = sorted(
+        (chapter for chapter in data["chapters"].values() if int(chapter.get("part", 0)) == 1),
+        key=lambda chapter: int(chapter.get("order", 0)),
+    )
+    chapter_cards = "".join(chapter_card_zh(chapter, data, overlays) for chapter in part_one)
+    overview_meta, overview_body = load_zh_part_page("overview")
+    title = overview_meta.get("title", "第一部分 — 自旋与有限系统")
+    lead = overview_meta.get("lead", "三个小模型，让后面的书都可检查。")
+    body = f"""
+{page_header(
+    "C1 中文阅读版 · 第一部分",
+    title,
+    lead,
+    [f"{len(part_one)} 章", "习题集 1", "实验 1"],
+)}
+<main class="formal-main">
+  <div class="formal-note">
+    <strong>C1 中文优先。</strong> 中文是第一人类阅读视图；英文是派生视图，可以滞后或只覆盖片段。事实层只有一套，所有页面使用同一组 ID 和状态轴。
+  </div>
+  <div class="formal-prose formal-book-prose">{render_markdown(overview_body)}</div>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>章节目录</h2><span>按顺序阅读</span></div>
+    <div class="formal-chapter-grid">{chapter_cards}</div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>练习与代码</h2><span>C1 教学层</span></div>
+    <div class="formal-chapter-grid">
+      <a class="formal-chapter-card" href="/formal/zh/part-1/problem-set-1/">
+        <div class="formal-card-top"><span>习题集 1</span><span>C1 中文</span></div>
+        <h3>自旋、二聚体与三角形</h3>
+        <p>解析、数值、形式化和来源边界练习。</p>
+        <div class="formal-card-stats"><span>5 个问题</span><span>三层难度</span><span>提示</span></div>
+      </a>
+      <a class="formal-chapter-card" href="/formal/zh/part-1/lab-1/">
+        <div class="formal-card-top"><span>实验 1</span><span>教学实验</span></div>
+        <h3>二聚体与三角形的精确对角化</h3>
+        <p>运行小型自旋 ED 代码，并与解析谱比较。</p>
+        <div class="formal-card-stats"><span>2 个模型</span><span>8 个态</span><span>不是 claim</span></div>
+      </a>
+    </div>
+  </section>
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>本部分检验什么</h2>
+      <ul class="formal-list">
+        <li>中文优先的阅读顺序是否清晰；</li>
+        <li>定义、定理、习题和代码是否指向同一事实层；</li>
+        <li>形式化细节能否按需展开；</li>
+        <li>教学实验是否明确不冒充 numerical claim。</li>
+      </ul>
+    </div>
+    <div class="formal-callout">
+      <b>边界</b>
+      <p>这不是完整 E1，也不改变任何定理、run 或来源状态。英文 <code>/formal/book/</code> 是已冻结的派生试点，本阶段不再扩展。</p>
+    </div>
+  </section>
+</main>
+"""
+    return page_shell(title, lead, body, lang="zh-CN")
+
+
+def render_zh_part_nav(chapter: dict[str, Any]) -> str:
+    if int(chapter.get("part", 0)) != 1:
+        return ""
+    return f"""
+<section class="formal-section formal-book-nav">
+  <div class="formal-section-head"><h2>第一部分阅读版</h2><span>C1 中文优先</span></div>
+  <p>本章属于第一部分中文教学层。阅读顺序、练习和教学实验与章节使用同一组事实 ID。</p>
+  <p><a class="formal-button" href="/formal/zh/part-1/">第一部分总览 →</a>
+  <a class="formal-button" href="/formal/zh/part-1/problem-set-1/">习题集 1 →</a>
+  <a class="formal-button" href="/formal/zh/part-1/lab-1/">实验 1 →</a></p>
+</section>
+"""
+
+
 def render_book_page(meta: dict[str, str], body: str) -> str:
     title = meta.get("title", "LoomSci Formal")
     lead = meta.get("lead", "")
@@ -2185,6 +2296,7 @@ def render_chapter_zh(
     <p>本页是 C1 中文人类版；定理编号、形式状态和 Lean 声明与英文 canonical 共用同一套数据。公式由 MathJax 渲染。</p>
   </div>
   {''.join(parts)}
+  {render_zh_part_nav(chapter)}
   <section class="formal-section formal-formal-only">
     <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
     <p><a href="/formal/zh/mechanisms/{html.escape(chapter['chapter_id'])}/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
@@ -2217,6 +2329,11 @@ def render_zh_home(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) ->
 <main class="formal-main">
   {stats_html_zh(data)}
   <section class="formal-section">
+    <div class="formal-section-head"><h2>第一部分教学层</h2><span>C1 中文优先</span></div>
+    <p>从自旋代数、Heisenberg 二聚体到三自旋三角形，配一份习题集和一段教学实验。英文是派生视图，中文是当前主阅读路径。</p>
+    <p><a class="formal-button" href="/formal/zh/part-1/">进入第一部分阅读版 →</a></p>
+  </section>
+  <section class="formal-section">
     <div class="formal-section-head"><h2>阅读路径</h2><span>自旋 → 二聚体 → 三角形</span></div>
     <div class="formal-chapter-grid">{cards}</div>
   </section>
@@ -2236,7 +2353,7 @@ def render_zh_home(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) ->
   <section class="formal-section">
     <div class="formal-section-head"><h2>辅助页面</h2><span>navigation</span></div>
     <div class="formal-agent-grid">
-      <a href="/formal/zh/condensed-matter/"><b>章节目录</b><span>2 个章节</span></a>
+      <a href="/formal/zh/condensed-matter/"><b>章节目录</b><span>{len(data['chapters'])} 个章节</span></a>
       <a href="/formal/zh/status/"><b>形式化状态</b><span>定理 → Lean</span></a>
       <a href="/formal/zh/mechanisms/"><b>机制卡</b><span>对象与组合边</span></a>
       <a href="/formal/zh/reference/"><b>状态说明</b><span>proved ≠ confirmed</span></a>
@@ -2280,6 +2397,10 @@ def render_zh_chapter_index(data: dict[str, Any], overlays: dict[str, dict[str, 
     [f"{len(data['chapters'])} 章", "有限维", "Lean 4.12.0"],
 )}
 <main class="formal-main">
+  <div class="formal-note">
+    <strong>第一部分教学层。</strong> 中文优先的阅读路径、习题集 1 和实验 1 已上线。
+    <a href="/formal/zh/part-1/">进入第一部分阅读版 →</a>
+  </div>
   <div class="formal-chapter-grid">{cards}</div>
   <section class="formal-section"><a class="formal-button" href="/formal/zh/">← 返回中文首页</a></section>
 </main>
@@ -2967,6 +3088,13 @@ def build(out: Path) -> None:
     # C1 Chinese human edition.
     zh = out / "zh"
     write_page(zh / "index.html", render_zh_home(data, overlays))
+    write_page(zh / "part-1" / "index.html", render_zh_part_index(data, overlays))
+    for part_slug in ("problem-set-1", "lab-1"):
+        part_meta, part_body = load_zh_part_page(part_slug)
+        write_page(
+            zh / "part-1" / part_slug / "index.html",
+            render_zh_part_page(part_meta, part_body),
+        )
     write_page(zh / "condensed-matter" / "index.html", render_zh_chapter_index(data, overlays))
     for chapter in data["chapters"].values():
         write_page(

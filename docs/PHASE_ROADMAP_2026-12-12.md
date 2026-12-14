@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **E1 Part I reading-edition pilot, v0.28.0**.
+Current release node: **C1 Part I teaching layer, v0.29.0**.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -49,8 +49,9 @@ Classical.choice
 Quot.sound
 ```
 
-C1 Chinese human edition and E0 agent data are live. The E1 Part I reading
-edition pilot is live at `/formal/book/`; the full E1 edition remains future work.
+C1 Chinese human edition and E0 agent data are live. The C1 Part I teaching
+layer is live at `/formal/zh/part-1/`. The E1 English Part I pilot is frozen as
+a derivative view at `/formal/book/`; the full E1 edition remains future work.
 
 ## Milestone M2 — tensor-product many-body spectrum
 
@@ -190,6 +191,14 @@ and `reproduction_status: quantitative` are not `confirmed`.
   source review still pending;
 - no new theorem, numerical claim, or source-review status promotion.
 
+### C1.1 — Part I teaching layer (current node, v0.29.0)
+
+- C1 Chinese overview at `/formal/zh/part-1/`;
+- 习题集 1 and 实验 1 in Chinese;
+- Chinese-first design freeze and incident record;
+- English `/formal/book/` frozen as a derivative pilot, not expanded;
+- no new fact IDs, claims, runs, or status promotions.
+
 ### M2b.2 — global product states and energy additivity (remaining)
 
 Targets:
@@ -232,15 +241,16 @@ The following are release blockers for any claim of physical confirmation:
 
 ## Current stop rule
 
-E1.1 is the current release node. Do not continue adding numerical methods
+C1.1 is the current release node. Do not continue adding numerical methods
 indefinitely without a scope decision. The next step requires an explicit
 choice among:
 
-1. E1 Part II (Fock space and the SSH chain);
+1. C1 Part II (Fock space and the SSH chain);
 2. M2b.2 global product states and energy additivity;
 3. N3.3 demagnetization, shape anisotropy, or a 2D micromagnetics benchmark;
 4. source review sign-off and the full E1 edition.
 
-Until such a choice, the E1.1 release remains frozen. Source review remains
+Until such a choice, the C1.1 release remains frozen; English content remains
+frozen as a derivative artifact. Source review remains
 `pending`; `proved`, numerical `passed`, and reproduction `quantitative` must
 not be promoted to `confirmed`.
