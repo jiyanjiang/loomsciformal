@@ -79,7 +79,7 @@ Rules:
 - 4 numerical claims.
 - 4 numerical runs.
 - 4 reproduction records.
-- 2 source cards.
+- 3 source cards.
 - Numerical evidence includes:
   - finite SSH exact diagonalization;
   - DMRG versus ED for the Heisenberg chain;
@@ -140,15 +140,15 @@ Rules:
 | Fact IDs and status axes | implemented | `data/facts/`, generated JSON |
 | Natural-language theory | implemented | 21 chapters |
 | Lean formalization | implemented | 104 declarations, 3 axioms |
-| Numerical simulation | implemented | 4 models / 4 runs |
-| Paper-table reproduction | implemented | 2 source-backed tests |
+| Numerical simulation | implemented | 5 models / 5 runs |
+| Source-backed reproduction | implemented | 3 source-backed claims (paper table + equation scaling) |
 | Source cards | implemented | 2 cards reviewed by Agent Alice |
 | Chinese human edition | live | `/formal/zh/` |
 | C1 Part I teaching layer | live | `/formal/zh/part-1/` |
 | C1 Part II teaching layer | live | `/formal/zh/part-2/` |
 | C1 Part III teaching layer | live | `/formal/zh/part-3/` |
 | Research-library design/SOP | active | `docs/design/`, `docs/sop/` |
-| Notation & dimension system M0 | active | `library/notation/`, `docs/notation/`, `scripts/notation.py`; 5 local subsystems + impact drafts |
+| Notation & dimension system | active | v0.1.1; `library/notation/`, `docs/notation/`, `scripts/notation.py`; 5 local subsystems + fusion/impact records |
 | Agent contract | live | `llms.txt`, `data/en/**` |
 | GitHub feedback | live | Issues, Discussions, templates |
 | Static release pipeline | live | CI verify/release, GitHub Releases |
@@ -157,7 +157,7 @@ Rules:
 | Fact export from DB | implemented | deterministic JSON export in `dist/fact_layer/` |
 | Export parity | implemented | entity-level parity report; byte-level still pending |
 | Renderer from DB | implemented | C1 pages built from SQLite |
-| C1-only public site | implemented | 62 pages, no English human routes |
+| C1-only public site | implemented | 63 pages, no English human routes |
 | Project portal | implemented | English intro, Chinese entry, English disabled |
 | English human edition | not authorized | future, last step |
 
@@ -284,6 +284,7 @@ No prose may collapse these into one badge or upgrade one to another.
 - Research-library D0: R1/R2/R3 frontier reproduction loop and versioned SOP.
 - M0 notation mother system: dimension vectors, subsystem/fusion templates, first `\hat N` migration.
 - R1a.2/R1a.3: five PDFs intake, five local subsystems S_i, five impact-only fusion reports.
+- R1b: `2608.11021` inhomogeneous SSH zero-mode scaling reproduced; notation fused to v0.1.1; claim, run, reproduction, and Agent Alice review added.
 - C1 numerical labs and problem sets.
 - Chinese source review notes.
 

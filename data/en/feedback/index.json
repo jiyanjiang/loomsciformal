@@ -41,7 +41,7 @@
       "issue_title_prefix": "[Formal]",
       "model_id": "inhomogeneous-ssh-zero-mode",
       "run_ids": [
-        "inhomogeneous-ssh-273e3c4ae665"
+        "inhomogeneous-ssh-374492a195fd"
       ],
       "title": "Inhomogeneous SSH zero-mode extension scales as sqrt(N_c)",
       "type": "numerical_claim",

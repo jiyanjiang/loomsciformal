@@ -34,14 +34,14 @@ library/notation/
   mother/events.jsonl
   subsystems/_template.json
   fusions/_template.json
-  papers/<arxiv_id>.json            # added during R1a.3 / R1b
+  subsystems/<arxiv_id>.json        # paper-local maps (S_i)
 ```
 
 Documentation:
 
 - `CANONICAL_NOTATION_v0.1.1.md` — human-readable snapshot;
 - `CHANGELOG.md` — notation version history;
-- `papers/<arxiv_id>.json` — paper-local maps (created during fusion);
+- `subsystems/<arxiv_id>.json` — paper-local maps (S_i);
 - `AUDIT_v0.1.0_2026-12-14.md` — M0 audit of the existing 21 chapters.
 
 ## Evolution rules

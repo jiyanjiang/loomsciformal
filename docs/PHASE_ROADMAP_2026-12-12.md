@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **R1a.2/R1a.3 — five-paper PDF intake and notation subsystems, v0.36.0**.
+Current release node: **R1b — inhomogeneous SSH zero-mode reproduction, v0.37.0**, notation `v0.1.1`.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -264,7 +264,7 @@ target sources; mechanisms remain pending.
 - top design and frontier SOP updated to v0.2 with M/S/F model;
 - no new fact claims, runs, sources, or English human pages.
 
-### R1a.2/R1a.3 — five-paper PDF intake and local notation subsystems (current node, v0.36.0)
+### R1a.2/R1a.3 — five-paper PDF intake and local notation subsystems (v0.36.0)
 
 - five PDFs downloaded sequentially from arXiv IDs and validated;
 - each paper has a local subsystem `S_i` under `library/notation/subsystems/`;
@@ -274,6 +274,18 @@ target sources; mechanisms remain pending.
   `docs/research/R1A_2_3_INTAKE_2026-12-14.md`;
 - notation mother unchanged at `v0.1.0`; no fusion applied yet;
 - recommended R1 paper remains `2608.11021`.
+
+### R1b — arXiv:2608.11021 inhomogeneous SSH zero-mode reproduction (current node, v0.37.0)
+
+- `numerics/inhomogeneous_ssh/` exact lattice zero-mode scaling run;
+- primary target reproduced: log-log exponent `0.503303889` vs `1/2`, abs error `0.003303889`;
+- max `|H psi|` residual `3.03e-17`;
+- notation mother fused `v0.1.0 -> v0.1.1`; new symbols and `v,w` profile meaning;
+- source card `parez-2026-inhomogeneous-ssh`, claim
+  `claim-inhomogeneous-ssh-zero-mode-scaling`, run and reproduction added;
+- Agent Alice source review passed; claim `source_review_status: reviewed`,
+  `evidence_status: open`, `formal_status: unstated`;
+- new C1 numeric page at `/formal/zh/numerics/inhomogeneous-ssh-zero-mode/`.
 
 ### P0 — database-first fact layer (started, not cut over)
 
@@ -320,7 +332,7 @@ These require new scope decisions and are not implied by the current releases.
 The following are release blockers for any claim of physical confirmation:
 
 - `source_review_status: pending` for all mechanisms until their target sources
-  have stored review events; the two target numerical sources are reviewed by
+  have stored review events; the three target numerical sources are reviewed by
   Agent Alice;
 - `proved` remains distinct from `confirmed`;
 - `statement_audit`, `source_review_status`, `numerical_status`,
@@ -330,12 +342,12 @@ The following are release blockers for any claim of physical confirmation:
 
 ## Current stop rule
 
-R1a.3 is the current release node. The next step is R1b for the selected
-primary paper (`2608.11021`): fuse its local subsystem into a new notation
-version, reproduce the zero-mode scaling target, and update the library only
-after the result verdict and source review. Do not add a speculative model, a
-new numerical method, or an English human surface without an explicit scope
-decision.
+R1b is the current release node. R1 is complete: one recent preprint source
+was reproduced, reviewed, fused into notation v0.1.1, and added to the library.
+The next step is an explicit R2 decision: choose the next paper/target (for
+example `2612.09703` or `2611.37172`) and repeat the loop. Do not add a
+speculative model, a new numerical method, or an English human surface without
+an explicit scope decision.
 
 C1 textbook base remains frozen at the minimal readable state. Notation is an
 open, versioned mother subsystem; no symbol is frozen merely because v0.1.0

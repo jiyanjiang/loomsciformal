@@ -3,7 +3,7 @@
     "claim-inhomogeneous-ssh-zero-mode-scaling"
   ],
   "code": {
-    "commit": "c1fe9d4c85a8181eec3e6b2904135235d021c724-dirty",
+    "commit": "4125a6377ceb53ab4267ae268bf75dc095843463",
     "entrypoint": "cd numerics && PYTHONPATH=. .venv/bin/python -m inhomogeneous_ssh.run --config inhomogeneous_ssh/configs/inhomogeneous_ssh.json",
     "repo": "loomsciformal"
   },
@@ -12,7 +12,7 @@
     "status": "exact",
     "value": null
   },
-  "created_at": "2026-12-14T13:12:28.898197+00:00",
+  "created_at": "2026-12-14T13:14:58.010212+00:00",
   "environment": {
     "dependency_lock_sha256": "77798dff659db0943a7629fa7976cbf7ee59d63140acc4e8c4c7c6f073f9d316",
     "numpy": "2.5.5",
@@ -41,11 +41,11 @@
   "model_id": "inhomogeneous-ssh-zero-mode",
   "outputs": [
     {
-      "path": "numerics/inhomogeneous_ssh/runs/inhomogeneous-ssh-273e3c4ae665/cases.json",
+      "path": "numerics/inhomogeneous_ssh/runs/inhomogeneous-ssh-374492a195fd/cases.json",
       "sha256": "d3d063bce54cc03b707e7fd55f23ba14370653ca96343d3d0f95ff21284f7dfc"
     },
     {
-      "path": "numerics/inhomogeneous_ssh/runs/inhomogeneous-ssh-273e3c4ae665/scaling.csv",
+      "path": "numerics/inhomogeneous_ssh/runs/inhomogeneous-ssh-374492a195fd/scaling.csv",
       "sha256": "2a1b8e65f8cd9907f4205e734faf803408e0783ae64010fa7f4d1b5e9de73d74"
     }
   ],
@@ -134,7 +134,7 @@
       "zero_mode_residual": 1.9977872846276147e-17
     }
   ],
-  "run_id": "inhomogeneous-ssh-273e3c4ae665",
+  "run_id": "inhomogeneous-ssh-374492a195fd",
   "schema": "loomsci.numerical.run.v1",
   "seeds": [
     0

@@ -449,11 +449,13 @@
 .formal-card-foot code,
 .formal-table code,
 .formal-details code,
+.formal-small code,
 .formal-json {
   font-family: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
   font-size: .86em;
   background: var(--formal-soft);
   padding: 2px 5px;
+  overflow-wrap: anywhere;
 }
 
 .formal-prose pre,
