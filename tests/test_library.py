@@ -69,7 +69,9 @@ class SourceLayerTest(unittest.TestCase):
         self.assertGreaterEqual(len(sources), 1)
         source = next(item for item in sources if item["source_id"] == "wojtkiewicz-skolasinski-2014")
         self.assertEqual(source["identifiers"]["arxiv_id"], "1410.5322")
-        self.assertEqual(source["review_status"], "pending")
+        self.assertEqual(source["review_status"], "reviewed")
+        self.assertEqual(source["reviewer_type"], "agent")
+        self.assertEqual(source["reviewer_id"], "Alice")
         reproduction = json.loads(
             (ROOT / "data" / "en" / "library" / "reproductions" / "rep-heisenberg-dmrg.json").read_text(encoding="utf-8")
         )

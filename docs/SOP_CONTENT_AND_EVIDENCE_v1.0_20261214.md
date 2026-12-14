@@ -24,7 +24,7 @@ status axes remain separate.
 4. `proved` is not `confirmed`.
 5. `passed` is not `confirmed`.
 6. `quantitative` is not `source_confirmed`.
-7. A source review requires human sign-off.
+7. A source review requires a stored review event from an agent or human; the reviewer type is explicit.
 8. Exported JSON/TXT is not edited by hand.
 9. No English human edition without explicit authorization.
 10. Every numerical figure names literature and computed values.
@@ -178,18 +178,26 @@ Record:
 }
 ```
 
-### 7.2 Human sign-off
+### 7.2 Agent or human sign-off
 
-Only a human reviewer may record:
+A reviewer event may be `agent` or `human`. It records:
 
-- name or role;
+- reviewer type;
+- reviewer id or name;
+- agent runtime, if applicable;
 - date;
 - source version;
 - target page/table/figure;
 - unresolved discrepancy;
-- final `review_status`.
+- final `review_status`;
+- report path and report SHA-256.
 
-Never let a script set `review_status: reviewed`.
+An agent review is a first-class review. It is always rendered with the
+reviewer type and id, for example `Reviewed by Agent Alice`. It is never
+rendered as an unqualified human review.
+
+Never let a script set `review_status: reviewed` without a stored review event
+and report hash.
 
 ## 8. Chinese edition SOP
 
@@ -253,7 +261,7 @@ A pull request must not:
 - add unapproved English human pages;
 - edit generated JSON/TXT/HTML by hand;
 - mix schema migration and unrelated content changes;
-- promote source review without human sign-off.
+- promote source review without a stored review event and report hash.
 
 ## 10. Database-first editorial path
 

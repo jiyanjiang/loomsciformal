@@ -10,7 +10,7 @@
     "no demagnetization field, finite temperature, or saturation magnetization",
     "compares to an analytic paper table, not a full atomistic or finite-element reproduction",
     "numerical agreement is not a Lean proof",
-    "source review remains pending"
+    "target source reviewed by Agent Alice; background references metadata-audited"
   ],
   "model_id": "co-domain-wall",
   "model_title": "SI-unit 1D Co domain wall (paper-table benchmark)",
@@ -71,14 +71,14 @@
     "hubert-schafer-1998",
     "coey-2010"
   ],
-  "source_review_status": "pending",
+  "source_review_status": "reviewed",
   "statement": "For a 1D exchange plus easy-axis anisotropy model with SI parameters A and K, relaxation from a perturbed wall profile converges to a 180-degree Bloch wall. The measured width is delta = pi sqrt(A/K). Using the three T = 0 K HCP Co parameter sets in Moreno et al. (2016), Table II, the computed widths reproduce the six tabulated values within 2%.",
   "status_axes": {
     "evidence_status": "open",
     "formal_status": "unstated",
     "numerical_status": "passed",
     "reproduction_status": "quantitative",
-    "source_review_status": "pending"
+    "source_review_status": "reviewed"
   },
   "title": "Co domain-wall width from SI material parameters"
 }

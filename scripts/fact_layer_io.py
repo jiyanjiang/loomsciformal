@@ -20,6 +20,11 @@ LIBRARY = ROOT / "library"
 ZH = ROOT / "content" / "zh"
 DEFAULT_DB = ROOT / "var" / "fact_layer.sqlite"
 
+TARGET_SOURCES_BY_CLAIM = {
+    "claim-heisenberg-chain-ground-energy": {"wojtkiewicz-skolasinski-2014"},
+    "claim-co-domain-wall": {"moreno-2016-co-domain-wall"},
+}
+
 
 def load(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
@@ -67,6 +72,7 @@ def all_tables() -> list[str]:
         "definitions",
         "chapter_sections",
         "chapters",
+        "source_reviews",
         "sources",
     ]
 
@@ -82,12 +88,15 @@ def add_source_refs(
     owner_id: str,
     refs: Iterable[str] | None,
     role: str = "reference",
+    target_ids: set[str] | None = None,
 ) -> None:
     for index, source_id in enumerate(refs or []):
+        scope = "target" if target_ids and str(source_id) in target_ids else "background"
         connection.execute(
             "INSERT OR IGNORE INTO source_refs"
-            "(owner_type, owner_id, source_id, role, order_index) VALUES (?,?,?,?,?)",
-            (owner_type, owner_id, str(source_id), role, index),
+            "(owner_type, owner_id, source_id, role, review_scope, order_index)"
+            " VALUES (?,?,?,?,?,?)",
+            (owner_type, owner_id, str(source_id), role, scope, index),
         )
 
 
@@ -147,8 +156,10 @@ def import_sources(connection: sqlite3.Connection) -> set[str]:
             "INSERT OR REPLACE INTO sources"
             "(source_id, kind, title, authors_json, year, source_type, url,"
             " identifiers_json, license, abstract, review_status,"
-            " technical_audit_json, notes)"
-            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            " technical_audit_json, notes, reviewer_type, reviewer_id,"
+            " reviewer_runtime, reviewed_at, review_scope, review_report,"
+            " review_report_sha256)"
+            " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (
                 source_id,
                 "source_card",
@@ -163,6 +174,13 @@ def import_sources(connection: sqlite3.Connection) -> set[str]:
                 item.get("review_status", "pending"),
                 json_text(item["technical_audit"]) if item.get("technical_audit") else None,
                 item.get("notes"),
+                item.get("reviewer_type"),
+                item.get("reviewer_id"),
+                item.get("reviewer_runtime"),
+                item.get("reviewed_at"),
+                item.get("review_scope"),
+                item.get("review_report"),
+                item.get("review_report_sha256"),
             ),
         )
         source_ids.add(source_id)
@@ -446,6 +464,7 @@ def import_numerical(connection: sqlite3.Connection) -> None:
         add_source_refs(
             connection, "numerical_claim", claim["claim_id"],
             claim.get("source_refs", []),
+            target_ids=TARGET_SOURCES_BY_CLAIM.get(claim["claim_id"], set()),
         )
 
     for run in runs:
@@ -526,9 +545,13 @@ def import_numerical(connection: sqlite3.Connection) -> None:
                 " VALUES (?,?)",
                 (reproduction["reproduction_id"], run_id),
             )
+        target_ids: set[str] = set()
+        for claim_id in reproduction.get("claim_ids", []):
+            target_ids.update(TARGET_SOURCES_BY_CLAIM.get(claim_id, set()))
         add_source_refs(
             connection, "reproduction", reproduction["reproduction_id"],
             reproduction.get("source_refs", []),
+            target_ids=target_ids,
         )
         for index, value in enumerate(reproduction.get("reference_values", [])):
             label = value.get("label") or f"value-{index}"
@@ -542,6 +565,99 @@ def import_numerical(connection: sqlite3.Connection) -> None:
                     index,
                 ),
             )
+
+
+def import_source_reviews(connection: sqlite3.Connection) -> set[str]:
+    reviewed_sources: set[str] = set()
+    review_dir = LIBRARY / "source_reviews"
+    if review_dir.exists():
+        for path in sorted(review_dir.glob("*.json")):
+            review = load(path)
+            connection.execute(
+                "INSERT OR REPLACE INTO source_reviews"
+                "(review_id, source_id, reviewer_type, reviewer_id,"
+                " reviewer_runtime, review_scope, decision, target,"
+                " checklist_json, notes, evidence_ref, report_path,"
+                " report_sha256, created_at)"
+                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (
+                    review["review_id"],
+                    review["source_id"],
+                    review["reviewer_type"],
+                    review["reviewer_id"],
+                    review.get("reviewer_runtime"),
+                    review["review_scope"],
+                    review["decision"],
+                    review.get("target", ""),
+                    json_text(review.get("checklist", {})),
+                    review.get("notes", ""),
+                    review.get("evidence_ref"),
+                    review.get("report_path"),
+                    review.get("report_sha256"),
+                    review.get("created_at", ""),
+                ),
+            )
+            reviewed_sources.add(review["source_id"])
+
+    for source_id in sorted(reviewed_sources):
+        latest = connection.execute(
+            "SELECT * FROM source_reviews WHERE source_id=? "
+            "ORDER BY created_at DESC, review_id DESC LIMIT 1",
+            (source_id,),
+        ).fetchone()
+        if not latest:
+            continue
+        review_status = {
+            "passed": "reviewed",
+            "flagged": "flagged",
+            "pending": "pending",
+        }[latest["decision"]]
+        connection.execute(
+            "UPDATE sources SET review_status=?, reviewer_type=?, reviewer_id=?,"
+            " reviewer_runtime=?, reviewed_at=?, review_scope=? WHERE source_id=?",
+            (
+                review_status,
+                latest["reviewer_type"],
+                latest["reviewer_id"],
+                latest["reviewer_runtime"],
+                latest["created_at"],
+                latest["review_scope"],
+                source_id,
+            ),
+        )
+
+    for claim in connection.execute(
+        "SELECT claim_id FROM numerical_claims ORDER BY claim_id"
+    ):
+        target_ids = [
+            row["source_id"]
+            for row in connection.execute(
+                "SELECT source_id FROM source_refs WHERE owner_type='numerical_claim'"
+                " AND owner_id=? AND review_scope='target' ORDER BY order_index",
+                (claim["claim_id"],),
+            )
+        ]
+        if not target_ids:
+            continue
+        decisions = []
+        for source_id in target_ids:
+            latest = connection.execute(
+                "SELECT decision FROM source_reviews WHERE source_id=? "
+                "ORDER BY created_at DESC, review_id DESC LIMIT 1",
+                (source_id,),
+            ).fetchone()
+            decisions.append(latest["decision"] if latest else "pending")
+        if any(decision == "flagged" for decision in decisions):
+            claim_status = "flagged"
+        elif decisions and all(decision == "passed" for decision in decisions):
+            claim_status = "reviewed"
+        else:
+            claim_status = "pending"
+        connection.execute(
+            "UPDATE numerical_claims SET source_review_status=? WHERE claim_id=?",
+            (claim_status, claim["claim_id"]),
+        )
+    return reviewed_sources
 
 
 def import_feedback(connection: sqlite3.Connection) -> None:
@@ -739,6 +855,7 @@ def import_legacy(db_path: Path, replace: bool = False) -> dict[str, int]:
         theorem_ids = import_chapters(connection)
         import_mechanisms(connection, theorem_ids)
         import_numerical(connection)
+        import_source_reviews(connection)
         import_feedback(connection)
         import_translations(connection)
         import_routes(connection)
@@ -763,6 +880,7 @@ def export_counts(db_path: Path) -> dict[str, int]:
             "reproductions", "reproduction_claims", "reproduction_runs",
             "reproduction_values", "routes", "editorial_pages",
             "feedback_targets",
+            "source_reviews",
         ]
         return {
             table: connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
@@ -831,6 +949,7 @@ def export_db(db_path: Path, out: Path) -> dict[str, Any]:
             "routes.json": rows(connection, "SELECT * FROM routes ORDER BY route"),
             "editorial_pages.json": rows(connection, "SELECT * FROM editorial_pages ORDER BY page_id"),
             "feedback_targets.json": rows(connection, "SELECT * FROM feedback_targets ORDER BY feedback_id"),
+            "source_reviews.json": rows(connection, "SELECT * FROM source_reviews ORDER BY source_id, created_at"),
         }
         for name, payload in files.items():
             path = out / name

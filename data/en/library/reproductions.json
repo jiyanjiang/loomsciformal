@@ -15,7 +15,7 @@
         "1D continuum and T = 0 K only",
         "no demagnetization, saturation magnetization, or sample geometry",
         "paper-table reproduction of an analytic relation, not a full atomistic reproduction",
-        "source review remains pending"
+        "target source reviewed by Agent Alice; background references metadata-audited"
       ],
       "reproduction_id": "rep-co-domain-wall-2016",
       "run_refs": [
@@ -42,7 +42,7 @@
       "limitations": [
         "only Table I values for N=6,8,10 are reproduced",
         "finite-size only",
-        "source review remains pending",
+        "target source reviewed by Agent Alice; background references metadata-audited",
         "no full paper or figure reproduction is claimed"
       ],
       "reference_values": [

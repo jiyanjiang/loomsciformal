@@ -30,7 +30,7 @@
   "reproduction_limitations": [
     "只复现 Table I 中 N=6,8,10 的数值",
     "只覆盖有限尺寸",
-    "来源审阅仍为 pending",
+    "目标来源已由 Agent Alice 审阅；背景文献仅做元数据核对",
     "不声称复现整篇论文或论文图"
   ]
 }

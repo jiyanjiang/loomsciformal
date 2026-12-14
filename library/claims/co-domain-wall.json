@@ -25,7 +25,7 @@
     "no demagnetization field, finite temperature, or saturation magnetization",
     "compares to an analytic paper table, not a full atomistic or finite-element reproduction",
     "numerical agreement is not a Lean proof",
-    "source review remains pending"
+    "target source reviewed by Agent Alice; background references metadata-audited"
   ],
   "result_columns": [
     {
@@ -69,6 +69,6 @@
       "format": "status"
     }
   ],
-  "source_review_status": "pending",
+  "source_review_status": "reviewed",
   "evidence_status": "open"
 }

@@ -25,7 +25,7 @@ Red open squares are the literature values: the six Table II entries for three p
 
 ## What this does not claim
 
-This is a one-dimensional continuum model. It does not include demagnetization, saturation magnetization, finite temperature, a device geometry, or a full micromagnetic/atomistic reproduction. The paper table is used as a target through its analytic Bloch-wall relation. Numerical agreement is not a Lean proof and source review remains pending.
+This is a one-dimensional continuum model. It does not include demagnetization, saturation magnetization, finite temperature, a device geometry, or a full micromagnetic/atomistic reproduction. The paper table is used as a target through its analytic Bloch-wall relation. Numerical agreement is not a Lean proof. The target source is reviewed by Agent Alice; background references are metadata-audited.
 
 ## Code and reproduction
 

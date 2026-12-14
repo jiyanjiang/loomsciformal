@@ -1,0 +1,21 @@
+{
+  "checklist": {
+    "metadata": "passed",
+    "scope": "passed",
+    "target": "passed",
+    "values": "passed"
+  },
+  "created_at": "2026-12-14T12:00:00Z",
+  "decision": "passed",
+  "evidence_ref": "https://arxiv.org/abs/1410.5322",
+  "notes": "N=6,8,10 open-chain values checked against Table I; finite-size scope only.",
+  "report_path": "reports/source_review/wojtkiewicz-skolasinski-2014/2026-12-14-agent-review.md",
+  "report_sha256": "e5cd2d1599e7906acecf06e8e6b8d84069da49bf2fbd02cc67e09acbaa97d692",
+  "review_id": "review-wojtkiewicz-2014-2026-12-14-alice",
+  "review_scope": "target",
+  "reviewer_id": "Alice",
+  "reviewer_runtime": "DeepSeek V4.1 Flash 1017",
+  "reviewer_type": "agent",
+  "source_id": "wojtkiewicz-skolasinski-2014",
+  "target": "Table I"
+}

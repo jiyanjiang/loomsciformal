@@ -21,7 +21,7 @@
     "record_id": "1410.5322",
     "snapshot": "sci365/data/sci365.duckdb"
   },
-  "review_status": "pending",
+  "review_status": "reviewed",
   "technical_audit": {
     "status": "passed",
     "date": "2026-12-13",
@@ -29,5 +29,12 @@
     "reviewer": "technical audit, not human sign-off",
     "notes": "N=6,8,10 open-chain values transcribed from arXiv:1410.5322 Table I; finite-size scope only."
   },
-  "notes": "Resolved from local arXiv metadata; OpenAlex enrichment is optional. Technical audit passed on 2026-12-13; human source review remains pending."
+  "notes": "Resolved from local arXiv metadata; OpenAlex enrichment is optional. Technical audit passed on 2026-12-13; human source review remains pending.",
+  "reviewer_type": "agent",
+  "reviewer_id": "Alice",
+  "reviewer_runtime": "DeepSeek V4.1 Flash 1017",
+  "reviewed_at": "2026-12-14T12:00:00Z",
+  "review_scope": "target",
+  "review_report": "reports/source_review/wojtkiewicz-skolasinski-2014/2026-12-14-agent-review.md",
+  "review_report_sha256": "e5cd2d1599e7906acecf06e8e6b8d84069da49bf2fbd02cc67e09acbaa97d692"
 }

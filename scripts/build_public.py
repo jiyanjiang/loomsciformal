@@ -33,7 +33,7 @@ ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.31.0"
+SITE_VERSION = "v0.32.0"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -1100,8 +1100,25 @@ def render_numerical_page(claim: dict[str, Any], library: dict[str, Any]) -> str
                             f'<p class="formal-small"><b>Technical audit:</b> '
                             f'{html.escape(str(audit.get("status", "")))} · '
                             f'{html.escape(str(audit.get("target", "")))} · '
-                            f'{html.escape(str(audit.get("date", "")))}. '
-                            f'Human source review remains pending.</p>'
+                            f'{html.escape(str(audit.get("date", "")))}.</p>'
+                        )
+                    reviewer = source.get("reviewer_id")
+                    if reviewer:
+                        reviewed_at = str(source.get("reviewed_at", "")).split("T")[0]
+                        review_target = (audit or {}).get("target", "") if isinstance(audit, dict) else ""
+                        reviewer_type = source.get("reviewer_type")
+                        if reviewer_type == "agent":
+                            reviewer_label = f"Reviewed by Agent {html.escape(str(reviewer))}"
+                        elif reviewer_type == "human":
+                            reviewer_label = f"Reviewed by {html.escape(str(reviewer))} (human)"
+                        else:
+                            reviewer_label = f"Reviewed by {html.escape(str(reviewer))}"
+                        source_html += (
+                            f'<p class="formal-small"><b>{reviewer_label}</b>'
+                            f' · {html.escape(str(source.get("review_scope", "")))}'
+                            f' · {html.escape(str(review_target))}'
+                            f' · {html.escape(reviewed_at)}'
+                            f' · {html.escape(str(source.get("review_report_sha256", ""))[:12])}…</p>'
                         )
                 else:
                     source_html += f'<p><b>Source:</b> <code>{html.escape(source_id)}</code></p>'
@@ -1441,8 +1458,25 @@ def render_numerical_page_zh(
                             f'<p class="formal-small"><b>技术审阅：</b>'
                             f'{html.escape(str(audit.get("status", "")))} · '
                             f'{html.escape(str(audit.get("target", "")))} · '
-                            f'{html.escape(str(audit.get("date", "")))}。'
-                            f'人工来源审阅仍为 pending。</p>'
+                            f'{html.escape(str(audit.get("date", "")))}。</p>'
+                        )
+                    reviewer = source.get("reviewer_id")
+                    if reviewer:
+                        reviewed_at = str(source.get("reviewed_at", "")).split("T")[0]
+                        review_target = (audit or {}).get("target", "") if isinstance(audit, dict) else ""
+                        reviewer_type = source.get("reviewer_type")
+                        if reviewer_type == "agent":
+                            reviewer_label = f"Reviewed by Agent {html.escape(str(reviewer))}"
+                        elif reviewer_type == "human":
+                            reviewer_label = f"Reviewed by {html.escape(str(reviewer))} (human)"
+                        else:
+                            reviewer_label = f"Reviewed by {html.escape(str(reviewer))}"
+                        source_html += (
+                            f'<p class="formal-small"><b>{reviewer_label}</b>'
+                            f' · {html.escape(str(source.get("review_scope", "")))}'
+                            f' · {html.escape(str(review_target))}'
+                            f' · {html.escape(reviewed_at)}'
+                            f' · {html.escape(str(source.get("review_report_sha256", ""))[:12])}…</p>'
                         )
                 else:
                     source_html += f'<p><b>来源：</b><code>{html.escape(source_id)}</code></p>'

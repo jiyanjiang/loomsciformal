@@ -93,7 +93,8 @@ No language view, figure, or prose may promote:
 - `proved` to `confirmed`;
 - `passed` to `confirmed`;
 - `quantitative` to `source_confirmed`;
-- `technical_audit: passed` to human source sign-off.
+- `technical_audit: passed` to `reviewed` without a stored review event and
+  report hash.
 
 ## 6. Change control
 

@@ -44,7 +44,7 @@ it.
 
 ## 5. Status semantics
 
-- [ ] `source_review_status: pending` remains until a human sign-off is recorded.
+- [ ] `source_review_status` changes only from stored review events, which may be agent or human.
 - [ ] A technical audit may be recorded separately as `technical_audit`.
 - [ ] `reproduction_status: quantitative` does not imply `source_confirmed`.
 - [ ] `evidence_status` is not promoted by a source audit alone.
@@ -65,17 +65,22 @@ Recommended additional fields for a reviewed source:
 }
 ```
 
-The existing `review_status` remains `pending` until human sign-off.
+A source may have multiple review events. `review_status` is derived from the latest stored event; the reviewer type and id remain explicit.
 
 ## 7. Sign-off
 
-A human reviewer must record:
+A reviewer event must record:
 
-- name or role;
+- reviewer type (`agent` or `human`);
+- reviewer id or name;
+- agent runtime, if applicable;
 - date;
 - source version or DOI;
 - target page/table/figure;
 - any unresolved discrepancy;
-- the final `review_status`.
+- the final `review_status`;
+- report path and report hash.
 
-The automated build must never set `review_status` to `reviewed`.
+An agent review is rendered as `Reviewed by Agent Alice`, never as an
+unqualified human review. The build must never set `review_status` without a
+stored event and report hash.

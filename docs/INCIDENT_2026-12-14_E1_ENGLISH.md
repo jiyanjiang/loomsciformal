@@ -78,7 +78,8 @@ the presentation and delivery layer, not the fact layer.
 4. Keep the English pilot as a frozen derivative artifact, not a template for
    further expansion.
 5. Add the C1 Part I teaching layer now.
-6. Continue to keep `source_review_status: pending` until human sign-off.
+6. Source review status changes only from stored review events; C1.4 later
+   introduced agent-first source review with `Reviewed by Agent Alice`.
 
 ## 7. Lesson
 

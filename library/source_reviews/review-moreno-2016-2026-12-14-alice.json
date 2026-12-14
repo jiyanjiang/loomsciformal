@@ -1,0 +1,21 @@
+{
+  "checklist": {
+    "metadata": "passed",
+    "scope": "passed",
+    "target": "passed",
+    "values": "passed"
+  },
+  "created_at": "2026-12-14T12:00:00Z",
+  "decision": "passed",
+  "evidence_ref": "https://doi.org/10.1103/PhysRevB.94.104433",
+  "notes": "Six T=0 K HCP Co widths and K=0.53e6 J/m3 checked; analytic table reproduction, not full atomistic simulation.",
+  "report_path": "reports/source_review/moreno-2016-co-domain-wall/2026-12-14-agent-review.md",
+  "report_sha256": "1c62c4cc7f70f8324de4a30dc317f36d31926883e394ed4bbe39d03c4b5efc38",
+  "review_id": "review-moreno-2016-2026-12-14-alice",
+  "review_scope": "target",
+  "reviewer_id": "Alice",
+  "reviewer_runtime": "DeepSeek V4.1 Flash 1017",
+  "reviewer_type": "agent",
+  "source_id": "moreno-2016-co-domain-wall",
+  "target": "Table II"
+}

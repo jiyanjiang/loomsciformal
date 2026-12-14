@@ -129,7 +129,8 @@ Rules:
 - Static site build with release artifact cache busting.
 - Local and remote release checks.
 - Design freeze and incident records exist.
-- Source review remains `pending` for all mechanisms and claims.
+- Two target numerical sources are reviewed by Agent Alice; mechanisms and
+  other claims remain pending until their target sources are reviewed.
 
 ### 3.7 Feature status matrix
 
@@ -140,7 +141,7 @@ Rules:
 | Lean formalization | implemented | 104 declarations, 3 axioms |
 | Numerical simulation | implemented | 4 models / 4 runs |
 | Paper-table reproduction | implemented | 2 source-backed tests |
-| Source cards | implemented | 2 cards, technical audit pending human sign-off |
+| Source cards | implemented | 2 cards reviewed by Agent Alice |
 | Chinese human edition | live | `/formal/zh/` |
 | C1 Part I teaching layer | live | `/formal/zh/part-1/` |
 | C1 Part II teaching layer | live | `/formal/zh/part-2/` |
@@ -216,7 +217,8 @@ The guardrails are non-negotiable:
 - every fact needs an ID and source provenance;
 - source review and formal status remain separate;
 - no auto-promotion to `proved`, `passed`, `reviewed`, or `confirmed`;
-- human review is required before publication when the evidence axis requires it;
+- review events appropriate to the evidence axis are required; agent review may
+  be primary for source review, while human review remains governance;
 - generated English human content is still out of scope until authorized.
 
 ### 5.4 Agent layer
@@ -251,7 +253,7 @@ Definitions:
 - `proved`: Lean kernel accepted the current formal statement.
 - `statement_audit: passed`: the formal statement and English statement were
   mapped and audited.
-- `source_review_status: pending`: no human source sign-off has been recorded.
+- `source_review_status: pending`: no stored review event for the target sources; agent and human reviews both count when recorded.
 - `numerical_status: passed`: run manifest and validations passed.
 - `reproduction_status: quantitative`: a target was matched within tolerance.
 - `evidence_status: open`: physical evidence is not confirmed.
@@ -299,7 +301,7 @@ No prose may collapse these into one badge or upgrade one to another.
 
 ## 8. Success metrics
 
-- Percentage of mechanisms with human source review.
+- Percentage of mechanisms and target sources with a stored review event.
 - Percentage of numerical claims with reproducible run manifests.
 - Number of theorem IDs with Lean declarations and axiom audit.
 - Number of paper reproductions with stated tolerances.
@@ -315,7 +317,7 @@ No prose may collapse these into one badge or upgrade one to another.
 
 | Risk | Control |
 |---|---|
-| Hallucinated claims | Source refs, human review, status axes |
+| Hallucinated claims | Source refs, stored agent/human review events, status axes |
 | Status inflation | Separate axes, no `confirmed` by prose |
 | English scope drift | Current scope guard, design freeze, explicit authorization |
 | Binary database corruption | Backups, SQL snapshots, restore drills |
@@ -342,7 +344,7 @@ No prose may collapse these into one badge or upgrade one to another.
 2. Freeze the current Chinese edition as the only human edition.
 3. Clean up out-of-scope English human pages under explicit instruction.
 4. Build the English project portal only as a project entry, not an edition.
-5. Continue Chinese content and source review.
+5. Continue Chinese content and agent source review.
 
 The database is not a cosmetic refactor. It is the condition for scaling from a
 curated set of chapters to a production knowledge system.

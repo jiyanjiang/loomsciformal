@@ -27,9 +27,9 @@ Technical audit:
 - [x] the reproduction is finite-size only;
 - [x] no full-paper or figure reproduction is claimed;
 - [x] license boundary is recorded;
-- [x] source status remains `pending` because no human sign-off is recorded.
+- [x] source status was upgraded by a stored agent review event signed by Alice.
 
-Disposition: `technical_audit: passed`; `review_status: pending`.
+Disposition: `technical_audit: passed`; `review_status: reviewed` by Agent Alice (2026-12-14); human review optional.
 
 ## 2. Moreno et al. (2016)
 
@@ -64,9 +64,9 @@ Technical audit:
   full atomistic simulation;
 - [x] the 1D LLG model is not described as a 2D/3D material study;
 - [x] the source card records that the full text is not redistributed;
-- [x] source status remains `pending` because no human sign-off is recorded.
+- [x] source status was upgraded by a stored agent review event signed by Alice.
 
-Disposition: `technical_audit: passed`; `review_status: pending`.
+Disposition: `technical_audit: passed`; `review_status: reviewed` by Agent Alice (2026-12-14); human review optional.
 
 ## 3. What this pilot establishes
 
@@ -74,14 +74,13 @@ Disposition: `technical_audit: passed`; `review_status: pending`.
 - The target tables are correctly identified.
 - The transcribed values match the accessible PDFs.
 - The reproduction scope is narrow and stated.
-- The source cards can carry a technical audit without pretending that a human
-  source sign-off has occurred.
+- The source cards carry a technical audit and a signed agent review event.
 
 ## 4. What remains open
 
-- Human source review and sign-off for both sources.
+- Human spot-check is optional governance, not a per-source blocker.
 - A decision on whether the `technical_audit` fields should become part of the
   public source schema or remain an extension.
 - Review of the formal mechanism sources (`sakurai-2020`, `auerbach-1994`,
   `su-schrieffer-heeger-1979`, etc.), which is a separate and larger task.
-- Updating `source_review_status` only after human sign-off.
+- Updating `source_review_status` only from stored review events.

@@ -3,10 +3,11 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **C1 Part II Fock space / SSH, v0.31.0**.
-The formal M2b.1 node remains v0.21.1; source review remains pending. The
-public site is now C1-only with an English project portal. The full English
-human edition remains future work.
+Current release node: **Agent-first source review, v0.32.0**.
+The formal M2b.1 node remains v0.21.1. Two target numerical sources are
+reviewed by Agent Alice; mechanisms and other source cards remain pending. The
+public site is C1-only with an English project portal. The full English human
+edition remains future work.
 
 - English is the canonical content language.
 - The Chinese human edition is built under `/formal/zh/`.
@@ -498,8 +499,8 @@ Chinese pages.
 
 The first real paper reproduction is Table I of Wojtkiewicz and Skolasiński
 (2014), arXiv:1410.5322: open-chain Heisenberg ground-state energies for
-N=6,8,10. The source card, reference values, run comparison, and pending
-source-review status are recorded in the numerical library.
+N=6,8,10. The source card, reference values, run comparison, and agent-review
+record are recorded in the numerical library.
 
 
 ## N3.1 micromagnetic benchmark
@@ -523,7 +524,7 @@ widths agree within 2%; the maximum relative error is below 0.8%.
 The paper table is reproduced through its analytic Bloch-wall relation, not a
 full atomistic simulation. The model remains 1D and does not include
 demagnetization, saturation magnetization, finite temperature, or a device
-geometry. Source review remains pending.
+geometry. The target source is reviewed by Agent Alice; background references are metadata-audited.
 
 
 ## Writing system, C1 Part I, and frozen E1 pilot
@@ -540,7 +541,7 @@ Supporting documents:
 - `docs/SOURCE_REVIEW_PILOT_2026-12-13.md`
 - `docs/SOURCE_REVIEW_SIGNOFF_2026-12-14.md`
 
-Source review remains pending. The two numerical sources now carry a `technical_audit: passed` note, which is not a human sign-off.
+The two target numerical sources now carry `technical_audit: passed` and a stored agent review signed by Alice. Background references are metadata-audited; mechanisms and other claims remain pending.
 
 ## Presentation hotfixes (v0.26.1–v0.27.1)
 

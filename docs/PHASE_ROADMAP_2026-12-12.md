@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **C1 Part II Fock space / SSH, v0.31.0**.
+Current release node: **Agent-first source review, v0.32.0**.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -142,7 +142,7 @@ Counts at N2:
 - source card for Wojtkiewicz and Skolasiński (2014), arXiv:1410.5322;
 - Table I reference values for open-chain Heisenberg energies at N=6,8,10;
 - numerical reproduction record comparing run energies to the paper table;
-- source review remains `pending`.
+- source review: Agent Alice reviewed the target table on 2026-12-14.
 
 ### N3.1 — reduced-unit 1D LLG domain wall (v0.26.0)
 
@@ -177,7 +177,8 @@ Counts at N3.2:
 2 source cards
 ```
 
-The current node remains `source_review_status: pending`; numerical agreement
+The target source is `reviewed` by Agent Alice; background references are
+metadata-audited. Numerical agreement
 and `reproduction_status: quantitative` are not `confirmed`.
 
 ### E1.1 — Part I reading-edition pilot (current node, v0.28.0)
@@ -188,8 +189,8 @@ and `reproduction_status: quantitative` are not `confirmed`.
 - `/formal/book/` Part I reader;
 - Problem Set 1 (analytic, numerical, formal, source-boundary);
 - Lab 1 exact diagonalization of the dimer and triangle;
-- two-source technical audit pilot (Wojtkiewicz 2014; Moreno 2016), with human
-  source review still pending;
+- two-source technical audit pilot (Wojtkiewicz 2014; Moreno 2016); agent
+  source review was added in C1.4;
 - no new theorem, numerical claim, or source-review status promotion.
 
 ### C1.1 — Part I teaching layer (v0.29.0)
@@ -210,13 +211,23 @@ and `reproduction_status: quantitative` are not `confirmed`.
 - Chinese chapter navigation: Continue + 3–6 related cards;
 - no English human edition content published.
 
-### C1.3 — Part II Fock space / SSH (current node, v0.31.0)
+### C1.3 — Part II Fock space / SSH (v0.31.0)
 
 - C1 Part II reader at `/formal/zh/part-2/`;
 - 习题集 2 and 实验 2;
 - Fock-space teaching lab: occupation basis, CAR, SSH Fock one-particle sector;
 - Chinese navigation cards for Part II chapters;
-- source-review sign-off packet prepared; status remains pending.
+- source-review sign-off packet prepared and signed by Agent Alice for the two
+target sources; mechanisms remain pending.
+
+### C1.4 — Agent-first source review (current node, v0.32.0)
+
+- append-only source review events;
+- Alice (agent) reviewed the two target sources;
+- `Reviewed by Agent Alice` is rendered with target and report hash;
+- claim-level source review is aggregated from target sources;
+- background references are metadata-audited, not blockers;
+- human review remains optional governance.
 
 ### P0 — database-first fact layer (started, not cut over)
 
@@ -262,7 +273,9 @@ These require new scope decisions and are not implied by the current releases.
 
 The following are release blockers for any claim of physical confirmation:
 
-- `source_review_status: pending` for all mechanisms;
+- `source_review_status: pending` for all mechanisms until their target sources
+  have stored review events; the two target numerical sources are reviewed by
+  Agent Alice;
 - `proved` remains distinct from `confirmed`;
 - `statement_audit`, `source_review_status`, `numerical_status`,
   `composition_status`, and `evidence_status` remain separate fields;
@@ -271,16 +284,17 @@ The following are release blockers for any claim of physical confirmation:
 
 ## Current stop rule
 
-C1.3 is the current release node. Do not continue adding numerical methods
+C1.4 is the current release node. Do not continue adding numerical methods
 indefinitely without a scope decision. The next step requires an explicit
 choice among:
 
 1. C1 Part III (symmetry, zero modes, dimer decomposition);
 2. M2b.2 global product states and energy additivity;
 3. N3.3 demagnetization, shape anisotropy, or a 2D micromagnetics benchmark;
-4. source review sign-off and the full E1 edition.
+4. agent source review for mechanisms and the full E1 edition.
 
-Until such a choice, the C1.3 release remains frozen; English content remains
-frozen as a derivative artifact. Source review remains
-`pending`; `proved`, numerical `passed`, and reproduction `quantitative` must
+Until such a choice, the C1.4 release remains frozen; English content remains
+frozen as a derivative artifact. Mechanism source review remains
+`pending` for mechanisms; `proved`, numerical `passed`, and reproduction
+`quantitative` must
 not be promoted to `confirmed`.

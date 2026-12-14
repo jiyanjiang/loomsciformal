@@ -23,6 +23,9 @@ python3 scripts/fact_db.py validate
 python3 scripts/fact_db.py status
 python3 scripts/fact_db.py export --out dist/fact_layer
 python3 scripts/fact_db.py parity --report dist/db_parity.json
+python3 scripts/source_review.py list
+python3 scripts/source_review.py status <source_id>
+python3 scripts/source_review.py claim-status <claim_id>
 python3 scripts/fact_db.py backup
 python3 scripts/fact_db.py snapshot
 python3 scripts/fact_db.py restore-test var/backups/<file>.sqlite
@@ -58,13 +61,14 @@ python3 scripts/fact_db.py --db /tmp/fact-test.sqlite validate
 
 Implemented:
 
-- schema `0001_init`, `0002_content_links`, `0003_composite_local_ids`, `0004_display_order`;
+- schema `0001_init`, `0002_content_links`, `0003_composite_local_ids`, `0004_display_order`, `0005_source_reviews`, `0006_source_review_report`;
 - migration runner;
 - integrity and foreign-key validation;
 - status counts;
 - legacy import from generated JSON/Markdown;
 - deterministic fact-layer export;
 - entity-level parity report;
+- append-only source review events;
 - binary backup;
 - SQL snapshot;
 - restore test.
@@ -84,4 +88,4 @@ These are tracked in `docs/DATABASE_ARCHITECTURE_v1.0_20261214.md`.
 - Chinese HTML is generated from the database plus translations.
 - English human pages are out of current scope.
 - Status axes remain separate.
-- No source review status is set by script.
+- No source review status is set without a stored review event and report hash.

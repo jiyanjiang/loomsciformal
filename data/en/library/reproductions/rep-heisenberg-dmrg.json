@@ -11,7 +11,7 @@
   "limitations": [
     "only Table I values for N=6,8,10 are reproduced",
     "finite-size only",
-    "source review remains pending",
+    "target source reviewed by Agent Alice; background references metadata-audited",
     "no full paper or figure reproduction is claimed"
   ],
   "reference_values": [

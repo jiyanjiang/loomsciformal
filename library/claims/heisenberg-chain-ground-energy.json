@@ -27,7 +27,7 @@
     "DMRG agreement is numerical evidence, not a Lean proof",
     "the reproduction covers Table I values for N=6, 8, 10 only"
   ],
-  "source_review_status": "pending",
+  "source_review_status": "reviewed",
   "evidence_status": "open",
   "result_columns": [
     {

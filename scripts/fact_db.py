@@ -160,6 +160,7 @@ def table_counts(connection: sqlite3.Connection) -> dict[str, int]:
         "routes",
         "editorial_pages",
         "feedback_targets",
+        "source_reviews",
         "builds",
         "artifacts",
         "change_log",

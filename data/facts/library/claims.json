@@ -12,7 +12,7 @@
         "no demagnetization field, finite temperature, or saturation magnetization",
         "compares to an analytic paper table, not a full atomistic or finite-element reproduction",
         "numerical agreement is not a Lean proof",
-        "source review remains pending"
+        "target source reviewed by Agent Alice; background references metadata-audited"
       ],
       "model_id": "co-domain-wall",
       "observable": "Bloch domain-wall width delta (nm)",
@@ -76,7 +76,7 @@
         "formal_status": "unstated",
         "numerical_status": "passed",
         "reproduction_status": "quantitative",
-        "source_review_status": "pending"
+        "source_review_status": "reviewed"
       },
       "views": {
         "en": "/formal/data/en/library/claims/claim-co-domain-wall.json",
@@ -154,7 +154,7 @@
         "formal_status": "unstated",
         "numerical_status": "passed",
         "reproduction_status": "quantitative",
-        "source_review_status": "pending"
+        "source_review_status": "reviewed"
       },
       "views": {
         "en": "/formal/data/en/library/claims/claim-heisenberg-chain-ground-energy.json",
