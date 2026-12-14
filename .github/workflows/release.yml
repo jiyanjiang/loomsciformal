@@ -32,3 +32,4 @@ jobs:
             gh release create "$tag" dist/formal/artifacts/*.tar.gz \
               --title "$tag" --generate-notes
           fi
+          gh release edit "$tag" --draft=false
