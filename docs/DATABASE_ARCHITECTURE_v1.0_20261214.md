@@ -453,9 +453,10 @@ Not yet implemented:
 
 - byte-for-byte parity with the existing `data/en` and `data/facts` agent
   contract;
-- renderer cutover to database;
 - navigation edge generation;
 - route cleanup and English page removal.
 
-The next engineering milestone is Phase D: renderer cutover, after the page
-scope and route cleanup are fixed.
+Phase D renderer cutover is implemented: the Chinese pages are built from SQLite
+and match the legacy Chinese HTML byte-for-byte (after the page scope cleanup).
+The remaining work is byte-level agent-export parity and navigation edge
+generation.

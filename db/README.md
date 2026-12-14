@@ -72,7 +72,6 @@ Implemented:
 Not yet implemented:
 
 - byte-for-byte export parity with the current agent contract;
-- page renderer cutover;
 - route cleanup for out-of-scope English human pages;
 - navigation edges.
 

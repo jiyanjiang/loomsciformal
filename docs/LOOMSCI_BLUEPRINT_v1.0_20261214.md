@@ -150,7 +150,9 @@ Rules:
 | Legacy import | implemented | 21 chapters, 80 theorems, 4 numerical claims |
 | Fact export from DB | implemented | deterministic JSON export in `dist/fact_layer/` |
 | Export parity | implemented | entity-level parity report; byte-level still pending |
-| Renderer from DB | planned | cutover after page scope cleanup |
+| Renderer from DB | implemented | C1 pages built from SQLite |
+| C1-only public site | implemented | 56 pages, no English human routes |
+| Project portal | implemented | English intro, Chinese entry, English disabled |
 | English human edition | not authorized | future, last step |
 
 ## 4. Current gaps and cleanup
