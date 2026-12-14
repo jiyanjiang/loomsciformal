@@ -35,6 +35,21 @@
         "zh": "/formal/zh/numerics/heisenberg-dmrg/"
       }
     },
+    "claim-inhomogeneous-ssh-zero-mode-scaling": {
+      "claim_id": "claim-inhomogeneous-ssh-zero-mode-scaling",
+      "feedback_id": "claim-inhomogeneous-ssh-zero-mode-scaling",
+      "issue_title_prefix": "[Formal]",
+      "model_id": "inhomogeneous-ssh-zero-mode",
+      "run_ids": [
+        "inhomogeneous-ssh-273e3c4ae665"
+      ],
+      "title": "Inhomogeneous SSH zero-mode extension scales as sqrt(N_c)",
+      "type": "numerical_claim",
+      "urls": {
+        "en": "/formal/data/en/library/claims/claim-inhomogeneous-ssh-zero-mode-scaling.json",
+        "zh": "/formal/zh/numerics/inhomogeneous-ssh-zero-mode/"
+      }
+    },
     "claim-llg-domain-wall": {
       "claim_id": "claim-llg-domain-wall",
       "feedback_id": "claim-llg-domain-wall",

@@ -1,0 +1,26 @@
+{
+  "claim_ids": [
+    "claim-inhomogeneous-ssh-zero-mode-scaling"
+  ],
+  "comparison": {
+    "kind": "analytic",
+    "metric": "abs_exponent_error",
+    "notes": "Fit log xi = alpha_fit log N_c + const over N_c=100..1600; target alpha_fit=0.5033 vs 1/2. Also compare xi with Eq. (6) formula sqrt(p(1-p)N_c/alpha).",
+    "tolerance": 0.05
+  },
+  "limitations": [
+    "finite sizes only",
+    "single profile p=1/3, alpha=1/4, q=1",
+    "secondary targets (entanglement, correlations, q>1) not attempted",
+    "not a digitized figure reproduction"
+  ],
+  "reproduction_id": "rep-inhomogeneous-ssh-zero-mode",
+  "run_refs": [],
+  "schema": "loomsci.numerical.reproduction.v1",
+  "source_refs": [
+    "parez-2026-inhomogeneous-ssh"
+  ],
+  "status": "quantitative",
+  "target": "Eq. (6)-(7) and Eq. (13a): xi = sqrt(2 Var(n)) scales as N_c^{1/2} for p=1/3, alpha=1/4",
+  "title": "Inhomogeneous SSH zero-mode sqrt(N_c) scaling"
+}

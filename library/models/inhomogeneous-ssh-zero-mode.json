@@ -1,0 +1,60 @@
+{
+  "approximations": [
+    "single-particle tight-binding",
+    "nearest-neighbor hopping only",
+    "power-law profile Eq. (13a) with p=1/3 and alpha=1/4 for the R1 target",
+    "no interaction, disorder, or external field"
+  ],
+  "boundary_conditions": "open",
+  "degrees_of_freedom": "single-particle tight-binding on 2N_c+1 sites (N_c unit cells plus one edge A site)",
+  "formal_refs": [
+    "cm-ssh-chain",
+    "thm-ssh-chain-chiral-symmetry"
+  ],
+  "model_id": "inhomogeneous-ssh-zero-mode",
+  "notes": "Inhomogeneous extension of the finite SSH chain. The exact zero mode Eq. (A4) is evaluated and checked against H psi=0; xi = sqrt(2 Var(n)) is fitted against N_c.",
+  "parameters": [
+    {
+      "description": "number of unit cells; chain has 2N_c+1 sites",
+      "kind": "integer",
+      "name": "N_c",
+      "symbol": "N_c",
+      "unit": "1"
+    },
+    {
+      "description": "interface position in the power-law hopping profile",
+      "kind": "real",
+      "name": "p",
+      "symbol": "p",
+      "unit": "1"
+    },
+    {
+      "description": "power-law exponent of the smooth hopping profile",
+      "kind": "real",
+      "name": "alpha",
+      "symbol": "alpha",
+      "unit": "1"
+    },
+    {
+      "description": "intra-cell hopping amplitude at unit cell r",
+      "kind": "profile",
+      "name": "v_n",
+      "symbol": "v_r",
+      "unit": "energy"
+    },
+    {
+      "description": "inter-cell hopping amplitude between cells r and r+1",
+      "kind": "profile",
+      "name": "w_n",
+      "symbol": "w_r",
+      "unit": "energy"
+    }
+  ],
+  "regime": "finite odd chain; smooth sign-changing mass profile; free fermions",
+  "schema": "loomsci.numerical.model.v1",
+  "source_refs": [
+    "parez-2026-inhomogeneous-ssh"
+  ],
+  "system_type": "quantum_lattice",
+  "title": "Inhomogeneous open SSH chain zero mode"
+}

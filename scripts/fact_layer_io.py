@@ -23,6 +23,7 @@ DEFAULT_DB = ROOT / "var" / "fact_layer.sqlite"
 TARGET_SOURCES_BY_CLAIM = {
     "claim-heisenberg-chain-ground-energy": {"wojtkiewicz-skolasinski-2014"},
     "claim-co-domain-wall": {"moreno-2016-co-domain-wall"},
+    "claim-inhomogeneous-ssh-zero-mode-scaling": {"parez-2026-inhomogeneous-ssh"},
 }
 
 

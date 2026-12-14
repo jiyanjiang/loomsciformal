@@ -1,0 +1,22 @@
+{
+  "checklist": {
+    "metadata": "passed",
+    "scope": "passed",
+    "target": "passed",
+    "values": "passed"
+  },
+  "created_at": "2026-12-14T12:00:00Z",
+  "decision": "passed",
+  "evidence_ref": "https://arxiv.org/abs/2608.11021",
+  "notes": "Primary exponent target fitted 0.503303889 vs 1/2; residual 3.03e-17; entanglement/correlation/q>1 not claimed.",
+  "report_path": "reports/source_review/parez-2026-inhomogeneous-ssh/2026-12-14-agent-review.md",
+  "report_sha256": "c4929bef3f50cd5df6b5ca345c08f685016e6ef94d9cdfca03ba8eee5d050aa6",
+  "review_id": "review-parez-2026-2026-12-14-alice",
+  "review_scope": "target",
+  "reviewer_id": "Alice",
+  "reviewer_runtime": "DeepSeek V4.1 Flash 1017",
+  "reviewer_type": "agent",
+  "schema": "loomsci.source_review.v1",
+  "source_id": "parez-2026-inhomogeneous-ssh",
+  "target": "Eq. (6)-(7), Eq. (13a) finite-size scaling"
+}

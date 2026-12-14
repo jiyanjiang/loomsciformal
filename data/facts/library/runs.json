@@ -4856,6 +4856,178 @@
     },
     {
       "claim_ids": [
+        "claim-inhomogeneous-ssh-zero-mode-scaling"
+      ],
+      "code": {
+        "commit": "c1fe9d4c85a8181eec3e6b2904135235d021c724-dirty",
+        "entrypoint": "cd numerics && PYTHONPATH=. .venv/bin/python -m inhomogeneous_ssh.run --config inhomogeneous_ssh/configs/inhomogeneous_ssh.json",
+        "repo": "loomsciformal"
+      },
+      "convergence": {
+        "criterion": "finite-size exact lattice zero mode; no iterative solver",
+        "status": "exact",
+        "value": null
+      },
+      "created_at": "2026-12-14T13:12:28.898197+00:00",
+      "environment": {
+        "dependency_lock_sha256": "77798dff659db0943a7629fa7976cbf7ee59d63140acc4e8c4c7c6f073f9d316",
+        "numpy": "2.5.5",
+        "platform": "macOS-26.2-arm64-arm-64bit",
+        "python": "3.12.13"
+      },
+      "fit": {
+        "abs_exponent_error": 0.003303888644204389,
+        "exponent": 0.5033038886442044,
+        "prefactor": 0.9207107660276957,
+        "r_squared_loglog": 0.9999934552171756,
+        "sizes": [
+          100,
+          200,
+          400,
+          800,
+          1600
+        ],
+        "target_exponent": 0.5
+      },
+      "method": {
+        "implementation": "exact lattice zero-mode recurrence Eq. (A4), sparse Hamiltonian residual; fit log xi vs log N",
+        "method_family": "exact_diagonalization",
+        "method_id": "inhomogeneous-ssh-zero-mode"
+      },
+      "model_id": "inhomogeneous-ssh-zero-mode",
+      "outputs": [
+        {
+          "path": "numerics/inhomogeneous_ssh/runs/inhomogeneous-ssh-273e3c4ae665/cases.json",
+          "sha256": "d3d063bce54cc03b707e7fd55f23ba14370653ca96343d3d0f95ff21284f7dfc"
+        },
+        {
+          "path": "numerics/inhomogeneous_ssh/runs/inhomogeneous-ssh-273e3c4ae665/scaling.csv",
+          "sha256": "2a1b8e65f8cd9907f4205e734faf803408e0783ae64010fa7f4d1b5e9de73d74"
+        }
+      ],
+      "parameters": {
+        "alpha": 0.25,
+        "p": 0.3333333333333333,
+        "residual_tolerance": 1e-10,
+        "sizes": [
+          100,
+          200,
+          400,
+          800,
+          1600
+        ],
+        "tolerance": 0.05
+      },
+      "results": [
+        {
+          "N": 100,
+          "chiral_residual": null,
+          "mean_over_N": 0.3416868990657964,
+          "mean_position": 34.168689906579644,
+          "n_sites": 201,
+          "norm_status": "passed",
+          "relative_extension_error": 0.010128883448440849,
+          "residual_status": "passed",
+          "xi_formula": 9.428090415820634,
+          "xi_rms": 9.332594386857425,
+          "zero_mode_norm": 1.0,
+          "zero_mode_residual": 3.032243396704218e-17
+        },
+        {
+          "N": 200,
+          "chiral_residual": null,
+          "mean_over_N": 0.33750486120876,
+          "mean_position": 67.500972241752,
+          "n_sites": 401,
+          "norm_status": "passed",
+          "relative_extension_error": 0.005031067084554097,
+          "residual_status": "passed",
+          "xi_formula": 13.333333333333334,
+          "xi_rms": 13.266252438872613,
+          "zero_mode_norm": 1.0,
+          "zero_mode_residual": 2.4801799059538108e-17
+        },
+        {
+          "N": 400,
+          "chiral_residual": null,
+          "mean_over_N": 0.33541785962743054,
+          "mean_position": 134.16714385097222,
+          "n_sites": 801,
+          "norm_status": "passed",
+          "relative_extension_error": 0.0025076388709854938,
+          "residual_status": "passed",
+          "xi_formula": 18.856180831641268,
+          "xi_rms": 18.808896339629513,
+          "zero_mode_norm": 1.0,
+          "zero_mode_residual": 3.029784841879517e-17
+        },
+        {
+          "N": 800,
+          "chiral_residual": null,
+          "mean_over_N": 0.3343752955676322,
+          "mean_position": 267.50023645410573,
+          "n_sites": 1601,
+          "norm_status": "passed",
+          "relative_extension_error": 0.001251894553051569,
+          "residual_status": "passed",
+          "xi_formula": 26.666666666666668,
+          "xi_rms": 26.633282811918626,
+          "zero_mode_norm": 1.0,
+          "zero_mode_residual": 2.2904179981922278e-17
+        },
+        {
+          "N": 1600,
+          "chiral_residual": null,
+          "mean_over_N": 0.33385424023148,
+          "mean_position": 534.1667843703681,
+          "n_sites": 3201,
+          "norm_status": "passed",
+          "relative_extension_error": 0.0006254717895931594,
+          "residual_status": "passed",
+          "xi_formula": 37.712361663282536,
+          "xi_rms": 37.68877364494322,
+          "zero_mode_norm": 1.0,
+          "zero_mode_residual": 1.9977872846276147e-17
+        }
+      ],
+      "run_id": "inhomogeneous-ssh-273e3c4ae665",
+      "schema": "loomsci.numerical.run.v1",
+      "seeds": [
+        0
+      ],
+      "status": "passed",
+      "units": {
+        "N": "1",
+        "alpha": "1",
+        "p": "1",
+        "xi": "unit cells (a=1)"
+      },
+      "validation": [
+        {
+          "against": "log-log scaling exponent target 1/2",
+          "metric": "abs_exponent_error",
+          "status": "passed",
+          "tolerance": 0.05,
+          "value": 0.003303888644204389
+        },
+        {
+          "against": "exact lattice zero-mode residual H psi = 0",
+          "metric": "max_abs_residual",
+          "status": "passed",
+          "tolerance": 1e-10,
+          "value": 3.032243396704218e-17
+        },
+        {
+          "against": "normalized zero mode",
+          "metric": "max_abs_norm_error",
+          "status": "passed",
+          "tolerance": 1e-10,
+          "value": 0.0
+        }
+      ]
+    },
+    {
+      "claim_ids": [
         "claim-llg-domain-wall"
       ],
       "code": {
@@ -7332,5 +7504,5 @@
     }
   ],
   "schema": "loomsci.facts.runs.v1",
-  "updated_at": "2026-12-13"
+  "updated_at": "2026-12-14"
 }

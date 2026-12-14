@@ -113,12 +113,15 @@ A proved formal statement is not a physical confirmation.
 - /formal/data/en/library/reproductions.json
 - /formal/data/en/library/sources.json
 - /formal/data/en/library/sources/moreno-2016-co-domain-wall.json
+- /formal/data/en/library/sources/parez-2026-inhomogeneous-ssh.json
 - /formal/data/en/library/sources/wojtkiewicz-skolasinski-2014.json
 - /formal/data/en/library/claims/claim-co-domain-wall.json
 - /formal/data/en/library/claims/claim-heisenberg-chain-ground-energy.json
+- /formal/data/en/library/claims/claim-inhomogeneous-ssh-zero-mode-scaling.json
 - /formal/data/en/library/claims/claim-llg-domain-wall.json
 - /formal/data/en/library/claims/claim-ssh-chain-spectrum.json
 - /formal/data/en/library/runs/co-domain-wall-1ed62172ec35.json
 - /formal/data/en/library/runs/heisenberg-dmrg-6abe2b5b6c45.json
+- /formal/data/en/library/runs/inhomogeneous-ssh-273e3c4ae665.json
 - /formal/data/en/library/runs/llg-domain-wall-ee9359c6b117.json
 - /formal/data/en/library/runs/ssh-chain-ed-731e674d7adc.json

@@ -1,6 +1,6 @@
 # LoomSci Formal — design and SOP index
 
-Version: 0.2.0
+Version: 0.2.1
 Status: active
 Last updated: 2026-12-14
 Scope: current research-library direction, taxonomy, and frontier-reproduction
@@ -18,7 +18,7 @@ numerical claims, runs, sources, and statuses remain in the database and
 | `RESEARCH_LIBRARY_TOP_DESIGN_v0.2.0.md` | 0.2.0 | active | Goal, layers, notation core, endpoint, scope boundaries |
 | `FRONTIER_TAXONOMY_v0.1.0.md` | 0.1.0 | active | Condensed-matter and magnetism intake categories |
 | `../notation/README.md` | 0.1.0 | active | Mother/subsystem/fusion notation governance |
-| `../notation/CANONICAL_NOTATION_v0.1.0.md` | 0.1.0 | active | Canonical notation and dimension snapshot |
+| `../notation/CANONICAL_NOTATION_v0.1.1.md` | 0.1.1 | active | Canonical notation and dimension snapshot |
 | `../sop/FRONTIER_REPRODUCTION_SOP_v0.2.0.md` | 0.2.0 | active | Paper-to-library workflow including notation fusion |
 | `../sop/CHANGELOG.md` | 0.2.0 | active | SOP change log |
 
@@ -36,9 +36,11 @@ Related frozen documents:
 1. A design or SOP document carries `Version`, `Status`, `Last updated`, and a
    short change note.
 2. Statuses are `draft`, `active`, or `superseded`.
-3. A small clarification increments the minor version (`0.1` → `0.2`). A
-   change to endpoint, scope, or human/agent authority creates a new version
-   document and updates this index.
+3. Versions use three-part SemVer (`v0.1.0`). Additive/backward-compatible
+   notation changes increment the patch (`v0.1.0` → `v0.1.1`); breaking
+   symbol changes increment the minor (`v0.1.x` → `v0.2.0`). A change to
+   endpoint, scope, or human/agent authority creates a new document version
+   and updates this index.
 4. Old versions remain available through git history. Do not maintain a second
    hand-edited copy of an old version.
 5. Software release versions (`v0.34.0`, ...) are separate from design/SOP
@@ -55,6 +57,7 @@ Related frozen documents:
 |---|---|---|
 | 2026-12-14 | 0.1 | Initial research-library top design, taxonomy, and frontier-reproduction SOP. Textbook base is treated as a minimal readable foundation, not the endpoint. |
 | 2026-12-14 | 0.2.0 | Add notation/dimension layer as core; mother/subsystem/fusion workflow; bidirectional fusion and rollback; update frontier SOP to v0.2.0. |
+| 2026-12-14 | 0.2.1 | Clarify three-part SemVer for design and notation versions. |
 
 ## Relationship to the design freeze
 

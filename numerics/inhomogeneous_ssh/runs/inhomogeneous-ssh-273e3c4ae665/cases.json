@@ -1,0 +1,99 @@
+{
+  "cases": [
+    {
+      "N": 100,
+      "chiral_residual": null,
+      "mean_over_N": 0.3416868990657964,
+      "mean_position": 34.168689906579644,
+      "n_sites": 201,
+      "norm_status": "passed",
+      "relative_extension_error": 0.010128883448440849,
+      "residual_status": "passed",
+      "xi_formula": 9.428090415820634,
+      "xi_rms": 9.332594386857425,
+      "zero_mode_norm": 1.0,
+      "zero_mode_residual": 3.032243396704218e-17
+    },
+    {
+      "N": 200,
+      "chiral_residual": null,
+      "mean_over_N": 0.33750486120876,
+      "mean_position": 67.500972241752,
+      "n_sites": 401,
+      "norm_status": "passed",
+      "relative_extension_error": 0.005031067084554097,
+      "residual_status": "passed",
+      "xi_formula": 13.333333333333334,
+      "xi_rms": 13.266252438872613,
+      "zero_mode_norm": 1.0,
+      "zero_mode_residual": 2.4801799059538108e-17
+    },
+    {
+      "N": 400,
+      "chiral_residual": null,
+      "mean_over_N": 0.33541785962743054,
+      "mean_position": 134.16714385097222,
+      "n_sites": 801,
+      "norm_status": "passed",
+      "relative_extension_error": 0.0025076388709854938,
+      "residual_status": "passed",
+      "xi_formula": 18.856180831641268,
+      "xi_rms": 18.808896339629513,
+      "zero_mode_norm": 1.0,
+      "zero_mode_residual": 3.029784841879517e-17
+    },
+    {
+      "N": 800,
+      "chiral_residual": null,
+      "mean_over_N": 0.3343752955676322,
+      "mean_position": 267.50023645410573,
+      "n_sites": 1601,
+      "norm_status": "passed",
+      "relative_extension_error": 0.001251894553051569,
+      "residual_status": "passed",
+      "xi_formula": 26.666666666666668,
+      "xi_rms": 26.633282811918626,
+      "zero_mode_norm": 1.0,
+      "zero_mode_residual": 2.2904179981922278e-17
+    },
+    {
+      "N": 1600,
+      "chiral_residual": null,
+      "mean_over_N": 0.33385424023148,
+      "mean_position": 534.1667843703681,
+      "n_sites": 3201,
+      "norm_status": "passed",
+      "relative_extension_error": 0.0006254717895931594,
+      "residual_status": "passed",
+      "xi_formula": 37.712361663282536,
+      "xi_rms": 37.68877364494322,
+      "zero_mode_norm": 1.0,
+      "zero_mode_residual": 1.9977872846276147e-17
+    }
+  ],
+  "fit": {
+    "abs_exponent_error": 0.003303888644204389,
+    "exponent": 0.5033038886442044,
+    "prefactor": 0.9207107660276957,
+    "r_squared_loglog": 0.9999934552171756,
+    "sizes": [
+      100,
+      200,
+      400,
+      800,
+      1600
+    ],
+    "target_exponent": 0.5
+  },
+  "parameters": {
+    "alpha": 0.25,
+    "p": 0.3333333333333333,
+    "sizes": [
+      100,
+      200,
+      400,
+      800,
+      1600
+    ]
+  }
+}

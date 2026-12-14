@@ -1,0 +1,36 @@
+{
+  "abstract": "Protected zero modes are a hallmark of topological phases of matter and are exponentially localized at sharp interfaces between gapped phases. The authors investigate how this picture changes for smooth interfaces in a broad class of inhomogeneous Su-Schrieffer-Heeger (SSH) models. Starting from the exact lattice zero mode, they show that, for smooth hopping profiles with a sign-changing effective mass and a nonzero gradient at the interface, its spatial extension universally scales as the square root of the system size. The spatial-extension scaling generalizes to interfaces where the first nonvanishing derivative of the mass profile is of odd order q.",
+  "authors": [
+    "Gilles Parez",
+    "Nicolas Crampé",
+    "Quentin Labriet",
+    "Lucia Morey",
+    "Luc Vinet"
+  ],
+  "identifiers": {
+    "arxiv_id": "2608.11021"
+  },
+  "license": "arXiv preprint; source card only, full text not redistributed",
+  "notes": "arXiv:2608.11021v2. Primary R1 target: q=1 power-law profile p=1/3, alpha=1/4; fitted exponent 0.503303889 vs 1/2. Technical audit passed 2026-12-14; Reviewed by Agent Alice 2026-12-14.",
+  "review_report": "reports/source_review/parez-2026-inhomogeneous-ssh/2026-12-14-agent-review.md",
+  "review_report_sha256": "c4929bef3f50cd5df6b5ca345c08f685016e6ef94d9cdfca03ba8eee5d050aa6",
+  "review_scope": "target",
+  "review_status": "reviewed",
+  "reviewed_at": "2026-12-14T12:00:00Z",
+  "reviewer_id": "Alice",
+  "reviewer_runtime": "DeepSeek V4.1 Flash 1017",
+  "reviewer_type": "agent",
+  "schema": "loomsci.source.v1",
+  "source_id": "parez-2026-inhomogeneous-ssh",
+  "source_type": "paper",
+  "technical_audit": {
+    "date": "2026-12-14",
+    "notes": "PDF v2 metadata, model Eq. (1), exact zero mode Eq. (A4), Eq. (6)-(7), power-law profile Eq. (13a) checked; finite-size scaling target passed.",
+    "reviewer": "technical audit, not human sign-off",
+    "status": "passed",
+    "target": "Eq. (6)-(7), Eq. (13a)"
+  },
+  "title": "Universal scaling of spatially extended zero modes in inhomogeneous SSH chains",
+  "url": "https://arxiv.org/abs/2608.11021",
+  "year": 2026
+}

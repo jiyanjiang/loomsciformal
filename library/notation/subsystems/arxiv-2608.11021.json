@@ -389,5 +389,6 @@
       "note": ""
     }
   ],
-  "status": "draft"
+  "status": "draft",
+  "fused_to_mother_version": "v0.1.1"
 }

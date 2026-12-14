@@ -1,0 +1,11 @@
+{
+  "model_id": "inhomogeneous-ssh-zero-mode",
+  "claim_ids": [
+    "claim-inhomogeneous-ssh-zero-mode-scaling"
+  ],
+  "p": 0.3333333333333333,
+  "alpha": 0.25,
+  "sizes": [100, 200, 400, 800, 1600],
+  "tolerance": 0.05,
+  "residual_tolerance": 1e-10
+}

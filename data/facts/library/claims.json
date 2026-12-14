@@ -162,6 +162,72 @@
       }
     },
     {
+      "claim_id": "claim-inhomogeneous-ssh-zero-mode-scaling",
+      "feedback_id": "claim-inhomogeneous-ssh-zero-mode-scaling",
+      "formal_refs": {
+        "lean_declarations": [],
+        "theorem_ids": []
+      },
+      "limitations": [
+        "finite sizes only; no thermodynamic-limit claim",
+        "one power-law profile (p=1/3, alpha=1/4, q=1) only",
+        "entanglement entropy, correlation collapse, disorder, and q>1 are not reproduced",
+        "equation/observable reproduction, not a digitized paper figure",
+        "numerical agreement is not a Lean proof or physical confirmation"
+      ],
+      "model_id": "inhomogeneous-ssh-zero-mode",
+      "observable": "Gaussian zero-mode extension xi = sqrt(2 Var(n)) in unit cells and fitted exponent alpha_fit in log xi = alpha_fit log N_c + const",
+      "page_slug": "inhomogeneous-ssh-zero-mode",
+      "regime": "N_c = 100, 200, 400, 800, 1600; p = 1/3; alpha = 1/4; open odd chain; a = 1",
+      "reproduction_refs": [
+        "rep-inhomogeneous-ssh-zero-mode"
+      ],
+      "result_columns": [
+        {
+          "format": "number",
+          "key": "N",
+          "label": "N_c"
+        },
+        {
+          "format": "number",
+          "key": "xi_rms",
+          "label": "xi"
+        },
+        {
+          "format": "number",
+          "key": "xi_formula",
+          "label": "xi formula"
+        },
+        {
+          "format": "scientific",
+          "key": "relative_extension_error",
+          "label": "relative error"
+        },
+        {
+          "format": "scientific",
+          "key": "zero_mode_residual",
+          "label": "residual"
+        }
+      ],
+      "run_refs": [
+        "inhomogeneous-ssh-273e3c4ae665"
+      ],
+      "source_refs": [
+        "parez-2026-inhomogeneous-ssh"
+      ],
+      "status_axes": {
+        "evidence_status": "open",
+        "formal_status": "unstated",
+        "numerical_status": "passed",
+        "reproduction_status": "quantitative",
+        "source_review_status": "reviewed"
+      },
+      "views": {
+        "en": "/formal/data/en/library/claims/claim-inhomogeneous-ssh-zero-mode-scaling.json",
+        "zh": "/formal/zh/numerics/inhomogeneous-ssh-zero-mode/"
+      }
+    },
+    {
       "claim_id": "claim-llg-domain-wall",
       "feedback_id": "claim-llg-domain-wall",
       "formal_refs": {
@@ -320,5 +386,5 @@
     }
   ],
   "schema": "loomsci.facts.claims.v1",
-  "updated_at": "2026-12-13"
+  "updated_at": "2026-12-14"
 }

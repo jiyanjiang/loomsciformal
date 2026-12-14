@@ -40,6 +40,25 @@
     },
     {
       "claim_ids": [
+        "claim-inhomogeneous-ssh-zero-mode-scaling"
+      ],
+      "comparison": {
+        "kind": "analytic",
+        "metric": "abs_exponent_error",
+        "notes": "Fit log xi = alpha_fit log N_c + const over N_c=100..1600; target alpha_fit=0.5033 vs 1/2. Also compare xi with Eq. (6) formula sqrt(p(1-p)N_c/alpha).",
+        "tolerance": 0.05
+      },
+      "reproduction_id": "rep-inhomogeneous-ssh-zero-mode",
+      "run_refs": [
+        "inhomogeneous-ssh-273e3c4ae665"
+      ],
+      "source_refs": [
+        "parez-2026-inhomogeneous-ssh"
+      ],
+      "status": "quantitative"
+    },
+    {
+      "claim_ids": [
         "claim-llg-domain-wall"
       ],
       "comparison": {
@@ -81,5 +100,5 @@
     }
   ],
   "schema": "loomsci.facts.reproductions.v1",
-  "updated_at": "2026-12-13"
+  "updated_at": "2026-12-14"
 }
