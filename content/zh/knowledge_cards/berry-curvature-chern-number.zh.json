@@ -1,0 +1,5 @@
+{
+  "card_id": "berry-curvature-chern-number",
+  "title": "Berry 曲率与 Chern 数",
+  "summary_markdown": "Berry 曲率是依赖于参数的孤立本征态的规范不变局域曲率；它在闭合二维布里渊区上的积分给出该孤立能带的整数 Chern 数。"
+}

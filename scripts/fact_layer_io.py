@@ -75,6 +75,7 @@ def all_tables() -> list[str]:
         "chapters",
         "source_reviews",
         "sources",
+        "knowledge_cards",
     ]
 
 
@@ -742,6 +743,43 @@ def import_translations(connection: sqlite3.Connection) -> None:
                 )
 
 
+def import_knowledge_cards(connection: sqlite3.Connection) -> None:
+    """Import standard knowledge cards and their Chinese presentation overlays."""
+    cards_dir = LIBRARY / "knowledge_cards"
+    if not cards_dir.exists():
+        return
+    zh_dir = ZH / "knowledge_cards"
+    for path in sorted(cards_dir.glob("*.json")):
+        card = load(path)
+        card_id = card["card_id"]
+        connection.execute(
+            "INSERT OR REPLACE INTO knowledge_cards"
+            "(card_id, title, kind, domain, summary_markdown, notation_refs_json,"
+            " textbook_anchor, entered_at, status) VALUES (?,?,?,?,?,?,?,?,?)",
+            (
+                card_id,
+                card["title"],
+                card["kind"],
+                card["domain"],
+                card["summary_markdown"],
+                json_text(card.get("notation_refs", [])),
+                card.get("textbook_anchor"),
+                card["entered_at"],
+                card.get("status", "active"),
+            ),
+        )
+        add_source_refs(
+            connection, "knowledge_card", card_id, card.get("source_refs", [])
+        )
+        zh_path = zh_dir / f"{card_id}.zh.json"
+        if zh_path.exists():
+            overlay = load(zh_path)
+            for field in ("title", "summary_markdown"):
+                put_translation(
+                    connection, "knowledge_card", card_id, field, overlay.get(field)
+                )
+
+
 def load_front_matter(path: Path) -> tuple[dict[str, str], str]:
     text = path.read_text(encoding="utf-8")
     meta: dict[str, str] = {}
@@ -859,6 +897,7 @@ def import_legacy(db_path: Path, replace: bool = False) -> dict[str, int]:
         import_source_reviews(connection)
         import_feedback(connection)
         import_translations(connection)
+        import_knowledge_cards(connection)
         import_routes(connection)
         connection.commit()
     except Exception:
@@ -881,7 +920,7 @@ def export_counts(db_path: Path) -> dict[str, int]:
             "reproductions", "reproduction_claims", "reproduction_runs",
             "reproduction_values", "routes", "editorial_pages",
             "feedback_targets",
-            "source_reviews",
+            "source_reviews", "knowledge_cards",
         ]
         return {
             table: connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
@@ -951,6 +990,7 @@ def export_db(db_path: Path, out: Path) -> dict[str, Any]:
             "editorial_pages.json": rows(connection, "SELECT * FROM editorial_pages ORDER BY page_id"),
             "feedback_targets.json": rows(connection, "SELECT * FROM feedback_targets ORDER BY feedback_id"),
             "source_reviews.json": rows(connection, "SELECT * FROM source_reviews ORDER BY source_id, created_at"),
+            "knowledge_cards.json": rows(connection, "SELECT * FROM knowledge_cards ORDER BY entered_at DESC, card_id"),
         }
         for name, payload in files.items():
             path = out / name

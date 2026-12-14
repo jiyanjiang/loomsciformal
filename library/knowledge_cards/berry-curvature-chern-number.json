@@ -1,0 +1,12 @@
+{
+  "card_id": "berry-curvature-chern-number",
+  "title": "Berry curvature and Chern number",
+  "kind": "definition",
+  "domain": "topological band theory",
+  "summary_markdown": "The Berry curvature is the gauge-invariant local curvature of a parameter-dependent eigenstate. Its integral over a closed two-dimensional Brillouin zone is the integer Chern number of an isolated band.",
+  "notation_refs": ["hamiltonian"],
+  "textbook_anchor": "cm-ssh-chain-chiral",
+  "source_refs": ["asboth-2016"],
+  "entered_at": "2026-12-14T14:05:00Z",
+  "status": "active"
+}

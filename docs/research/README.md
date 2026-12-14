@@ -14,6 +14,8 @@ Current records:
   fusion for arXiv:2608.11021.
 - `R2_2612.09703_EVALUATION_2026-12-14.md` — R2 candidate assessment and
   planned v0.1.2 notation fusion.
+- `K0_2612.09703_READINESS_GATE_2026-12-14.md` — K0 readiness gate,
+  standard knowledge cards, chronological feed check, and post-card decision.
 
 Rules:
 

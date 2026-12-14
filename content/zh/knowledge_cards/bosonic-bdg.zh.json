@@ -1,0 +1,5 @@
+{
+  "card_id": "bosonic-bdg",
+  "title": "玻色 Bogoliubov–de Gennes 哈密顿量",
+  "summary_markdown": "对二次型玻色哈密顿量，把玻色算符组成 Nambu 旋量，写成 H = (1/2) ψ† H_BdG ψ。对角化使用保持玻色对易关系的 paraunitary 变换；在粒子-空穴对称情形下，本征值成 ± 对出现。"
+}

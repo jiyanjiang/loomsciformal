@@ -500,6 +500,34 @@ def load_overlays(db_path: Path) -> dict[str, dict[str, Any]]:
         connection.close()
 
 
+def load_knowledge_cards(db_path: Path) -> list[dict[str, Any]]:
+    connection = connect(db_path)
+    try:
+        cards = rows(
+            connection,
+            "SELECT * FROM knowledge_cards ORDER BY entered_at DESC, card_id",
+        )
+        zh_fields: dict[str, dict[str, str]] = {}
+        for row in rows(
+            connection,
+            "SELECT entity_id, field, text FROM translations "
+            "WHERE lang='zh-CN' AND entity_type='knowledge_card'",
+        ):
+            zh_fields.setdefault(row["entity_id"], {})[row["field"]] = row["text"]
+        for card in cards:
+            card["source_refs"] = _source_refs(
+                connection, "knowledge_card", card["card_id"]
+            )
+            zh = zh_fields.get(card["card_id"], {})
+            if zh.get("title"):
+                card["title_zh"] = zh["title"]
+            if zh.get("summary_markdown"):
+                card["summary_markdown_zh"] = zh["summary_markdown"]
+        return cards
+    finally:
+        connection.close()
+
+
 def load_zh_numerics(db_path: Path) -> dict[str, dict[str, Any]]:
     connection = connect(db_path)
     try:

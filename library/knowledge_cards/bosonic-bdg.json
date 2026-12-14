@@ -1,0 +1,12 @@
+{
+  "card_id": "bosonic-bdg",
+  "title": "Bosonic Bogoliubov–de Gennes Hamiltonian",
+  "kind": "method",
+  "domain": "quantum magnetism",
+  "summary_markdown": "For a quadratic bosonic Hamiltonian, collect the bosonic operators into a Nambu spinor and write H = (1/2) ψ† H_BdG ψ. Diagonalization uses a paraunitary transformation that preserves bosonic commutation relations; eigenvalues come in ± pairs when particle-hole symmetry is present.",
+  "notation_refs": ["hamiltonian"],
+  "textbook_anchor": "cm-spin",
+  "source_refs": ["negele-ormsby-1988", "fetter-walecka-2003"],
+  "entered_at": "2026-12-14T14:00:00Z",
+  "status": "active"
+}

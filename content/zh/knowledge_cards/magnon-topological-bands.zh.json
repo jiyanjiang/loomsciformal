@@ -1,0 +1,5 @@
+{
+  "card_id": "magnon-topological-bands",
+  "title": "磁振子拓扑能带",
+  "summary_markdown": "在磁有序晶格中，线性自旋波理论把围绕有序态的涨落化成一个二次型玻色 BdG 问题。孤立磁振子能带可以带有非零 Chern 数，这是磁振子热霍尔与自旋 Nernst 响应的能带几何输入。"
+}

@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **R1b — inhomogeneous SSH zero-mode reproduction, v0.37.0**, notation `v0.1.1`.
+Current release node: **K0 — knowledge cards, chronological feed, and 2612.09703 readiness gate, v0.38.0**, notation `v0.1.1`.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -275,7 +275,7 @@ target sources; mechanisms remain pending.
 - notation mother unchanged at `v0.1.0`; no fusion applied yet;
 - recommended R1 paper remains `2608.11021`.
 
-### R1b — arXiv:2608.11021 inhomogeneous SSH zero-mode reproduction (current node, v0.37.0)
+### R1b — arXiv:2608.11021 inhomogeneous SSH zero-mode reproduction (v0.37.0)
 
 - `numerics/inhomogeneous_ssh/` exact lattice zero-mode scaling run;
 - primary target reproduced: log-log exponent `0.503303889` vs `1/2`, abs error `0.003303889`;
@@ -286,6 +286,20 @@ target sources; mechanisms remain pending.
 - Agent Alice source review passed; claim `source_review_status: reviewed`,
   `evidence_status: open`, `formal_status: unstated`;
 - new C1 numeric page at `/formal/zh/numerics/inhomogeneous-ssh-zero-mode/`.
+
+### K0 — knowledge cards, chronological feed, and readiness gate (current node, v0.38.0)
+
+- research-library design/SOP updated to v0.3.0 with research log, knowledge
+  cards, readiness-gate outcomes, and chronological feed;
+- K0 readiness gate for `2612.09703`: initial `defer_for_base`, then three
+  standard cards created (`bosonic-bdg`, `berry-curvature-chern-number`,
+  `magnon-topological-bands`), post-card decision `footnote`;
+- migration `0007_knowledge_cards.sql`, importer/exporter, fact DB reader, and
+  three knowledge cards with Chinese presentation overlays;
+- Chinese home page shows a reverse-chronological knowledge-card feed beside
+  the textbook-style chapter directory;
+- `2612.09703` R2a reproduction is allowed as the next bounded step but not yet
+  executed; no claim status changed.
 
 ### P0 — database-first fact layer (started, not cut over)
 
@@ -342,9 +356,9 @@ The following are release blockers for any claim of physical confirmation:
 
 ## Current stop rule
 
-R1b remains the current release node. R1 is complete; the R2 candidate
-`2612.09703` has been evaluated and accepted (medium cost, bounded target
-`(C1,C2,C3)=(2,-3,1)`), with an additive notation fusion planned for
+K0 is the current release node. R1 is complete; the R2 candidate `2612.09703`
+has passed its post-card readiness gate as `footnote` (bounded target
+`(C1,C2,C3)=(2,-3,1)`), with an additive notation fusion still planned for
 `v0.1.2`. The next execution step is R2a: apply the planned fusion and run the
 dice-lattice BdG/Chern reproduction. Do not add a speculative model, a new
 numerical method, or an English human surface without an explicit scope

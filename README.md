@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **R1b — inhomogeneous SSH zero-mode reproduction, v0.37.0**, notation `v0.1.1`.
+Current release node: **K0 — knowledge cards, chronological feed, and 2612.09703 readiness gate, v0.38.0**, notation `v0.1.1`.
 The formal M2b.1 node remains v0.21.1. Three target numerical sources are
 reviewed by Agent Alice; mechanisms and other source cards remain pending. The
 public site is C1-only with an English project portal. The full English human
@@ -12,6 +12,7 @@ edition remains future work.
 - English is the canonical content language.
 - The Chinese human edition is built under `/formal/zh/`.
 - The C1 Chinese teaching layers are built at `/formal/zh/part-1/`, `/formal/zh/part-2/`, and `/formal/zh/part-3/`.
+- Standard knowledge cards live in `library/knowledge_cards/`; the Chinese home page shows them as a reverse-chronological feed alongside the textbook directory.
 - The English E1 Part I source artifact is frozen, but it is not published as a public route in this phase.
 - Lean 4.12.0 and Mathlib `v4.12.0` are installed locally.
 - `lean/LoomSciPhys/Spin.lean` contains definitions and kernel-checked proofs for the six `cm-spin` theorem statements.

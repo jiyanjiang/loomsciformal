@@ -161,6 +161,7 @@ def table_counts(connection: sqlite3.Connection) -> dict[str, int]:
         "editorial_pages",
         "feedback_targets",
         "source_reviews",
+        "knowledge_cards",
         "builds",
         "artifacts",
         "change_log",
@@ -206,6 +207,7 @@ def validate(db_path: Path) -> int:
             ("chapters", "chapter_id"),
             ("theorems", "theorem_id"),
             ("mechanisms", "mechanism_id"),
+            ("knowledge_cards", "card_id"),
         ):
             bad = connection.execute(
                 f"SELECT COUNT(*) AS n FROM {table} "

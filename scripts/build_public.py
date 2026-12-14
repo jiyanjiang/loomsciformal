@@ -33,7 +33,7 @@ ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.37.0"
+SITE_VERSION = "v0.38.0"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -2706,7 +2706,68 @@ def render_chapter_zh(
     )
 
 
-def render_zh_home(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) -> str:
+def load_knowledge_cards_files() -> list[dict[str, Any]]:
+    """Fallback reader for builds that do not pass a fact database."""
+    cards: list[dict[str, Any]] = []
+    cards_dir = ROOT / "library" / "knowledge_cards"
+    if not cards_dir.exists():
+        return cards
+    zh_dir = ZH / "knowledge_cards"
+    for path in sorted(cards_dir.glob("*.json")):
+        card = json.loads(path.read_text(encoding="utf-8"))
+        zh_path = zh_dir / f"{card['card_id']}.zh.json"
+        if zh_path.exists():
+            overlay = json.loads(zh_path.read_text(encoding="utf-8"))
+            if overlay.get("title"):
+                card["title_zh"] = overlay["title"]
+            if overlay.get("summary_markdown"):
+                card["summary_markdown_zh"] = overlay["summary_markdown"]
+        cards.append(card)
+    cards.sort(
+        key=lambda item: (str(item.get("entered_at", "")), item.get("card_id", "")),
+        reverse=True,
+    )
+    return cards
+
+
+def render_knowledge_feed_zh(knowledge_cards: list[dict[str, Any]]) -> str:
+    if not knowledge_cards:
+        return ""
+    items = []
+    for card in knowledge_cards:
+        title = card.get("title_zh") or card.get("title") or card["card_id"]
+        summary = card.get("summary_markdown_zh") or card.get("summary_markdown") or ""
+        entered = str(card.get("entered_at", ""))
+        kind = str(card.get("kind", ""))
+        domain = str(card.get("domain", ""))
+        item = """<article class="formal-feed-item">
+      <div class="formal-feed-meta"><span class="formal-feed-kind">%s</span><time datetime="%s">%s</time></div>
+      <h3>%s</h3>
+      <p>%s</p>
+      <p class="formal-small"><code>%s</code> · %s</p>
+    </article>""" % (
+            html.escape(kind),
+            html.escape(entered),
+            html.escape(entered[:10]),
+            html.escape(str(title)),
+            html.escape(str(summary)),
+            html.escape(str(card["card_id"])),
+            html.escape(domain),
+        )
+        items.append(item)
+    return """
+  <section class="formal-section" id="knowledge-feed">
+    <div class="formal-section-head"><h2>知识卡信息流</h2><span>按入库时间倒序 · 与教材式目录互补</span></div>
+    <p class="formal-small">这里展示新进入知识库的标准知识卡；它们按 <code>entered_at</code> 倒序排列，便于真实读者看到最近补充了什么。教材式目录仍按章节和前置关系组织同一批知识。</p>
+    <div class="formal-feed-list">%s</div>
+  </section>""" % "".join(items)
+
+
+def render_zh_home(
+    data: dict[str, Any],
+    overlays: dict[str, dict[str, Any]],
+    knowledge_cards: list[dict[str, Any]] | None = None,
+) -> str:
     index = data["index"]
     _chapters, theorem_count, declaration_count = data_counts(data)
     cards = "".join(
@@ -2737,6 +2798,7 @@ def render_zh_home(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) ->
     <p>从 SSH 开链走到统一偶数长度链，再检查手征对称性、零模计数和二聚体 Fock 块，配习题集 3 和实验 3。</p>
     <p><a class="formal-button" href="/formal/zh/part-3/">进入第三部分阅读版 →</a></p>
   </section>
+  {render_knowledge_feed_zh(knowledge_cards or [])}
   <section class="formal-section">
     <div class="formal-section-head"><h2>全部章节</h2><span>21 章 · 自旋 → Fock → SSH</span></div>
     <p class="formal-small">第一次阅读建议从第一部分开始；本目录用于按顺序阅读或查阅全部章节。</p>
@@ -3442,7 +3504,10 @@ def current_notation_version() -> str | None:
 
 
 def build_info(
-    data: dict[str, Any], artifact: Path | None, numerical_artifact: Path | None
+    data: dict[str, Any],
+    artifact: Path | None,
+    numerical_artifact: Path | None,
+    knowledge_card_count: int = 0,
 ) -> dict[str, Any]:
     laws = [law for m in data["mechanisms"]["mechanisms"] for law in m.get("laws", [])]
     declarations = {name for law in laws for name in law.get("lean_declarations", [])}
@@ -3453,7 +3518,7 @@ def build_info(
         content_dates.append(str(library_index["updated_at"]))
     return {
         "site": "LoomSci Formal",
-        "stage": "C1 Chinese edition + fact layer + numerical evidence",
+        "stage": "C1 Chinese edition + fact layer + numerical evidence + knowledge cards",
         "version": SITE_VERSION,
         "content_updated_at": max(content_dates),
         "chapters": len(data["chapters"]),
@@ -3463,6 +3528,7 @@ def build_info(
         "numerical_claims": library_index.get("claim_count", 0),
         "numerical_runs": library_index.get("run_count", 0),
         "reproductions": library_index.get("reproduction_count", 0),
+        "knowledge_cards": knowledge_card_count,
         "axioms": list(AXIOMS),
         "notation_version": current_notation_version(),
         "source_review_status": "reviewed (target numerical sources); pending (mechanisms)",
@@ -3479,6 +3545,7 @@ def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
         from fact_layer_reader import (
             load_data as load_data_db,
             load_editorial_pages,
+            load_knowledge_cards,
             load_library as load_library_db,
             load_overlays as load_overlays_db,
             load_zh_numerics as load_zh_numerics_db,
@@ -3488,12 +3555,14 @@ def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
         overlays = load_overlays_db(db_path)
         library = load_library_db(db_path) if db_path.exists() else None
         zh_numerics = load_zh_numerics_db(db_path)
+        knowledge_cards = load_knowledge_cards(db_path)
         editorial_pages = load_editorial_pages(db_path)
     else:
         data = load_data()
         overlays = load_zh_overlays(data)
         library = load_library()
         zh_numerics = load_zh_numerics(library)
+        knowledge_cards = load_knowledge_cards_files()
 
     if clean and out.exists():
         shutil.rmtree(out)
@@ -3506,7 +3575,7 @@ def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
 
     # C1 Chinese human edition only.
     zh = out / "zh"
-    write_page(zh / "index.html", render_zh_home(data, overlays))
+    write_page(zh / "index.html", render_zh_home(data, overlays, knowledge_cards))
     part_renderers = {
         "part-1": render_zh_part_index,
         "part-2": render_zh_part_two_index,
@@ -3558,7 +3627,12 @@ def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
     artifact = build_artifact(out)
     numerical_artifact = build_numerical_artifact(out)
     (out / "build-info.json").write_text(
-        json.dumps(build_info(data, artifact, numerical_artifact), ensure_ascii=False, indent=2) + "\n",
+        json.dumps(
+            build_info(data, artifact, numerical_artifact, len(knowledge_cards)),
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
         encoding="utf-8",
     )
     (out / ".nojekyll").write_text("", encoding="utf-8")
@@ -3566,6 +3640,7 @@ def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
     print(f"chapters: {len(data['chapters'])}")
     print(f"theorems: {len(data['theorems']['theorems'])}")
     print(f"zh overlays: {len(overlays)}")
+    print(f"knowledge cards: {len(knowledge_cards)}")
     if library:
         print(f"numerical claims: {library['index']['claim_count']}")
         print(f"numerical runs: {library['index']['run_count']}")

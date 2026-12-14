@@ -1,0 +1,12 @@
+{
+  "card_id": "magnon-topological-bands",
+  "title": "Magnon topological bands",
+  "kind": "model",
+  "domain": "topological magnetism",
+  "summary_markdown": "In a magnetically ordered lattice, linear spin-wave theory maps fluctuations around the ordered state to a quadratic bosonic Bogoliubov–de Gennes problem. Isolated magnon bands can carry nonzero Chern numbers, which is the band-geometric input for magnon thermal Hall and spin Nernst responses.",
+  "notation_refs": ["spin_operator", "exchange_coupling"],
+  "textbook_anchor": "cm-spin",
+  "source_refs": ["auerbach-1994", "asboth-2016"],
+  "entered_at": "2026-12-14T14:10:00Z",
+  "status": "active"
+}
