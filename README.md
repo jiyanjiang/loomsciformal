@@ -538,11 +538,11 @@ The C1 implementation is live at `/formal/zh/part-1/`, `/formal/zh/part-2/`, and
 Research-library design and SOP:
 
 - `docs/design/README.md`
-- `docs/design/RESEARCH_LIBRARY_TOP_DESIGN_v0.2.0.md`
+- `docs/design/RESEARCH_LIBRARY_TOP_DESIGN_v0.3.0.md`
 - `docs/design/FRONTIER_TAXONOMY_v0.1.0.md`
 - `docs/notation/README.md`
 - `docs/notation/CANONICAL_NOTATION_v0.1.0.md`
-- `docs/sop/FRONTIER_REPRODUCTION_SOP_v0.2.0.md`
+- `docs/sop/FRONTIER_REPRODUCTION_SOP_v0.3.0.md`
 - `docs/sop/CHANGELOG.md`
 
 Supporting documents:
