@@ -26,7 +26,7 @@ def load(path: Path) -> Any:
 
 
 def json_text(value: Any) -> str:
-    return json.dumps(value, ensure_ascii=False, sort_keys=True)
+    return json.dumps(value, ensure_ascii=False)
 
 
 def connect(path: Path) -> sqlite3.Connection:
@@ -174,6 +174,10 @@ def import_chapters(connection: sqlite3.Connection) -> set[str]:
         (DATA / "condensed-matter").glob("*.json"),
         key=lambda path: load(path).get("order", 0),
     )
+    theorem_display_order = {
+        theorem["id"]: index
+        for index, theorem in enumerate(load(DATA / "theorems.json")["theorems"])
+    }
     all_theorems: set[str] = set()
     for path in chapter_paths:
         chapter = load(path)
@@ -236,8 +240,8 @@ def import_chapters(connection: sqlite3.Connection) -> set[str]:
                 "INSERT INTO theorems"
                 "(theorem_id, chapter_id, statement_markdown, formal_status,"
                 " statement_audit, lean_file, lean_target, assumptions_json,"
-                " dependencies_json, order_index)"
-                " VALUES (?,?,?,?,?,?,?,?,?,?)",
+                " dependencies_json, order_index, display_order)"
+                " VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                 (
                     theorem["id"],
                     chapter_id,
@@ -249,6 +253,7 @@ def import_chapters(connection: sqlite3.Connection) -> set[str]:
                     json_text(theorem.get("assumptions", [])),
                     json_text(theorem.get("dependencies", [])),
                     index,
+                    theorem_display_order.get(theorem["id"], index),
                 ),
             )
             add_source_refs(
@@ -340,7 +345,7 @@ def import_mechanisms(connection: sqlite3.Connection, theorem_ids: set[str]) -> 
                 connection, "mechanism_law", law["id"],
                 law.get("source_refs", []),
             )
-            for declaration in law.get("lean_declarations", []):
+            for declaration_index, declaration in enumerate(law.get("lean_declarations", [])):
                 connection.execute(
                     "INSERT OR IGNORE INTO lean_declarations"
                     "(owner_type, owner_id, declaration, lean_file, order_index)"
@@ -350,7 +355,7 @@ def import_mechanisms(connection: sqlite3.Connection, theorem_ids: set[str]) -> 
                         law["id"],
                         declaration,
                         law.get("lean_file") or law.get("lean_target") or "",
-                        0,
+                        declaration_index,
                     ),
                 )
                 if law["id"] in theorem_ids:
@@ -363,7 +368,7 @@ def import_mechanisms(connection: sqlite3.Connection, theorem_ids: set[str]) -> 
                             law["id"],
                             declaration,
                             law.get("lean_file") or law.get("lean_target") or "",
-                            0,
+                            declaration_index,
                         ),
                     )
         for edge in mechanism.get("composition_edges", []):
@@ -477,11 +482,14 @@ def import_numerical(connection: sqlite3.Connection) -> None:
                 "INSERT INTO run_claims(run_id, claim_id) VALUES (?,?)",
                 (run["run_id"], claim_id),
             )
-        for output in run.get("outputs", []):
+        for output_index, output in enumerate(run.get("outputs", [])):
             connection.execute(
-                "INSERT INTO run_outputs(run_id, path, sha256, size_bytes, role)"
-                " VALUES (?,?,?,?,?)",
-                (run["run_id"], output["path"], output["sha256"], None, "output"),
+                "INSERT INTO run_outputs(run_id, path, sha256, size_bytes, role, order_index)"
+                " VALUES (?,?,?,?,?,?)",
+                (
+                    run["run_id"], output["path"], output["sha256"],
+                    None, "output", output_index,
+                ),
             )
 
     for reproduction in reproductions:
@@ -518,11 +526,10 @@ def import_numerical(connection: sqlite3.Connection) -> None:
                 " VALUES (?,?)",
                 (reproduction["reproduction_id"], run_id),
             )
-        for source_id in reproduction.get("source_refs", []):
-            add_source_refs(
-                connection, "reproduction", reproduction["reproduction_id"],
-                [source_id],
-            )
+        add_source_refs(
+            connection, "reproduction", reproduction["reproduction_id"],
+            reproduction.get("source_refs", []),
+        )
         for index, value in enumerate(reproduction.get("reference_values", [])):
             label = value.get("label") or f"value-{index}"
             connection.execute(
@@ -599,6 +606,24 @@ def import_translations(connection: sqlite3.Connection) -> None:
                 f"{mechanism_id}::{object_id}", "domain", text,
             )
 
+    for path in sorted((ZH / "numerics").glob("*.zh.json")):
+        overlay = load(path)
+        claim_id = overlay.get("claim_id")
+        if not claim_id:
+            continue
+        for field in ("title", "statement", "observable", "reproduction_title", "reproduction_target"):
+            put_translation(connection, "numerical_claim", claim_id, field, overlay.get(field))
+        for source_field, target_field in (
+            ("limitations", "limitations_json"),
+            ("reproduction_limitations", "reproduction_limitations_json"),
+            ("labels", "labels_json"),
+        ):
+            if source_field in overlay:
+                put_translation(
+                    connection, "numerical_claim", claim_id,
+                    target_field, overlay[source_field],
+                )
+
 
 def load_front_matter(path: Path) -> tuple[dict[str, str], str]:
     text = path.read_text(encoding="utf-8")
@@ -674,8 +699,8 @@ def import_routes(connection: sqlite3.Connection) -> None:
         add_route(route, page_type)
         connection.execute(
             "INSERT OR REPLACE INTO editorial_pages"
-            "(page_id, route, title, lead, body_markdown, page_type)"
-            " VALUES (?,?,?,?,?,?)",
+            "(page_id, route, title, lead, body_markdown, page_type, meta_json)"
+            " VALUES (?,?,?,?,?,?,?)",
             (
                 f"zh-part-1-{slug}",
                 route,
@@ -683,6 +708,7 @@ def import_routes(connection: sqlite3.Connection) -> None:
                 meta.get("lead", ""),
                 body,
                 page_type,
+                json_text({"kicker": meta.get("kicker", "")}),
             ),
         )
 

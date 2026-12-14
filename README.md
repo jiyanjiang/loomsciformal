@@ -3,15 +3,15 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **C1 Part I teaching layer, v0.29.0**.
+Current release node: **C1 database cutover and project portal, v0.30.0**.
 The formal M2b.1 node remains v0.21.1; source review remains pending. The
-English E1 Part I pilot is a frozen derivative view; the full English human
-edition remains future work.
+public site is now C1-only with an English project portal. The full English
+human edition remains future work.
 
 - English is the canonical content language.
 - The Chinese human edition is built under `/formal/zh/`.
 - The C1 Chinese Part I teaching layer is built at `/formal/zh/part-1/`.
-- The English E1 Part I pilot at `/formal/book/` is frozen as a derivative view; it is not expanded in this phase.
+- The English E1 Part I source artifact is frozen, but it is not published as a public route in this phase.
 - Lean 4.12.0 and Mathlib `v4.12.0` are installed locally.
 - `lean/LoomSciPhys/Spin.lean` contains definitions and kernel-checked proofs for the six `cm-spin` theorem statements.
 - `lean/LoomSciPhys/HeisenbergDimer.lean` contains the dimer Hamiltonian and its singlet/triplet spectrum.
@@ -529,7 +529,7 @@ geometry. Source review remains pending.
 
 The human-edition outline is in `docs/WRITING_OUTLINE_v0.1_20261213.md` (frozen v0.1). It is a reading order over the existing fact layer, not a new fact layer. It proposes 7 parts / 20 chapters, a standard chapter template, five problem sets, and a paper-reproduction capstone.
 
-The C1 implementation is live at `/formal/zh/part-1/`: three Chinese reading chapters, 习题集 1, and 实验 1. The English `/formal/book/` pilot is frozen as a derivative view and is not expanded in this phase. The design freeze and incident record are in `docs/DESIGN_FREEZE_v1.0_20261214.md` and `docs/INCIDENT_2026-12-14_E1_ENGLISH.md`.
+The C1 implementation is live at `/formal/zh/part-1/`: three Chinese reading chapters, 习题集 1, and 实验 1. The public site is now built from SQLite, with a stable English project portal and no English human edition pages. The English `/formal/book/` source artifact is frozen but not published. The design freeze and incident record are in `docs/DESIGN_FREEZE_v1.0_20261214.md` and `docs/INCIDENT_2026-12-14_E1_ENGLISH.md`.
 
 Supporting documents:
 

@@ -427,7 +427,7 @@ Do not repair a failed release by hand-editing exported JSON or HTML.
 Implemented:
 
 - `db/migrations/0001_init.sql`, `0002_content_links.sql`,
-  `0003_composite_local_ids.sql`;
+  `0003_composite_local_ids.sql`, `0004_display_order.sql`;
 - `scripts/fact_db.py` with init, migrate, import, validate, status, export,
   parity, backup, snapshot, restore-test;
 - `scripts/fact_layer_io.py` legacy import, deterministic fact export, and

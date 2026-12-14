@@ -155,9 +155,10 @@ Rules:
 
 ## 4. Current gaps and cleanup
 
-The current public site still contains an English human-reading pilot and
-legacy English human routes from earlier work. This is out of the current
-scope and must be cleaned up according to an explicit instruction.
+The public site no longer contains English human-reading pages. The English
+Part I pilot remains only as a frozen source artifact; it is not a public
+route. `/formal/` is an English project portal. The full English human edition
+is future work.
 
 Target public surface:
 

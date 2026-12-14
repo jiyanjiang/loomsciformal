@@ -33,7 +33,7 @@ ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.29.0"
+SITE_VERSION = "v0.30.0"
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -1528,7 +1528,6 @@ def render_numerical_page_zh(
 <main class="formal-main formal-article">
   <div class="formal-article-actions">
     <a href="/formal/zh/numerics/">← 数值模块</a>
-    <a href="/formal/numerics/{html.escape(claim['page_slug'])}/">英文 canonical 页</a>
     <a href="/formal/data/en/library/claims/{html.escape(claim['claim_id'])}.json">agent JSON</a>
   </div>
   {numerical_axis_pills_zh(claim)}
@@ -1643,15 +1642,25 @@ def render_zh_part_page(meta: dict[str, str], body: str) -> str:
     return page_shell(title, lead, content, lang="zh-CN")
 
 
-def render_zh_part_index(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) -> str:
+def render_zh_part_index(
+    data: dict[str, Any],
+    overlays: dict[str, dict[str, Any]],
+    editorial_pages: dict[str, dict[str, Any]] | None = None,
+) -> str:
     part_one = sorted(
         (chapter for chapter in data["chapters"].values() if int(chapter.get("part", 0)) == 1),
         key=lambda chapter: int(chapter.get("order", 0)),
     )
     chapter_cards = "".join(chapter_card_zh(chapter, data, overlays) for chapter in part_one)
-    overview_meta, overview_body = load_zh_part_page("overview")
-    title = overview_meta.get("title", "第一部分 — 自旋与有限系统")
-    lead = overview_meta.get("lead", "三个小模型，让后面的书都可检查。")
+    stored = (editorial_pages or {}).get("zh-part-1-overview")
+    if stored:
+        title = stored["title"]
+        lead = stored["lead"]
+        overview_body = stored["body_markdown"]
+    else:
+        overview_meta, overview_body = load_zh_part_page("overview")
+        title = overview_meta.get("title", "第一部分 — 自旋与有限系统")
+        lead = overview_meta.get("lead", "三个小模型，让后面的书都可检查。")
     body = f"""
 {page_header(
     "C1 中文阅读版 · 第一部分",
@@ -1697,7 +1706,7 @@ def render_zh_part_index(data: dict[str, Any], overlays: dict[str, dict[str, Any
     </div>
     <div class="formal-callout">
       <b>边界</b>
-      <p>这不是完整 E1，也不改变任何定理、run 或来源状态。英文 <code>/formal/book/</code> 是已冻结的派生试点，本阶段不再扩展。</p>
+      <p>英文人类版尚未开放。本页不改变任何定理、run 或来源状态。</p>
     </div>
   </section>
 </main>
@@ -1705,16 +1714,83 @@ def render_zh_part_index(data: dict[str, Any], overlays: dict[str, dict[str, Any
     return page_shell(title, lead, body, lang="zh-CN")
 
 
-def render_zh_part_nav(chapter: dict[str, Any]) -> str:
-    if int(chapter.get("part", 0)) != 1:
-        return ""
+def render_zh_navigation(chapter: dict[str, Any], data: dict[str, Any], overlays: dict[str, dict[str, Any]]) -> str:
+    chapters = sorted(
+        data["chapters"].values(),
+        key=lambda item: int(item.get("order", 0)),
+    )
+    position = next(
+        (index for index, item in enumerate(chapters) if item["chapter_id"] == chapter["chapter_id"]),
+        -1,
+    )
+    next_chapter = chapters[position + 1] if 0 <= position < len(chapters) - 1 else None
+    if next_chapter:
+        continue_html = (
+            f'<a class="formal-button" href="/formal/zh/condensed-matter/{html.escape(next_chapter["slug"])}/">'
+            f'下一章：{html.escape(next_chapter["title"])} →</a>'
+        )
+    else:
+        continue_html = (
+            '<a class="formal-button" href="/formal/zh/condensed-matter/">'
+            "返回章节目录 →</a>"
+        )
+
+    cards: list[str] = []
+
+    def add_card(href: str, kind: str, title: str, intro: str) -> None:
+        cards.append(
+            f'<a class="formal-chapter-card" href="{html.escape(href)}">'
+            f'<div class="formal-card-top"><span>{html.escape(kind)}</span><span>跳转</span></div>'
+            f"<h3>{html.escape(title)}</h3>"
+            f"<p>{html.escape(intro)}</p>"
+            "</a>"
+        )
+
+    mechanism = data["mechanism_by_id"].get(chapter["chapter_id"], {})
+    mechanism_overlay = zh_overlay(overlays, chapter["chapter_id"])
+    add_card(
+        f'/formal/zh/mechanisms/{chapter["chapter_id"]}/',
+        "机制卡",
+        mechanism_overlay.get("mechanism_title", mechanism.get("title", chapter["chapter_id"])),
+        "对象、定律、Lean 映射与组合边",
+    )
+    if int(chapter.get("part", 0)) == 1:
+        add_card(
+            "/formal/zh/part-1/",
+            "第一部分",
+            "自旋与有限系统",
+            "阅读顺序、习题集与教学实验",
+        )
+        add_card(
+            "/formal/zh/part-1/problem-set-1/",
+            "习题集 1",
+            "自旋、二聚体与三角形",
+            "解析、数值与形式化练习",
+        )
+        add_card(
+            "/formal/zh/part-1/lab-1/",
+            "实验 1",
+            "二聚体与三角形的精确对角化",
+            "一段可运行的教学代码",
+        )
+    add_card(
+        "/formal/zh/condensed-matter/",
+        "章节目录",
+        "全部章节",
+        "按顺序浏览 21 章",
+    )
+    add_card(
+        "/formal/zh/status/",
+        "形式化状态",
+        "定理 → Lean",
+        "形式状态、陈述审计与来源审阅分开查看",
+    )
+    cards = cards[:6]
     return f"""
 <section class="formal-section formal-book-nav">
-  <div class="formal-section-head"><h2>第一部分阅读版</h2><span>C1 中文优先</span></div>
-  <p>本章属于第一部分中文教学层。阅读顺序、练习和教学实验与章节使用同一组事实 ID。</p>
-  <p><a class="formal-button" href="/formal/zh/part-1/">第一部分总览 →</a>
-  <a class="formal-button" href="/formal/zh/part-1/problem-set-1/">习题集 1 →</a>
-  <a class="formal-button" href="/formal/zh/part-1/lab-1/">实验 1 →</a></p>
+  <div class="formal-section-head"><h2>继续阅读</h2><span>下一章与相关页面</span></div>
+  <p>{continue_html}</p>
+  <div class="formal-chapter-grid">{''.join(cards)}</div>
 </section>
 """
 
@@ -2296,7 +2372,7 @@ def render_chapter_zh(
     <p>本页是 C1 中文人类版；定理编号、形式状态和 Lean 声明与英文 canonical 共用同一套数据。公式由 MathJax 渲染。</p>
   </div>
   {''.join(parts)}
-  {render_zh_part_nav(chapter)}
+  {render_zh_navigation(chapter, data, overlays)}
   <section class="formal-section formal-formal-only">
     <div class="formal-section-head"><h2>继续</h2><span>composition</span></div>
     <p><a href="/formal/zh/mechanisms/{html.escape(chapter['chapter_id'])}/">查看本章机制卡：对象、定律、Lean 映射与组合边 →</a></p>
@@ -2365,7 +2441,7 @@ def render_zh_home(data: dict[str, Any], overlays: dict[str, dict[str, Any]]) ->
       <ul class="formal-list">
         <li>中文正文：本页与后续章节；</li>
         <li>英文 canonical：用于 theorem ID、Lean 映射和 agent JSON；</li>
-        <li>英文预览：<a href="/formal/preview/">/formal/preview/</a>；</li>
+        <li>英文人类版：尚未开放；</li>
         <li>agent 数据：<a href="/formal/data/en/index.json">/formal/data/en/index.json</a>。</li>
       </ul>
     </div>
@@ -2608,53 +2684,68 @@ def render_zh_mechanism(
     return page_shell(overlay.get("mechanism_title", mechanism["mechanism_id"]), "LoomSci Formal 中文机制卡。", body)
 
 
-def render_language_relay(data: dict[str, Any]) -> str:
+def render_project_root(data: dict[str, Any], library: dict[str, Any] | None) -> str:
+    chapters = len(data["chapters"])
+    theorems = len(data["theorems"]["theorems"])
+    declarations = len(
+        {
+            name
+            for mechanism in data["mechanisms"]["mechanisms"]
+            for law in mechanism.get("laws", [])
+            for name in law.get("lean_declarations", [])
+        }
+    )
+    models = library["index"]["model_count"] if library else 0
     body = f"""
 {page_header(
     "LOOMSCI · FORMAL",
     "LoomSci Formal",
-    "选择阅读语言。中文为 C1 人类完整版；英文提供 E1 Part I 阅读试点与 E0 全量预览。",
-    ["C1 中文版", "E1 Part I pilot", "E0 agent data", "Lean verified"],
+    "A formal and numerical knowledge base for finite condensed matter and magnetism.",
+    [f"{chapters} chapters", f"{theorems} theorem IDs", f"{declarations} Lean declarations", f"{models} numerical models"],
 )}
 <main class="formal-main">
-  <div class="formal-chapter-grid">
-    <a class="formal-chapter-card" href="/formal/zh/">
-      <div class="formal-card-top"><span>中文</span><span>C1 人类完整版</span></div>
-      <h3>凝聚态与磁学形式化讲义</h3>
-      <p>中文正文、定义、定理、习题与状态说明；公式由 MathJax 渲染。</p>
-      <div class="formal-card-stats"><span>{len(data['chapters'])} 章</span><span>{len(data['theorems']['theorems'])} 个定理</span><span>{len({name for m in data['mechanisms']['mechanisms'] for law in m.get('laws', []) for name in law.get('lean_declarations', [])})} 个 Lean 声明</span></div>
-    </a>
-    <a class="formal-chapter-card" href="/formal/book/">
-      <div class="formal-card-top"><span>English</span><span>E1 Part I pilot</span></div>
-      <h3>Spins and finite systems</h3>
-      <p>Three reading chapters with Problem Set 1 and a teaching lab. The first English reading-edition pilot.</p>
-      <div class="formal-card-stats"><span>3 chapters</span><span>Problem Set 1</span><span>Lab 1</span></div>
-    </a>
-    <a class="formal-chapter-card" href="/formal/preview/">
-      <div class="formal-card-top"><span>English</span><span>E0 full preview</span></div>
-      <h3>Formal Condensed Matter and Magnetism</h3>
-      <p>All English canonical chapter bodies with theorem status and Lean mapping.</p>
-      <div class="formal-card-stats"><span>{len(data['chapters'])} chapters</span><span>{len(data['theorems']['theorems'])} theorem IDs</span><span>agent data</span></div>
-    </a>
-    <a class="formal-chapter-card" href="/formal/numerics/">
-      <div class="formal-card-top"><span>NUMERICAL</span><span>N1–N3 evidence</span></div>
-      <h3>Numerical companion</h3>
-      <p>Executable evidence for selected formal claims: run manifests, validation, and reproduction status.</p>
-      <div class="formal-card-stats"><span>4 models</span><span>run manifests</span><span>agent JSON</span></div>
-    </a>
+  <div class="formal-note">
+    <strong>Project portal.</strong> The current human edition is Chinese. The English human edition is under construction; the English fact layer is available to agents.
   </div>
   <section class="formal-section">
-    <div class="formal-section-head"><h2>Agent data</h2><span>machine-readable</span></div>
+    <div class="formal-section-head"><h2>Editions</h2><span>current availability</span></div>
+    <div class="formal-chapter-grid">
+      <a class="formal-chapter-card" href="/formal/zh/">
+        <div class="formal-card-top"><span>CHINESE EDITION</span><span>AVAILABLE</span></div>
+        <h3>LoomSci Formal · 中文版</h3>
+        <p>Definitions, theorems, exercises, numerical evidence, and status axes in Chinese.</p>
+        <div class="formal-card-stats"><span>{chapters} chapters</span><span>{theorems} theorem IDs</span><span>reading mode</span></div>
+      </a>
+      <div class="formal-chapter-card" aria-disabled="true">
+        <div class="formal-card-top"><span>ENGLISH EDITION</span><span>UNDER CONSTRUCTION</span></div>
+        <h3>English human edition</h3>
+        <p>Not yet available. The English fact layer remains available for agents.</p>
+        <div class="formal-card-stats"><span>planned</span><span>not released</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>Agent access</h2><span>files, not pages</span></div>
     <div class="formal-agent-grid">
-      <a href="/formal/llms.txt"><b>llms.txt</b><span>navigation</span></a>
-      <a href="/formal/data/en/index.json"><b>index.json</b><span>chapters</span></a>
-      <a href="/formal/data/en/theorems.json"><b>theorems.json</b><span>theorem registry</span></a>
-      <a href="/formal/data/en/mechanisms.json"><b>mechanisms.json</b><span>Lean mapping</span></a>
+      <a href="/formal/llms.txt"><b>llms.txt</b><span>agent contract</span></a>
+      <a href="/formal/data/facts/index.json"><b>fact layer</b><span>language-neutral export</span></a>
+      <a href="/formal/data/en/index.json"><b>English data</b><span>canonical agent view</span></a>
+      <a href="/formal/data/en/theorems.json"><b>theorems</b><span>formal mapping</span></a>
+    </div>
+  </section>
+  <section class="formal-section formal-two-col">
+    <div>
+      <h2>What this portal is</h2>
+      <p>This is the stable project entry, not a third edition. It links to the current Chinese reading edition and the machine-readable fact layer.</p>
+    </div>
+    <div class="formal-callout">
+      <b>English edition</b>
+      <p>The English human edition is the last planned step. It is visible here only as an unavailable status, not as a live route.</p>
     </div>
   </section>
 </main>
 """
-    return page_shell("选择语言", "LoomSci Formal 中文版与 agent 数据入口。", body)
+    return page_shell("Formal Condensed Matter and Magnetism", "Project portal.", body, lang="en")
 
 
 def render_chapter_index(data: dict[str, Any]) -> str:
@@ -3021,7 +3112,7 @@ def build_info(
         content_dates.append(str(library_index["updated_at"]))
     return {
         "site": "LoomSci Formal",
-        "stage": "C1 Chinese human edition + E0 agent data + numerical evidence",
+        "stage": "C1 Chinese edition + fact layer + numerical evidence",
         "version": SITE_VERSION,
         "content_updated_at": max(content_dates),
         "chapters": len(data["chapters"]),
@@ -3040,57 +3131,55 @@ def build_info(
     }
 
 
-def build(out: Path) -> None:
-    data = load_data()
-    overlays = load_zh_overlays(data)
-    library = load_library()
-    zh_numerics = load_zh_numerics(library)
+def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
+    editorial_pages: dict[str, dict[str, Any]] = {}
+    if db_path is not None:
+        from fact_layer_reader import (
+            load_data as load_data_db,
+            load_editorial_pages,
+            load_library as load_library_db,
+            load_overlays as load_overlays_db,
+            load_zh_numerics as load_zh_numerics_db,
+        )
+
+        data = load_data_db(db_path)
+        overlays = load_overlays_db(db_path)
+        library = load_library_db(db_path) if db_path.exists() else None
+        zh_numerics = load_zh_numerics_db(db_path)
+        editorial_pages = load_editorial_pages(db_path)
+    else:
+        data = load_data()
+        overlays = load_zh_overlays(data)
+        library = load_library()
+        zh_numerics = load_zh_numerics(library)
+
+    if clean and out.exists():
+        shutil.rmtree(out)
     out.mkdir(parents=True, exist_ok=True)
     css = CSS_SOURCE.read_text(encoding="utf-8")
     (out / "formal.css").write_text(css, encoding="utf-8")
 
-    # Language relay at /formal/; English preview remains reachable at its
-    # existing chapter paths, while C1 lives under /formal/zh/.
-    write_page(out / "index.html", render_language_relay(data))
-    write_page(out / "book" / "index.html", render_book_index(data))
-    for book_slug in ("part-1", "problem-set-1", "lab-1"):
-        meta, book_body = load_book_page(book_slug)
-        write_page(
-            out / "book" / book_slug / "index.html",
-            render_book_page(meta, book_body),
-        )
-    write_page(out / "preview" / "index.html", render_home(data))
+    # Stable English project portal. This is not an English human edition.
+    write_page(out / "index.html", render_project_root(data, library))
 
-    # English canonical preview and agent-facing status pages.
-    write_page(out / "condensed-matter" / "index.html", render_chapter_index(data))
-    for chapter in data["chapters"].values():
-        write_page(
-            out / "condensed-matter" / chapter["slug"] / "index.html",
-            render_chapter(chapter, data),
-        )
-    write_page(out / "mechanisms" / "index.html", render_mech_index(data))
-    for mechanism in data["mechanisms"]["mechanisms"]:
-        write_page(
-            out / "mechanisms" / mechanism["mechanism_id"] / "index.html",
-            render_mechanism(mechanism, data),
-        )
-    write_page(out / "status" / "index.html", render_status(data))
-    write_page(out / "reference" / "index.html", render_reference(data))
-
-    if library:
-        write_page(out / "numerics" / "index.html", render_numerics_index(library))
-        for claim in library["claims"]:
-            write_page(
-                out / "numerics" / claim["page_slug"] / "index.html",
-                render_numerical_page(claim, library),
-            )
-
-    # C1 Chinese human edition.
+    # C1 Chinese human edition only.
     zh = out / "zh"
     write_page(zh / "index.html", render_zh_home(data, overlays))
-    write_page(zh / "part-1" / "index.html", render_zh_part_index(data, overlays))
+    write_page(
+        zh / "part-1" / "index.html",
+        render_zh_part_index(data, overlays, editorial_pages),
+    )
     for part_slug in ("problem-set-1", "lab-1"):
-        part_meta, part_body = load_zh_part_page(part_slug)
+        stored = editorial_pages.get(f"zh-part-1-{part_slug}")
+        if stored:
+            part_meta = {
+                "title": stored["title"],
+                "lead": stored["lead"],
+                "kicker": (stored.get("meta") or {}).get("kicker", "C1 中文阅读版"),
+            }
+            part_body = stored["body_markdown"]
+        else:
+            part_meta, part_body = load_zh_part_page(part_slug)
         write_page(
             zh / "part-1" / part_slug / "index.html",
             render_zh_part_page(part_meta, part_body),
@@ -3144,8 +3233,19 @@ def main() -> int:
         default=ROOT / "dist" / "formal",
         help="output directory (default: dist/formal)",
     )
+    parser.add_argument(
+        "--db",
+        type=Path,
+        default=None,
+        help="read the fact layer from SQLite instead of legacy generated JSON",
+    )
+    parser.add_argument(
+        "--clean",
+        action="store_true",
+        help="remove the output directory before building",
+    )
     args = parser.parse_args()
-    build(args.out.resolve())
+    build(args.out.resolve(), db_path=args.db.resolve() if args.db else None, clean=args.clean)
     return 0
 
 

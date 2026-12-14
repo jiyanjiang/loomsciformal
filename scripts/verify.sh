@@ -21,7 +21,6 @@ python3 scripts/fact_db.py --db "$TMP_FACT_DB" validate
 python3 scripts/fact_db.py --db "$TMP_FACT_DB" export --out "$TMP_FACT_EXPORT" >/dev/null
 python3 scripts/fact_db.py --db "$TMP_FACT_DB" parity --report "$TMP_FACT_REPORT" >/dev/null
 echo "fact database parity: passed"
-rm -rf "$TMP_FACT_DB" "$TMP_FACT_DB-wal" "$TMP_FACT_DB-shm" "$TMP_FACT_EXPORT" "$TMP_FACT_REPORT"
 
 echo "== Python tests =="
 python3 -m unittest discover -s tests -p 'test_*.py'
@@ -30,4 +29,6 @@ echo "== Lean build and axiom audit =="
 python3 scripts/check_lean.py
 
 echo "== Public site build =="
-python3 scripts/build_public.py --out dist/formal
+python3 scripts/build_public.py --db "$TMP_FACT_DB" --out dist/formal --clean
+
+rm -rf "$TMP_FACT_DB" "$TMP_FACT_DB-wal" "$TMP_FACT_DB-shm" "$TMP_FACT_EXPORT" "$TMP_FACT_REPORT"

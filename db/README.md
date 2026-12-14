@@ -58,7 +58,7 @@ python3 scripts/fact_db.py --db /tmp/fact-test.sqlite validate
 
 Implemented:
 
-- schema `0001_init`, `0002_content_links`, `0003_composite_local_ids`;
+- schema `0001_init`, `0002_content_links`, `0003_composite_local_ids`, `0004_display_order`;
 - migration runner;
 - integrity and foreign-key validation;
 - status counts;
