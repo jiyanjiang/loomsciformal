@@ -18,8 +18,11 @@ From the repository root:
 ```bash
 python3 scripts/fact_db.py init
 python3 scripts/fact_db.py migrate
+python3 scripts/fact_db.py import --replace
 python3 scripts/fact_db.py validate
 python3 scripts/fact_db.py status
+python3 scripts/fact_db.py export --out dist/fact_layer
+python3 scripts/fact_db.py parity --report dist/db_parity.json
 python3 scripts/fact_db.py backup
 python3 scripts/fact_db.py snapshot
 python3 scripts/fact_db.py restore-test var/backups/<file>.sqlite
@@ -55,21 +58,23 @@ python3 scripts/fact_db.py --db /tmp/fact-test.sqlite validate
 
 Implemented:
 
-- schema `0001_init`;
+- schema `0001_init`, `0002_content_links`, `0003_composite_local_ids`;
 - migration runner;
 - integrity and foreign-key validation;
 - status counts;
+- legacy import from generated JSON/Markdown;
+- deterministic fact-layer export;
+- entity-level parity report;
 - binary backup;
 - SQL snapshot;
 - restore test.
 
 Not yet implemented:
 
-- importer from the legacy JSON/Markdown seed;
-- deterministic JSON/TXT export;
+- byte-for-byte export parity with the current agent contract;
 - page renderer cutover;
-- export parity gate;
-- route cleanup for out-of-scope English human pages.
+- route cleanup for out-of-scope English human pages;
+- navigation edges.
 
 These are tracked in `docs/DATABASE_ARCHITECTURE_v1.0_20261214.md`.
 

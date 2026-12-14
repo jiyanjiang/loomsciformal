@@ -139,6 +139,8 @@ def table_counts(connection: sqlite3.Connection) -> dict[str, int]:
         "chapter_sections",
         "definitions",
         "theorems",
+        "exercises",
+        "exercise_answers",
         "lean_declarations",
         "mechanisms",
         "mechanism_objects",
@@ -150,8 +152,10 @@ def table_counts(connection: sqlite3.Connection) -> dict[str, int]:
         "numerical_claims",
         "numerical_runs",
         "run_outputs",
+        "run_claims",
         "reproductions",
         "reproduction_claims",
+        "reproduction_runs",
         "reproduction_values",
         "routes",
         "editorial_pages",
@@ -308,6 +312,15 @@ def main() -> int:
     sub.add_parser("validate", help="run integrity and route checks")
     sub.add_parser("status", help="print table counts")
 
+    import_parser = sub.add_parser("import", help="import the legacy JSON seed")
+    import_parser.add_argument("--replace", action="store_true", help="replace existing fact data")
+
+    export_parser = sub.add_parser("export", help="export a deterministic fact-layer view")
+    export_parser.add_argument("--out", type=Path, default=ROOT / "dist" / "fact_layer")
+
+    parity_parser = sub.add_parser("parity", help="compare database with the legacy fact contract")
+    parity_parser.add_argument("--report", type=Path, default=ROOT / "dist" / "db_parity.json")
+
     backup_parser = sub.add_parser("backup", help="write a binary SQLite backup")
     backup_parser.add_argument("--out", type=Path, default=None)
 
@@ -326,6 +339,36 @@ def main() -> int:
         return validate(args.db)
     if args.command == "status":
         return status(args.db)
+    if args.command == "import":
+        from fact_layer_io import import_legacy
+
+        migrate(args.db)
+        counts = import_legacy(args.db, replace=args.replace)
+        print("imported:")
+        for table, count in counts.items():
+            print(f"  {table:24s} {count}")
+        return 0
+    if args.command == "export":
+        from fact_layer_io import export_db
+
+        manifest = export_db(args.db, args.out)
+        print(f"export: {args.out}")
+        print(f"schema: {manifest['schema']} {manifest['schema_version']}")
+        for table, count in manifest["counts"].items():
+            print(f"  {table:24s} {count}")
+        return 0
+    if args.command == "parity":
+        from fact_layer_io import parity_report
+
+        report = parity_report(args.db, args.report)
+        for check in report["checks"]:
+            print(
+                f"{'PASS' if check['passed'] else 'FAIL'} "
+                f"{check['name']}"
+            )
+        print(f"parity: {'passed' if report['passed'] else 'failed'}")
+        print(f"report: {args.report}")
+        return 0 if report["passed"] else 1
     if args.command == "backup":
         return backup(args.db, args.out)
     if args.command == "snapshot":

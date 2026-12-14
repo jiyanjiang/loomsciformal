@@ -146,9 +146,11 @@ Rules:
 | Agent contract | live | `llms.txt`, `data/en/**` |
 | GitHub feedback | live | Issues, Discussions, templates |
 | Static release pipeline | live | CI verify/release, GitHub Releases |
-| Database foundation | started | SQLite schema, migration CLI |
-| JSON/TXT from DB | planned | importer/exporter/parity gate |
-| Renderer from DB | planned | cutover after parity |
+| Database foundation | implemented | SQLite schema, migrations, CLI |
+| Legacy import | implemented | 21 chapters, 80 theorems, 4 numerical claims |
+| Fact export from DB | implemented | deterministic JSON export in `dist/fact_layer/` |
+| Export parity | implemented | entity-level parity report; byte-level still pending |
+| Renderer from DB | planned | cutover after page scope cleanup |
 | English human edition | not authorized | future, last step |
 
 ## 4. Current gaps and cleanup

@@ -426,17 +426,36 @@ Do not repair a failed release by hand-editing exported JSON or HTML.
 
 Implemented:
 
-- `db/migrations/0001_init.sql`;
-- `scripts/fact_db.py` with init, migrate, validate, status, backup, snapshot,
-  restore-test;
+- `db/migrations/0001_init.sql`, `0002_content_links.sql`,
+  `0003_composite_local_ids.sql`;
+- `scripts/fact_db.py` with init, migrate, import, validate, status, export,
+  parity, backup, snapshot, restore-test;
+- `scripts/fact_layer_io.py` legacy import, deterministic fact export, and
+  entity-level parity report;
+- `scripts/backup_to_taa.py` and TAA backup SOP;
+- `scripts/verify.sh` now runs migration, import, export, and parity in a
+  temporary database;
 - design freeze and SOPs.
+
+Current parity result:
+
+```text
+chapter_count, theorem_count, mechanism_count, source_count,
+model_count, claim_count, run_count, reproduction_count,
+exercise_count, chapter_ids, theorem_ids, mechanism_ids,
+source_ids, run_ids, theorem_statuses, run_output_hashes,
+claim_source_evidence, reproduction_statuses
+```
+
+All checks pass.
 
 Not yet implemented:
 
-- importer from legacy JSON;
-- exporter to agent JSON/TXT;
+- byte-for-byte parity with the existing `data/en` and `data/facts` agent
+  contract;
 - renderer cutover to database;
-- parity report;
+- navigation edge generation;
 - route cleanup and English page removal.
 
-The next engineering milestone is Phase B + C, not a page redesign.
+The next engineering milestone is Phase D: renderer cutover, after the page
+scope and route cleanup are fixed.

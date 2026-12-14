@@ -15,3 +15,6 @@ var/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
+
+# Generated SQL snapshots are backed up to TAA, not committed
+db/snapshots/*.sql

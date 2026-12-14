@@ -46,6 +46,8 @@ library/                     Numerical models, claims, runs, reproductions
 numerics/                    Executable numerical evidence (separate env)
 db/                          SQLite schema, migrations, snapshots
 scripts/fact_db.py           Fact-database lifecycle commands
+scripts/fact_layer_io.py     Legacy import, fact export, parity
+scripts/backup_to_taa.py     Off-repo TAA backup
 schemas/                     JSON Schemas for the numerical layer
 lean/                        Lean 4.12 package (LoomSciPhys)
 data/en/mechanisms/          Per-mechanism JSON
@@ -67,19 +69,25 @@ renders the Chinese edition. The schema and CLI foundation are in `db/` and
 
 ```bash
 python3 scripts/fact_db.py init
+python3 scripts/fact_db.py import --replace
 python3 scripts/fact_db.py validate
-python3 scripts/fact_db.py status
+python3 scripts/fact_db.py export --out dist/fact_layer
+python3 scripts/fact_db.py parity --report dist/db_parity.json
 python3 scripts/fact_db.py backup
 python3 scripts/fact_db.py snapshot
 ```
 
-The importer, export parity gate, and renderer cutover are the next phase. The
-current JSON files remain the import seed until that gate passes. See:
+The importer, deterministic fact export, and entity-level parity gate are
+implemented. The renderer is not yet cut over to the database; the current JSON
+files remain the site build input until Phase D. See:
 
 - `docs/LOOMSCI_BLUEPRINT_v1.0_20261214.md`
 - `docs/DATABASE_ARCHITECTURE_v1.0_20261214.md`
+- `docs/NAVIGATION_SPEC_v0.1_20261214.md`
+- `docs/DB_PARITY_2026-12-14.md`
 - `docs/SOP_CONTENT_AND_EVIDENCE_v1.0_20261214.md`
 - `docs/SOP_RELEASE_AND_OPERATIONS_v1.0_20261214.md`
+- `docs/TAA_BACKUP_SOP_v1.0_20261214.md`
 - `db/README.md`
 
 ## Build and verify
