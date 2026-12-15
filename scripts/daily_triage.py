@@ -255,6 +255,7 @@ def main() -> int:
     parser.add_argument("--date", default=date.today().isoformat())
     parser.add_argument("--since", default="2026-10-15")
     parser.add_argument("--limit", type=int, default=5)
+    parser.add_argument("--dry-run", action="store_true", help="select and print without writing batch/cards/digest")
     args = parser.parse_args()
     if not 3 <= args.limit <= 5:
         raise SystemExit("--limit must be between 3 and 5 for daily triage")
@@ -262,6 +263,11 @@ def main() -> int:
     selected, metadata = fetch_rows(args.corpus, args.since, seen, args.limit)
     if len(selected) < args.limit:
         print(f"warning: only {len(selected)} unseen candidates available", file=sys.stderr)
+    if args.dry_run:
+        print(f"dry-run: would select {len(selected)} items for {args.date} (no files written)")
+        for item in selected:
+            print(f"  {item['arxiv_id']}  score={item['score']} lane={item['recommended_lane']} gate={item['gate_recommendation']} | {item['title']}")
+        return 0
     seq = batch_sequence(args.date)
     batch_id = f"triage-{args.date}-{seq:02d}"
     cards = []
