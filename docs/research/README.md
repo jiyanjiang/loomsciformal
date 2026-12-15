@@ -23,6 +23,8 @@ Current records:
 - `R3A_2611.37172_REPRODUCTION_2026-12-15.md` — R3a partial reproduction:
   exact sector counts and BDI gap; observed quasienergy gap left open;
   notation v0.1.3 fusion.
+- `R3A_RECHECK_2026-12-15.md` — recheck of the unresolved observed-gap
+  target: no evidence of paper error; value remains locally unverified.
 
 Rules:
 
