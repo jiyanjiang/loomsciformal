@@ -1,0 +1,19 @@
+{
+  "card_id": "chiral-zero-mode-counting",
+  "domain": "topological band theory / spin chains",
+  "entered_at": "2026-12-15T12:10:00Z",
+  "kind": "theorem",
+  "notation_refs": [
+    "chiral_operator",
+    "spin_operator",
+    "hamiltonian"
+  ],
+  "source_refs": [
+    "chiu-2016-symmetry",
+    "asboth-2016"
+  ],
+  "status": "active",
+  "summary_markdown": "If a finite Hamiltonian H obeys {H,C}=0 with C^2=1, then in the C=±1 eigenbasis H is block off-diagonal with block sizes n_+ and n_-. Rank-nullity implies at least |n_+-n_-| exact zero modes; in a fragmented sector the same bound applies sector by sector, and the signed imbalance can be written as a trace over chiral-parity-weighted configurations.",
+  "textbook_anchor": "cm-ssh-chain-chiral",
+  "title": "Chiral zero-mode counting from subspace imbalance"
+}

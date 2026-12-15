@@ -1,6 +1,6 @@
 PYTHON ?= .venv/bin/python
 
-.PHONY: venv test run run-dmrg run-llg run-co run-spin run-fock run-ssh-lab run-dice-magnon run-pxp-floquet
+.PHONY: venv test run run-dmrg run-llg run-co run-spin run-fock run-ssh-lab run-dice-magnon run-pxp-floquet run-spin1-kitaev
 
 venv:
 	./bootstrap.sh
@@ -34,3 +34,6 @@ run-dice-magnon: venv
 
 run-pxp-floquet: venv
 	PYTHONPATH=. $(PYTHON) -m pxp_floquet.run --config pxp_floquet/configs/pxp_floquet.json
+
+run-spin1-kitaev: venv
+	PYTHONPATH=. $(PYTHON) -m spin1_kitaev.run --config spin1_kitaev/configs/spin1_kitaev.json

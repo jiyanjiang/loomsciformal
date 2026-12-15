@@ -1,0 +1,18 @@
+{
+  "card_id": "spin-one-kitaev-chain",
+  "domain": "quantum magnetism",
+  "entered_at": "2026-12-15T12:00:00Z",
+  "kind": "model",
+  "notation_refs": [
+    "spin_operator",
+    "exchange_coupling",
+    "hamiltonian"
+  ],
+  "source_refs": [
+    "kitaev-2006-anyons"
+  ],
+  "status": "active",
+  "summary_markdown": "The spin-1 Kitaev chain has alternating bond-directional Ising interactions H=Σ_i (J_x S_{2i-1}^x S_{2i}^x + J_y S_{2i}^y S_{2i+1}^y) on a periodic even-length ring, with S^α the spin-1 operators. It is a one-dimensional limit of Kitaev-type bond-dependent exchange and has a local three-state (Cartesian) basis that exposes its fragmentations and symmetries.",
+  "textbook_anchor": "cm-spin",
+  "title": "Spin-1 Kitaev chain"
+}

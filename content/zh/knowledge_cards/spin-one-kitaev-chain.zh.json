@@ -1,0 +1,5 @@
+{
+  "card_id": "spin-one-kitaev-chain",
+  "summary_markdown": "spin-1 Kitaev 链在周期偶数长环上具有交替键方向的 Ising 型相互作用 $H=\\sum_i(J_x S_{2i-1}^x S_{2i}^x+J_y S_{2i}^y S_{2i+1}^y)$，其中 $S^\\alpha$ 为 spin-1 算符。它是 Kitaev 型键依赖交换的一维极限，三态 Cartesian 基可用于显式揭示其碎片化与对称性。",
+  "title": "spin-1 Kitaev 链"
+}

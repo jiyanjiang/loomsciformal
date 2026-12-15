@@ -1,8 +1,7 @@
 # R4 candidate refresh and gate selection — 2026-12-15
 
 Date: 2026-12-15
-Status: candidate selected; gate outcome `defer_for_base` pending K2 standard
-knowledge cards; no reproduction run yet.
+Status: K2 completed; post-card gate is `footnote` candidate; R4a checkpoint 1 defined and started.
 
 ## 1. Refresh source and screening
 
@@ -146,3 +145,40 @@ held high-cost:          2612.14696, 2501.00096
 
 No source card, claim, run, review event, notation fusion, or public page is
 created by this selection record.
+
+
+## 6. K2 update and R4a checkpoint plan (2026-12-15)
+
+K2 standard knowledge cards created and added to the feed:
+
+```text
+spin-one-kitaev-chain
+bond-charge-sector-decomposition
+chiral-zero-mode-counting
+quantum-many-body-scars-fsa
+```
+
+The post-card gate is:
+
+```text
+post-card gate: footnote candidate
+R4a allowed:    yes, bounded exact-count target only
+```
+
+R4a checkpoint plan (to avoid open-ended work):
+
+```text
+R4a-1 (current bounded checkpoint):
+  - lock and record the transfer-matrix target from arXiv:2611.25051;
+  - compute the chiral-index lower bound N_L = sum_w |Delta_w| over all
+    2^L bond-charge sectors for even L = 4,6,8,10,12,14,16;
+  - verify N_L = (2^(L+1)+1)/3 = Jacobsthal J_{L+1};
+  - verify sector dimensions sum to 3^L and per-sector |Delta_w| <= 2;
+  - record the L=8 sector-resolved table;
+  - stop at this checkpoint.
+
+R4a-2 (not started; requires a new bounded decision):
+  - sparse exact-diagonalization saturation check with weak bond disorder;
+  - ancilla-free zero-mode construction overlap check;
+  - full scar/FSA analysis excluded.
+```

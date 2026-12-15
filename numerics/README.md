@@ -174,3 +174,19 @@ unitaries with a Chebyshev expansion, and extracts the smallest positive
 quasienergy gap from the chiral block `F=P_-(U+U^dagger)/2 P_-` with a
 matrix-free Lanczos solve. The bounded target is the BDI saddle-point gap
 `0.008807` and the observed gap `0.008952` at `lambda=1`, `omega_D=0.1`.
+
+## R4a-1: spin-1 Kitaev chain chiral-index zero-mode count
+
+Run:
+
+```bash
+cd numerics
+make run-spin1-kitaev
+```
+
+This implements the exact transfer-matrix chiral-index enumeration from
+arXiv:2611.25051 Sec. III A for even periodic spin-1 Kitaev chains. It
+enumerates all `2^L` bond-charge sectors for `L=4..16`, checks that the summed
+chiral index equals the Jacobsthal number `(2^(L+1)+1)/3`, checks that sector
+dimensions sum to `3^L`, and records the `L=8` sector-resolved table. This is
+the bounded R4a-1 checkpoint; scar/FSA dynamics is not reproduced.

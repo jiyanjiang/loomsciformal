@@ -1,0 +1,5 @@
+{
+  "card_id": "bond-charge-sector-decomposition",
+  "summary_markdown": "彼此对易的局域键奇偶算符 $B_j=P_j^\\alpha P_{j+1}^\\beta$（$B_j^2=1$）与哈密顿量对易，把希尔伯特空间分成由键构型 $w=(w_1,\\ldots,w_L)$ 标记的扇区。固定扇区中允许的局域构型由转移矩阵 $T^{(w_j)}$ 编码，扇区维度为 $D(w)=\\operatorname{Tr}\\prod_jT^{(w_j)}$。",
+  "title": "键电荷扇区分解"
+}

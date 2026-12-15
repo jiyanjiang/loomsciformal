@@ -1,0 +1,17 @@
+{
+  "card_id": "quantum-many-body-scars-fsa",
+  "domain": "many-body quantum dynamics",
+  "entered_at": "2026-12-15T12:15:00Z",
+  "kind": "method",
+  "notation_refs": [
+    "hamiltonian"
+  ],
+  "source_refs": [
+    "turner-2018-weak-ergodicity",
+    "fendley-2004-pxp"
+  ],
+  "status": "active",
+  "summary_markdown": "Quantum many-body scars are atypical low-entanglement eigenstates embedded in an otherwise thermal spectrum and can produce coherent fidelity revivals. In PXP-like models, the forward-scattering approximation (FSA) restricts the dynamics to the shortest-path Krylov subspace generated from a reference product state, giving an effective tight-binding Hamiltonian for the scarred subspace.",
+  "textbook_anchor": "cm-spin",
+  "title": "Quantum many-body scars and forward-scattering approximation"
+}

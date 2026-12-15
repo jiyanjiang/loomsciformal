@@ -1,0 +1,7 @@
+{
+  "model_id": "spin1-kitaev-zero-mode-count",
+  "claim_ids": [
+    "claim-spin1-kitaev-zero-mode-count"
+  ],
+  "lengths": [4, 6, 8, 10, 12, 14, 16]
+}
