@@ -19,8 +19,8 @@ archive semantics.
   literature/knowledge cards; links to the knowledge-card archive;
 - [x] digest test asserts no `32GB`;
 - [x] verify passes and site audit has 0 broken links;
-- [ ] release v0.49.0 published and live checked;
-- [ ] TAA backup recorded.
+- [x] release v0.49.0 published and live checked;
+- [x] TAA backup recorded (`LoomSci_Formal_Backup_20261215T120113Z.zip`, SHA-256 `31b4dd5f3024a19369d55b73129b014701499e30fdbb3133f4e7d1c2092b9a6f`).
 
 ## Pause rule
 
