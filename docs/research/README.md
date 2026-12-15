@@ -25,6 +25,8 @@ Current records:
   notation v0.1.3 fusion.
 - `R3A_RECHECK_2026-12-15.md` — recheck of the unresolved observed-gap
   target: no evidence of paper error; value remains locally unverified.
+- `R4_CANDIDATE_REFRESH_GATE_2026-12-15.md` — refreshed local arXiv parquet
+  screening under the 32GB gate; selects `2611.25051` for K2 cards then R4a.
 
 Rules:
 

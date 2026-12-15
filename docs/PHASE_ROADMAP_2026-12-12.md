@@ -398,10 +398,12 @@ R3a is the current release node. R1 and R2a are complete; R3a for `2611.37172`
 is a partial reproduction: exact sector counts and closed-form BDI gap are
 verified, while the dense chiral-block observed quasienergy gap remains open.
 Do not promote this partial result to a full reproduction or physical
-confirmation. A future continuation may implement dense chiral-block edge
-diagonalization if explicitly scoped; do not add a speculative model, a new
-numerical method, or an English human surface without an explicit scope
-decision.
+confirmation. The R4 candidate refresh on 2026-12-15 selects `2611.25051`
+(spin-1 Kitaev chain zero modes/scars) under the 32GB gate with
+`defer_for_base`; K2 standard knowledge cards must be created and the gate
+re-run before R4a. A continuation of R3a's dense chiral-block edge target, or
+any new model/numerical method/English human surface, requires an explicit
+scope decision.
 
 C1 textbook base remains frozen at the minimal readable state. Notation is an
 open, versioned mother subsystem; no symbol is frozen merely because v0.1.0
