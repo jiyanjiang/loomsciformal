@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **D1 — C1 daily digest page and home link, v0.46.0**, notation `v0.1.3`.
+Current release node: **D1.1 — Chinese translation overlay for daily digest, v0.47.0**, notation `v0.1.3`.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -381,7 +381,7 @@ target sources; mechanisms remain pending.
   prepared for an optional daily 00:30 run (not auto-loaded);
 - design `DAILY_PREPRINT_TRIAGE_v0.3.0.md` marks D0 implemented; D1/D2 pending.
 
-### D1 — C1 daily digest page and home link (current node, v0.46.0)
+### D1 — C1 daily digest page and home link (v0.46.0)
 
 - new `/formal/zh/digest/` page renders latest batch `triage-2026-12-15-01`
   with 5 cards, top-pick badge, lane/32GB/gate/deep-read fields, arXiv links,
@@ -391,6 +391,16 @@ target sources; mechanisms remain pending.
 - no fact-layer claim/source/run/reproduction added;
 - checkpoint recorded in `docs/research/D1_DAILY_DIGEST_CHECKPOINT_2026-12-15.md`;
   D2 feedback and D3 scheduler loading remain paused.
+
+### D1.1 — Chinese translation overlay for daily digest (current node, v0.47.0)
+
+- five `content/zh/triage/<arxiv_id>.zh.json` overlays provide Chinese title,
+  one-sentence problem and abstract clue for batch `triage-2026-12-15-01`;
+- digest page shows Chinese first, original English title retained, translation
+  status `agent-draft` shown, missing translation falls back explicitly;
+- no batch/card fact changes and no claim/source/run/reproduction added;
+- checkpoint `docs/research/D1_1_TRANSLATION_CHECKPOINT_2026-12-15.md` pauses
+  before D2/D3.
 
 ### P0 — database-first fact layer (started, not cut over)
 

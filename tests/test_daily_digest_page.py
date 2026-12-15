@@ -21,6 +21,10 @@ class DailyDigestPageTest(unittest.TestCase):
                 {
                     "arxiv_id": "2501.14017",
                     "title": "Test Analytic Paper",
+                    "title_zh": "测试解析论文",
+                    "one_sentence_problem_zh": "这是一个测试问题。",
+                    "main_claim_zh": "这是一个测试结论。",
+                    "translation_status": "agent-draft",
                     "authors": ["A. Author"],
                     "categories": "cond-mat.str-el",
                     "submission_date": "2026-10-22",
@@ -41,6 +45,11 @@ class DailyDigestPageTest(unittest.TestCase):
         self.assertIn("https://arxiv.org/abs/2501.14017", rendered)
         self.assertIn("不是完整复现", rendered)
         self.assertIn("不产生 claim", rendered)
+        self.assertIn("测试解析论文", rendered)
+        self.assertIn("这是一个测试问题。", rendered)
+        self.assertIn("这是一个测试结论。", rendered)
+        self.assertIn("原标题：Test Analytic Paper", rendered)
+        self.assertIn("agent-draft", rendered)
         empty = build_public.render_zh_digest([])
         self.assertIn("尚无每日文献初筛批次", empty)
 

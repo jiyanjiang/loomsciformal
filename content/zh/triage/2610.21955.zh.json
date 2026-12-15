@@ -1,0 +1,12 @@
+{
+  "schema": "loomsci.triage.translation.v1",
+  "arxiv_id": "2610.21955",
+  "title_zh": "磁场中 diamond 修饰 honeycomb 晶格上的 spin-1/2 Heisenberg 模型：局域磁振子与精确对角化视角",
+  "one_sentence_problem_zh": "用解析与数值结合的方法研究磁场下 diamond 修饰 honeycomb 晶格的 spin-1/2 量子 Heisenberg 模型的相图和磁化行为。",
+  "main_claim_zh": "基态相图包含 Lieb-Mattis 亚铁磁、二聚体-四聚体、单体-二聚体、倾斜自旋和饱和顺磁等相，并产生特征磁化平台与连续/不连续场致转变；强受挫区域的局域磁振子晶格气体描述与数值结果一致。",
+  "translator_type": "agent",
+  "translator_id": "DeepSeek V4.1 Flash",
+  "translator_runtime": "D1.1-translation-v0.1",
+  "translation_status": "agent-draft",
+  "translated_at": "2026-12-15"
+}

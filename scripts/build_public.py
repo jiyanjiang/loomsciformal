@@ -33,7 +33,7 @@ ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.46.0"
+SITE_VERSION = "v0.47.0"
 KNOWLEDGE_CARDS_PER_PAGE = 30
 HOME_KNOWLEDGE_FEED_LIMIT = 6
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
@@ -2780,10 +2780,11 @@ def render_knowledge_feed_zh(
 
 
 TRIAGE_BATCHES = ROOT / "library" / "triage" / "batches"
+TRIAGE_ZH = ZH / "triage"
 
 
 def load_triage_batches() -> list[dict[str, Any]]:
-    """Load daily triage batches from the local research log (not fact layer)."""
+    """Load daily triage batches and their optional Chinese translation overlays."""
     batches: list[dict[str, Any]] = []
     if not TRIAGE_BATCHES.exists():
         return batches
@@ -2792,8 +2793,20 @@ def load_triage_batches() -> list[dict[str, Any]]:
             batch = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        if isinstance(batch, dict) and batch.get("batch_id"):
-            batches.append(batch)
+        if not isinstance(batch, dict) or not batch.get("batch_id"):
+            continue
+        for card in batch.get("items", []):
+            arxiv_id = str(card.get("arxiv_id", ""))
+            zh_path = TRIAGE_ZH / f"{arxiv_id}.zh.json"
+            if zh_path.exists():
+                try:
+                    overlay = json.loads(zh_path.read_text(encoding="utf-8"))
+                except (OSError, json.JSONDecodeError):
+                    overlay = {}
+                for field in ("title_zh", "one_sentence_problem_zh", "main_claim_zh", "translation_status"):
+                    if overlay.get(field):
+                        card[field] = overlay[field]
+        batches.append(batch)
     batches.sort(key=lambda item: str(item.get("batch_id", "")), reverse=True)
     return batches
 
@@ -2816,13 +2829,28 @@ def render_zh_digest(batches: list[dict[str, Any]] | None = None) -> str:
             is_top = card.get("arxiv_id") == top_pick
             top_label = '<span class="formal-feed-kind">TOP PICK</span> ' if is_top else ""
             authors = ", ".join(card.get("authors", [])) or "n/a"
+            title_display = card.get("title_zh") or card.get("title", "")
+            title_original = card.get("title", "")
+            original_line = (
+                f'<p class="formal-small">原标题：{html.escape(str(title_original))}</p>'
+                if card.get("title_zh")
+                else ""
+            )
+            problem_display = card.get("one_sentence_problem_zh") or card.get("one_sentence_problem", "")
+            claim_display = card.get("main_claim_zh") or card.get("main_claim", "")
+            missing_zh = "" if card.get("one_sentence_problem_zh") and card.get("main_claim_zh") else " <span class=\"formal-small\">（中文译文待补）</span>"
+            translation_note = ""
+            if card.get("translation_status"):
+                translation_note = f'<p class="formal-small">译文状态：<code>{html.escape(str(card.get("translation_status")))}</code>（AI 初筛译文，以 arXiv 原文为准）</p>'
             cards_html.append(
                 f'''<article class="formal-feed-item formal-digest-item">
       <div class="formal-feed-meta"><span>{top_label}<span class="formal-feed-kind">{html.escape(str(card.get("recommended_lane", "")))}</span></span><time>{html.escape(str(card.get("submission_date", "")))}</time></div>
-      <h3><a href="https://arxiv.org/abs/{html.escape(str(card.get("arxiv_id", "")))}" target="_blank" rel="noopener">{html.escape(str(card.get("title", "")))}</a></h3>
+      <h3><a href="https://arxiv.org/abs/{html.escape(str(card.get("arxiv_id", "")))}" target="_blank" rel="noopener">{html.escape(str(title_display))}</a></h3>
+      {original_line}
       <p class="formal-small"><code>{html.escape(str(card.get("arxiv_id", "")))}</code> · {html.escape(authors)} · {html.escape(str(card.get("categories", "")))}</p>
-      <p><b>一句话问题：</b>{html.escape(str(card.get("one_sentence_problem", "")))}</p>
-      <p><b>摘要线索：</b>{html.escape(str(card.get("main_claim", "")))}</p>
+      <p><b>一句话问题：</b>{html.escape(str(problem_display))}{missing_zh}</p>
+      <p><b>摘要线索：</b>{html.escape(str(claim_display))}</p>
+      {translation_note}
       <p class="formal-small">score <code>{html.escape(str(card.get("score", "")))}</code> · 32GB 可行性 <code>{html.escape(str(card.get("compute_feasibility_32gb", "")))}</code> · gate 建议 <code>{html.escape(str(card.get("gate_recommendation", "")))}</code> · 深读 <code>{html.escape(str(card.get("deep_read_status", "pending")))}</code> · PDF <code>{html.escape(str(card.get("pdf_status", "not_fetched")))}</code></p>
     </article>'''
             )
@@ -2860,7 +2888,7 @@ def render_zh_digest(batches: list[dict[str, Any]] | None = None) -> str:
 <main class="formal-main">
   <section class="formal-section">
     <div class="formal-section-head"><h2>最新批次</h2><span>{batch_meta}</span></div>
-    <div class="formal-callout"><b>提醒</b><p>初筛仅基于本地元数据与摘要。它不是完整复现，不产生 claim，不改变 evidence_status；只有经过 gate 和后续有界复现，才可能进入知识库。</p></div>
+    <div class="formal-callout"><b>提醒</b><p>初筛仅基于本地元数据与摘要。它不是完整复现，不产生 claim，不改变 evidence_status；只有经过 gate 和后续有界复现，才可能进入知识库。标题、一句话问题和摘要线索提供中文初稿，英文原题保留以便检索；AI 初筛译文以 arXiv 原文为准。</p></div>
     <p class="formal-small">{note}</p>
     <div class="formal-feed-list">{cards_block}</div>
     {previous}

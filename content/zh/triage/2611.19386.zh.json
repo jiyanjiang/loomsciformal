@@ -1,0 +1,12 @@
+{
+  "schema": "loomsci.triage.translation.v1",
+  "arxiv_id": "2611.19386",
+  "title_zh": "二维复共轭 Ising 模型中的谱 $\\mathcal{PT}$ 对称性破缺与热力学临界性解耦",
+  "one_sentence_problem_zh": "研究复共轭耦合的二维各向异性 Ising 模型的谱边界与热力学临界行为之间的关系。",
+  "main_claim_zh": "各向异性 Ising 精确临界条件的解析延拓给出候选热力学临界线，并得到二维 Ising 普适类的有限尺寸标度支持；非厄米转移矩阵的精确对角化和有限尺寸外推又识别出与 $\\mathcal{PT}$ 对称性破缺相关的独立谱边界，该边界可低于热力学临界线，说明谱转变与热力学临界性可以解耦。",
+  "translator_type": "agent",
+  "translator_id": "DeepSeek V4.1 Flash",
+  "translator_runtime": "D1.1-translation-v0.1",
+  "translation_status": "agent-draft",
+  "translated_at": "2026-12-15"
+}

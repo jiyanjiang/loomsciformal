@@ -1,0 +1,12 @@
+{
+  "schema": "loomsci.triage.translation.v1",
+  "arxiv_id": "2611.13166",
+  "title_zh": "用 SU(3) 对称矩阵乘积态研究受挫 SU(3) Heisenberg 链",
+  "one_sentence_problem_zh": "研究最近邻与次近邻反铁磁交换 $J_1,J_2$ 下受挫 SU(3) Heisenberg 链的相图与相边界。",
+  "main_claim_zh": "场论预测三聚化价键固体只在有限 $\\alpha=J_2/J_1$ 区间存在，之后进入无能隙 SU(3)$_1$ 相；作者采用在虚键上施加完整非阿贝尔 SU(3) 对称性的 VUMPS（键维可达约 8000），并用有限纠缠标度定位相边界。",
+  "translator_type": "agent",
+  "translator_id": "DeepSeek V4.1 Flash",
+  "translator_runtime": "D1.1-translation-v0.1",
+  "translation_status": "agent-draft",
+  "translated_at": "2026-12-15"
+}

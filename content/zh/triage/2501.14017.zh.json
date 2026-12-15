@@ -1,0 +1,12 @@
+{
+  "schema": "loomsci.triage.translation.v1",
+  "arxiv_id": "2501.14017",
+  "title_zh": "非可积交替 Heisenberg 链中的精确少磁振子 Bethe 疤痕态",
+  "one_sentence_problem_zh": "研究非可积键交替 Heisenberg 链中的少磁振子精确解、零能态与量子多体疤痕结构。",
+  "main_claim_zh": "该交替铁磁-反铁磁链是 spin-1 Haldane 链的近亲，也是 SSH 模型的 spin 对应；作者用改进的坐标 Bethe ansatz 讨论少磁振子零能态，给出紧凑本征函数、分数化粒子动量与疤痕波函数结构，并分析其纠缠性质。",
+  "translator_type": "agent",
+  "translator_id": "DeepSeek V4.1 Flash",
+  "translator_runtime": "D1.1-translation-v0.1",
+  "translation_status": "agent-draft",
+  "translated_at": "2026-12-15"
+}

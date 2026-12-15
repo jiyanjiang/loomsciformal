@@ -1,0 +1,12 @@
+{
+  "schema": "loomsci.triage.translation.v1",
+  "arxiv_id": "2611.18427",
+  "title_zh": "无限矩阵乘积态的转移矩阵微积分",
+  "one_sentence_problem_zh": "研究无限一维系统中长程相互作用下矩阵乘积态（MPS）算法的统一构造。",
+  "main_claim_zh": "现有无限 MPS 算法通常把长程相互作用近似拟合为指数和；作者发展转移矩阵微积分（TMC）作为统一框架，用于推导无限 MPS 算法。",
+  "translator_type": "agent",
+  "translator_id": "DeepSeek V4.1 Flash",
+  "translator_runtime": "D1.1-translation-v0.1",
+  "translation_status": "agent-draft",
+  "translated_at": "2026-12-15"
+}
