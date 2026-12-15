@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **D1.1 — Chinese translation overlay for daily digest, v0.47.0**, notation `v0.1.3`.
+Current release node: **D2 — triage feedback and single-slot reproduction queue, v0.48.0**, notation `v0.1.3`.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -392,7 +392,7 @@ target sources; mechanisms remain pending.
 - checkpoint recorded in `docs/research/D1_DAILY_DIGEST_CHECKPOINT_2026-12-15.md`;
   D2 feedback and D3 scheduler loading remain paused.
 
-### D1.1 — Chinese translation overlay for daily digest (current node, v0.47.0)
+### D1.1 — Chinese translation overlay for daily digest (v0.47.0)
 
 - five `content/zh/triage/<arxiv_id>.zh.json` overlays provide Chinese title,
   one-sentence problem and abstract clue for batch `triage-2026-12-15-01`;
@@ -401,6 +401,17 @@ target sources; mechanisms remain pending.
 - no batch/card fact changes and no claim/source/run/reproduction added;
 - checkpoint `docs/research/D1_1_TRANSLATION_CHECKPOINT_2026-12-15.md` pauses
   before D2/D3.
+
+### D2 — triage feedback and single-slot reproduction queue (current node, v0.48.0)
+
+- `library/triage/feedback.json` and `scripts/triage_feedback.py` record
+  `keep / defer / skip / promote_to_reproduction`, queue completion and status;
+- WIP=1 invariant enforced for the reproduction queue; no automatic
+  reproduction or claim creation;
+- digest page shows per-card user feedback and queue summary; initial feedback
+  is empty (no fabricated user action);
+- checkpoint `docs/research/D2_FEEDBACK_CHECKPOINT_2026-12-15.md` pauses
+  before D3.
 
 ### P0 — database-first fact layer (started, not cut over)
 

@@ -33,7 +33,7 @@ ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.47.0"
+SITE_VERSION = "v0.48.0"
 KNOWLEDGE_CARDS_PER_PAGE = 30
 HOME_KNOWLEDGE_FEED_LIMIT = 6
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
@@ -2781,6 +2781,7 @@ def render_knowledge_feed_zh(
 
 TRIAGE_BATCHES = ROOT / "library" / "triage" / "batches"
 TRIAGE_ZH = ZH / "triage"
+TRIAGE_FEEDBACK = ROOT / "library" / "triage" / "feedback.json"
 
 
 def load_triage_batches() -> list[dict[str, Any]]:
@@ -2811,8 +2812,27 @@ def load_triage_batches() -> list[dict[str, Any]]:
     return batches
 
 
-def render_zh_digest(batches: list[dict[str, Any]] | None = None) -> str:
+def load_triage_feedback() -> dict[str, Any]:
+    if not TRIAGE_FEEDBACK.exists():
+        return {"feedback": {}, "reproduction_queue": []}
+    try:
+        data = json.loads(TRIAGE_FEEDBACK.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {"feedback": {}, "reproduction_queue": []}
+    return data if isinstance(data, dict) else {"feedback": {}, "reproduction_queue": []}
+
+
+def render_zh_digest(
+    batches: list[dict[str, Any]] | None = None,
+    feedback: dict[str, Any] | None = None,
+) -> str:
     batches = batches or []
+    feedback = feedback or {}
+    feedback_map = feedback.get("feedback", {}) if isinstance(feedback, dict) else {}
+    active_queue = [
+        item for item in (feedback.get("reproduction_queue", []) if isinstance(feedback, dict) else [])
+        if item.get("status") in {"queued", "active"}
+    ]
     latest = batches[0] if batches else None
     if latest:
         items = list(latest.get("items", []))
@@ -2839,6 +2859,14 @@ def render_zh_digest(batches: list[dict[str, Any]] | None = None) -> str:
             problem_display = card.get("one_sentence_problem_zh") or card.get("one_sentence_problem", "")
             claim_display = card.get("main_claim_zh") or card.get("main_claim", "")
             missing_zh = "" if card.get("one_sentence_problem_zh") and card.get("main_claim_zh") else " <span class=\"formal-small\">（中文译文待补）</span>"
+            feedback_record = feedback_map.get(str(card.get("arxiv_id", "")), {})
+            feedback_action = feedback_record.get("action") or "未处理"
+            feedback_note = feedback_record.get("note") or ""
+            feedback_line = (
+                f'<p class="formal-small">用户反馈：<code>{html.escape(str(feedback_action))}</code>'
+                + (f' · {html.escape(str(feedback_note))}' if feedback_note else "")
+                + "</p>"
+            )
             translation_note = ""
             if card.get("translation_status"):
                 translation_note = f'<p class="formal-small">译文状态：<code>{html.escape(str(card.get("translation_status")))}</code>（AI 初筛译文，以 arXiv 原文为准）</p>'
@@ -2851,6 +2879,7 @@ def render_zh_digest(batches: list[dict[str, Any]] | None = None) -> str:
       <p><b>一句话问题：</b>{html.escape(str(problem_display))}{missing_zh}</p>
       <p><b>摘要线索：</b>{html.escape(str(claim_display))}</p>
       {translation_note}
+      {feedback_line}
       <p class="formal-small">score <code>{html.escape(str(card.get("score", "")))}</code> · 32GB 可行性 <code>{html.escape(str(card.get("compute_feasibility_32gb", "")))}</code> · gate 建议 <code>{html.escape(str(card.get("gate_recommendation", "")))}</code> · 深读 <code>{html.escape(str(card.get("deep_read_status", "pending")))}</code> · PDF <code>{html.escape(str(card.get("pdf_status", "not_fetched")))}</code></p>
     </article>'''
             )
@@ -2868,10 +2897,22 @@ def render_zh_digest(batches: list[dict[str, Any]] | None = None) -> str:
                 )
             )
         )
+        if active_queue:
+            queue_text = "；".join(
+                f"{item.get('arxiv_id')} ({item.get('status')})" for item in active_queue
+            )
+        else:
+            queue_text = "空（尚无 promote_to_reproduction）"
+        queue_html = (
+            f'<p class="formal-small"><b>复现队列（WIP=1）：</b>{html.escape(queue_text)} · '
+            '反馈动作：<code>keep / defer / skip / promote_to_reproduction</code> '
+            '（通过 <code>scripts/triage_feedback.py</code> 记录）</p>'
+        )
     else:
         cards_block = '<p class="formal-muted">尚无每日文献初筛批次。</p>'
         batch_meta = "尚无批次"
         note = "每日文献初筛页会展示本地 triage 结果；它不自动启动复现。"
+        queue_html = '<p class="formal-small"><b>复现队列（WIP=1）：</b>空</p>'
     previous = ""
     if len(batches) > 1:
         previous = '<p class="formal-small">历史批次：' + " · ".join(
@@ -2890,6 +2931,7 @@ def render_zh_digest(batches: list[dict[str, Any]] | None = None) -> str:
     <div class="formal-section-head"><h2>最新批次</h2><span>{batch_meta}</span></div>
     <div class="formal-callout"><b>提醒</b><p>初筛仅基于本地元数据与摘要。它不是完整复现，不产生 claim，不改变 evidence_status；只有经过 gate 和后续有界复现，才可能进入知识库。标题、一句话问题和摘要线索提供中文初稿，英文原题保留以便检索；AI 初筛译文以 arXiv 原文为准。</p></div>
     <p class="formal-small">{note}</p>
+    {queue_html}
     <div class="formal-feed-list">{cards_block}</div>
     {previous}
     <p class="formal-small"><a class="formal-button" href="/formal/zh/">← 返回中文首页</a> <a class="formal-button" href="/formal/zh/numerics/">数值证据 →</a> <a class="formal-button" href="/formal/zh/knowledge-cards/">知识卡汇总 →</a></p>
@@ -3734,6 +3776,7 @@ def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
         zh_numerics = load_zh_numerics_db(db_path)
         knowledge_cards = load_knowledge_cards(db_path)
         triage_batches = load_triage_batches()
+        triage_feedback = load_triage_feedback()
         editorial_pages = load_editorial_pages(db_path)
     else:
         data = load_data()
@@ -3742,6 +3785,7 @@ def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
         zh_numerics = load_zh_numerics(library)
         knowledge_cards = load_knowledge_cards_files()
         triage_batches = load_triage_batches()
+        triage_feedback = load_triage_feedback()
 
     if clean and out.exists():
         shutil.rmtree(out)
@@ -3755,7 +3799,7 @@ def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
     # C1 Chinese human edition only.
     zh = out / "zh"
     write_page(zh / "index.html", render_zh_home(data, overlays, knowledge_cards, triage_batches))
-    write_page(zh / "digest" / "index.html", render_zh_digest(triage_batches))
+    write_page(zh / "digest" / "index.html", render_zh_digest(triage_batches, triage_feedback))
     total_card_pages = max(1, (len(knowledge_cards) + KNOWLEDGE_CARDS_PER_PAGE - 1) // KNOWLEDGE_CARDS_PER_PAGE)
     for page_number in range(1, total_card_pages + 1):
         page_path = (
