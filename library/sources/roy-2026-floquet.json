@@ -1,0 +1,26 @@
+{
+  "schema": "loomsci.source.v1",
+  "source_id": "roy-2026-floquet",
+  "title": "Exponentially many protected zero modes and spectral universality in Floquet many-body systems",
+  "authors": [
+    "Saptadip Roy",
+    "Arnab Sen"
+  ],
+  "year": 2026,
+  "source_type": "paper",
+  "url": "https://arxiv.org/abs/2611.37172",
+  "identifiers": {
+    "arxiv_id": "2611.37172"
+  },
+  "license": "arXiv preprint; source card only, full text not redistributed",
+  "abstract": "The authors study how chiral symmetry shapes quasienergy statistics in periodically driven PXP-type chains, including driven PXP and staggered PXP models. They connect exponentially many protected Floquet zero modes and chiral imbalances to a circular BDI random-matrix universality class, and report a finite-size driven-PXP benchmark at L=32, D=77436, nu0=342, nu_pi=0, theta0^BDI=0.008807 and theta0^data=0.008952.",
+  "review_status": "pending",
+  "technical_audit": {
+    "date": "2026-12-15",
+    "notes": "Pending R3a result audit.",
+    "reviewer": "technical audit, not human sign-off",
+    "status": "pending",
+    "target": "Sec. III A Eq. (28)-(30), Fig. 1(c), symmetry-sector data"
+  },
+  "notes": "arXiv:2611.37172v2. R3 candidate selected by readiness gate; K1 knowledge cards created before reproduction."
+}
