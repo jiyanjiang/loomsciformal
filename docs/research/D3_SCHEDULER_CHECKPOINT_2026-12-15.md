@@ -21,8 +21,8 @@ creation.
   `docs/ops/DAILY_TRIAGE_OPERATIONS_v0.1.0.md`;
 - [x] no reproduction/claim/evidence changes; no hardware detail in public C1;
 - [x] `scripts/verify.sh` passes and site audit has 0 broken links;
-- [ ] release v0.50.0 published and live checked;
-- [ ] TAA backup recorded.
+- [x] release v0.50.0 published and live checked;
+- [x] TAA backup recorded (`LoomSci_Formal_Backup_20261215T121322Z.zip`, SHA-256 `808a36cd73edf124f8dac79c1f53bdbbb4920fc62eb492eaaecea9a439bd0d93`).
 
 ## Pause rule
 
