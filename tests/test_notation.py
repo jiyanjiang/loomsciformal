@@ -32,8 +32,6 @@ class NotationSystemTest(unittest.TestCase):
         self.assertEqual(by_id["particle_number_operator"]["kind"], "operator")
 
     def test_r2a_fusion_disambiguates_symbols_additively(self) -> None:
-        current = json.loads((NOTATION / "mother" / "current.json").read_text())
-        self.assertEqual(current["version"], "v0.1.2")
         registry = json.loads(
             (NOTATION / "mother" / "versions" / "v0.1.2.json").read_text()
         )
@@ -47,6 +45,23 @@ class NotationSystemTest(unittest.TestCase):
         self.assertEqual(by_id["chern_number"]["latex"], r"\mathcal{C}_n")
         self.assertEqual(by_id["crystal_momentum"]["latex"], r"\mathbf{k}")
         self.assertEqual(by_id["temperature"]["status"], "provisional")
+
+    def test_r3a_fusion_preserves_old_symbols(self) -> None:
+        current = json.loads((NOTATION / "mother" / "current.json").read_text())
+        self.assertEqual(current["version"], "v0.1.3")
+        registry = json.loads(
+            (NOTATION / "mother" / "versions" / "v0.1.3.json").read_text()
+        )
+        by_id = {item["symbol_id"]: item for item in registry["symbols"]}
+        self.assertEqual(by_id["fock_chiral_involution"]["latex"], "U")
+        self.assertEqual(by_id["particle_hole_map"]["latex"], "C")
+        self.assertEqual(by_id["mode_or_site_count"]["latex"], "N")
+        self.assertEqual(by_id["temperature"]["latex"], "T")
+        self.assertEqual(by_id["floquet_unitary"]["latex"], "U_F")
+        self.assertEqual(by_id["drive_period"]["latex"], r"T_{\mathrm{drive}}")
+        self.assertEqual(by_id["sector_dimension"]["latex"], "D")
+        self.assertEqual(by_id["chiral_imbalance"]["latex"], r"\nu_0, \nu_\pi")
+        self.assertEqual(by_id["half_period_unitary"]["status"], "provisional")
 
     def test_templates_are_valid_json(self) -> None:
         json.loads((NOTATION / "subsystems" / "_template.json").read_text())

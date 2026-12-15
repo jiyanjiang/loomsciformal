@@ -1,0 +1,213 @@
+{
+  "arxiv_id": "2611.37172",
+  "at": "2026-12-15",
+  "changes": [
+    {
+      "change_type": "modify",
+      "impacted_files": [
+        "library/notation/mother/events.jsonl (future fusion)"
+      ],
+      "migration_note": "map paper U -> U_F; keep mother U unchanged.",
+      "paper_symbol": "U",
+      "proposed_latex": "U_F",
+      "proposed_symbol_id": "floquet_unitary",
+      "reason": "paper U is a Floquet unitary; mother U is the Fock chiral involution"
+    },
+    {
+      "change_type": "modify",
+      "impacted_files": [
+        "library/notation/mother/events.jsonl (future fusion)"
+      ],
+      "migration_note": "map paper C-family to canonical chiral invariant; do not reuse mother C.",
+      "paper_symbol": "C",
+      "proposed_latex": "\\Gamma",
+      "proposed_symbol_id": "chiral_operator",
+      "reason": "paper C is a chiral symmetry operator; mother C is the antiunitary particle-hole map"
+    },
+    {
+      "change_type": "alias",
+      "impacted_files": [],
+      "migration_note": "map P -> canonical C.",
+      "paper_symbol": "P",
+      "proposed_latex": "C",
+      "proposed_symbol_id": "particle_hole_map",
+      "reason": "paper P is an antiunitary particle-hole operator"
+    },
+    {
+      "change_type": "alias",
+      "impacted_files": [],
+      "migration_note": "rewrite L -> N in reading.",
+      "paper_symbol": "L",
+      "proposed_latex": "N",
+      "proposed_symbol_id": "mode_or_site_count",
+      "reason": "paper L is number of sites/modes"
+    },
+    {
+      "change_type": "add",
+      "impacted_files": [
+        "library/notation/mother/events.jsonl (future fusion)"
+      ],
+      "migration_note": "add drive_period; keep time_reversal local.",
+      "paper_symbol": "T",
+      "proposed_latex": "T_{\\mathrm{drive}}",
+      "proposed_symbol_id": "drive_period",
+      "reason": "paper T is drive period and T_s is time reversal"
+    },
+    {
+      "change_type": "add",
+      "impacted_files": [],
+      "migration_note": "add provisional if fused.",
+      "paper_symbol": "D",
+      "proposed_latex": "D",
+      "proposed_symbol_id": "sector_dimension",
+      "reason": "symmetry-sector Hilbert-space dimension"
+    },
+    {
+      "change_type": "add",
+      "impacted_files": [],
+      "migration_note": "subscripted canonical symbols; resolve across papers at fusion.",
+      "paper_symbol": "nu_0, nu_pi",
+      "proposed_latex": "\\nu_0, \\nu_\\pi",
+      "proposed_symbol_id": "chiral_imbalance",
+      "reason": "protected chiral imbalance; collides with paper2 exponent nu if unqualified"
+    },
+    {
+      "change_type": "add",
+      "impacted_files": [],
+      "migration_note": "add provisional if fused.",
+      "paper_symbol": "W(T,0)",
+      "proposed_latex": "W",
+      "proposed_symbol_id": "half_period_unitary",
+      "reason": "dynamical symmetry half-period unitary"
+    },
+    {
+      "change_type": "alias",
+      "impacted_files": [],
+      "migration_note": "none.",
+      "paper_symbol": "H",
+      "proposed_latex": "H",
+      "proposed_symbol_id": "hamiltonian",
+      "reason": "standard Hamiltonian"
+    },
+    {
+      "change_type": "no_change",
+      "impacted_files": [],
+      "migration_note": "local-only unless a spectral-statistics section is created.",
+      "paper_symbol": "theta, phi, rho, P(r), lambda, omega_D, Delta_stag, h, Pauli operators",
+      "proposed_latex": null,
+      "proposed_symbol_id": null,
+      "reason": "paper-local spectral/parameter symbols"
+    }
+  ],
+  "deprecated_symbols": [],
+  "from_mother_version": "v0.1.2",
+  "fusion_id": "fusion-arxiv-2611.37172-v0.1.3",
+  "impact_only": false,
+  "impact_report": {
+    "applied": true,
+    "summary": "R3a fused arXiv:2611.37172 into mother v0.1.3 additively. Existing U (Fock chiral involution), C (particle-hole map), P, L, T (temperature) semantics remain untouched. Added U_F, T_drive, D, nu0/nu_pi, and provisional W. Driven PXP sector target reproduced."
+  },
+  "new_mother_symbols": [
+    {
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "introduced_in": "v0.1.3",
+      "kind": "operator",
+      "meaning": "Floquet time-evolution unitary over one period",
+      "proposed_latex": "U_F",
+      "source_refs": [
+        "roy-2026-floquet"
+      ],
+      "status": "active",
+      "symbol_id": "floquet_unitary"
+    },
+    {
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 1,
+        "Theta": 0
+      },
+      "introduced_in": "v0.1.3",
+      "kind": "parameter",
+      "meaning": "period of a periodic drive",
+      "proposed_latex": "T_{\\mathrm{drive}}",
+      "source_refs": [
+        "roy-2026-floquet"
+      ],
+      "status": "active",
+      "symbol_id": "drive_period"
+    },
+    {
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "introduced_in": "v0.1.3",
+      "kind": "parameter",
+      "meaning": "Hilbert-space dimension of a symmetry sector",
+      "proposed_latex": "D",
+      "source_refs": [
+        "roy-2026-floquet"
+      ],
+      "status": "active",
+      "symbol_id": "sector_dimension"
+    },
+    {
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "introduced_in": "v0.1.3",
+      "kind": "parameter",
+      "meaning": "chiral imbalance at quasienergy 0 and pi",
+      "proposed_latex": "\\nu_0, \\nu_\\pi",
+      "source_refs": [
+        "roy-2026-floquet"
+      ],
+      "status": "active",
+      "symbol_id": "chiral_imbalance"
+    },
+    {
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "introduced_in": "v0.1.3",
+      "kind": "operator",
+      "meaning": "unitary combining half-period evolution with symmetry G",
+      "proposed_latex": "W",
+      "source_refs": [
+        "roy-2026-floquet"
+      ],
+      "status": "provisional",
+      "symbol_id": "half_period_unitary"
+    }
+  ],
+  "reproduction_verdict": "reproduced_primary",
+  "rollback": "Restore library/notation/mother/current.json to v0.1.2 and revert the R3a fusion commit; all old content remains valid because changes are additive.",
+  "schema": "loomsci.notation.fusion.v1",
+  "status": "fused",
+  "subsystem_version": "arxiv-2611.37172",
+  "to_mother_version": "v0.1.3"
+}

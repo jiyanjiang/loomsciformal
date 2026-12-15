@@ -1,379 +1,380 @@
 {
-  "schema": "loomsci.notation.subsystem.v1",
-  "subsystem_id": "arxiv-2611.37172",
-  "mother_version": "v0.1.0",
+  "fused_to_mother_version": "v0.1.3",
+  "mother_version": "v0.1.3",
   "paper": {
     "arxiv_id": "2611.37172",
-    "version": "v2",
-    "title": "Exponentially many protected zero modes and spectral universality in Floquet many-body systems",
-    "submission_date": "2026-12-05",
-    "datestamp": "2026-12-08",
+    "authors": [
+      "Saptadip Roy",
+      "Arnab Sen"
+    ],
     "categories": [
       "cond-mat.str-el",
       "cond-mat.stat-mech",
       "quant-ph"
     ],
-    "authors": [
-      "Saptadip Roy",
-      "Arnab Sen"
-    ],
-    "source_card_id": ""
+    "datestamp": "2026-12-08",
+    "source_card_id": "roy-2026-floquet",
+    "submission_date": "2026-12-05",
+    "title": "Exponentially many protected zero modes and spectral universality in Floquet many-body systems",
+    "version": "v2"
   },
+  "schema": "loomsci.notation.subsystem.v1",
+  "status": "fused",
+  "subsystem_id": "arxiv-2611.37172",
+  "symbols": [
+    {
+      "canonical_symbol_id": null,
+      "conventions": "",
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "kind": "operator",
+      "mapping_status": "modify_required",
+      "meaning": "Floquet unitary over one drive period",
+      "note": "",
+      "paper_location": "Sec. I / Eq. (2)",
+      "paper_symbol": "U, U(T,0)",
+      "proposed_canonical_symbol_id": "floquet_unitary",
+      "proposed_mapping": "floquet_unitary",
+      "units": "1"
+    },
+    {
+      "canonical_symbol_id": "hamiltonian",
+      "conventions": "",
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "kind": "operator",
+      "mapping_status": "alias",
+      "meaning": "static/driven Hamiltonian",
+      "note": "",
+      "paper_location": "Sec. I / Eq. (2)",
+      "paper_symbol": "H, H(t)",
+      "proposed_canonical_symbol_id": null,
+      "proposed_mapping": "hamiltonian",
+      "units": "energy"
+    },
+    {
+      "canonical_symbol_id": null,
+      "conventions": "",
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 1,
+        "Theta": 0
+      },
+      "kind": "parameter",
+      "mapping_status": "proposed_new",
+      "meaning": "drive period",
+      "note": "",
+      "paper_location": "Sec. I / Eq. (2)",
+      "paper_symbol": "T",
+      "proposed_canonical_symbol_id": "drive_period",
+      "proposed_mapping": "drive_period",
+      "units": "time"
+    },
+    {
+      "canonical_symbol_id": "chiral_operator",
+      "conventions": "",
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "kind": "operator",
+      "mapping_status": "alias",
+      "meaning": "chiral symmetry operator",
+      "note": "",
+      "paper_location": "Sec. II / Eq. (8)",
+      "paper_symbol": "C, C_s, C_F",
+      "proposed_canonical_symbol_id": null,
+      "proposed_mapping": "chiral_operator",
+      "units": "1"
+    },
+    {
+      "canonical_symbol_id": null,
+      "conventions": "",
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "kind": "operator",
+      "mapping_status": "local_only",
+      "meaning": "time-reversal operator",
+      "note": "",
+      "paper_location": "Sec. II / Eq. (8)",
+      "paper_symbol": "T_s, T_F",
+      "proposed_canonical_symbol_id": null,
+      "proposed_mapping": "",
+      "units": "1"
+    },
+    {
+      "canonical_symbol_id": "particle_hole_map",
+      "conventions": "",
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "kind": "operator",
+      "mapping_status": "alias",
+      "meaning": "antiunitary particle-hole operator",
+      "note": "",
+      "paper_location": "Sec. II / Eq. (8)",
+      "paper_symbol": "P, P_s, P_F",
+      "proposed_canonical_symbol_id": null,
+      "proposed_mapping": "particle_hole_map",
+      "units": "1"
+    },
+    {
+      "canonical_symbol_id": null,
+      "conventions": "",
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "kind": "operator",
+      "mapping_status": "proposed_new",
+      "meaning": "half-period unitary GU_1",
+      "note": "",
+      "paper_location": "Sec. I / Eq. (5)",
+      "paper_symbol": "W(T,0)",
+      "proposed_canonical_symbol_id": "half_period_unitary",
+      "proposed_mapping": "half_period_unitary",
+      "units": "1"
+    },
+    {
+      "canonical_symbol_id": null,
+      "conventions": "",
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "kind": "operator",
+      "mapping_status": "local_only",
+      "meaning": "unitary symmetry exchanging the two drive halves",
+      "note": "",
+      "paper_location": "Sec. I / Eq. (4)",
+      "paper_symbol": "G",
+      "proposed_canonical_symbol_id": null,
+      "proposed_mapping": "",
+      "units": "1"
+    },
+    {
+      "canonical_symbol_id": "mode_or_site_count",
+      "conventions": "",
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "kind": "parameter",
+      "mapping_status": "alias_requires_rewrite",
+      "meaning": "number of sites in the chain",
+      "note": "",
+      "paper_location": "Sec. III A",
+      "paper_symbol": "L",
+      "proposed_canonical_symbol_id": null,
+      "proposed_mapping": "mode_or_site_count",
+      "units": "1"
+    },
+    {
+      "canonical_symbol_id": null,
+      "conventions": "",
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "kind": "parameter",
+      "mapping_status": "proposed_new",
+      "meaning": "Hilbert-space dimension of a symmetry sector",
+      "note": "",
+      "paper_location": "Sec. I / Sec. II",
+      "paper_symbol": "D, D_S",
+      "proposed_canonical_symbol_id": "sector_dimension",
+      "proposed_mapping": "sector_dimension",
+      "units": "1"
+    },
+    {
+      "canonical_symbol_id": null,
+      "conventions": "",
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "kind": "parameter",
+      "mapping_status": "proposed_new",
+      "meaning": "chiral imbalances at quasienergy 0 and pi",
+      "note": "",
+      "paper_location": "Sec. I / Eq. (3)",
+      "paper_symbol": "nu_0, nu_pi",
+      "proposed_canonical_symbol_id": "chiral_imbalance",
+      "proposed_mapping": "chiral_imbalance",
+      "units": "1"
+    },
+    {
+      "canonical_symbol_id": null,
+      "conventions": "",
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "kind": "parameter",
+      "mapping_status": "local_only",
+      "meaning": "quasienergy and half-period eigenphase",
+      "note": "",
+      "paper_location": "Sec. I / Eq. (6)",
+      "paper_symbol": "theta, phi",
+      "proposed_canonical_symbol_id": null,
+      "proposed_mapping": "",
+      "units": "1"
+    },
+    {
+      "canonical_symbol_id": null,
+      "conventions": "",
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "kind": "parameter",
+      "mapping_status": "local_only",
+      "meaning": "density of states / eigenphase density",
+      "note": "",
+      "paper_location": "Sec. II",
+      "paper_symbol": "rho(E), rho(theta), rho_W(phi)",
+      "proposed_canonical_symbol_id": null,
+      "proposed_mapping": "",
+      "units": "1"
+    },
+    {
+      "canonical_symbol_id": null,
+      "conventions": "",
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "kind": "parameter",
+      "mapping_status": "local_only",
+      "meaning": "adjacent gap ratio distribution and ratio",
+      "note": "",
+      "paper_location": "Sec. III / Eq. (26)",
+      "paper_symbol": "P(r), r_n",
+      "proposed_canonical_symbol_id": null,
+      "proposed_mapping": "",
+      "units": "1"
+    },
+    {
+      "canonical_symbol_id": null,
+      "conventions": "",
+      "dimension": {
+        "I": 0,
+        "L": 2,
+        "M": 1,
+        "N": 0,
+        "T": -2,
+        "Theta": 0
+      },
+      "kind": "parameter",
+      "mapping_status": "local_only",
+      "meaning": "drive/magnetic/staggering parameters",
+      "note": "",
+      "paper_location": "Sec. III A / Eq. (30)",
+      "paper_symbol": "lambda, omega_D, Delta_stag, h",
+      "proposed_canonical_symbol_id": null,
+      "proposed_mapping": "",
+      "units": "energy"
+    },
+    {
+      "canonical_symbol_id": null,
+      "conventions": "",
+      "dimension": {
+        "I": 0,
+        "L": 0,
+        "M": 0,
+        "N": 0,
+        "T": 0,
+        "Theta": 0
+      },
+      "kind": "operator",
+      "mapping_status": "local_only",
+      "meaning": "Pauli operator on site j",
+      "note": "",
+      "paper_location": "Sec. III A / Eq. (28)",
+      "paper_symbol": "sigma_j^alpha",
+      "proposed_canonical_symbol_id": null,
+      "proposed_mapping": "",
+      "units": "1"
+    }
+  ],
   "target": {
-    "target_type": "finite-size Floquet spectral data / exact diagonalization check",
-    "location": "Sec. III A, Eq. (30), Fig. 1(c), Fig. 2",
     "definition": "Driven PXP chain on a ring, L=32, lambda=1, omega_D=0.1, k1=0, I=+1 sector. Floquet unitary U(T,0) with two square-pulse halves; dimension D=77436, chiral imbalance nu0=342, nu_pi=0; BDI gap theta0^BDI=0.008807 and observed theta0^data=0.008952.",
+    "location": "Sec. III A, Eq. (30), Fig. 1(c), Fig. 2",
     "observable": "D, nu0, theta0^BDI and theta0^data for driven PXP at L=32",
-    "tolerance": "paper-reported values; theta0 comparison ~1.6% difference; exact diagonalization at L=32 is heavy but finite",
     "paper_values": {
+      "D": 77436,
       "L": 32,
       "lambda": 1.0,
-      "omega_D": 0.1,
-      "D": 77436,
       "nu0": 342,
       "nu_pi": 0,
+      "omega_D": 0.1,
       "theta0_BDI": 0.008807,
       "theta0_data": 0.008952
     },
-    "verdict": "pending"
-  },
-  "symbols": [
-    {
-      "paper_symbol": "U, U(T,0)",
-      "meaning": "Floquet unitary over one drive period",
-      "kind": "operator",
-      "dimension": {
-        "M": 0,
-        "L": 0,
-        "T": 0,
-        "I": 0,
-        "Theta": 0,
-        "N": 0
-      },
-      "units": "1",
-      "conventions": "",
-      "paper_location": "Sec. I / Eq. (2)",
-      "proposed_mapping": "floquet_unitary",
-      "mapping_status": "modify_required",
-      "canonical_symbol_id": null,
-      "proposed_canonical_symbol_id": "floquet_unitary",
-      "note": ""
-    },
-    {
-      "paper_symbol": "H, H(t)",
-      "meaning": "static/driven Hamiltonian",
-      "kind": "operator",
-      "dimension": {
-        "M": 1,
-        "L": 2,
-        "T": -2,
-        "I": 0,
-        "Theta": 0,
-        "N": 0
-      },
-      "units": "energy",
-      "conventions": "",
-      "paper_location": "Sec. I / Eq. (2)",
-      "proposed_mapping": "hamiltonian",
-      "mapping_status": "alias",
-      "canonical_symbol_id": "hamiltonian",
-      "proposed_canonical_symbol_id": null,
-      "note": ""
-    },
-    {
-      "paper_symbol": "T",
-      "meaning": "drive period",
-      "kind": "parameter",
-      "dimension": {
-        "M": 0,
-        "L": 0,
-        "T": 1,
-        "I": 0,
-        "Theta": 0,
-        "N": 0
-      },
-      "units": "time",
-      "conventions": "",
-      "paper_location": "Sec. I / Eq. (2)",
-      "proposed_mapping": "drive_period",
-      "mapping_status": "proposed_new",
-      "canonical_symbol_id": null,
-      "proposed_canonical_symbol_id": "drive_period",
-      "note": ""
-    },
-    {
-      "paper_symbol": "C, C_s, C_F",
-      "meaning": "chiral symmetry operator",
-      "kind": "operator",
-      "dimension": {
-        "M": 0,
-        "L": 0,
-        "T": 0,
-        "I": 0,
-        "Theta": 0,
-        "N": 0
-      },
-      "units": "1",
-      "conventions": "",
-      "paper_location": "Sec. II / Eq. (8)",
-      "proposed_mapping": "chiral_operator",
-      "mapping_status": "alias",
-      "canonical_symbol_id": "chiral_operator",
-      "proposed_canonical_symbol_id": null,
-      "note": ""
-    },
-    {
-      "paper_symbol": "T_s, T_F",
-      "meaning": "time-reversal operator",
-      "kind": "operator",
-      "dimension": {
-        "M": 0,
-        "L": 0,
-        "T": 0,
-        "I": 0,
-        "Theta": 0,
-        "N": 0
-      },
-      "units": "1",
-      "conventions": "",
-      "paper_location": "Sec. II / Eq. (8)",
-      "proposed_mapping": "",
-      "mapping_status": "local_only",
-      "canonical_symbol_id": null,
-      "proposed_canonical_symbol_id": null,
-      "note": ""
-    },
-    {
-      "paper_symbol": "P, P_s, P_F",
-      "meaning": "antiunitary particle-hole operator",
-      "kind": "operator",
-      "dimension": {
-        "M": 0,
-        "L": 0,
-        "T": 0,
-        "I": 0,
-        "Theta": 0,
-        "N": 0
-      },
-      "units": "1",
-      "conventions": "",
-      "paper_location": "Sec. II / Eq. (8)",
-      "proposed_mapping": "particle_hole_map",
-      "mapping_status": "alias",
-      "canonical_symbol_id": "particle_hole_map",
-      "proposed_canonical_symbol_id": null,
-      "note": ""
-    },
-    {
-      "paper_symbol": "W(T,0)",
-      "meaning": "half-period unitary GU_1",
-      "kind": "operator",
-      "dimension": {
-        "M": 0,
-        "L": 0,
-        "T": 0,
-        "I": 0,
-        "Theta": 0,
-        "N": 0
-      },
-      "units": "1",
-      "conventions": "",
-      "paper_location": "Sec. I / Eq. (5)",
-      "proposed_mapping": "half_period_unitary",
-      "mapping_status": "proposed_new",
-      "canonical_symbol_id": null,
-      "proposed_canonical_symbol_id": "half_period_unitary",
-      "note": ""
-    },
-    {
-      "paper_symbol": "G",
-      "meaning": "unitary symmetry exchanging the two drive halves",
-      "kind": "operator",
-      "dimension": {
-        "M": 0,
-        "L": 0,
-        "T": 0,
-        "I": 0,
-        "Theta": 0,
-        "N": 0
-      },
-      "units": "1",
-      "conventions": "",
-      "paper_location": "Sec. I / Eq. (4)",
-      "proposed_mapping": "",
-      "mapping_status": "local_only",
-      "canonical_symbol_id": null,
-      "proposed_canonical_symbol_id": null,
-      "note": ""
-    },
-    {
-      "paper_symbol": "L",
-      "meaning": "number of sites in the chain",
-      "kind": "parameter",
-      "dimension": {
-        "M": 0,
-        "L": 0,
-        "T": 0,
-        "I": 0,
-        "Theta": 0,
-        "N": 0
-      },
-      "units": "1",
-      "conventions": "",
-      "paper_location": "Sec. III A",
-      "proposed_mapping": "mode_or_site_count",
-      "mapping_status": "alias_requires_rewrite",
-      "canonical_symbol_id": "mode_or_site_count",
-      "proposed_canonical_symbol_id": null,
-      "note": ""
-    },
-    {
-      "paper_symbol": "D, D_S",
-      "meaning": "Hilbert-space dimension of a symmetry sector",
-      "kind": "parameter",
-      "dimension": {
-        "M": 0,
-        "L": 0,
-        "T": 0,
-        "I": 0,
-        "Theta": 0,
-        "N": 0
-      },
-      "units": "1",
-      "conventions": "",
-      "paper_location": "Sec. I / Sec. II",
-      "proposed_mapping": "sector_dimension",
-      "mapping_status": "proposed_new",
-      "canonical_symbol_id": null,
-      "proposed_canonical_symbol_id": "sector_dimension",
-      "note": ""
-    },
-    {
-      "paper_symbol": "nu_0, nu_pi",
-      "meaning": "chiral imbalances at quasienergy 0 and pi",
-      "kind": "parameter",
-      "dimension": {
-        "M": 0,
-        "L": 0,
-        "T": 0,
-        "I": 0,
-        "Theta": 0,
-        "N": 0
-      },
-      "units": "1",
-      "conventions": "",
-      "paper_location": "Sec. I / Eq. (3)",
-      "proposed_mapping": "chiral_imbalance",
-      "mapping_status": "proposed_new",
-      "canonical_symbol_id": null,
-      "proposed_canonical_symbol_id": "chiral_imbalance",
-      "note": ""
-    },
-    {
-      "paper_symbol": "theta, phi",
-      "meaning": "quasienergy and half-period eigenphase",
-      "kind": "parameter",
-      "dimension": {
-        "M": 0,
-        "L": 0,
-        "T": 0,
-        "I": 0,
-        "Theta": 0,
-        "N": 0
-      },
-      "units": "1",
-      "conventions": "",
-      "paper_location": "Sec. I / Eq. (6)",
-      "proposed_mapping": "",
-      "mapping_status": "local_only",
-      "canonical_symbol_id": null,
-      "proposed_canonical_symbol_id": null,
-      "note": ""
-    },
-    {
-      "paper_symbol": "rho(E), rho(theta), rho_W(phi)",
-      "meaning": "density of states / eigenphase density",
-      "kind": "parameter",
-      "dimension": {
-        "M": 0,
-        "L": 0,
-        "T": 0,
-        "I": 0,
-        "Theta": 0,
-        "N": 0
-      },
-      "units": "1",
-      "conventions": "",
-      "paper_location": "Sec. II",
-      "proposed_mapping": "",
-      "mapping_status": "local_only",
-      "canonical_symbol_id": null,
-      "proposed_canonical_symbol_id": null,
-      "note": ""
-    },
-    {
-      "paper_symbol": "P(r), r_n",
-      "meaning": "adjacent gap ratio distribution and ratio",
-      "kind": "parameter",
-      "dimension": {
-        "M": 0,
-        "L": 0,
-        "T": 0,
-        "I": 0,
-        "Theta": 0,
-        "N": 0
-      },
-      "units": "1",
-      "conventions": "",
-      "paper_location": "Sec. III / Eq. (26)",
-      "proposed_mapping": "",
-      "mapping_status": "local_only",
-      "canonical_symbol_id": null,
-      "proposed_canonical_symbol_id": null,
-      "note": ""
-    },
-    {
-      "paper_symbol": "lambda, omega_D, Delta_stag, h",
-      "meaning": "drive/magnetic/staggering parameters",
-      "kind": "parameter",
-      "dimension": {
-        "M": 1,
-        "L": 2,
-        "T": -2,
-        "I": 0,
-        "Theta": 0,
-        "N": 0
-      },
-      "units": "energy",
-      "conventions": "",
-      "paper_location": "Sec. III A / Eq. (30)",
-      "proposed_mapping": "",
-      "mapping_status": "local_only",
-      "canonical_symbol_id": null,
-      "proposed_canonical_symbol_id": null,
-      "note": ""
-    },
-    {
-      "paper_symbol": "sigma_j^alpha",
-      "meaning": "Pauli operator on site j",
-      "kind": "operator",
-      "dimension": {
-        "M": 0,
-        "L": 0,
-        "T": 0,
-        "I": 0,
-        "Theta": 0,
-        "N": 0
-      },
-      "units": "1",
-      "conventions": "",
-      "paper_location": "Sec. III A / Eq. (28)",
-      "proposed_mapping": "",
-      "mapping_status": "local_only",
-      "canonical_symbol_id": null,
-      "proposed_canonical_symbol_id": null,
-      "note": ""
-    }
-  ],
-  "status": "draft"
+    "target_type": "finite-size Floquet spectral data / exact diagonalization check",
+    "tolerance": "paper-reported values; theta0 comparison ~1.6% difference; exact diagonalization at L=32 is heavy but finite",
+    "verdict": "reproduced_primary"
+  }
 }

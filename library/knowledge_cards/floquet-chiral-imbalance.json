@@ -4,8 +4,9 @@
   "entered_at": "2026-12-15T10:15:00Z",
   "kind": "definition",
   "notation_refs": [
+    "floquet_unitary",
     "chiral_operator",
-    "hamiltonian"
+    "chiral_imbalance"
   ],
   "source_refs": [
     "chiu-2016-symmetry",

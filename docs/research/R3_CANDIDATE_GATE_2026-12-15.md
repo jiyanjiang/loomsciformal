@@ -1,8 +1,7 @@
 # R3 candidate gate — 2026-12-15
 
 Date: 2026-12-15
-Status: next candidate selected; gate outcome is `defer_for_base`; not yet
-reproduced.
+Status: K1 completed; post-card gate is `footnote` candidate; R3a reproduction in progress.
 
 ## 0. Self-check baseline
 
@@ -121,3 +120,28 @@ not selected now:        2612.14696, 2501.00096 (both held as deferred)
 
 No source card, claim, run, review event, notation fusion, or public page is
 created by this selection record. No physical confirmation is implied.
+
+
+## 4. K1 update (2026-12-15)
+
+The four standard knowledge cards were created and added to the chronological
+feed:
+
+```text
+floquet-unitary-quasienergy
+pxp-constrained-hilbert-space
+bdi-chiral-symmetry-spectral-pairing
+floquet-chiral-imbalance
+```
+
+The readiness gate is re-evaluated after card creation:
+
+```text
+post-card gate: footnote candidate
+R3a allowed:    yes, bounded driven-PXP sector target only
+```
+
+The cards are generic standard knowledge; the R3a source card and reproduction
+record are not created by K1. R3a targets only `D`, `nu0`, `nu_pi`,
+`theta0^BDI`, and `theta0^data` for the `L=32, lambda=1, omega_D=0.1`
+driven-PXP sector `k1=0, I=+1`.

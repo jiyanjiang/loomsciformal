@@ -12,14 +12,12 @@
     "D": 77436,
     "nu0": 342,
     "nu_pi": 0,
-    "theta0_bdi": 0.008807,
-    "theta0_data": 0.008952
+    "theta0_bdi": 0.008807
   },
-  "tolerance_theta": 0.0002,
-  "solver": {
-    "seed": 42,
-    "tolerance": 0.0001,
-    "ncv": 40,
-    "maxiter": 600
+  "scope": "exact_counts_and_bdi_gap_only",
+  "observed_gap": {
+    "paper_target": 0.008952,
+    "status": "not_resolved",
+    "reason": "The smallest positive Floquet quasienergy gap requires resolving the dense D/2=38547 chiral-block edge spectrum; the matrix-free Lanczos attempt in this run did not converge within practical local resources and no value is claimed."
   }
 }

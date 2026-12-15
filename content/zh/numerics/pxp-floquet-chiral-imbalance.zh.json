@@ -1,0 +1,37 @@
+{
+  "claim_id": "claim-pxp-floquet-chiral-imbalance",
+  "labels": {
+    "agent": "agent JSON",
+    "claim": "主张",
+    "english": "英文 canonical 页",
+    "entrypoint": "复现入口",
+    "formal_links": "形式化链接",
+    "limitations": "限制",
+    "method": "方法与运行",
+    "model": "模型",
+    "outputs": "输出",
+    "reproduction": "复现",
+    "results": "数值结果",
+    "status": "状态轴",
+    "validation": "验证",
+    "what_not": "本页不声称什么"
+  },
+  "limitations": [
+    "这是部分 R3a 复现：只精确复现扇区计数和闭式 BDI 能隙。",
+    "论文报告的数值最小正准能隙 $\\theta_0^{\\mathrm{data}}=0.008952$ 未独立复现；解析稠密手征块边缘谱超出本轮有界计算范围。",
+    "只覆盖 $L=32$、$\\lambda=1$、$\\omega_D=0.1$、$k_1=0,I=+1$ 的单个扇区，不复现完整密度公式、能级间距统计、谱形状因子或其他模型。",
+    "这是有限尺寸数值/解析检查，不是热力学极限定理或物理确认。",
+    "目标来源由 Agent Alice 审阅；数值一致不是 Lean 证明。"
+  ],
+  "observable": "对称扇区维度 $D$、手征不平衡 $\\nu_0,\\nu_\\pi$ 与圆 BDI 鞍点能隙 $\\theta_0^{\\mathrm{BDI}}$",
+  "reproduction_limitations": [
+    "部分复现：只精确复现扇区计数与闭式 BDI 能隙",
+    "未独立复现数值最小正准能隙 theta0^data",
+    "只覆盖单个驱动 PXP 对称扇区目标",
+    "不是 Lean 证明，也不是物理确认"
+  ],
+  "reproduction_target": "arXiv:2611.37172v2 Eq. (28)-(30)、Fig. 1(c)、Sec. III A：$L=32$、$\\lambda=1$、$\\omega_D=0.1$、$k_1=0,I=+1$ 扇区的 $D=77436$、$\\nu_0=342$、$\\nu_\\pi=0$、$\\theta_0^{\\mathrm{BDI}}=0.008807$；论文报告 $\\theta_0^{\\mathrm{data}}=0.008952$ 尚未独立复现。",
+  "reproduction_title": "驱动 PXP 链对称扇区计数与 BDI 鞍点能隙（部分）",
+  "statement": "对周期边界 PXP 链在 $L=32$、$\\lambda=1$、$\\omega_D=0.1$、对称扇区 $k_1=0, I=+1$ 下，约束扇区维度为 $D=77436$，手征不平衡为 $\\nu_0=342$、$\\nu_\\pi=0$，圆 BDI 鞍点能隙为 $\\theta_0^{\\mathrm{BDI}}=0.008807$。论文报告的数值最小正准能隙 $\\theta_0^{\\mathrm{data}}=0.008952$ 在本轮 R3a 部分复现中尚未独立解析出来。",
+  "title": "驱动 PXP 链的对称扇区计数与 BDI 鞍点能隙（部分 R3a）"
+}

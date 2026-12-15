@@ -10,7 +10,7 @@
   "run_count": 6,
   "runs": "/formal/data/en/library/runs.json",
   "schema": "loomsci.numerical.index.v1",
-  "source_count": 4,
+  "source_count": 5,
   "sources": "/formal/data/en/library/sources.json",
   "updated_at": "2026-12-14"
 }

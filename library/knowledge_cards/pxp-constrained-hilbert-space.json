@@ -5,7 +5,8 @@
   "kind": "model",
   "notation_refs": [
     "spin_operator",
-    "hamiltonian"
+    "hamiltonian",
+    "sector_dimension"
   ],
   "source_refs": [
     "fendley-2004-pxp"
