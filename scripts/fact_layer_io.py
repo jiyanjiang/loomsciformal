@@ -819,6 +819,7 @@ def import_routes(connection: sqlite3.Connection) -> None:
     add_route("/formal/zh/numerics/", "numerics_index")
     add_route("/formal/zh/status/", "status")
     add_route("/formal/zh/reference/", "reference")
+    add_route("/formal/zh/digest/", "other")
     card_count = connection.execute("SELECT COUNT(*) FROM knowledge_cards").fetchone()[0]
     card_pages = max(1, (int(card_count) + 29) // 30)
     for page_number in range(1, card_pages + 1):

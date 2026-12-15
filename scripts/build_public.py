@@ -33,7 +33,7 @@ ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.45.0"
+SITE_VERSION = "v0.46.0"
 KNOWLEDGE_CARDS_PER_PAGE = 30
 HOME_KNOWLEDGE_FEED_LIMIT = 6
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
@@ -2779,6 +2779,98 @@ def render_knowledge_feed_zh(
   </section>""" % (items, more)
 
 
+TRIAGE_BATCHES = ROOT / "library" / "triage" / "batches"
+
+
+def load_triage_batches() -> list[dict[str, Any]]:
+    """Load daily triage batches from the local research log (not fact layer)."""
+    batches: list[dict[str, Any]] = []
+    if not TRIAGE_BATCHES.exists():
+        return batches
+    for path in sorted(TRIAGE_BATCHES.glob("*.json")):
+        try:
+            batch = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(batch, dict) and batch.get("batch_id"):
+            batches.append(batch)
+    batches.sort(key=lambda item: str(item.get("batch_id", "")), reverse=True)
+    return batches
+
+
+def render_zh_digest(batches: list[dict[str, Any]] | None = None) -> str:
+    batches = batches or []
+    latest = batches[0] if batches else None
+    if latest:
+        items = list(latest.get("items", []))
+        top_pick = latest.get("top_pick")
+        items.sort(
+            key=lambda card: (
+                0 if card.get("arxiv_id") == top_pick else 1,
+                -int(card.get("score", 0)),
+                str(card.get("arxiv_id", "")),
+            )
+        )
+        cards_html = []
+        for card in items:
+            is_top = card.get("arxiv_id") == top_pick
+            top_label = '<span class="formal-feed-kind">TOP PICK</span> ' if is_top else ""
+            authors = ", ".join(card.get("authors", [])) or "n/a"
+            cards_html.append(
+                f'''<article class="formal-feed-item formal-digest-item">
+      <div class="formal-feed-meta"><span>{top_label}<span class="formal-feed-kind">{html.escape(str(card.get("recommended_lane", "")))}</span></span><time>{html.escape(str(card.get("submission_date", "")))}</time></div>
+      <h3><a href="https://arxiv.org/abs/{html.escape(str(card.get("arxiv_id", "")))}" target="_blank" rel="noopener">{html.escape(str(card.get("title", "")))}</a></h3>
+      <p class="formal-small"><code>{html.escape(str(card.get("arxiv_id", "")))}</code> · {html.escape(authors)} · {html.escape(str(card.get("categories", "")))}</p>
+      <p><b>一句话问题：</b>{html.escape(str(card.get("one_sentence_problem", "")))}</p>
+      <p><b>摘要线索：</b>{html.escape(str(card.get("main_claim", "")))}</p>
+      <p class="formal-small">score <code>{html.escape(str(card.get("score", "")))}</code> · 32GB 可行性 <code>{html.escape(str(card.get("compute_feasibility_32gb", "")))}</code> · gate 建议 <code>{html.escape(str(card.get("gate_recommendation", "")))}</code> · 深读 <code>{html.escape(str(card.get("deep_read_status", "pending")))}</code> · PDF <code>{html.escape(str(card.get("pdf_status", "not_fetched")))}</code></p>
+    </article>'''
+            )
+        cards_block = "".join(cards_html)
+        batch_meta = (
+            f"{html.escape(str(latest.get('batch_id', '')))} · "
+            f"语料最大 datestamp {html.escape(str(latest.get('corpus_snapshot', {}).get('max_datestamp', 'unknown')))} · "
+            f"top pick <code>{html.escape(str(top_pick or 'none'))}</code>"
+        )
+        note = html.escape(
+            str(
+                latest.get(
+                    "promotion_rule",
+                    "at most 1 top pick may be promoted; no automatic reproduction is launched",
+                )
+            )
+        )
+    else:
+        cards_block = '<p class="formal-muted">尚无每日文献初筛批次。</p>'
+        batch_meta = "尚无批次"
+        note = "每日文献初筛页会展示本地 triage 结果；它不自动启动复现。"
+    previous = ""
+    if len(batches) > 1:
+        previous = '<p class="formal-small">历史批次：' + " · ".join(
+            f'<code>{html.escape(str(batch.get("batch_id", "")))}</code>'
+            for batch in batches[1:5]
+        ) + "</p>"
+    body = f"""
+{page_header(
+    "LOOMSCI · FORMAL · 每日文献",
+    "每日文献初筛",
+    "每天 3–5 篇预印本的结构化初筛记录。这里是研究日志视角，不是复现证据，也不是知识卡。",
+    ["D1 页面", "只读 triage", f"当前批次 {latest.get('batch_id', 'none') if latest else 'none'}"],
+)}
+<main class="formal-main">
+  <section class="formal-section">
+    <div class="formal-section-head"><h2>最新批次</h2><span>{batch_meta}</span></div>
+    <div class="formal-callout"><b>提醒</b><p>初筛仅基于本地元数据与摘要。它不是完整复现，不产生 claim，不改变 evidence_status；只有经过 gate 和后续有界复现，才可能进入知识库。</p></div>
+    <p class="formal-small">{note}</p>
+    <div class="formal-feed-list">{cards_block}</div>
+    {previous}
+    <p class="formal-small"><a class="formal-button" href="/formal/zh/">← 返回中文首页</a> <a class="formal-button" href="/formal/zh/numerics/">数值证据 →</a> <a class="formal-button" href="/formal/zh/knowledge-cards/">知识卡汇总 →</a></p>
+  </section>
+</main>
+"""
+    return page_shell("每日文献初筛", "LoomSci Formal 每日预印本初筛页（研究日志）。", body)
+
+
 def render_knowledge_cards_index_zh(
     knowledge_cards: list[dict[str, Any]], page: int, total_pages: int
 ) -> str:
@@ -2821,6 +2913,7 @@ def render_zh_home(
     data: dict[str, Any],
     overlays: dict[str, dict[str, Any]],
     knowledge_cards: list[dict[str, Any]] | None = None,
+    triage_batches: list[dict[str, Any]] | None = None,
 ) -> str:
     index = data["index"]
     _chapters, theorem_count, declaration_count = data_counts(data)
@@ -2879,6 +2972,7 @@ def render_zh_home(
       <a href="/formal/zh/mechanisms/"><b>机制卡</b><span>对象与组合边</span></a>
       <a href="/formal/zh/reference/"><b>状态说明</b><span>proved ≠ confirmed</span></a>
       <a href="/formal/zh/knowledge-cards/"><b>知识卡汇总</b><span>{len(knowledge_cards or [])} 张 · 按入库时间</span></a>
+      <a href="/formal/zh/digest/"><b>每日文献初筛</b><span>{len((triage_batches or [{}])[0].get('items', [])) if triage_batches else 0} 篇/批 · triage</span></a>
     </div>
   </section>
   <section class="formal-section formal-two-col">
@@ -3611,6 +3705,7 @@ def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
         library = load_library_db(db_path) if db_path.exists() else None
         zh_numerics = load_zh_numerics_db(db_path)
         knowledge_cards = load_knowledge_cards(db_path)
+        triage_batches = load_triage_batches()
         editorial_pages = load_editorial_pages(db_path)
     else:
         data = load_data()
@@ -3618,6 +3713,7 @@ def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
         library = load_library()
         zh_numerics = load_zh_numerics(library)
         knowledge_cards = load_knowledge_cards_files()
+        triage_batches = load_triage_batches()
 
     if clean and out.exists():
         shutil.rmtree(out)
@@ -3630,7 +3726,8 @@ def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
 
     # C1 Chinese human edition only.
     zh = out / "zh"
-    write_page(zh / "index.html", render_zh_home(data, overlays, knowledge_cards))
+    write_page(zh / "index.html", render_zh_home(data, overlays, knowledge_cards, triage_batches))
+    write_page(zh / "digest" / "index.html", render_zh_digest(triage_batches))
     total_card_pages = max(1, (len(knowledge_cards) + KNOWLEDGE_CARDS_PER_PAGE - 1) // KNOWLEDGE_CARDS_PER_PAGE)
     for page_number in range(1, total_card_pages + 1):
         page_path = (

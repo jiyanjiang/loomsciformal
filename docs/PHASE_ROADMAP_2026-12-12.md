@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **D0 — daily preprint triage script, first batch, and 00:30 scheduler template, v0.45.0**, notation `v0.1.3`.
+Current release node: **D1 — C1 daily digest page and home link, v0.46.0**, notation `v0.1.3`.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -370,7 +370,7 @@ target sources; mechanisms remain pending.
 - draft design `docs/design/DAILY_PREPRINT_TRIAGE_v0.1.0.md` specifies the daily 3-5 preprint reading/triage pipeline, interaction contract, digest and stop rules;
 - no fact-layer claims or evidence statuses changed.
 
-### D0 — daily preprint triage script and first batch (current node, v0.45.0)
+### D0 — daily preprint triage script and first batch (v0.45.0)
 
 - `scripts/daily_triage.py` selects 3-5 unseen local arXiv records, scores
   analytic / small-DMRG / Lean lanes, and writes batch JSON, per-card JSON and
@@ -380,6 +380,17 @@ target sources; mechanisms remain pending.
 - `scripts/run_daily_triage.sh` and `ops/launchd/com.loomsci.daily-triage.plist`
   prepared for an optional daily 00:30 run (not auto-loaded);
 - design `DAILY_PREPRINT_TRIAGE_v0.3.0.md` marks D0 implemented; D1/D2 pending.
+
+### D1 — C1 daily digest page and home link (current node, v0.46.0)
+
+- new `/formal/zh/digest/` page renders latest batch `triage-2026-12-15-01`
+  with 5 cards, top-pick badge, lane/32GB/gate/deep-read fields, arXiv links,
+  and explicit "triage is not reproduction" warning;
+- home auxiliary navigation links to `/formal/zh/digest/`;
+- route `/formal/zh/digest/` added; 68 pages, 1001 internal references, 0 broken;
+- no fact-layer claim/source/run/reproduction added;
+- checkpoint recorded in `docs/research/D1_DAILY_DIGEST_CHECKPOINT_2026-12-15.md`;
+  D2 feedback and D3 scheduler loading remain paused.
 
 ### P0 — database-first fact layer (started, not cut over)
 

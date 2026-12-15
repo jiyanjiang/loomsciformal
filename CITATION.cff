@@ -8,6 +8,6 @@ authors:
 repository-code: "https://github.com/jiyanjiang/loomsciformal"
 url: "https://www.loomsci.com/formal/"
 license: MIT
-version: "v0.45.0"
+version: "v0.46.0"
 date-released: "2026-12-15"
 abstract: "A bilingual formal and numerical library for finite condensed-matter and magnetism results."
