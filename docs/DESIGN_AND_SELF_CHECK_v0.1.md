@@ -168,9 +168,9 @@ N1.2 is intentionally small:
 At the time of this document:
 
 - formal: 21 chapters / 80 theorem IDs / 104 mapped declarations / 80 proved;
-- numerical: 6 models / 6 claims / 6 runs / 6 reproductions / 4 source cards;
-- site: 64 pages, 0 broken internal links, 0 responsive overflow;
-- release: v0.39.0 with Lean, numerical assets, knowledge cards, and R2a dice-magnon evidence on GitHub Releases;
+- numerical: 7 models / 7 claims / 7 runs / 7 reproductions / 5 source cards;
+- site: 65 pages, 0 broken internal links, 0 responsive overflow;
+- release: v0.40.0 with Lean, numerical assets, knowledge cards, and R3a partial driven-PXP evidence on GitHub Releases;
 - GitHub: Issues/Discussions/categories/templates/labels/ruleset/security configured;
 - source: `jiyanjiang/loomsciformal` public, CI `verify` passing;
 - N1.2 minimal template: `data/facts`, unified feedback index, narrative, inline SVG, code links.

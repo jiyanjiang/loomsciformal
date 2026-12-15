@@ -1,16 +1,16 @@
 {
-  "claim_count": 6,
+  "claim_count": 7,
   "claims": "/formal/data/en/library/claims.json",
   "html": "/formal/numerics/",
   "language": "en",
-  "model_count": 6,
+  "model_count": 7,
   "models": "/formal/data/en/library/models.json",
-  "reproduction_count": 6,
+  "reproduction_count": 7,
   "reproductions": "/formal/data/en/library/reproductions.json",
-  "run_count": 6,
+  "run_count": 7,
   "runs": "/formal/data/en/library/runs.json",
   "schema": "loomsci.numerical.index.v1",
   "source_count": 5,
   "sources": "/formal/data/en/library/sources.json",
-  "updated_at": "2026-12-14"
+  "updated_at": "2026-12-15"
 }

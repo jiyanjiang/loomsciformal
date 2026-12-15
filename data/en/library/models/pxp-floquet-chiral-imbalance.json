@@ -1,0 +1,49 @@
+{
+  "approximations": [
+    "ideal Rydberg-blockade PXP constrained Hilbert space",
+    "periodic chain and symmetry-resolved sector k1=0, I=+1",
+    "two-step square-pulse drive with H(t)=H_PXP + lambda(t) sum_j sigma_j^z"
+  ],
+  "boundary_conditions": "periodic ring; translation momentum k1=0 and inversion parity I=+1",
+  "degrees_of_freedom": "constrained spin-1/2 chain on a ring (no adjacent up-spin excitations), symmetry sector k1=0, I=+1; Floquet quasienergy spectrum of a two-step square-pulse drive",
+  "formal_refs": [],
+  "model_id": "pxp-floquet-chiral-imbalance",
+  "notes": "Finite-size Floquet BDI benchmark from arXiv:2611.37172v2 Eq. (28)-(30) and Sec. III A; target sector D=77436, nu0=342, nu_pi=0.",
+  "parameters": [
+    {
+      "description": "number of sites in the periodic PXP chain",
+      "kind": "integer",
+      "name": "L",
+      "symbol": "N",
+      "unit": "1"
+    },
+    {
+      "description": "drive amplitude of the longitudinal sigma_z term",
+      "kind": "real",
+      "name": "lam",
+      "symbol": "lambda",
+      "unit": "energy"
+    },
+    {
+      "description": "drive frequency",
+      "kind": "real",
+      "name": "omega_D",
+      "symbol": "omega_D",
+      "unit": "energy (hbar=1)"
+    },
+    {
+      "description": "drive period T = 2*pi/omega_D",
+      "kind": "real",
+      "name": "T_drive",
+      "symbol": "T_drive",
+      "unit": "time"
+    }
+  ],
+  "regime": "L=32; lambda=1; omega_D=0.1; square-pulse drive T=2*pi/omega_D; hbar=1",
+  "schema": "loomsci.numerical.model.v1",
+  "source_refs": [
+    "roy-2026-floquet"
+  ],
+  "system_type": "quantum_lattice",
+  "title": "Driven PXP chain Floquet chiral imbalance"
+}

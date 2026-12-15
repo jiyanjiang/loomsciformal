@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **R2a — dice-lattice magnon Chern reproduction, v0.39.0**, notation `v0.1.2`.
+Current release node: **R3a — driven PXP Floquet sector counts and BDI gap (partial), v0.40.0**, notation `v0.1.3`.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -301,7 +301,7 @@ target sources; mechanisms remain pending.
 - `2612.09703` R2a reproduction is allowed as the next bounded step but not yet
   executed; no claim status changed.
 
-### R2a — arXiv:2612.09703 dice-lattice magnon Chern reproduction (current node, v0.39.0)
+### R2a — arXiv:2612.09703 dice-lattice magnon Chern reproduction (v0.39.0)
 
 - `numerics/dice_magnon/` six-mode bosonic BdG + Berry curvature Eq. (10) +
   periodic momentum-mesh Chern integration;
@@ -318,6 +318,26 @@ target sources; mechanisms remain pending.
 - Agent Alice source review passed; claim `source_review_status: reviewed`,
   `evidence_status: open`, `formal_status: unstated`; final gate `footnote`;
 - new C1 numeric page at `/formal/zh/numerics/dice-magnon-chern-numbers/`.
+
+### R3a — arXiv:2611.37172 driven-PXP Floquet partial reproduction (current node, v0.40.0)
+
+- K1 standard cards created (`floquet-unitary-quasienergy`,
+  `pxp-constrained-hilbert-space`, `bdi-chiral-symmetry-spectral-pairing`,
+  `floquet-chiral-imbalance`) and feed updated;
+- `numerics/pxp_floquet/` constructs the constrained PXP chain symmetry sector
+  k1=0, I=+1 at L=32 and verifies exact `D=77436`, `nu0=342`, `nu_pi=0`, and
+  closed-form `theta0^BDI=0.008807415`;
+- matrix-free Chebyshev/Lanczos attempt at observed `theta0^data=0.008952`
+  did not converge locally; this is recorded as an open partial target, not
+  fabricated;
+- notation mother fused `v0.1.2 -> v0.1.3` with `U_F`, `T_drive`, `D`,
+  `nu_0/nu_pi`, and provisional `W`;
+- source card `roy-2026-floquet`, claim `claim-pxp-floquet-chiral-imbalance`,
+  run `pxp-floquet-0f4d9611591b`, reproduction
+  `rep-pxp-floquet-chiral-imbalance`;
+- Agent Alice source review passed; claim `source_review_status: reviewed`,
+  `reproduction_status: partial`, `evidence_status: open`, `formal_status: unstated`;
+- new C1 numeric page at `/formal/zh/numerics/pxp-floquet-chiral-imbalance/`.
 
 ### P0 — database-first fact layer (started, not cut over)
 
@@ -374,13 +394,14 @@ The following are release blockers for any claim of physical confirmation:
 
 ## Current stop rule
 
-R2a is the current release node. R1 and R2a are complete; the bounded
-`2612.09703` sector IV Chern target `(C1,C2,C3)=(2,-3,1)` is reproduced and
-recorded as a `footnote`, with notation at `v0.1.2`. The R3 gate on 2026-12-15
-selects `2611.37172` as the next candidate with `defer_for_base`; K1 standard
-knowledge cards must be created and the gate re-run before R3a reproduction.
-Do not add a speculative model, a new numerical method, or an English human
-surface without an explicit scope decision.
+R3a is the current release node. R1 and R2a are complete; R3a for `2611.37172`
+is a partial reproduction: exact sector counts and closed-form BDI gap are
+verified, while the dense chiral-block observed quasienergy gap remains open.
+Do not promote this partial result to a full reproduction or physical
+confirmation. A future continuation may implement dense chiral-block edge
+diagonalization if explicitly scoped; do not add a speculative model, a new
+numerical method, or an English human surface without an explicit scope
+decision.
 
 C1 textbook base remains frozen at the minimal readable state. Notation is an
 open, versioned mother subsystem; no symbol is frozen merely because v0.1.0

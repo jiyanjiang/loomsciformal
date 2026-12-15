@@ -31,37 +31,33 @@ theta0^BDI = 0.008807
 theta0^data = 0.008952
 ```
 
-Observed from run `__RUN_ID__`:
+Observed from R3a run `pxp-floquet-0f4d9611591b`:
 
 ```text
 D = 77436 (exact translation/inversion orbit count)
 nu0 = 342 (exact chiral trace)
 nu_pi = 0 (T->0 limit, paper Eq. (3) / Appendix D)
 theta0^BDI = 0.008807415307 (closed form)
-theta0^data = __THETA_DATA__
-top eigenvalue of F = __TOP_EIG__
-eigenpair residual = __RESIDUAL__
-Chebyshev degree = __CHEB_DEGREE__, Lanczos matvecs = __MATVECS__
+theta0^data = not_resolved (paper target 0.008952 not independently resolved)
+H Hermiticity error = 1.78e-15
 ```
 
 ## Scope check
 
-- Only the single driven-PXP sector target `L=32, lambda=1, omega_D=0.1,
-  k1=0, I=+1` is reproduced.
-- D and nu0 are obtained exactly from the constrained orbit basis; nu_pi=0
-  follows from the paper's T->0 chiral-trace relation.
-- theta0^data is found from the largest eigenvalue of the chiral block
-  F=P_-(U+U^dagger)P_-/2 using Chebyshev propagation and matrix-free Lanczos.
+- R3a is a partial reproduction: exact sector counts D, nu0, nu_pi and the
+  closed-form BDI gap theta0^BDI are verified.
+- The paper-reported observed smallest positive quasienergy gap
+  theta0^data=0.008952 requires the dense chiral-block edge diagonalization
+  and is explicitly not claimed as reproduced in this run.
 - No random-matrix density formula, P(r) statistics, spectral form factor,
   staggered PXP model, or three-spin Ising model is claimed.
 
 ## Discrepancies
 
-The exact counts D=77436 and nu0=342 agree with the paper, as does the
-closed-form BDI gap (difference 4.15e-7 from the rounded paper value).
-The observed gap is __THETA_DATA__, differing from the paper value 0.008952 by
-__THETA_ERROR__ absolute. The remainder is consistent with the declared
-finite-size numerical tolerance.
+Exact counts D=77436 and nu0=342 agree with the paper; theta0^BDI differs from
+the rounded paper target by 4.15e-7. The observed gap is an open numerical
+target, not a reproduced value; no discrepancy with the source is inferred
+from the partial run.
 
 ## Decision
 

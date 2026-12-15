@@ -1,0 +1,22 @@
+{
+  "checklist": {
+    "metadata": "passed",
+    "scope": "passed",
+    "target": "passed",
+    "values": "passed"
+  },
+  "created_at": "2026-12-15T00:00:00Z",
+  "decision": "passed",
+  "evidence_ref": "https://arxiv.org/abs/2611.37172",
+  "notes": "Target metadata/equations/values checked. R3a partial reproduction verifies D=77436, nu0=342, nu_pi=0 and theta0^BDI=0.008807415; observed theta0^data=0.008952 is not independently resolved and is not claimed.",
+  "report_path": "reports/source_review/roy-2026-floquet/2026-12-15-agent-review.md",
+  "report_sha256": "3175eefe30bf58dd3b0d29c2bd433f00eb64f53cf631003c0a30469f0aa5bdf6",
+  "review_id": "review-roy-2026-floquet-2026-12-15-alice",
+  "review_scope": "target",
+  "reviewer_id": "Alice",
+  "reviewer_runtime": "DeepSeek V4.1 Flash 1017",
+  "reviewer_type": "agent",
+  "schema": "loomsci.source_review.v1",
+  "source_id": "roy-2026-floquet",
+  "target": "Eq. (28)-(30), Fig. 1(c), Sec. III A symmetry-sector target"
+}

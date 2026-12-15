@@ -20,6 +20,9 @@ Current records:
   dice-lattice BdG/Chern run, notation v0.1.2 fusion, and footnote decision.
 - `R3_CANDIDATE_GATE_2026-12-15.md` — full self-check baseline and R3
   candidate gate; selects `2611.37172` with `defer_for_base` pending K1 cards.
+- `R3A_2611.37172_REPRODUCTION_2026-12-15.md` — R3a partial reproduction:
+  exact sector counts and BDI gap; observed quasienergy gap left open;
+  notation v0.1.3 fusion.
 
 Rules:
 

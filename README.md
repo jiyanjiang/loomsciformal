@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **R2a — dice-lattice magnon Chern reproduction, v0.39.0**, notation `v0.1.2`.
+Current release node: **R3a — driven PXP Floquet sector counts and BDI gap (partial), v0.40.0**, notation `v0.1.3`.
 The formal M2b.1 node remains v0.21.1. Three target numerical sources are
 reviewed by Agent Alice; mechanisms and other source cards remain pending. The
 public site is C1-only with an English project portal. The full English human
@@ -13,6 +13,7 @@ edition remains future work.
 - The Chinese human edition is built under `/formal/zh/`.
 - The C1 Chinese teaching layers are built at `/formal/zh/part-1/`, `/formal/zh/part-2/`, and `/formal/zh/part-3/`.
 - Standard knowledge cards live in `library/knowledge_cards/`; the Chinese home page shows them as a reverse-chronological feed alongside the textbook directory.
+- R3a is explicitly a partial reproduction: exact sector counts and closed-form BDI gap reproduced; the paper's observed quasienergy gap is not independently resolved.
 - The English E1 Part I source artifact is frozen, but it is not published as a public route in this phase.
 - Lean 4.12.0 and Mathlib `v4.12.0` are installed locally.
 - `lean/LoomSciPhys/Spin.lean` contains definitions and kernel-checked proofs for the six `cm-spin` theorem statements.

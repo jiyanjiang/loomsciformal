@@ -25,6 +25,7 @@ TARGET_SOURCES_BY_CLAIM = {
     "claim-co-domain-wall": {"moreno-2016-co-domain-wall"},
     "claim-inhomogeneous-ssh-zero-mode-scaling": {"parez-2026-inhomogeneous-ssh"},
     "claim-dice-magnon-chern-numbers": {"li-2026-dice-magnon"},
+    "claim-pxp-floquet-chiral-imbalance": {"roy-2026-floquet"},
 }
 
 

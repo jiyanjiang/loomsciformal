@@ -140,24 +140,24 @@ Rules:
 | Fact IDs and status axes | implemented | `data/facts/`, generated JSON |
 | Natural-language theory | implemented | 21 chapters |
 | Lean formalization | implemented | 104 declarations, 3 axioms |
-| Numerical simulation | implemented | 6 models / 6 runs |
-| Source-backed reproduction | implemented | 4 source-backed claims (paper table, scaling, and dice-magnon Chern tuple) |
-| Source cards | implemented | 4 cards reviewed by Agent Alice |
+| Numerical simulation | implemented | 7 models / 7 runs |
+| Source-backed reproduction | implemented | 5 source-backed claims (paper table, scaling, dice-magnon Chern tuple, partial driven-PXP) |
+| Source cards | implemented | 5 cards reviewed by Agent Alice |
 | Chinese human edition | live | `/formal/zh/` |
 | C1 Part I teaching layer | live | `/formal/zh/part-1/` |
 | C1 Part II teaching layer | live | `/formal/zh/part-2/` |
 | C1 Part III teaching layer | live | `/formal/zh/part-3/` |
 | Research-library design/SOP | active | `docs/design/`, `docs/sop/` |
-| Notation & dimension system | active | v0.1.2; `library/notation/`, `docs/notation/`, `scripts/notation.py`; 5 local subsystems + fusion/impact records |
+| Notation & dimension system | active | v0.1.3; `library/notation/`, `docs/notation/`, `scripts/notation.py`; 5 local subsystems + fusion/impact records |
 | Agent contract | live | `llms.txt`, `data/en/**` |
 | GitHub feedback | live | Issues, Discussions, templates |
 | Static release pipeline | live | CI verify/release, GitHub Releases |
 | Database foundation | implemented | SQLite schema, migrations, CLI |
-| Legacy import | implemented | 21 chapters, 80 theorems, 6 numerical claims |
+| Legacy import | implemented | 21 chapters, 80 theorems, 7 numerical claims |
 | Fact export from DB | implemented | deterministic JSON export in `dist/fact_layer/` |
 | Export parity | implemented | entity-level parity report; byte-level still pending |
 | Renderer from DB | implemented | C1 pages built from SQLite |
-| C1-only public site | implemented | 64 pages, no English human routes |
+| C1-only public site | implemented | 65 pages, no English human routes |
 | Project portal | implemented | English intro, Chinese entry, English disabled |
 | English human edition | not authorized | future, last step |
 
@@ -287,6 +287,7 @@ No prose may collapse these into one badge or upgrade one to another.
 - R1b: `2608.11021` inhomogeneous SSH zero-mode scaling reproduced; notation fused to v0.1.1; claim, run, reproduction, and Agent Alice review added.
 - K0: knowledge cards, chronological feed, and readiness gate; three standard cards created.
 - R2a: `2612.09703` dice-lattice magnon Chern tuple `(2,-3,1)` reproduced; notation fused to v0.1.2; claim, run, reproduction, and Agent Alice review added; gate decision `footnote`.
+- R3a: `2611.37172` exact driven-PXP sector counts and closed-form BDI gap reproduced; observed quasienergy gap left open as partial; notation fused to v0.1.3; K1 cards added.
 - C1 numerical labs and problem sets.
 - Chinese source review notes.
 

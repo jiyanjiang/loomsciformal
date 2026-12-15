@@ -372,6 +372,67 @@
       }
     },
     {
+      "claim_id": "claim-pxp-floquet-chiral-imbalance",
+      "feedback_id": "claim-pxp-floquet-chiral-imbalance",
+      "formal_refs": {
+        "lean_declarations": [],
+        "theorem_ids": []
+      },
+      "limitations": [
+        "partial R3a reproduction: exact sector counts and closed-form BDI gap only",
+        "the paper-reported smallest positive quasienergy gap theta0^data=0.008952 was not independently resolved; dense chiral-block edge diagonalization was outside the bounded local run",
+        "single driven-PXP sector at L=32, lambda=1, omega_D=0.1; no full density-of-states curve, level-spacing statistics, spectral form factor, or other models",
+        "finite-size numerical/analytic check, no thermodynamic-limit theorem or physical confirmation",
+        "target source reviewed by Agent Alice; numerical agreement is not a Lean proof"
+      ],
+      "model_id": "pxp-floquet-chiral-imbalance",
+      "observable": "sector dimension D, chiral imbalances nu0 and nu_pi, and BDI saddle-point gap theta0^BDI",
+      "page_slug": "pxp-floquet-chiral-imbalance",
+      "regime": "periodic PXP chain; L=32; lambda=1; omega_D=0.1; square-pulse drive; sector k1=0, I=+1; hbar=1",
+      "reproduction_refs": [
+        "rep-pxp-floquet-chiral-imbalance"
+      ],
+      "result_columns": [
+        {
+          "format": "number",
+          "key": "D",
+          "label": "D (sector)"
+        },
+        {
+          "format": "number",
+          "key": "nu0",
+          "label": "nu0"
+        },
+        {
+          "format": "number",
+          "key": "theta0_bdi",
+          "label": "theta0 BDI"
+        },
+        {
+          "format": "scientific",
+          "key": "hermiticity_error",
+          "label": "H Hermiticity error"
+        }
+      ],
+      "run_refs": [
+        "pxp-floquet-0f4d9611591b"
+      ],
+      "source_refs": [
+        "roy-2026-floquet"
+      ],
+      "status_axes": {
+        "evidence_status": "open",
+        "formal_status": "unstated",
+        "numerical_status": "passed",
+        "reproduction_status": "partial",
+        "source_review_status": "reviewed"
+      },
+      "views": {
+        "en": "/formal/data/en/library/claims/claim-pxp-floquet-chiral-imbalance.json",
+        "zh": "/formal/zh/numerics/pxp-floquet-chiral-imbalance/"
+      }
+    },
+    {
       "claim_id": "claim-ssh-chain-spectrum",
       "feedback_id": "claim-ssh-chain-spectrum",
       "formal_refs": {
@@ -457,5 +518,5 @@
     }
   ],
   "schema": "loomsci.facts.claims.v1",
-  "updated_at": "2026-12-14"
+  "updated_at": "2026-12-15"
 }

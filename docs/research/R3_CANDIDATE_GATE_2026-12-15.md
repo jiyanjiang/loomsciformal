@@ -1,7 +1,7 @@
 # R3 candidate gate — 2026-12-15
 
 Date: 2026-12-15
-Status: K1 completed; post-card gate is `footnote` candidate; R3a reproduction in progress.
+Status: K1 completed; post-card gate `footnote` candidate; R3a partial reproduction completed (see R3A record).
 
 ## 0. Self-check baseline
 

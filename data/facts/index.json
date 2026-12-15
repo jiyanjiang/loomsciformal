@@ -1,17 +1,17 @@
 {
-  "claim_count": 6,
+  "claim_count": 7,
   "claims": "/formal/data/facts/library/claims.json",
   "feedback": "/formal/data/en/feedback/index.json",
-  "model_count": 6,
+  "model_count": 7,
   "models": "/formal/data/facts/library/models.json",
-  "reproduction_count": 6,
+  "reproduction_count": 7,
   "reproductions": "/formal/data/facts/library/reproductions.json",
-  "run_count": 6,
+  "run_count": 7,
   "runs": "/formal/data/facts/library/runs.json",
   "schema": "loomsci.facts.index.v1",
   "source_count": 5,
   "sources": "/formal/data/facts/library/sources.json",
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-15",
   "views": {
     "en": "/formal/data/en/library/index.json",
     "zh": "/formal/zh/numerics/"

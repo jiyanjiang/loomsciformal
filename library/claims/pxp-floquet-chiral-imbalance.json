@@ -46,7 +46,7 @@
   "source_refs": [
     "roy-2026-floquet"
   ],
-  "source_review_status": "pending",
+  "source_review_status": "reviewed",
   "statement": "For the periodic PXP chain at L=32, lambda=1, omega_D=0.1 in the k1=0, I=+1 symmetry sector, the constrained sector dimension is D=77436, the chiral imbalances are nu0=342 and nu_pi=0, and the circular BDI saddle-point gap is theta0^BDI=0.008807. The paper-reported smallest positive quasienergy gap theta0^data=0.008952 was not independently resolved in this R3a partial run.",
   "title": "Driven PXP chain sector counts and BDI saddle-point gap (partial R3a)"
 }

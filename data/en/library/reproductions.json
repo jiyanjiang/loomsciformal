@@ -159,6 +159,34 @@
     },
     {
       "claim_ids": [
+        "claim-pxp-floquet-chiral-imbalance"
+      ],
+      "comparison": {
+        "kind": "analytic",
+        "metric": "max_integer_and_bdi_gap_error",
+        "notes": "Exact translation/inversion constrained orbit basis gives D and nu0=Tr(C_s); nu_pi=0 follows from the T->0 limit; closed-form theta0^BDI=2 arcsin((|nu0|-1)/(D-1)). The smallest positive quasienergy gap from the dense chiral-block edge was not resolved in the bounded matrix-free run.",
+        "tolerance": 1e-05
+      },
+      "limitations": [
+        "partial reproduction: exact sector counts and closed-form BDI gap only",
+        "observed smallest positive quasienergy gap theta0^data=0.008952 not independently reproduced",
+        "single symmetry sector at L=32, lambda=1, omega_D=0.1",
+        "no full density-of-states curve, level-spacing statistics, or other models"
+      ],
+      "reproduction_id": "rep-pxp-floquet-chiral-imbalance",
+      "run_refs": [
+        "pxp-floquet-0f4d9611591b"
+      ],
+      "schema": "loomsci.numerical.reproduction.v1",
+      "source_refs": [
+        "roy-2026-floquet"
+      ],
+      "status": "partial",
+      "target": "arXiv:2611.37172v2 Eq. (28)-(30), Fig. 1(c), Sec. III A: L=32, lambda=1, omega_D=0.1, sector k1=0,I=+1. R3a bounded target: D=77436, nu0=342, nu_pi=0, theta0^BDI=0.008807; paper-reported theta0^data=0.008952 is not resolved.",
+      "title": "Driven PXP Floquet sector counts and BDI gap (partial R3a)"
+    },
+    {
+      "claim_ids": [
         "claim-ssh-chain-spectrum"
       ],
       "comparison": {
@@ -187,5 +215,5 @@
     }
   ],
   "schema": "loomsci.numerical.reproductions.v1",
-  "updated_at": "2026-12-14"
+  "updated_at": "2026-12-15"
 }

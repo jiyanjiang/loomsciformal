@@ -99,6 +99,25 @@
     },
     {
       "claim_ids": [
+        "claim-pxp-floquet-chiral-imbalance"
+      ],
+      "comparison": {
+        "kind": "analytic",
+        "metric": "max_integer_and_bdi_gap_error",
+        "notes": "Exact translation/inversion constrained orbit basis gives D and nu0=Tr(C_s); nu_pi=0 follows from the T->0 limit; closed-form theta0^BDI=2 arcsin((|nu0|-1)/(D-1)). The smallest positive quasienergy gap from the dense chiral-block edge was not resolved in the bounded matrix-free run.",
+        "tolerance": 1e-05
+      },
+      "reproduction_id": "rep-pxp-floquet-chiral-imbalance",
+      "run_refs": [
+        "pxp-floquet-0f4d9611591b"
+      ],
+      "source_refs": [
+        "roy-2026-floquet"
+      ],
+      "status": "partial"
+    },
+    {
+      "claim_ids": [
         "claim-ssh-chain-spectrum"
       ],
       "comparison": {
@@ -119,5 +138,5 @@
     }
   ],
   "schema": "loomsci.facts.reproductions.v1",
-  "updated_at": "2026-12-14"
+  "updated_at": "2026-12-15"
 }

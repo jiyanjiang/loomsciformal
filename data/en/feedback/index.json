@@ -80,6 +80,21 @@
         "zh": "/formal/zh/numerics/llg-domain-wall/"
       }
     },
+    "claim-pxp-floquet-chiral-imbalance": {
+      "claim_id": "claim-pxp-floquet-chiral-imbalance",
+      "feedback_id": "claim-pxp-floquet-chiral-imbalance",
+      "issue_title_prefix": "[Formal]",
+      "model_id": "pxp-floquet-chiral-imbalance",
+      "run_ids": [
+        "pxp-floquet-0f4d9611591b"
+      ],
+      "title": "Driven PXP chain sector counts and BDI saddle-point gap (partial R3a)",
+      "type": "numerical_claim",
+      "urls": {
+        "en": "/formal/data/en/library/claims/claim-pxp-floquet-chiral-imbalance.json",
+        "zh": "/formal/zh/numerics/pxp-floquet-chiral-imbalance/"
+      }
+    },
     "claim-ssh-chain-spectrum": {
       "claim_id": "claim-ssh-chain-spectrum",
       "feedback_id": "claim-ssh-chain-spectrum",

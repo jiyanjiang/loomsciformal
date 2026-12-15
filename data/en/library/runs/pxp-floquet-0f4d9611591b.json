@@ -1,0 +1,115 @@
+{
+  "claim_ids": [
+    "claim-pxp-floquet-chiral-imbalance"
+  ],
+  "code": {
+    "commit": "270ad17216e2bf1bce3993f879b7d52f65ce780c",
+    "entrypoint": "cd numerics && PYTHONPATH=. .venv/bin/python -m pxp_floquet.run --config pxp_floquet/configs/pxp_floquet.json",
+    "repo": "loomsciformal"
+  },
+  "convergence": {
+    "criterion": "exact symmetry-sector counts and closed-form BDI gap; observed quasienergy gap intentionally not resolved",
+    "status": "exact",
+    "value": {
+      "D": 77436,
+      "nu0": 342,
+      "nu_pi": 0,
+      "theta0_bdi": 0.008807415307055706,
+      "theta0_data_status": "not_resolved"
+    }
+  },
+  "created_at": "2026-12-15T01:59:28.505231+00:00",
+  "environment": {
+    "dependency_lock_sha256": "77798dff659db0943a7629fa7976cbf7ee59d63140acc4e8c4c7c6f073f9d316",
+    "numpy": "2.5.5",
+    "platform": "macOS-26.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "scipy": "1.18.1"
+  },
+  "method": {
+    "implementation": "translation/inversion orbit basis for the constrained PXP chain; exact sector dimension and chiral trace; sparse sector Hamiltonian Hermiticity; closed-form circular BDI saddle-point gap. The observed quasienergy gap is not resolved in this run.",
+    "method_family": "exact_diagonalization",
+    "method_id": "pxp-floquet-exact-sector-and-bdi"
+  },
+  "model_id": "pxp-floquet-chiral-imbalance",
+  "outputs": [
+    {
+      "path": "numerics/pxp_floquet/runs/pxp-floquet-0f4d9611591b/results.json",
+      "sha256": "811675f78eeb9a6dcf37c6048291d624ad228fe158f47b23f91df3e42aa03394"
+    },
+    {
+      "path": "numerics/pxp_floquet/runs/pxp-floquet-0f4d9611591b/sector.csv",
+      "sha256": "9055f3dfa770833ea9a58fd3d6be6196717bcfb749e17852b2d0748af1530e7e"
+    }
+  ],
+  "parameters": {
+    "L": 32,
+    "lam": 1.0,
+    "observed_gap": {
+      "paper_target": 0.008952,
+      "reason": "The smallest positive Floquet quasienergy gap requires resolving the dense D/2=38547 chiral-block edge spectrum; the matrix-free Lanczos attempt in this run did not converge within practical local resources and no value is claimed.",
+      "status": "not_resolved"
+    },
+    "omega_d": 0.1,
+    "scope": "exact_counts_and_bdi_gap_only",
+    "targets": {
+      "D": 77436,
+      "nu0": 342,
+      "nu_pi": 0,
+      "theta0_bdi": 0.008807
+    }
+  },
+  "results": [
+    {
+      "D": 77436,
+      "L": 32,
+      "hermiticity_error": 1.7763568394002505e-15,
+      "lam": 1.0,
+      "nu0": 342,
+      "nu_pi": 0,
+      "observed_gap_status": "not_resolved",
+      "omega_d": 0.1,
+      "paper_theta0_data_target": 0.008952,
+      "theta0_bdi": 0.008807415307055706,
+      "theta0_data": null
+    }
+  ],
+  "run_id": "pxp-floquet-0f4d9611591b",
+  "schema": "loomsci.numerical.run.v1",
+  "seeds": [
+    0
+  ],
+  "status": "passed",
+  "units": {
+    "D": "1",
+    "L": "1",
+    "lam": "energy",
+    "nu0": "1",
+    "nu_pi": "1",
+    "omega_d": "energy (hbar=1)",
+    "theta0_bdi": "rad"
+  },
+  "validation": [
+    {
+      "against": "paper sector dimension D=77436, nu0=342, nu_pi=0",
+      "metric": "max_integer_abs_error",
+      "status": "passed",
+      "tolerance": 0,
+      "value": 0.0
+    },
+    {
+      "against": "paper BDI saddle-point gap theta0^BDI=0.008807",
+      "metric": "abs_error",
+      "status": "passed",
+      "tolerance": 1e-05,
+      "value": 4.1530705570565207e-07
+    },
+    {
+      "against": "sector PXP Hamiltonian Hermiticity H = H^T",
+      "metric": "max_abs_error",
+      "status": "passed",
+      "tolerance": 1e-12,
+      "value": 1.7763568394002505e-15
+    }
+  ]
+}
