@@ -1,0 +1,5 @@
+{
+  "card_id": "pxp-constrained-hilbert-space",
+  "summary_markdown": "PXP 模型描述 Rydberg 阻塞自旋链，$H=\\sum_j P_{j-1}\\sigma_j^xP_{j+1}$，其中 $P_j=(1-\\sigma_j^z)/2$ 投影掉相邻自旋向上激发。物理希尔伯特空间由没有相邻向上自旋的位形组成；只有当两侧邻居都未被激发时，单自旋翻转才被允许。",
+  "title": "PXP 约束希尔伯特空间"
+}

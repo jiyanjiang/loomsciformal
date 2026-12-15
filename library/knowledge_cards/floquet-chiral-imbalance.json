@@ -1,0 +1,18 @@
+{
+  "card_id": "floquet-chiral-imbalance",
+  "domain": "Floquet spectral statistics",
+  "entered_at": "2026-12-15T10:15:00Z",
+  "kind": "definition",
+  "notation_refs": [
+    "chiral_operator",
+    "hamiltonian"
+  ],
+  "source_refs": [
+    "chiu-2016-symmetry",
+    "bukov-2015-floquet"
+  ],
+  "status": "active",
+  "summary_markdown": "For a unitary Floquet operator V with chiral symmetry C (C V C^{-1}=V†), the chiral traces Tr(C) and Tr(CV) define the imbalances at quasienergy θ=0 and θ=π: ν0=[Tr(C)+Tr(CV)]/2 and νπ=[Tr(C)-Tr(CV)]/2. They count unpaired modes at the two fixed points; when a sector has V→1 as T→0, νπ=0 and ν0=Tr(C).",
+  "textbook_anchor": "cm-ssh-chain-chiral",
+  "title": "Floquet chiral imbalance"
+}

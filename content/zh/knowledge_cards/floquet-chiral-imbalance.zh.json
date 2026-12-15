@@ -1,0 +1,5 @@
+{
+  "card_id": "floquet-chiral-imbalance",
+  "summary_markdown": "对具有手征对称性 $CVC^{-1}=V^\\dagger$ 的 Floquet 幺正算符 $V$，手征迹 $\\operatorname{Tr}(C)$ 与 $\\operatorname{Tr}(CV)$ 定义准能 $0$ 与 $\\pi$ 处的不平衡：$\\nu_0=[\\operatorname{Tr}(C)+\\operatorname{Tr}(CV)]/2$，$\\nu_\\pi=[\\operatorname{Tr}(C)-\\operatorname{Tr}(CV)]/2$。它们计数两个固定点处的未配对模；若某扇区在 $T\\to0$ 时 $V\\to1$，则 $\\nu_\\pi=0$，$\\nu_0=\\operatorname{Tr}(C)$。",
+  "title": "Floquet 手征不平衡"
+}

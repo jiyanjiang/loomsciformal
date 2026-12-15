@@ -1,0 +1,17 @@
+{
+  "card_id": "pxp-constrained-hilbert-space",
+  "domain": "Rydberg-blockaded spin chains",
+  "entered_at": "2026-12-15T10:05:00Z",
+  "kind": "model",
+  "notation_refs": [
+    "spin_operator",
+    "hamiltonian"
+  ],
+  "source_refs": [
+    "fendley-2004-pxp"
+  ],
+  "status": "active",
+  "summary_markdown": "The PXP model describes a Rydberg-blockade spin chain with H=Σ_j P_{j-1} σ_j^x P_{j+1}, where P_j=(1-σ_j^z)/2 projects out neighboring spin-up excitations. The physical Hilbert space is the constrained subspace of configurations with no adjacent up spins; a spin flip is allowed only when both neighbors are unexcited.",
+  "textbook_anchor": "cm-spin",
+  "title": "PXP constrained Hilbert space"
+}

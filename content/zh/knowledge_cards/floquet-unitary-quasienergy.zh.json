@@ -1,0 +1,5 @@
+{
+  "card_id": "floquet-unitary-quasienergy",
+  "summary_markdown": "对周期哈密顿量 $H(t+T)=H(t)$，Floquet 幺正算符 $U(T,0)=\\mathcal{T}\\exp[-i\\int_0^T H(t)dt]$（取 $\\hbar=1$）描述频闪演化；本征值 $e^{i\\theta}$ 定义模 $2\\pi$ 的准能。两段方波驱动满足 $U(T,0)=\\exp[-iH(-\\lambda)T/2]\\exp[-iH(\\lambda)T/2]$。",
+  "title": "Floquet 幺正算符与准能 Brillouin 区"
+}

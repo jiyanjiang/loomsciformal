@@ -1,0 +1,16 @@
+{
+  "card_id": "floquet-unitary-quasienergy",
+  "domain": "driven quantum systems",
+  "entered_at": "2026-12-15T10:00:00Z",
+  "kind": "method",
+  "notation_refs": [
+    "hamiltonian"
+  ],
+  "source_refs": [
+    "bukov-2015-floquet"
+  ],
+  "status": "active",
+  "summary_markdown": "For a time-periodic Hamiltonian H(t+T)=H(t), the Floquet unitary U(T,0)=T exp[-i ∫_0^T H(t) dt] (with hbar=1) maps stroboscopic states. Its eigenvalues e^{iθ} define quasienergies θ modulo 2π. For a two-step square-pulse drive, U(T,0)=exp(-i H(-λ)T/2) exp(-i H(λ)T/2).",
+  "textbook_anchor": "cm-spin",
+  "title": "Floquet unitary and quasienergy Brillouin zone"
+}

@@ -1,0 +1,5 @@
+{
+  "card_id": "bdi-chiral-symmetry-spectral-pairing",
+  "summary_markdown": "在 BDI 对称类中，幺正算符 $V$ 具有手征对称性 $CVC^{-1}=V^\\dagger$（$C^2=1$）和时间反演对称性 $T^2=1$。非零本征相位成对出现为 $\\theta$ 与 $-\\theta$，而 $\\theta=0,2\\pi$ 对应固定点。对 $D$ 维 BDI 块，手征不平衡 $\\nu=\\operatorname{Tr}(C)$ 给出 $|\\nu|$ 个未配对零模；圆 BDI 硬边标度为 $\\theta_0=2\\arcsin((|\\nu|-1)/(D-1))$。",
+  "title": "BDI 手征对称性与谱配对"
+}

@@ -1,17 +1,61 @@
 {
-  "schema": "loomsci.formal.references.v1",
   "language": "en",
   "references": {
-    "sakurai-2020": {
+    "asboth-2016": {
       "authors": [
-        "J. J. Sakurai",
-        "J. Napolitano"
+        "J. K. Asbóth",
+        "L. Oroszlány",
+        "A. Pályi"
       ],
-      "title": "Modern Quantum Mechanics",
-      "edition": "3rd",
+      "locator": "Ch. 1",
+      "publisher": "Springer",
+      "title": "A Short Course on Topological Insulators",
+      "year": 2016
+    },
+    "auerbach-1994": {
+      "authors": [
+        "A. Auerbach"
+      ],
+      "locator": "Ch. 2",
+      "publisher": "Springer",
+      "title": "Interacting Electrons and Quantum Magnetism",
+      "year": 1994
+    },
+    "bukov-2015-floquet": {
+      "authors": [
+        "M. Bukov",
+        "L. D'Alessio",
+        "A. Polkovnikov"
+      ],
+      "journal": "Advances in Physics",
+      "locator": "Floquet operator and quasienergy zone",
+      "pages": "139-226",
+      "title": "Universal high-frequency behavior of periodically driven systems: from dynamical stabilization to Floquet engineering",
+      "volume": "64",
+      "year": 2015
+    },
+    "chiu-2016-symmetry": {
+      "authors": [
+        "C.-K. Chiu",
+        "J. C. Y. Teo",
+        "A. P. Schnyder",
+        "S. Ryu"
+      ],
+      "journal": "Reviews of Modern Physics",
+      "locator": "BDI class and chiral symmetry",
+      "pages": "035005",
+      "title": "Classification of topological quantum matter with symmetries",
+      "volume": "88",
+      "year": 2016
+    },
+    "coey-2010": {
+      "authors": [
+        "J. M. D. Coey"
+      ],
+      "locator": "Ch. 5",
       "publisher": "Cambridge University Press",
-      "year": 2020,
-      "locator": "Ch. 3"
+      "title": "Magnetism and Magnetic Materials",
+      "year": 2010
     },
     "cohen-tannoudji-1977": {
       "authors": [
@@ -19,42 +63,127 @@
         "B. Diu",
         "F. Laloë"
       ],
+      "locator": "Ch. IV",
+      "publisher": "Wiley",
       "title": "Quantum Mechanics",
       "volume": "Vol. 1",
-      "publisher": "Wiley",
-      "year": 1977,
-      "locator": "Ch. IV"
+      "year": 1977
     },
-    "nielsen-chuang-2010": {
+    "fendley-2004-pxp": {
       "authors": [
-        "M. A. Nielsen",
-        "I. L. Chuang"
+        "P. Fendley",
+        "K. Sengupta",
+        "S. Sachdev"
       ],
-      "title": "Quantum Computation and Quantum Information",
-      "edition": "10th anniversary",
-      "publisher": "Cambridge University Press",
-      "year": 2010,
-      "locator": "Sec. 4.2"
+      "journal": "Physical Review B",
+      "locator": "hard-boson / PXP constrained-chain limit",
+      "pages": "075106",
+      "title": "Competing density-wave orders in a one-dimensional hard-boson model",
+      "volume": "69",
+      "year": 2004
+    },
+    "fetter-walecka-2003": {
+      "authors": [
+        "A. L. Fetter",
+        "J. D. Walecka"
+      ],
+      "locator": "Ch. 1",
+      "publisher": "Dover",
+      "title": "Quantum Theory of Many-Particle Systems",
+      "year": 2003
+    },
+    "gilbert-2004": {
+      "authors": [
+        "T. L. Gilbert"
+      ],
+      "journal": "IEEE Transactions on Magnetics",
+      "pages": "3443",
+      "title": "A phenomenological theory of damping in ferromagnetic materials",
+      "volume": "40",
+      "year": 2004
     },
     "griffiths-2018": {
       "authors": [
         "D. J. Griffiths",
         "D. F. Schroeter"
       ],
-      "title": "Introduction to Quantum Mechanics",
       "edition": "3rd",
+      "locator": "Ch. 4",
       "publisher": "Cambridge University Press",
-      "year": 2018,
-      "locator": "Ch. 4"
+      "title": "Introduction to Quantum Mechanics",
+      "year": 2018
     },
-    "auerbach-1994": {
+    "heisenberg-1928": {
       "authors": [
-        "A. Auerbach"
+        "W. Heisenberg"
       ],
-      "title": "Interacting Electrons and Quantum Magnetism",
+      "journal": "Zeitschrift für Physik",
+      "pages": "619",
+      "title": "Zur Theorie des Ferromagnetismus",
+      "volume": "49",
+      "year": 1928
+    },
+    "hubert-schafer-1998": {
+      "authors": [
+        "A. Hubert",
+        "R. Schäfer"
+      ],
+      "locator": "Ch. 2",
       "publisher": "Springer",
-      "year": 1994,
-      "locator": "Ch. 2"
+      "title": "Magnetic Domains: The Analysis of Magnetic Microstructures",
+      "year": 1998
+    },
+    "mehta-2004-random-matrix": {
+      "authors": [
+        "M. L. Mehta"
+      ],
+      "edition": "3rd",
+      "locator": "circular ensembles and hard edges",
+      "publisher": "Elsevier/Academic Press",
+      "title": "Random Matrices",
+      "year": 2004
+    },
+    "negele-ormsby-1988": {
+      "authors": [
+        "J. W. Negele",
+        "H. Orland"
+      ],
+      "locator": "Ch. 1",
+      "publisher": "Addison-Wesley",
+      "title": "Quantum Many-Particle Systems",
+      "year": 1988
+    },
+    "nielsen-chuang-2010": {
+      "authors": [
+        "M. A. Nielsen",
+        "I. L. Chuang"
+      ],
+      "edition": "10th anniversary",
+      "locator": "Sec. 4.2",
+      "publisher": "Cambridge University Press",
+      "title": "Quantum Computation and Quantum Information",
+      "year": 2010
+    },
+    "sakurai-2020": {
+      "authors": [
+        "J. J. Sakurai",
+        "J. Napolitano"
+      ],
+      "edition": "3rd",
+      "locator": "Ch. 3",
+      "publisher": "Cambridge University Press",
+      "title": "Modern Quantum Mechanics",
+      "year": 2020
+    },
+    "schollwock-2011-dmrg": {
+      "authors": [
+        "U. Schollwöck"
+      ],
+      "journal": "Annals of Physics",
+      "pages": "96",
+      "title": "The density-matrix renormalization group in the age of matrix product states",
+      "volume": "326",
+      "year": 2011
     },
     "su-schrieffer-heeger-1979": {
       "authors": [
@@ -62,101 +191,22 @@
         "J. R. Schrieffer",
         "A. J. Heeger"
       ],
-      "title": "Solitons in Polyacetylene",
       "journal": "Physical Review Letters",
-      "volume": "42",
       "pages": "1698",
+      "title": "Solitons in Polyacetylene",
+      "volume": "42",
       "year": 1979
-    },
-    "asboth-2016": {
-      "authors": [
-        "J. K. Asbóth",
-        "L. Oroszlány",
-        "A. Pályi"
-      ],
-      "title": "A Short Course on Topological Insulators",
-      "publisher": "Springer",
-      "year": 2016,
-      "locator": "Ch. 1"
-    },
-    "negele-ormsby-1988": {
-      "authors": [
-        "J. W. Negele",
-        "H. Orland"
-      ],
-      "title": "Quantum Many-Particle Systems",
-      "publisher": "Addison-Wesley",
-      "year": 1988,
-      "locator": "Ch. 1"
-    },
-    "fetter-walecka-2003": {
-      "authors": [
-        "A. L. Fetter",
-        "J. D. Walecka"
-      ],
-      "title": "Quantum Theory of Many-Particle Systems",
-      "publisher": "Dover",
-      "year": 2003,
-      "locator": "Ch. 1"
-    },
-    "heisenberg-1928": {
-      "authors": [
-        "W. Heisenberg"
-      ],
-      "title": "Zur Theorie des Ferromagnetismus",
-      "journal": "Zeitschrift für Physik",
-      "volume": "49",
-      "pages": "619",
-      "year": 1928
     },
     "white-1992-dmrg": {
       "authors": [
         "S. R. White"
       ],
-      "title": "Density matrix formulation for quantum renormalization groups",
       "journal": "Physical Review Letters",
-      "volume": "69",
       "pages": "2863",
+      "title": "Density matrix formulation for quantum renormalization groups",
+      "volume": "69",
       "year": 1992
-    },
-    "schollwock-2011-dmrg": {
-      "authors": [
-        "U. Schollwöck"
-      ],
-      "title": "The density-matrix renormalization group in the age of matrix product states",
-      "journal": "Annals of Physics",
-      "volume": "326",
-      "pages": "96",
-      "year": 2011
-    },
-    "hubert-schafer-1998": {
-      "authors": [
-        "A. Hubert",
-        "R. Schäfer"
-      ],
-      "title": "Magnetic Domains: The Analysis of Magnetic Microstructures",
-      "publisher": "Springer",
-      "year": 1998,
-      "locator": "Ch. 2"
-    },
-    "coey-2010": {
-      "authors": [
-        "J. M. D. Coey"
-      ],
-      "title": "Magnetism and Magnetic Materials",
-      "publisher": "Cambridge University Press",
-      "year": 2010,
-      "locator": "Ch. 5"
-    },
-    "gilbert-2004": {
-      "authors": [
-        "T. L. Gilbert"
-      ],
-      "title": "A phenomenological theory of damping in ferromagnetic materials",
-      "journal": "IEEE Transactions on Magnetics",
-      "volume": "40",
-      "pages": "3443",
-      "year": 2004
     }
-  }
+  },
+  "schema": "loomsci.formal.references.v1"
 }

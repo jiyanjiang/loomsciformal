@@ -1,0 +1,17 @@
+{
+  "card_id": "bdi-chiral-symmetry-spectral-pairing",
+  "domain": "topological band theory / symmetry classes",
+  "entered_at": "2026-12-15T10:10:00Z",
+  "kind": "theorem",
+  "notation_refs": [
+    "chiral_operator"
+  ],
+  "source_refs": [
+    "chiu-2016-symmetry",
+    "mehta-2004-random-matrix"
+  ],
+  "status": "active",
+  "summary_markdown": "In symmetry class BDI, a unitary operator V has chiral symmetry C with C V C^{-1}=V† (C²=1) and time-reversal symmetry T with T²=1. Nonzero eigenphases pair as θ and -θ, while θ=0 and θ=π are fixed points. For a finite D-dimensional BDI block with chiral imbalance ν=Tr(C), |ν| unpaired zero modes are separated from the bulk; the circular BDI hard-edge scale is θ0=2 arcsin((|ν|-1)/(D-1)).",
+  "textbook_anchor": "cm-ssh-chain-chiral",
+  "title": "BDI chiral symmetry and spectral pairing"
+}

@@ -1,0 +1,25 @@
+{
+  "model_id": "pxp-floquet-chiral-imbalance",
+  "claim_ids": [
+    "claim-pxp-floquet-chiral-imbalance"
+  ],
+  "params": {
+    "L": 32,
+    "lam": 1.0,
+    "omega_d": 0.1
+  },
+  "targets": {
+    "D": 77436,
+    "nu0": 342,
+    "nu_pi": 0,
+    "theta0_bdi": 0.008807,
+    "theta0_data": 0.008952
+  },
+  "tolerance_theta": 0.0002,
+  "solver": {
+    "seed": 42,
+    "tolerance": 0.0001,
+    "ncv": 40,
+    "maxiter": 600
+  }
+}

@@ -157,3 +157,20 @@ cross-check with metric-normalized overlaps. The bounded target is the ordered
 tuple `(2, -3, 1)` at `J=0`, `(K, Gamma, Gamma_prime)/E0 = (0, 0.8570,
 -0.5153)`, `hbar = 8`; the run records mesh convergence and band-gap
 diagnostics.
+
+## R3a: driven PXP Floquet chiral imbalance
+
+Run:
+
+```bash
+cd numerics
+make run-pxp-floquet
+```
+
+This constructs the `k1=0, I=+1` symmetry sector of the periodic PXP chain
+from arXiv:2611.37172v2 at `L=32`, verifies the exact sector dimension
+`D=77436` and chiral trace `nu0=342`, propagates the two half-cycle Floquet
+unitaries with a Chebyshev expansion, and extracts the smallest positive
+quasienergy gap from the chiral block `F=P_-(U+U^dagger)/2 P_-` with a
+matrix-free Lanczos solve. The bounded target is the BDI saddle-point gap
+`0.008807` and the observed gap `0.008952` at `lambda=1`, `omega_D=0.1`.
