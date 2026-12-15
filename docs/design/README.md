@@ -15,11 +15,12 @@ numerical claims, runs, sources, and statuses remain in the database and
 
 | Document | Version | Status | Purpose |
 |---|---:|---|---|
-| `RESEARCH_LIBRARY_TOP_DESIGN_v0.4.1.md` | 0.4.0 | active | Goal, layers, notation core, research log, knowledge cards, feed, governance assumptions, endpoint |
+| `RESEARCH_LIBRARY_TOP_DESIGN_v0.4.1.md` | 0.4.1 | active | Goal, layers, notation core, research log, knowledge cards, feed, governance assumptions, endpoint |
+| `DAILY_PREPRINT_TRIAGE_v0.2.0.md` | 0.2.0 | draft | Daily 3-5 preprint triage, analytic/DMRG/Lean priority lanes, one-slot reproduction promotion |
 | `FRONTIER_TAXONOMY_v0.1.0.md` | 0.1.0 | active | Condensed-matter and magnetism intake categories |
 | `../notation/README.md` | 0.1.3 | active | Mother/subsystem/fusion notation governance |
 | `../notation/CANONICAL_NOTATION_v0.1.3.md` | 0.1.3 | active | Canonical notation and dimension snapshot |
-| `../sop/FRONTIER_REPRODUCTION_SOP_v0.4.1.md` | 0.4.0 | active | Paper-to-library workflow including readiness gate, compute sub-gate, checkpoints, LLM review, knowledge cards, research log, fusion, UX audit |
+| `../sop/FRONTIER_REPRODUCTION_SOP_v0.4.1.md` | 0.4.1 | active | Paper-to-library workflow including readiness gate, compute sub-gate, checkpoints, LLM review, knowledge cards, research log, fusion, UX audit |
 | `../sop/CHANGELOG.md` | 0.4.1 | active | SOP change log |
 
 Related frozen documents:
