@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **UI — knowledge-card archive and single-column feed, v0.42.0**, notation `v0.1.3`.
+Current release node: **UI + governance — two-column archive, readability, and governance v0.4.0, v0.43.0**, notation `v0.1.3`.
 The formal M2b.1 node remains v0.21.1. Three target numerical sources are
 reviewed by Agent Alice; mechanisms and other source cards remain pending. The
 public site is C1-only with an English project portal. The full English human
@@ -540,11 +540,11 @@ The C1 implementation is live at `/formal/zh/part-1/`, `/formal/zh/part-2/`, and
 Research-library design and SOP:
 
 - `docs/design/README.md`
-- `docs/design/RESEARCH_LIBRARY_TOP_DESIGN_v0.3.0.md`
+- `docs/design/RESEARCH_LIBRARY_TOP_DESIGN_v0.4.0.md`
 - `docs/design/FRONTIER_TAXONOMY_v0.1.0.md`
 - `docs/notation/README.md`
 - `docs/notation/CANONICAL_NOTATION_v0.1.0.md`
-- `docs/sop/FRONTIER_REPRODUCTION_SOP_v0.3.0.md`
+- `docs/sop/FRONTIER_REPRODUCTION_SOP_v0.4.0.md`
 - `docs/sop/CHANGELOG.md`
 
 Supporting documents:

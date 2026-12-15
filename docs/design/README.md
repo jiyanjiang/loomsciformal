@@ -1,8 +1,8 @@
 # LoomSci Formal — design and SOP index
 
-Version: 0.3.0
+Version: 0.4.0
 Status: active
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 Scope: current research-library direction, taxonomy, and frontier-reproduction
 SOP.
 
@@ -15,12 +15,12 @@ numerical claims, runs, sources, and statuses remain in the database and
 
 | Document | Version | Status | Purpose |
 |---|---:|---|---|
-| `RESEARCH_LIBRARY_TOP_DESIGN_v0.3.0.md` | 0.3.0 | active | Goal, layers, notation core, research log, knowledge cards, feed, endpoint |
+| `RESEARCH_LIBRARY_TOP_DESIGN_v0.4.0.md` | 0.4.0 | active | Goal, layers, notation core, research log, knowledge cards, feed, governance assumptions, endpoint |
 | `FRONTIER_TAXONOMY_v0.1.0.md` | 0.1.0 | active | Condensed-matter and magnetism intake categories |
 | `../notation/README.md` | 0.1.3 | active | Mother/subsystem/fusion notation governance |
 | `../notation/CANONICAL_NOTATION_v0.1.3.md` | 0.1.3 | active | Canonical notation and dimension snapshot |
-| `../sop/FRONTIER_REPRODUCTION_SOP_v0.3.0.md` | 0.3.0 | active | Paper-to-library workflow including readiness gate, knowledge cards, research log, and fusion |
-| `../sop/CHANGELOG.md` | 0.3.0 | active | SOP change log |
+| `../sop/FRONTIER_REPRODUCTION_SOP_v0.4.0.md` | 0.4.0 | active | Paper-to-library workflow including readiness gate, compute sub-gate, checkpoints, LLM review, knowledge cards, research log, fusion, UX audit |
+| `../sop/CHANGELOG.md` | 0.4.0 | active | SOP change log |
 
 Related frozen documents:
 
@@ -59,6 +59,7 @@ Related frozen documents:
 | 2026-12-14 | 0.2.0 | Add notation/dimension layer as core; mother/subsystem/fusion workflow; bidirectional fusion and rollback; update frontier SOP to v0.2.0. |
 | 2026-12-14 | 0.2.1 | Clarify three-part SemVer for design and notation versions. |
 | 2026-12-14 | 0.3.0 | Add research log, readiness/novelty gate outcomes, knowledge-card expansion from missing base knowledge, and reverse-chronological knowledge feed alongside textbook order. |
+| 2026-12-15 | 0.4.0 | Add governance v0.4: 32GB compute sub-gate, checkpoint stops, LLM continuous recorded review, breadth triage, readability/archive requirements. |
 
 ## Relationship to the design freeze
 

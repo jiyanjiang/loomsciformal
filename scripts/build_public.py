@@ -33,7 +33,7 @@ ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.42.0"
+SITE_VERSION = "v0.43.0"
 KNOWLEDGE_CARDS_PER_PAGE = 30
 HOME_KNOWLEDGE_FEED_LIMIT = 5
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
@@ -2803,13 +2803,13 @@ def render_knowledge_cards_index_zh(
 {page_header(
     "LOOMSCI · FORMAL · 知识卡",
     "知识卡汇总",
-    "按入库时间倒序排列的标准知识卡，与教材式章节阅读互补。每页 30 条，单列阅读。",
+    "按入库时间倒序排列的标准知识卡，与教材式章节阅读互补。每页 30 条，宽屏双列、窄屏自动单列。",
     [f"共 {total} 张知识卡", f"第 {page}/{total_pages} 页", f"每页 {KNOWLEDGE_CARDS_PER_PAGE} 条"],
 )}
 <main class="formal-main">
   <section class="formal-section">
     <p class="formal-small"><a href="/formal/zh/">← 返回中文首页</a></p>
-    <div class="formal-feed-list">{items}</div>
+    <div class="formal-feed-grid">{items}</div>
     {nav_html}
   </section>
 </main>
@@ -2832,7 +2832,7 @@ def render_zh_home(
 {page_header(
     "LOOMSCI · FORMAL · 中文版",
     "凝聚态与磁学形式化讲义",
-    "从自旋代数开始，一本可以运行、可以检查的中文凝聚态讲义。这里展示已经形式化的定义、定理、机制卡和 Lean 对应关系。",
+    "从自旋代数到前沿预印本复现的可检查中文知识库。这里展示形式化定义、定理、数值证据与知识卡信息流。",
     ["C1 中文完整版", f"内容日期 {index['updated_at']}", f"站点 {SITE_VERSION}"],
 )}
 <main class="formal-main">
@@ -2878,6 +2878,7 @@ def render_zh_home(
       <a href="/formal/zh/status/"><b>形式化状态</b><span>定理 → Lean</span></a>
       <a href="/formal/zh/mechanisms/"><b>机制卡</b><span>对象与组合边</span></a>
       <a href="/formal/zh/reference/"><b>状态说明</b><span>proved ≠ confirmed</span></a>
+      <a href="/formal/zh/knowledge-cards/"><b>知识卡汇总</b><span>{len(knowledge_cards or [])} 张 · 按入库时间</span></a>
     </div>
   </section>
   <section class="formal-section formal-two-col">
@@ -2891,14 +2892,14 @@ def render_zh_home(
       </ul>
     </div>
     <div class="formal-callout">
-      <b>下一阶段</b>
-      <p>C1 已覆盖全部章节的中文阅读体验；下一步按研究型库设计，围绕近期预印本复现与证据沉淀推进。</p>
+      <b>如何阅读这个库</b>
+      <p>教材式章节用于系统学习；<a href="/formal/zh/knowledge-cards/">知识卡汇总</a>用于查看最近补充的标准知识；<a href="/formal/zh/numerics/">数值证据</a>用于检查可运行的复现。</p>
       <p><a href="/formal/zh/reference/">先看状态语义 →</a></p>
     </div>
   </section>
   <section class="formal-section">
     <div class="formal-section-head"><h2>数值证据</h2><span>Models &amp; reproductions</span></div>
-    <p><a class="formal-button" href="/formal/zh/numerics/">数值证据总览 →</a> SSH 精确对角化、Heisenberg DMRG、LLG 与 Co 畴壁复现；每个 claim 包含模型、run manifest、验证、复现命令和 agent JSON。</p>
+    <p><a class="formal-button" href="/formal/zh/numerics/">数值证据总览 →</a> SSH 精确对角化、Heisenberg DMRG、LLG/Co 畴壁、dice-lattice 磁振子 Chern 数、driven PXP 部分复现与 spin-1 Kitaev 零模计数；每个 claim 包含模型、run manifest、验证、复现命令和 agent JSON。</p>
   </section>
 </main>
 """

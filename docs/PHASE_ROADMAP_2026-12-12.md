@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **UI — knowledge-card archive and single-column feed, v0.42.0**, notation `v0.1.3`.
+Current release node: **UI + governance — two-column archive, readability, and governance v0.4.0, v0.43.0**, notation `v0.1.3`.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -356,11 +356,11 @@ target sources; mechanisms remain pending.
 - bounded checkpoint stops before scars/FSA and weak-disorder ED saturation;
 - new C1 numeric page at `/formal/zh/numerics/spin1-kitaev-zero-mode-count/`.
 
-### UI — knowledge-card archive and single-column feed (current node, v0.42.0)
+### UI + governance — two-column archive, readability, and governance v0.4.0 (current node, v0.43.0)
 
-- Chinese home knowledge-card feed is explicitly a single-column list and shows the latest 5 cards with a link to the full archive;
-- new C1 archive at `/formal/zh/knowledge-cards/` lists all active cards by `entered_at` descending, 30 per page, with pagination (`page-2/`, ... when needed);
-- route registry adds the archive route; 11 cards fit on page 1; pagination tested with synthetic 31-card data;
+- Chinese home knowledge-card feed remains a single-column list, limited to latest 5 cards, with links to the full archive from both feed and auxiliary navigation;
+- C1 archive at `/formal/zh/knowledge-cards/` uses two columns on desktop and one column on narrow screens, 30 cards per page, with pagination;
+- governance specs bumped to design/SOP v0.4.0: 32GB compute-feasibility sub-gate, mandatory checkpoints, continuous recorded LLM review, breadth triage cadence, reproduced-vs-source-reported separation, paper-error status, and human readability/navigation audit;
 - no fact-layer claims or evidence statuses changed.
 
 ### P0 — database-first fact layer (started, not cut over)

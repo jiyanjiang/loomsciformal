@@ -31,6 +31,8 @@ class KnowledgeFeedRenderingTest(unittest.TestCase):
         self.assertIn("第 2/2 页", page2)
         self.assertIn("card-30", page2)
         self.assertNotIn("card-00", page2)
+        self.assertIn('class="formal-feed-grid"', page1)
+        self.assertIn('class="formal-feed-list"', build_public.render_knowledge_feed_zh(cards))
 
     def test_home_feed_is_single_column_and_limited(self) -> None:
         import build_public
