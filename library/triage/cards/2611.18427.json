@@ -1,0 +1,49 @@
+{
+  "abstract_excerpt": "Long-range interactions, from the Coulomb repulsion between electrons to the power-law interactions of trapped ions and Rydberg atoms, are widespread in quantum many-body physics. For infinite systems, however, MPS algorithms, the standard classical reference in one dimension, conventionally rely on a computational compromise: replacing these interactions by fitted sums of exponentials. We develop transfer-matrix calculus (TMC), a unified framework for deriving infinite-MPS algorithms.",
+  "arxiv_id": "2611.18427",
+  "authors": [],
+  "batch_id": "triage-2026-12-15-01",
+  "categories": "cond-mat.str-el quant-ph",
+  "compute_feasibility_32gb": "high",
+  "confidence": "low",
+  "datestamp": "2026-11-16",
+  "deep_read_status": "pending",
+  "gate_recommendation": "footnote",
+  "key_target_or_equation_figure": "pending deep read",
+  "keyword_hits": {
+    "analytic": {
+      "analytic": 3,
+      "entanglement": 2,
+      "exact": 2,
+      "scaling": 3,
+      "transfer matrix": 5,
+      "transfer-matrix": 5
+    },
+    "dmrg": {
+      "dmrg": 5,
+      "matrix product state": 4,
+      "matrix product states": 4,
+      "mps": 4
+    },
+    "heavy": {
+      "gpu": 3
+    },
+    "lean": {},
+    "title": {}
+  },
+  "main_claim": "Long-range interactions, from the Coulomb repulsion between electrons to the power-law interactions of trapped ions and Rydberg atoms, are widespread in quantum many-body physics. For infinite systems, however, MPS algorithms, the standard classical reference in one dimension, conventionally rely on a computational compromise: replacing these interactions by fitted sums of exponentials.",
+  "missing_standard_cards": [],
+  "model_or_method": "metadata/abstract-only triage; deep read pending",
+  "notes": "D0 metadata/abstract-only triage. PDF fetch and LLM deep reading are separate follow-up steps.",
+  "one_sentence_problem": "Long-range interactions, from the Coulomb repulsion between electrons to the power-law interactions of trapped ions and Rydberg atoms, are widespread in quantum many-body physics.",
+  "pdf_status": "not_fetched",
+  "recommended_lane": "analytic",
+  "reviewer_id": "daily-triage-heuristic",
+  "reviewer_runtime": "D0-heuristic-v0.1",
+  "reviewer_type": "agent",
+  "schema": "loomsci.triage.card.v1",
+  "score": 34,
+  "submission_date": "2026-11-13",
+  "title": "Transfer-Matrix Calculus for Infinite Matrix Product States",
+  "triage_id": "triage-2026-12-15-01-2611.18427"
+}

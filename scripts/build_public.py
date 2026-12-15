@@ -33,7 +33,7 @@ ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.44.0"
+SITE_VERSION = "v0.45.0"
 KNOWLEDGE_CARDS_PER_PAGE = 30
 HOME_KNOWLEDGE_FEED_LIMIT = 6
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"

@@ -1,0 +1,46 @@
+{
+  "abstract_excerpt": "We study a two-dimensional anisotropic Ising model with complex-conjugate couplings. Analytic continuation of the exact anisotropic Ising critical condition yields a candidate thermodynamic critical line, which is independently supported by finite-size scaling consistent with the two-dimensional Ising universality class. Exact diagonalization of the non-Hermitian transfer matrix and finite-size extrapolation identify a distinct spectral boundary associated with $\\mathcal{PT}$-symmetry breaking.",
+  "arxiv_id": "2611.19386",
+  "authors": [],
+  "batch_id": "triage-2026-12-15-01",
+  "categories": "cond-mat.stat-mech",
+  "compute_feasibility_32gb": "high",
+  "confidence": "low",
+  "datestamp": "2026-12-03",
+  "deep_read_status": "pending",
+  "gate_recommendation": "footnote",
+  "key_target_or_equation_figure": "pending deep read",
+  "keyword_hits": {
+    "analytic": {
+      "analytic": 3,
+      "exact": 2,
+      "exact diagonalization": 4,
+      "finite-size scaling": 4,
+      "ising": 2,
+      "scaling": 3,
+      "transfer matrix": 5,
+      "transfer-matrix": 5
+    },
+    "dmrg": {},
+    "heavy": {},
+    "lean": {},
+    "title": {
+      "ising": 1
+    }
+  },
+  "main_claim": "We study a two-dimensional anisotropic Ising model with complex-conjugate couplings. Analytic continuation of the exact anisotropic Ising critical condition yields a candidate thermodynamic critical line, which is independently supported by finite-size scaling consistent with the two-dimensional Ising universality class.",
+  "missing_standard_cards": [],
+  "model_or_method": "metadata/abstract-only triage; deep read pending",
+  "notes": "D0 metadata/abstract-only triage. PDF fetch and LLM deep reading are separate follow-up steps.",
+  "one_sentence_problem": "We study a two-dimensional anisotropic Ising model with complex-conjugate couplings.",
+  "pdf_status": "not_fetched",
+  "recommended_lane": "analytic",
+  "reviewer_id": "daily-triage-heuristic",
+  "reviewer_runtime": "D0-heuristic-v0.1",
+  "reviewer_type": "agent",
+  "schema": "loomsci.triage.card.v1",
+  "score": 29,
+  "submission_date": "2026-12-02",
+  "title": "Spectral $\\mathcal{PT}$-symmetry breaking decoupled from thermodynamic criticality in a two-dimensional complex-conjugate Ising model",
+  "triage_id": "triage-2026-12-15-01-2611.19386"
+}

@@ -1,0 +1,47 @@
+{
+  "abstract_excerpt": "We study the SU(3) Heisenberg chain with nearest- and next-nearest-neighbor antiferromagnetic exchange $J_1$ and $J_2$. Field theory predicts that the trimerized valence-bond solid of this chain has a finite extent in $α=J_2/J_1$, followed by a gapless SU(3)$_1$ phase, but earlier numerical estimates of the upper boundary range from $α\\approx2.1$ (exact diagonalization) to $α\\approx3.8$ (iDMRG). We use the variational uniform matrix product state (VUMPS) algorithm with the full non-Abelian SU(3) symmetry imposed on the virtual bonds, reaching bond dimensions up to $D\\approx8000$, and locate the phase boundaries by finite-entanglement scaling.",
+  "arxiv_id": "2611.13166",
+  "authors": [],
+  "batch_id": "triage-2026-12-15-01",
+  "categories": "cond-mat.str-el",
+  "compute_feasibility_32gb": "high",
+  "confidence": "low",
+  "datestamp": "2026-11-11",
+  "deep_read_status": "pending",
+  "gate_recommendation": "footnote",
+  "key_target_or_equation_figure": "pending deep read",
+  "keyword_hits": {
+    "analytic": {
+      "entanglement": 2,
+      "exact": 2,
+      "exact diagonalization": 4,
+      "heisenberg": 3,
+      "scaling": 3,
+      "transfer-matrix": 5
+    },
+    "dmrg": {
+      "dmrg": 5,
+      "matrix product state": 4,
+      "matrix product states": 4,
+      "mps": 4
+    },
+    "heavy": {},
+    "lean": {},
+    "title": {}
+  },
+  "main_claim": "We study the SU(3) Heisenberg chain with nearest- and next-nearest-neighbor antiferromagnetic exchange $J_1$ and $J_2$. Field theory predicts that the trimerized valence-bond solid of this chain has a finite extent in $α=J_2/J_1$, followed by a gapless SU(3)$_1$ phase, but earlier numerical estimates of the upper boundary range from $α\\approx2.1$ (exact diagonalization) to $α\\approx3.8$ (iDMRG).",
+  "missing_standard_cards": [],
+  "model_or_method": "metadata/abstract-only triage; deep read pending",
+  "notes": "D0 metadata/abstract-only triage. PDF fetch and LLM deep reading are separate follow-up steps.",
+  "one_sentence_problem": "We study the SU(3) Heisenberg chain with nearest- and next-nearest-neighbor antiferromagnetic exchange $J_1$ and $J_2$.",
+  "pdf_status": "not_fetched",
+  "recommended_lane": "analytic",
+  "reviewer_id": "daily-triage-heuristic",
+  "reviewer_runtime": "D0-heuristic-v0.1",
+  "reviewer_type": "agent",
+  "schema": "loomsci.triage.card.v1",
+  "score": 36,
+  "submission_date": "2026-11-09",
+  "title": "Study of the frustrated SU(3) Heisenberg chain with SU(3)-symmetric matrix product states",
+  "triage_id": "triage-2026-12-15-01-2611.13166"
+}

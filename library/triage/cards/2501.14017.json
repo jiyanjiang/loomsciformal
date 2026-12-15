@@ -1,0 +1,51 @@
+{
+  "abstract_excerpt": "Exact solutions of quantum lattice models serve as useful guides for interpreting physical phenomena in condensed matter systems. Prominent examples of integrability appear in one dimension, including the Heisenberg chain, where the Bethe ansatz method has been widely successful. Recent work has noted that certain non-integrable models harbor quantum many-body scar states, which form a superspin of regular states hidden in an otherwise chaotic spectrum.",
+  "arxiv_id": "2501.14017",
+  "authors": [],
+  "batch_id": "triage-2026-12-15-01",
+  "categories": "cond-mat.str-el cond-mat.stat-mech quant-ph",
+  "compute_feasibility_32gb": "high",
+  "confidence": "low",
+  "datestamp": "2026-10-23",
+  "deep_read_status": "pending",
+  "gate_recommendation": "footnote",
+  "key_target_or_equation_figure": "pending deep read",
+  "keyword_hits": {
+    "analytic": {
+      "analytic": 3,
+      "bethe ansatz": 5,
+      "entanglement": 2,
+      "exact": 2,
+      "exact solution": 5,
+      "exact solutions": 5,
+      "heisenberg": 3,
+      "ising": 2,
+      "magnon": 3,
+      "magnons": 3,
+      "su-schrieffer-heeger": 5,
+      "zero-energy": 3
+    },
+    "dmrg": {},
+    "heavy": {},
+    "lean": {},
+    "title": {
+      "exact": 3,
+      "magnon": 2
+    }
+  },
+  "main_claim": "Exact solutions of quantum lattice models serve as useful guides for interpreting physical phenomena in condensed matter systems. Prominent examples of integrability appear in one dimension, including the Heisenberg chain, where the Bethe ansatz method has been widely successful.",
+  "missing_standard_cards": [],
+  "model_or_method": "metadata/abstract-only triage; deep read pending",
+  "notes": "D0 metadata/abstract-only triage. PDF fetch and LLM deep reading are separate follow-up steps.",
+  "one_sentence_problem": "Exact solutions of quantum lattice models serve as useful guides for interpreting physical phenomena in condensed matter systems.",
+  "pdf_status": "not_fetched",
+  "recommended_lane": "analytic",
+  "reviewer_id": "daily-triage-heuristic",
+  "reviewer_runtime": "D0-heuristic-v0.1",
+  "reviewer_type": "agent",
+  "schema": "loomsci.triage.card.v1",
+  "score": 46,
+  "submission_date": "2026-10-22",
+  "title": "Exact few-magnon Bethe scars of the non-integrable alternating Heisenberg chain",
+  "triage_id": "triage-2026-12-15-01-2501.14017"
+}

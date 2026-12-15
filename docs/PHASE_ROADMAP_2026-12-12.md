@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **UI — two-column home feed (latest 6), two-column archive, daily triage design, v0.44.0**, notation `v0.1.3`.
+Current release node: **D0 — daily preprint triage script, first batch, and 00:30 scheduler template, v0.45.0**, notation `v0.1.3`.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -363,12 +363,23 @@ target sources; mechanisms remain pending.
 - governance specs bumped to design/SOP v0.4.0: 32GB compute-feasibility sub-gate, mandatory checkpoints, continuous recorded LLM review, breadth triage cadence, reproduced-vs-source-reported separation, paper-error status, and human readability/navigation audit;
 - no fact-layer claims or evidence statuses changed.
 
-### UI — two-column home feed (latest 6), archive, daily triage design (current node, v0.44.0)
+### UI — two-column home feed (latest 6), archive, daily triage design (v0.44.0)
 
 - home knowledge-card feed now shows latest 6 cards, newest first, in a two-column desktop grid (one column on narrow screens), with direct link to `/formal/zh/knowledge-cards/`;
 - design/SOP governance v0.4.1 aligns the home-feed layout requirement;
 - draft design `docs/design/DAILY_PREPRINT_TRIAGE_v0.1.0.md` specifies the daily 3-5 preprint reading/triage pipeline, interaction contract, digest and stop rules;
 - no fact-layer claims or evidence statuses changed.
+
+### D0 — daily preprint triage script and first batch (current node, v0.45.0)
+
+- `scripts/daily_triage.py` selects 3-5 unseen local arXiv records, scores
+  analytic / small-DMRG / Lean lanes, and writes batch JSON, per-card JSON and
+  daily Markdown digest;
+- first batch `triage-2026-12-15-01` and digest `docs/research/triage/2026-12-15.md`
+  created (metadata/abstract-only D0; no reproduction launched);
+- `scripts/run_daily_triage.sh` and `ops/launchd/com.loomsci.daily-triage.plist`
+  prepared for an optional daily 00:30 run (not auto-loaded);
+- design `DAILY_PREPRINT_TRIAGE_v0.3.0.md` marks D0 implemented; D1/D2 pending.
 
 ### P0 — database-first fact layer (started, not cut over)
 

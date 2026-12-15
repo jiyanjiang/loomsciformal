@@ -1,0 +1,49 @@
+{
+  "abstract_excerpt": "The spin-$1/2$ quantum Heisenberg model on the diamond-decorated honeycomb lattice in a magnetic field is investigated using complementary analytical and numerical methods. The ground-state phase diagram comprises Lieb-Mattis ferrimagnetic, dimer-tetramer, monomer-dimer, spin-canted, and saturated paramagnetic phases, giving rise to characteristic magnetization plateaus, continuous and discontinuous field-induced transitions. In the highly frustrated regime, a localized-magnon approach based on an effective classical lattice-gas model provides an accurate description of the low-temperature magnetism and thermodynamics in agreement with numerical results.",
+  "arxiv_id": "2610.21955",
+  "authors": [],
+  "batch_id": "triage-2026-12-15-01",
+  "categories": "cond-mat.stat-mech cond-mat.str-el",
+  "compute_feasibility_32gb": "high",
+  "confidence": "low",
+  "datestamp": "2026-10-16",
+  "deep_read_status": "pending",
+  "gate_recommendation": "footnote",
+  "key_target_or_equation_figure": "pending deep read",
+  "keyword_hits": {
+    "analytic": {
+      "analytic": 3,
+      "analytical": 3,
+      "dimer": 2,
+      "exact": 2,
+      "exact diagonalization": 4,
+      "heisenberg": 3,
+      "ising": 2,
+      "magnon": 3,
+      "magnons": 3
+    },
+    "dmrg": {},
+    "heavy": {},
+    "lean": {},
+    "title": {
+      "exact": 3,
+      "magnon": 2,
+      "spin-1": 2
+    }
+  },
+  "main_claim": "The spin-$1/2$ quantum Heisenberg model on the diamond-decorated honeycomb lattice in a magnetic field is investigated using complementary analytical and numerical methods. The ground-state phase diagram comprises Lieb-Mattis ferrimagnetic, dimer-tetramer, monomer-dimer, spin-canted, and saturated paramagnetic phases, giving rise to characteristic magnetization plateaus, continuous and discontinuous field-induced transitions.",
+  "missing_standard_cards": [],
+  "model_or_method": "metadata/abstract-only triage; deep read pending",
+  "notes": "D0 metadata/abstract-only triage. PDF fetch and LLM deep reading are separate follow-up steps.",
+  "one_sentence_problem": "The spin-$1/2$ quantum Heisenberg model on the diamond-decorated honeycomb lattice in a magnetic field is investigated using complementary analytical and numerical methods.",
+  "pdf_status": "not_fetched",
+  "recommended_lane": "analytic",
+  "reviewer_id": "daily-triage-heuristic",
+  "reviewer_runtime": "D0-heuristic-v0.1",
+  "reviewer_type": "agent",
+  "schema": "loomsci.triage.card.v1",
+  "score": 32,
+  "submission_date": "2026-10-15",
+  "title": "Spin-1/2 Heisenberg diamond-like decorated honeycomb lattice in a magnetic field from the perspective of localized magnons and exact diagonalization",
+  "triage_id": "triage-2026-12-15-01-2610.21955"
+}
