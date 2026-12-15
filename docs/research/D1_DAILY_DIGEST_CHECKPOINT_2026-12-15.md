@@ -38,8 +38,8 @@ Not included (D2/D3):
 - [x] site audit: 68 HTML pages, 1001 internal references, 0 broken;
 - [x] no `/formal/book/` or `/formal/preview/`;
 - [x] no new claim/source/run/reproduction added by D1;
-- [ ] release/tag v0.46.0 published and live site checked;
-- [ ] TAA backup recorded for this checkpoint.
+- [x] release/tag v0.46.0 published and live site checked;
+- [x] TAA backup recorded for this checkpoint (`LoomSci_Formal_Backup_20261215T084408Z.zip`, SHA-256 `1694f8e19bd8f9035399929e971c4dd1810b1711720b601f3c9479849b024b33`).
 
 ## 3. Pause rule
 
