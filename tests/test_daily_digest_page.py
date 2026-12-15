@@ -50,6 +50,7 @@ class DailyDigestPageTest(unittest.TestCase):
         self.assertIn("这是一个测试结论。", rendered)
         self.assertIn("原标题：Test Analytic Paper", rendered)
         self.assertIn("agent-draft", rendered)
+        self.assertNotIn("32GB", rendered)
         feedback = {
             "feedback": {"2501.14017": {"action": "promote_to_reproduction", "note": "next"}},
             "reproduction_queue": [{"arxiv_id": "2501.14017", "status": "queued"}],

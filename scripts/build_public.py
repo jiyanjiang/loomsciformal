@@ -33,7 +33,7 @@ ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.48.0"
+SITE_VERSION = "v0.49.0"
 KNOWLEDGE_CARDS_PER_PAGE = 30
 HOME_KNOWLEDGE_FEED_LIMIT = 6
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
@@ -2880,7 +2880,7 @@ def render_zh_digest(
       <p><b>摘要线索：</b>{html.escape(str(claim_display))}</p>
       {translation_note}
       {feedback_line}
-      <p class="formal-small">score <code>{html.escape(str(card.get("score", "")))}</code> · 32GB 可行性 <code>{html.escape(str(card.get("compute_feasibility_32gb", "")))}</code> · gate 建议 <code>{html.escape(str(card.get("gate_recommendation", "")))}</code> · 深读 <code>{html.escape(str(card.get("deep_read_status", "pending")))}</code> · PDF <code>{html.escape(str(card.get("pdf_status", "not_fetched")))}</code></p>
+      <p class="formal-small">score <code>{html.escape(str(card.get("score", "")))}</code> · 本地可行性 <code>{html.escape(str(card.get("compute_feasibility_32gb", "")))}</code> · gate 建议 <code>{html.escape(str(card.get("gate_recommendation", "")))}</code> · 深读 <code>{html.escape(str(card.get("deep_read_status", "pending")))}</code> · PDF <code>{html.escape(str(card.get("pdf_status", "not_fetched")))}</code></p>
     </article>'''
             )
         cards_block = "".join(cards_html)
@@ -2929,7 +2929,7 @@ def render_zh_digest(
 <main class="formal-main">
   <section class="formal-section">
     <div class="formal-section-head"><h2>最新批次</h2><span>{batch_meta}</span></div>
-    <div class="formal-callout"><b>提醒</b><p>初筛仅基于本地元数据与摘要。它不是完整复现，不产生 claim，不改变 evidence_status；只有经过 gate 和后续有界复现，才可能进入知识库。标题、一句话问题和摘要线索提供中文初稿，英文原题保留以便检索；AI 初筛译文以 arXiv 原文为准。</p></div>
+    <div class="formal-callout"><b>提醒</b><p>初筛仅基于本地元数据与摘要。它不是完整复现，不产生 claim，不改变 evidence_status；只有经过 gate 和后续有界复现，才可能进入知识库。标题、一句话问题和摘要线索提供中文初稿，英文原题保留以便检索；AI 初筛译文以 arXiv 原文为准。本页只展示最新一批 triage，不是全部文献或全部知识卡汇总；全部知识卡见 <a href="/formal/zh/knowledge-cards/">知识卡汇总</a>，历史批次保存在本地研究日志中。</p></div>
     <p class="formal-small">{note}</p>
     {queue_html}
     <div class="formal-feed-list">{cards_block}</div>
@@ -2991,6 +2991,9 @@ def render_zh_home(
         chapter_card_zh(data["chapters"][item["chapter_id"]], data, overlays)
         for item in index["chapters"]
     )
+    latest_batch = (triage_batches or [{}])[0] if triage_batches else {}
+    latest_batch_id = latest_batch.get("batch_id", "尚无批次")
+    latest_batch_count = len(latest_batch.get("items", [])) if latest_batch else 0
     body = f"""
 {page_header(
     "LOOMSCI · FORMAL · 中文版",
@@ -3016,6 +3019,11 @@ def render_zh_home(
     <p><a class="formal-button" href="/formal/zh/part-3/">进入第三部分阅读版 →</a></p>
   </section>
   {render_knowledge_feed_zh(knowledge_cards or [])}
+  <section class="formal-section" id="daily-digest">
+    <div class="formal-section-head"><h2>每日文献初筛</h2><span>{latest_batch_count} 篇/批 · 最新批次 {html.escape(str(latest_batch_id))}</span></div>
+    <p>每天 3–5 篇预印本的结构化初筛记录，展示最新批次；它是研究日志，不是复现证据，也不是知识卡。最新批次之外的历史记录保存在研究日志中。</p>
+    <p><a class="formal-button" href="/formal/zh/digest/">进入每日文献初筛 →</a></p>
+  </section>
   <section class="formal-section">
     <div class="formal-section-head"><h2>全部章节</h2><span>21 章 · 自旋 → Fock → SSH</span></div>
     <p class="formal-small">第一次阅读建议从第一部分开始；本目录用于按顺序阅读或查阅全部章节。</p>
@@ -3057,7 +3065,7 @@ def render_zh_home(
     </div>
     <div class="formal-callout">
       <b>如何阅读这个库</b>
-      <p>教材式章节用于系统学习；<a href="/formal/zh/knowledge-cards/">知识卡汇总</a>用于查看最近补充的标准知识；<a href="/formal/zh/numerics/">数值证据</a>用于检查可运行的复现。</p>
+      <p>教材式章节用于系统学习；<a href="/formal/zh/knowledge-cards/">知识卡汇总</a>用于查看最近补充的标准知识；<a href="/formal/zh/digest/">每日文献初筛</a>用于看每日预印本 triage；<a href="/formal/zh/numerics/">数值证据</a>用于检查可运行的复现。</p>
       <p><a href="/formal/zh/reference/">先看状态语义 →</a></p>
     </div>
   </section>

@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **D2 — triage feedback and single-slot reproduction queue, v0.48.0**, notation `v0.1.3`.
+Current release node: **D2.1 — public privacy cleanup and homepage digest link, v0.49.0**, notation `v0.1.3`.
 The formal M2b.1 node remains v0.21.1. Three target numerical sources are
 reviewed by Agent Alice; mechanisms and other source cards remain pending. The
 public site is C1-only with an English project portal. The full English human

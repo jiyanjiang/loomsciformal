@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **D2 — triage feedback and single-slot reproduction queue, v0.48.0**, notation `v0.1.3`.
+Current release node: **D2.1 — public privacy cleanup and homepage digest link, v0.49.0**, notation `v0.1.3`.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -402,7 +402,7 @@ target sources; mechanisms remain pending.
 - checkpoint `docs/research/D1_1_TRANSLATION_CHECKPOINT_2026-12-15.md` pauses
   before D2/D3.
 
-### D2 — triage feedback and single-slot reproduction queue (current node, v0.48.0)
+### D2 — triage feedback and single-slot reproduction queue (v0.48.0)
 
 - `library/triage/feedback.json` and `scripts/triage_feedback.py` record
   `keep / defer / skip / promote_to_reproduction`, queue completion and status;
@@ -412,6 +412,15 @@ target sources; mechanisms remain pending.
   is empty (no fabricated user action);
 - checkpoint `docs/research/D2_FEEDBACK_CHECKPOINT_2026-12-15.md` pauses
   before D3.
+
+### D2.1 — public privacy cleanup and homepage digest link (current node, v0.49.0)
+
+- digest page label changed to `本地可行性`; no `32GB`/`MBP` in public C1 pages;
+- homepage adds a dedicated `每日文献初筛` section and button, plus reading
+  guide callout link;
+- digest page clarifies it shows only the latest batch, not all literature or
+  all knowledge cards; links to knowledge-card archive;
+- test asserts digest page has no `32GB`; D3 remains paused.
 
 ### P0 — database-first fact layer (started, not cut over)
 

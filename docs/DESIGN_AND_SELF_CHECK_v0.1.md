@@ -170,7 +170,7 @@ At the time of this document:
 - formal: 21 chapters / 80 theorem IDs / 104 mapped declarations / 80 proved;
 - numerical: 8 models / 8 claims / 8 runs / 8 reproductions / 6 source cards;
 - site: 68 pages, 0 broken internal links, 0 responsive overflow;
-- release: v0.48.0 with Lean, numerical assets, 11 knowledge cards, two-column home/archive, D0 triage, D1 digest, D1.1 translation, D2 feedback + one-slot queue;
+- release: v0.49.0 with Lean, numerical assets, 11 knowledge cards, two-column home/archive, D0 triage, D1 digest, D1.1 translation, D2 feedback + one-slot queue, D2.1 privacy/home link cleanup;
 - GitHub: Issues/Discussions/categories/templates/labels/ruleset/security configured;
 - source: `jiyanjiang/loomsciformal` public, CI `verify` passing;
 - N1.2 minimal template: `data/facts`, unified feedback index, narrative, inline SVG, code links.
