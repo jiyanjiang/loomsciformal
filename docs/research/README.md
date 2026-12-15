@@ -18,6 +18,8 @@ Current records:
   standard knowledge cards, chronological feed check, and post-card decision.
 - `R2A_2612.09703_REPRODUCTION_2026-12-14.md` — R2a reproduction brief,
   dice-lattice BdG/Chern run, notation v0.1.2 fusion, and footnote decision.
+- `R3_CANDIDATE_GATE_2026-12-15.md` — full self-check baseline and R3
+  candidate gate; selects `2611.37172` with `defer_for_base` pending K1 cards.
 
 Rules:
 

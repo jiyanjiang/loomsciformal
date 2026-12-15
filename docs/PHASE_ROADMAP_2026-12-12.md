@@ -376,9 +376,10 @@ The following are release blockers for any claim of physical confirmation:
 
 R2a is the current release node. R1 and R2a are complete; the bounded
 `2612.09703` sector IV Chern target `(C1,C2,C3)=(2,-3,1)` is reproduced and
-recorded as a `footnote`, with notation at `v0.1.2`. The next frontier
-reproduction must be selected by a new scope decision and readiness gate. Do
-not add a speculative model, a new numerical method, or an English human
+recorded as a `footnote`, with notation at `v0.1.2`. The R3 gate on 2026-12-15
+selects `2611.37172` as the next candidate with `defer_for_base`; K1 standard
+knowledge cards must be created and the gate re-run before R3a reproduction.
+Do not add a speculative model, a new numerical method, or an English human
 surface without an explicit scope decision.
 
 C1 textbook base remains frozen at the minimal readable state. Notation is an
