@@ -169,8 +169,8 @@ At the time of this document:
 
 - formal: 21 chapters / 80 theorem IDs / 104 mapped declarations / 80 proved;
 - numerical: 8 models / 8 claims / 8 runs / 8 reproductions / 6 source cards;
-- site: 66 pages, 0 broken internal links, 0 responsive overflow;
-- release: v0.41.0 with Lean, numerical assets, 11 knowledge cards, and R4a-1 spin-1 Kitaev chiral-index evidence on GitHub Releases;
+- site: 67 pages, 0 broken internal links, 0 responsive overflow;
+- release: v0.42.0 with Lean, numerical assets, 11 knowledge cards, R4a-1 evidence, and the paginated knowledge-card archive;
 - GitHub: Issues/Discussions/categories/templates/labels/ruleset/security configured;
 - source: `jiyanjiang/loomsciformal` public, CI `verify` passing;
 - N1.2 minimal template: `data/facts`, unified feedback index, narrative, inline SVG, code links.

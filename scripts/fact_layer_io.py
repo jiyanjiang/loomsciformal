@@ -819,6 +819,15 @@ def import_routes(connection: sqlite3.Connection) -> None:
     add_route("/formal/zh/numerics/", "numerics_index")
     add_route("/formal/zh/status/", "status")
     add_route("/formal/zh/reference/", "reference")
+    card_count = connection.execute("SELECT COUNT(*) FROM knowledge_cards").fetchone()[0]
+    card_pages = max(1, (int(card_count) + 29) // 30)
+    for page_number in range(1, card_pages + 1):
+        route = (
+            "/formal/zh/knowledge-cards/"
+            if page_number == 1
+            else f"/formal/zh/knowledge-cards/page-{page_number}/"
+        )
+        add_route(route, "other")
     for chapter in connection.execute(
         "SELECT chapter_id, slug, order_index FROM chapters ORDER BY order_index"
     ):

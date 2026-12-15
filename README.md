@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **R4a-1 — spin-1 Kitaev chain chiral-index zero-mode count, v0.41.0**, notation `v0.1.3`.
+Current release node: **UI — knowledge-card archive and single-column feed, v0.42.0**, notation `v0.1.3`.
 The formal M2b.1 node remains v0.21.1. Three target numerical sources are
 reviewed by Agent Alice; mechanisms and other source cards remain pending. The
 public site is C1-only with an English project portal. The full English human
@@ -12,7 +12,7 @@ edition remains future work.
 - English is the canonical content language.
 - The Chinese human edition is built under `/formal/zh/`.
 - The C1 Chinese teaching layers are built at `/formal/zh/part-1/`, `/formal/zh/part-2/`, and `/formal/zh/part-3/`.
-- Standard knowledge cards live in `library/knowledge_cards/`; the Chinese home page shows them as a reverse-chronological feed alongside the textbook directory.
+- Standard knowledge cards live in `library/knowledge_cards/`; the Chinese home page shows the latest 5 in a single-column reverse-chronological feed, and `/formal/zh/knowledge-cards/` provides a paginated archive at 30 cards per page.
 - R3a is explicitly a partial reproduction: exact sector counts and closed-form BDI gap reproduced; the paper's observed quasienergy gap is not independently resolved.
 - The English E1 Part I source artifact is frozen, but it is not published as a public route in this phase.
 - Lean 4.12.0 and Mathlib `v4.12.0` are installed locally.

@@ -742,13 +742,14 @@
 /* K0 knowledge-card chronological feed */
 .formal-feed-list {
   display: grid;
+  grid-template-columns: 1fr;
   gap: 0.85rem;
 }
 .formal-feed-item {
-  border: 1px solid var(--line, #d8dee8);
+  border: 1px solid var(--formal-line, #d8dee8);
   border-radius: 14px;
   padding: 0.9rem 1rem;
-  background: var(--surface, #fff);
+  background: #fff;
 }
 .formal-feed-item h3 {
   margin: 0.35rem 0 0.35rem;
@@ -768,7 +769,13 @@
 .formal-feed-kind {
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  border: 1px solid var(--line, #d8dee8);
+  border: 1px solid var(--formal-line, #d8dee8);
   border-radius: 999px;
   padding: 0.1rem 0.5rem;
+}
+.formal-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
 }

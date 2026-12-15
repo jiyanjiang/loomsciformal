@@ -33,7 +33,9 @@ ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.41.0"
+SITE_VERSION = "v0.42.0"
+KNOWLEDGE_CARDS_PER_PAGE = 30
+HOME_KNOWLEDGE_FEED_LIMIT = 5
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -2733,37 +2735,86 @@ def load_knowledge_cards_files() -> list[dict[str, Any]]:
     return cards
 
 
-def render_knowledge_feed_zh(knowledge_cards: list[dict[str, Any]]) -> str:
-    if not knowledge_cards:
-        return ""
-    items = []
-    for card in knowledge_cards:
-        title = card.get("title_zh") or card.get("title") or card["card_id"]
-        summary = card.get("summary_markdown_zh") or card.get("summary_markdown") or ""
-        entered = str(card.get("entered_at", ""))
-        kind = str(card.get("kind", ""))
-        domain = str(card.get("domain", ""))
-        item = """<article class="formal-feed-item">
+def _knowledge_card_item_zh(card: dict[str, Any]) -> str:
+    title = card.get("title_zh") or card.get("title") or card["card_id"]
+    summary = card.get("summary_markdown_zh") or card.get("summary_markdown") or ""
+    entered = str(card.get("entered_at", ""))
+    kind = str(card.get("kind", ""))
+    domain = str(card.get("domain", ""))
+    return """<article class="formal-feed-item">
       <div class="formal-feed-meta"><span class="formal-feed-kind">%s</span><time datetime="%s">%s</time></div>
       <h3>%s</h3>
       <p>%s</p>
       <p class="formal-small"><code>%s</code> · %s</p>
     </article>""" % (
-            html.escape(kind),
-            html.escape(entered),
-            html.escape(entered[:10]),
-            html.escape(str(title)),
-            html.escape(str(summary)),
-            html.escape(str(card["card_id"])),
-            html.escape(domain),
-        )
-        items.append(item)
+        html.escape(kind),
+        html.escape(entered),
+        html.escape(entered[:10]),
+        html.escape(str(title)),
+        html.escape(str(summary)),
+        html.escape(str(card["card_id"])),
+        html.escape(domain),
+    )
+
+
+def render_knowledge_feed_zh(
+    knowledge_cards: list[dict[str, Any]],
+    limit: int | None = HOME_KNOWLEDGE_FEED_LIMIT,
+) -> str:
+    if not knowledge_cards:
+        return ""
+    total = len(knowledge_cards)
+    shown = knowledge_cards if limit is None else knowledge_cards[:limit]
+    items = "".join(_knowledge_card_item_zh(card) for card in shown)
+    more = (
+        f'<p class="formal-small"><a class="formal-button" href="/formal/zh/knowledge-cards/">'
+        f'查看全部知识卡（共 {total} 张，每页 30 条）→</a></p>'
+    )
     return """
   <section class="formal-section" id="knowledge-feed">
     <div class="formal-section-head"><h2>知识卡信息流</h2><span>按入库时间倒序 · 与教材式目录互补</span></div>
-    <p class="formal-small">这里展示新进入知识库的标准知识卡；它们按 <code>entered_at</code> 倒序排列，便于真实读者看到最近补充了什么。教材式目录仍按章节和前置关系组织同一批知识。</p>
+    <p class="formal-small">这里展示最新进入知识库的标准知识卡；它们按 <code>entered_at</code> 倒序排列，单列阅读，便于真实读者看到最近补充了什么。教材式目录仍按章节和前置关系组织同一批知识。</p>
     <div class="formal-feed-list">%s</div>
-  </section>""" % "".join(items)
+    %s
+  </section>""" % (items, more)
+
+
+def render_knowledge_cards_index_zh(
+    knowledge_cards: list[dict[str, Any]], page: int, total_pages: int
+) -> str:
+    total = len(knowledge_cards)
+    page = max(1, min(page, total_pages))
+    start = (page - 1) * KNOWLEDGE_CARDS_PER_PAGE
+    end = start + KNOWLEDGE_CARDS_PER_PAGE
+    shown = knowledge_cards[start:end]
+    items = "".join(_knowledge_card_item_zh(card) for card in shown)
+    def page_href(number: int) -> str:
+        return "/formal/zh/knowledge-cards/" if number == 1 else f"/formal/zh/knowledge-cards/page-{number}/"
+    nav = []
+    if page > 1:
+        nav.append(f'<a class="formal-button" href="{page_href(page - 1)}">← 上一页</a>')
+    if page < total_pages:
+        nav.append(f'<a class="formal-button" href="{page_href(page + 1)}">下一页 →</a>')
+    nav_html = (
+        f'<nav class="formal-pagination" aria-label="知识卡分页">{"".join(nav)}</nav>'
+        if nav else ""
+    )
+    body = f"""
+{page_header(
+    "LOOMSCI · FORMAL · 知识卡",
+    "知识卡汇总",
+    "按入库时间倒序排列的标准知识卡，与教材式章节阅读互补。每页 30 条，单列阅读。",
+    [f"共 {total} 张知识卡", f"第 {page}/{total_pages} 页", f"每页 {KNOWLEDGE_CARDS_PER_PAGE} 条"],
+)}
+<main class="formal-main">
+  <section class="formal-section">
+    <p class="formal-small"><a href="/formal/zh/">← 返回中文首页</a></p>
+    <div class="formal-feed-list">{items}</div>
+    {nav_html}
+  </section>
+</main>
+"""
+    return page_shell("知识卡汇总", "LoomSci Formal 知识卡汇总页。", body)
 
 
 def render_zh_home(
@@ -3579,6 +3630,17 @@ def build(out: Path, db_path: Path | None = None, clean: bool = False) -> None:
     # C1 Chinese human edition only.
     zh = out / "zh"
     write_page(zh / "index.html", render_zh_home(data, overlays, knowledge_cards))
+    total_card_pages = max(1, (len(knowledge_cards) + KNOWLEDGE_CARDS_PER_PAGE - 1) // KNOWLEDGE_CARDS_PER_PAGE)
+    for page_number in range(1, total_card_pages + 1):
+        page_path = (
+            zh / "knowledge-cards" / "index.html"
+            if page_number == 1
+            else zh / "knowledge-cards" / f"page-{page_number}" / "index.html"
+        )
+        write_page(
+            page_path,
+            render_knowledge_cards_index_zh(knowledge_cards, page_number, total_card_pages),
+        )
     part_renderers = {
         "part-1": render_zh_part_index,
         "part-2": render_zh_part_two_index,

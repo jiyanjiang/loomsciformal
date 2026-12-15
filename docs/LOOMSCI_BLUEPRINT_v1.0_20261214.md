@@ -157,7 +157,7 @@ Rules:
 | Fact export from DB | implemented | deterministic JSON export in `dist/fact_layer/` |
 | Export parity | implemented | entity-level parity report; byte-level still pending |
 | Renderer from DB | implemented | C1 pages built from SQLite |
-| C1-only public site | implemented | 66 pages, no English human routes |
+| C1-only public site | implemented | 67 pages, no English human routes |
 | Project portal | implemented | English intro, Chinese entry, English disabled |
 | English human edition | not authorized | future, last step |
 

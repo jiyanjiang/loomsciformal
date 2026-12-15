@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **R4a-1 — spin-1 Kitaev chain chiral-index zero-mode count, v0.41.0**, notation `v0.1.3`.
+Current release node: **UI — knowledge-card archive and single-column feed, v0.42.0**, notation `v0.1.3`.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -339,7 +339,7 @@ target sources; mechanisms remain pending.
   `reproduction_status: partial`, `evidence_status: open`, `formal_status: unstated`;
 - new C1 numeric page at `/formal/zh/numerics/pxp-floquet-chiral-imbalance/`.
 
-### R4a-1 — arXiv:2611.25051 spin-1 Kitaev chiral-index count (current node, v0.41.0)
+### R4a-1 — arXiv:2611.25051 spin-1 Kitaev chiral-index count (v0.41.0)
 
 - K2 cards created (`spin-one-kitaev-chain`,
   `bond-charge-sector-decomposition`, `chiral-zero-mode-counting`,
@@ -355,6 +355,13 @@ target sources; mechanisms remain pending.
   `evidence_status: open`;
 - bounded checkpoint stops before scars/FSA and weak-disorder ED saturation;
 - new C1 numeric page at `/formal/zh/numerics/spin1-kitaev-zero-mode-count/`.
+
+### UI — knowledge-card archive and single-column feed (current node, v0.42.0)
+
+- Chinese home knowledge-card feed is explicitly a single-column list and shows the latest 5 cards with a link to the full archive;
+- new C1 archive at `/formal/zh/knowledge-cards/` lists all active cards by `entered_at` descending, 30 per page, with pagination (`page-2/`, ... when needed);
+- route registry adds the archive route; 11 cards fit on page 1; pagination tested with synthetic 31-card data;
+- no fact-layer claims or evidence statuses changed.
 
 ### P0 — database-first fact layer (started, not cut over)
 
