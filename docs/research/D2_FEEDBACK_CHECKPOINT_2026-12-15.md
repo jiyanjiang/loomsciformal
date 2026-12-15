@@ -21,8 +21,8 @@ no scheduling.
 - [x] no fabricated user feedback in initial file (all cards show 未处理);
 - [x] tests pass (feedback CLI + digest rendering) and `scripts/verify.sh`
   passes;
-- [ ] release v0.48.0 published and live page verified;
-- [ ] TAA backup recorded.
+- [x] release v0.48.0 published and live page verified;
+- [x] TAA backup recorded (`LoomSci_Formal_Backup_20261215T092648Z.zip`, SHA-256 `3710b59c71237e376982b467545173f7336a83302700cd5b8b14f0867ec99387`).
 
 ## Pause rule
 
