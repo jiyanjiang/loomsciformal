@@ -11,3 +11,4 @@ log.
 | 2026-12-14 | `RESEARCH_LIBRARY_TOP_DESIGN` | 0.1 | Initial top-level research-library design; R1/R2/R3 endpoint, layers, scope boundaries, human-readable minimum, status rules. |
 | 2026-12-14 | `FRONTIER_TAXONOMY` | 0.1 | Initial condensed-matter/magnetism categories and intake scoring. |
 | 2026-12-15 | `FRONTIER_REPRODUCTION_SOP` | 0.4.0 | Add batch triage cadence, 32GB compute-feasibility sub-gate, mandatory stage checkpoints, continuous recorded LLM review, reproduced-vs-source-reported separation, paper-error status, and human readability/navigation audit. |
+| 2026-12-15 | `FRONTIER_REPRODUCTION_SOP` | 0.4.1 | Align home knowledge-card layout: latest 6, newest first, two-column desktop / one-column narrow, archive link. |

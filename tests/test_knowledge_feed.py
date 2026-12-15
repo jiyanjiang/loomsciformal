@@ -32,7 +32,7 @@ class KnowledgeFeedRenderingTest(unittest.TestCase):
         self.assertIn("card-30", page2)
         self.assertNotIn("card-00", page2)
         self.assertIn('class="formal-feed-grid"', page1)
-        self.assertIn('class="formal-feed-list"', build_public.render_knowledge_feed_zh(cards))
+        self.assertIn('class="formal-feed-grid"', build_public.render_knowledge_feed_zh(cards))
 
     def test_home_feed_is_single_column_and_limited(self) -> None:
         import build_public
@@ -49,7 +49,7 @@ class KnowledgeFeedRenderingTest(unittest.TestCase):
             for index in range(11)
         ]
         rendered = build_public.render_knowledge_feed_zh(cards)
-        self.assertEqual(rendered.count('class="formal-feed-item"'), 5)
+        self.assertEqual(rendered.count('class="formal-feed-item"'), 6)
         self.assertIn('/formal/zh/knowledge-cards/', rendered)
 
 

@@ -33,9 +33,9 @@ ZH_PART = ZH / "part-1"
 BOOK = ROOT / "content" / "en" / "book"
 CSS_SOURCE = ROOT / "site" / "formal.css"
 
-SITE_VERSION = "v0.43.0"
+SITE_VERSION = "v0.44.0"
 KNOWLEDGE_CARDS_PER_PAGE = 30
-HOME_KNOWLEDGE_FEED_LIMIT = 5
+HOME_KNOWLEDGE_FEED_LIMIT = 6
 RELEASE_BASE = f"https://github.com/jiyanjiang/loomsciformal/releases/download/{SITE_VERSION}"
 MAIN_CSS = "https://www.loomsci.com/assets/css/main.css?v=20261211-formal-1"
 AXIOMS = ("propext", "Classical.choice", "Quot.sound")
@@ -2773,8 +2773,8 @@ def render_knowledge_feed_zh(
     return """
   <section class="formal-section" id="knowledge-feed">
     <div class="formal-section-head"><h2>知识卡信息流</h2><span>按入库时间倒序 · 与教材式目录互补</span></div>
-    <p class="formal-small">这里展示最新进入知识库的标准知识卡；它们按 <code>entered_at</code> 倒序排列，单列阅读，便于真实读者看到最近补充了什么。教材式目录仍按章节和前置关系组织同一批知识。</p>
-    <div class="formal-feed-list">%s</div>
+    <p class="formal-small">这里展示最新 6 张进入知识库的标准知识卡；它们按 <code>entered_at</code> 倒序排列，最新在最上面，宽屏双列、窄屏自动单列，便于真实读者看到最近补充了什么。教材式目录仍按章节和前置关系组织同一批知识。</p>
+    <div class="formal-feed-grid">%s</div>
     %s
   </section>""" % (items, more)
 

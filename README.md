@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **UI + governance — two-column archive, readability, and governance v0.4.0, v0.43.0**, notation `v0.1.3`.
+Current release node: **UI — two-column home feed (latest 6), two-column archive, daily triage design, v0.44.0**, notation `v0.1.3`.
 The formal M2b.1 node remains v0.21.1. Three target numerical sources are
 reviewed by Agent Alice; mechanisms and other source cards remain pending. The
 public site is C1-only with an English project portal. The full English human
@@ -12,7 +12,7 @@ edition remains future work.
 - English is the canonical content language.
 - The Chinese human edition is built under `/formal/zh/`.
 - The C1 Chinese teaching layers are built at `/formal/zh/part-1/`, `/formal/zh/part-2/`, and `/formal/zh/part-3/`.
-- Standard knowledge cards live in `library/knowledge_cards/`; the Chinese home page shows the latest 5 in a single-column reverse-chronological feed, and `/formal/zh/knowledge-cards/` provides a paginated archive at 30 cards per page.
+- Standard knowledge cards live in `library/knowledge_cards/`; the Chinese home page shows the latest 6 in a two-column reverse-chronological feed (one column on narrow screens), and `/formal/zh/knowledge-cards/` provides a paginated archive at 30 cards per page.
 - R3a is explicitly a partial reproduction: exact sector counts and closed-form BDI gap reproduced; the paper's observed quasienergy gap is not independently resolved.
 - The English E1 Part I source artifact is frozen, but it is not published as a public route in this phase.
 - Lean 4.12.0 and Mathlib `v4.12.0` are installed locally.
@@ -540,11 +540,11 @@ The C1 implementation is live at `/formal/zh/part-1/`, `/formal/zh/part-2/`, and
 Research-library design and SOP:
 
 - `docs/design/README.md`
-- `docs/design/RESEARCH_LIBRARY_TOP_DESIGN_v0.4.0.md`
+- `docs/design/RESEARCH_LIBRARY_TOP_DESIGN_v0.4.1.md`
 - `docs/design/FRONTIER_TAXONOMY_v0.1.0.md`
 - `docs/notation/README.md`
 - `docs/notation/CANONICAL_NOTATION_v0.1.0.md`
-- `docs/sop/FRONTIER_REPRODUCTION_SOP_v0.4.0.md`
+- `docs/sop/FRONTIER_REPRODUCTION_SOP_v0.4.1.md`
 - `docs/sop/CHANGELOG.md`
 
 Supporting documents:
