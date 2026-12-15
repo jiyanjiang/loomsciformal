@@ -118,6 +118,25 @@
     },
     {
       "claim_ids": [
+        "claim-spin1-kitaev-zero-mode-count"
+      ],
+      "comparison": {
+        "kind": "paper_figure",
+        "metric": "max_abs_count_error",
+        "notes": "Exact integer enumeration of all 2^L bond-charge sectors using the 3x3 transfer matrices T(+/-) and chiral parity D=diag(1,1,-1). Also check sector dimensions sum to 3^L and max |Delta_w|=2.",
+        "tolerance": 0
+      },
+      "reproduction_id": "rep-spin1-kitaev-zero-mode-count",
+      "run_refs": [
+        "spin1-kitaev-fa277046cfdf"
+      ],
+      "source_refs": [
+        "sharma-2026-spin1-kitaev"
+      ],
+      "status": "quantitative"
+    },
+    {
+      "claim_ids": [
         "claim-ssh-chain-spectrum"
       ],
       "comparison": {

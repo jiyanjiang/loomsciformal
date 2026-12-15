@@ -3,7 +3,7 @@
 LoomSci Formal: a bilingual, machine-readable textbook for formal condensed
 matter and magnetism.
 
-Current release node: **R3a — driven PXP Floquet sector counts and BDI gap (partial), v0.40.0**, notation `v0.1.3`.
+Current release node: **R4a-1 — spin-1 Kitaev chain chiral-index zero-mode count, v0.41.0**, notation `v0.1.3`.
 The formal M2b.1 node remains v0.21.1. Three target numerical sources are
 reviewed by Agent Alice; mechanisms and other source cards remain pending. The
 public site is C1-only with an English project portal. The full English human

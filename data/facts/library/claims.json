@@ -433,6 +433,72 @@
       }
     },
     {
+      "claim_id": "claim-spin1-kitaev-zero-mode-count",
+      "feedback_id": "claim-spin1-kitaev-zero-mode-count",
+      "formal_refs": {
+        "lean_declarations": [],
+        "theorem_ids": []
+      },
+      "limitations": [
+        "R4a-1 bounded checkpoint covers the exact transfer-matrix chiral-index count only",
+        "no weak-disorder sparse exact diagonalization saturation check; no residual spatial-symmetry resolution",
+        "no scars/FSA dynamics, no entanglement/operator-state construction, no full 25-page survey",
+        "exact finite combinatorial check; no thermodynamic-limit proof or physical confirmation",
+        "target source reviewed by Agent Alice; exact integer agreement is not a Lean proof"
+      ],
+      "model_id": "spin1-kitaev-zero-mode-count",
+      "observable": "total chiral index N_L = sum over bond-charge sectors of |Tr product of transfer matrices with chiral-parity insertions|",
+      "page_slug": "spin1-kitaev-zero-mode-count",
+      "regime": "periodic even spin-1 Kitaev chain; L=4..16; transfer-matrix enumeration; clean bond-charge sectors",
+      "reproduction_refs": [
+        "rep-spin1-kitaev-zero-mode-count"
+      ],
+      "result_columns": [
+        {
+          "format": "number",
+          "key": "L",
+          "label": "L"
+        },
+        {
+          "format": "number",
+          "key": "total_chiral_index",
+          "label": "N_L"
+        },
+        {
+          "format": "number",
+          "key": "jacobsthal_target",
+          "label": "Jacobsthal"
+        },
+        {
+          "format": "number",
+          "key": "abs_error",
+          "label": "abs error"
+        },
+        {
+          "format": "number",
+          "key": "max_abs_delta",
+          "label": "max |Delta_w|"
+        }
+      ],
+      "run_refs": [
+        "spin1-kitaev-fa277046cfdf"
+      ],
+      "source_refs": [
+        "sharma-2026-spin1-kitaev"
+      ],
+      "status_axes": {
+        "evidence_status": "open",
+        "formal_status": "unstated",
+        "numerical_status": "passed",
+        "reproduction_status": "quantitative",
+        "source_review_status": "reviewed"
+      },
+      "views": {
+        "en": "/formal/data/en/library/claims/claim-spin1-kitaev-zero-mode-count.json",
+        "zh": "/formal/zh/numerics/spin1-kitaev-zero-mode-count/"
+      }
+    },
+    {
       "claim_id": "claim-ssh-chain-spectrum",
       "feedback_id": "claim-ssh-chain-spectrum",
       "formal_refs": {

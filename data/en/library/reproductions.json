@@ -187,6 +187,33 @@
     },
     {
       "claim_ids": [
+        "claim-spin1-kitaev-zero-mode-count"
+      ],
+      "comparison": {
+        "kind": "paper_figure",
+        "metric": "max_abs_count_error",
+        "notes": "Exact integer enumeration of all 2^L bond-charge sectors using the 3x3 transfer matrices T(+/-) and chiral parity D=diag(1,1,-1). Also check sector dimensions sum to 3^L and max |Delta_w|=2.",
+        "tolerance": 0
+      },
+      "limitations": [
+        "bounded R4a-1 target: transfer-matrix chiral-index count only",
+        "no weak-disorder ED saturation check, scars/FSA dynamics, or residual-symmetry resolution",
+        "exact finite combinatorial check; not a thermodynamic-limit proof or physical confirmation"
+      ],
+      "reproduction_id": "rep-spin1-kitaev-zero-mode-count",
+      "run_refs": [
+        "spin1-kitaev-fa277046cfdf"
+      ],
+      "schema": "loomsci.numerical.reproduction.v1",
+      "source_refs": [
+        "sharma-2026-spin1-kitaev"
+      ],
+      "status": "quantitative",
+      "target": "arXiv:2611.25051v1 Eq. (4)-(20), Sec. III, Fig. 2/3: sum over all bond-charge sectors of |Delta_w| equals Jacobsthal J_{L+1}=(2^(L+1)+1)/3 for even L=4..16.",
+      "title": "Spin-1 Kitaev chain chiral-index zero-mode count"
+    },
+    {
+      "claim_ids": [
         "claim-ssh-chain-spectrum"
       ],
       "comparison": {

@@ -26,6 +26,7 @@ TARGET_SOURCES_BY_CLAIM = {
     "claim-inhomogeneous-ssh-zero-mode-scaling": {"parez-2026-inhomogeneous-ssh"},
     "claim-dice-magnon-chern-numbers": {"li-2026-dice-magnon"},
     "claim-pxp-floquet-chiral-imbalance": {"roy-2026-floquet"},
+    "claim-spin1-kitaev-zero-mode-count": {"sharma-2026-spin1-kitaev"},
 }
 
 

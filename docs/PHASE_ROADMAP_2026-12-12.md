@@ -6,7 +6,7 @@ This roadmap fixes the current stopping point and separates the completed
 finite-chain milestones from future work. The architecture itself remains frozen
 by `FORMAL_FRAMEWORK_SPEC_v1.0_20261211.md`.
 
-Current release node: **R3a — driven PXP Floquet sector counts and BDI gap (partial), v0.40.0**, notation `v0.1.3`.
+Current release node: **R4a-1 — spin-1 Kitaev chain chiral-index zero-mode count, v0.41.0**, notation `v0.1.3`.
 The formal M2b.1 node remains v0.21.1; M1 remains a frozen historical baseline.
 
 ## Milestone M1 — finite non-interacting SSH chain (baseline, frozen)
@@ -319,7 +319,7 @@ target sources; mechanisms remain pending.
   `evidence_status: open`, `formal_status: unstated`; final gate `footnote`;
 - new C1 numeric page at `/formal/zh/numerics/dice-magnon-chern-numbers/`.
 
-### R3a — arXiv:2611.37172 driven-PXP Floquet partial reproduction (current node, v0.40.0)
+### R3a — arXiv:2611.37172 driven-PXP Floquet partial reproduction (v0.40.0)
 
 - K1 standard cards created (`floquet-unitary-quasienergy`,
   `pxp-constrained-hilbert-space`, `bdi-chiral-symmetry-spectral-pairing`,
@@ -338,6 +338,23 @@ target sources; mechanisms remain pending.
 - Agent Alice source review passed; claim `source_review_status: reviewed`,
   `reproduction_status: partial`, `evidence_status: open`, `formal_status: unstated`;
 - new C1 numeric page at `/formal/zh/numerics/pxp-floquet-chiral-imbalance/`.
+
+### R4a-1 — arXiv:2611.25051 spin-1 Kitaev chiral-index count (current node, v0.41.0)
+
+- K2 cards created (`spin-one-kitaev-chain`,
+  `bond-charge-sector-decomposition`, `chiral-zero-mode-counting`,
+  `quantum-many-body-scars-fsa`) and post-card gate moved to `footnote`
+  candidate;
+- `numerics/spin1_kitaev/` exact transfer-matrix enumeration for L=4..16
+  reproduces `sum_w |Delta_w|=(2^(L+1)+1)/3=J_{L+1}`, sector dimensions sum to
+  `3^L`, and `max |Delta_w|=2`;
+- run `spin1-kitaev-fa277046cfdf`; source card `sharma-2026-spin1-kitaev`;
+  claim `claim-spin1-kitaev-zero-mode-count`; reproduction
+  `rep-spin1-kitaev-zero-mode-count`;
+- Agent Alice source review passed; `reproduction_status: quantitative`,
+  `evidence_status: open`;
+- bounded checkpoint stops before scars/FSA and weak-disorder ED saturation;
+- new C1 numeric page at `/formal/zh/numerics/spin1-kitaev-zero-mode-count/`.
 
 ### P0 — database-first fact layer (started, not cut over)
 

@@ -27,6 +27,9 @@ Current records:
   target: no evidence of paper error; value remains locally unverified.
 - `R4_CANDIDATE_REFRESH_GATE_2026-12-15.md` — refreshed local arXiv parquet
   screening under the 32GB gate; selects `2611.25051` for K2 cards then R4a.
+- `R4A_2611.25051_ZERO_MODE_COUNT_2026-12-15.md` — R4a-1 bounded
+  checkpoint: exact transfer-matrix chiral-index/Jacobsthal count for L=4..16;
+  scars/FSA deferred.
 
 Rules:
 

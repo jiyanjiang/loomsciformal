@@ -144,6 +144,39 @@
       "year": 2026
     },
     {
+      "abstract": "The authors study the spin-1 Kitaev chain in a local Cartesian basis, showing that it hosts an exponentially large number of exact zero modes protected by chiral symmetry. For even periodic chains the chiral-index lower bound is the Jacobsthal number (2^(L+1)+1)/3, and an analytic family of 2^(L/2) antipodally correlated zero modes is constructed. They also identify PXP-like quantum many-body scars in several bond-charge sectors and analyze them via the forward-scattering approximation.",
+      "authors": [
+        "Ayush Sharma",
+        "Jay Pandey"
+      ],
+      "identifiers": {
+        "arxiv_id": "2611.25051"
+      },
+      "license": "arXiv preprint; source card only, full text not redistributed",
+      "notes": "arXiv:2611.25051. R4a-1 bounded checkpoint reproduces the transfer-matrix chiral-index count; full scar/FSA dynamics is not claimed.",
+      "review_report": "reports/source_review/sharma-2026-spin1-kitaev/2026-12-15-agent-review.md",
+      "review_report_sha256": "ca52d5119800bf6693ee6f849576ea180c9615b4c2b4cd356929b21c5eacfbaf",
+      "review_scope": "target",
+      "review_status": "reviewed",
+      "reviewed_at": "2026-12-15T00:00:00Z",
+      "reviewer_id": "Alice",
+      "reviewer_runtime": "DeepSeek V4.1 Flash 1017",
+      "reviewer_type": "agent",
+      "schema": "loomsci.source.v1",
+      "source_id": "sharma-2026-spin1-kitaev",
+      "source_type": "paper",
+      "technical_audit": {
+        "date": "2026-12-15",
+        "notes": "PDF Eq. (1)-(20), Fig. 2/3, Sec. III transfer-matrix formalism checked. R4a-1 run enumerates all 2^L bond-charge sectors for L=4..16 and reproduces N_L=(2^(L+1)+1)/3 exactly, with sector dimensions summing to 3^L and max |Delta_w|=2.",
+        "reviewer": "technical audit, not human sign-off",
+        "status": "passed",
+        "target": "Eq. (4)-(20), Sec. III, Fig. 2/3; exact chiral-index count"
+      },
+      "title": "Quantum many-body scars and zero modes in the spin-1 Kitaev chain",
+      "url": "https://arxiv.org/abs/2611.25051",
+      "year": 2026
+    },
+    {
       "abstract": "The Lieb-Schupp inequality is the inequality between ground state en- ergies\nof certain antiferromagnetic Heisenberg spin systems. In our paper, the\nnumerical value of energy difference given by Lieb-Schupp inequality has been\ntested for spin systems in various geometries: chains, ladders and\nquasi-two-dimensional lattices. It turned out that this energy difference was\nstrongly dependent on the class of the system. The relation between this\ndifference and a fall-off of a correlation function has been empirically found\nand formulated as a conjecture.",
       "authors": [
         "Jacek Wojtkiewicz",

@@ -1,0 +1,22 @@
+{
+  "claim_id": "claim-spin1-kitaev-zero-mode-count",
+  "title": "Spin-1 Kitaev 链零模手征指标等于 Jacobsthal 数",
+  "statement": "对周期偶数长 spin-1 Kitaev 链（交替 $x/y$ 键交换，$J_x=J_y$），精确枚举所有 $2^L$ 个键电荷扇区，在 $L=4,6,8,10,12,14,16$ 时总手征指标 $N_L=\\sum_w|\\Delta_w|$ 等于 $(2^{L+1}+1)/3=J_{L+1}$；扇区维度之和等于 $3^L$，且每个扇区 $|\\Delta_w|\\le2$。手征子空间秩界因此给出 $N_L$ 个精确零模（尚未分辨残余空间对称性）。",
+  "observable": "总手征指标 $N_L=\\sum_w|\\Delta_w|$，由转移矩阵与手征奇偶插入的乘积迹计算",
+  "limitations": [
+    "R4a-1 阶段检查点只覆盖精确转移矩阵手征指标计数。",
+    "不包含弱无序稀疏精确对角化饱和检验、残余空间对称性分辨、反足配对零模解析构造、scar/FSA 动力学或整篇论文的综述性结果。",
+    "这是有限组合精确检查，不声称热力学极限定理或物理确认。",
+    "目标来源由 Agent Alice 审阅；精确整数一致不是 Lean 证明。"
+  ],
+  "reproduction_title": "Spin-1 Kitaev 链手征指标零模计数",
+  "reproduction_target": "arXiv:2611.25051v1 式 (4)-(20)、Sec. III、Fig. 2/3：对偶长 $L=4..16$ 枚举所有键电荷扇区，验证 $\\sum_w|\\Delta_w|=(2^{L+1}+1)/3$。",
+  "reproduction_limitations": [
+    "仅覆盖精确转移矩阵手征指标计数",
+    "不包括弱无序 ED 饱和、scar/FSA 动力学或残余对称性分辨",
+    "有限组合检查，不是热力学极限证明或物理确认"
+  ],
+  "labels": {
+    "status": "状态轴","claim": "主张","model": "模型","method": "方法与运行","results": "数值结果","validation": "验证","reproduction": "复现","outputs": "输出","limitations": "限制","formal_links": "形式化链接","what_not": "本页不声称什么","entrypoint": "复现入口","agent": "agent JSON","english": "英文 canonical 页"
+  }
+}

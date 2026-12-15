@@ -133,6 +133,17 @@
       "title": "Magnetic Domains: The Analysis of Magnetic Microstructures",
       "year": 1998
     },
+    "kitaev-2006-anyons": {
+      "authors": [
+        "A. Kitaev"
+      ],
+      "journal": "Annals of Physics",
+      "locator": "Kitaev spin interactions and bond algebra",
+      "pages": "2-111",
+      "title": "Anyons in an exactly solved model and beyond",
+      "volume": "321",
+      "year": 2006
+    },
     "mehta-2004-random-matrix": {
       "authors": [
         "M. L. Mehta"
@@ -196,6 +207,21 @@
       "title": "Solitons in Polyacetylene",
       "volume": "42",
       "year": 1979
+    },
+    "turner-2018-weak-ergodicity": {
+      "authors": [
+        "C. J. Turner",
+        "A. A. Michailidis",
+        "D. A. Abanin",
+        "M. Serbyn",
+        "Z. Papić"
+      ],
+      "journal": "Nature Physics",
+      "locator": "quantum many-body scars and forward-scattering approximation",
+      "pages": "745-749",
+      "title": "Weak ergodicity breaking from quantum many-body scars",
+      "volume": "14",
+      "year": 2018
     },
     "white-1992-dmrg": {
       "authors": [

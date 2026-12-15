@@ -1,0 +1,22 @@
+{
+  "schema": "loomsci.numerical.model.v1",
+  "model_id": "spin1-kitaev-zero-mode-count",
+  "title": "Spin-1 Kitaev chain bond-charge chiral index",
+  "system_type": "quantum_lattice",
+  "degrees_of_freedom": "periodic even-length spin-1 chain with 3^L local basis states; bond-charge sectors labeled by w in {+1,-1}^L",
+  "boundary_conditions": "periodic ring, even L",
+  "regime": "homogeneous couplings Jx=Jy; clean periodic chain; even L=4,6,8,10,12,14,16; transfer-matrix enumeration over all 2^L bond sectors",
+  "parameters": [
+    {"description": "number of spin-1 sites (even)", "kind": "integer", "name": "L", "symbol": "N", "unit": "1"},
+    {"description": "Kitaev x-bond exchange coupling", "kind": "real", "name": "Jx", "symbol": "J", "unit": "energy"},
+    {"description": "Kitaev y-bond exchange coupling", "kind": "real", "name": "Jy", "symbol": "J", "unit": "energy"}
+  ],
+  "approximations": [
+    "clean periodic chain with homogeneous couplings Jx=Jy (coupled strengths cancel in the chiral-index count)",
+    "transfer-matrix chiral-index count before residual spatial-symmetry resolution",
+    "no weak-disorder saturation or scar/FSA dynamics in this bounded checkpoint"
+  ],
+  "formal_refs": [],
+  "source_refs": ["sharma-2026-spin1-kitaev"],
+  "notes": "R4a-1 bounded target: exact transfer-matrix enumeration of all bond-charge sectors and Jacobsthal zero-mode lower bound."
+}

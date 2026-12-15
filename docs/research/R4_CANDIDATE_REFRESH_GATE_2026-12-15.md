@@ -1,7 +1,7 @@
 # R4 candidate refresh and gate selection — 2026-12-15
 
 Date: 2026-12-15
-Status: K2 completed; post-card gate is `footnote` candidate; R4a checkpoint 1 defined and started.
+Status: K2 completed; post-card gate `footnote` candidate; R4a-1 checkpoint completed.
 
 ## 1. Refresh source and screening
 

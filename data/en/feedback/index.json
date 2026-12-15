@@ -95,6 +95,21 @@
         "zh": "/formal/zh/numerics/pxp-floquet-chiral-imbalance/"
       }
     },
+    "claim-spin1-kitaev-zero-mode-count": {
+      "claim_id": "claim-spin1-kitaev-zero-mode-count",
+      "feedback_id": "claim-spin1-kitaev-zero-mode-count",
+      "issue_title_prefix": "[Formal]",
+      "model_id": "spin1-kitaev-zero-mode-count",
+      "run_ids": [
+        "spin1-kitaev-fa277046cfdf"
+      ],
+      "title": "Spin-1 Kitaev chain zero-mode chiral index equals Jacobsthal number",
+      "type": "numerical_claim",
+      "urls": {
+        "en": "/formal/data/en/library/claims/claim-spin1-kitaev-zero-mode-count.json",
+        "zh": "/formal/zh/numerics/spin1-kitaev-zero-mode-count/"
+      }
+    },
     "claim-ssh-chain-spectrum": {
       "claim_id": "claim-ssh-chain-spectrum",
       "feedback_id": "claim-ssh-chain-spectrum",
