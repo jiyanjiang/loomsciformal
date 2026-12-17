@@ -16,6 +16,7 @@ import argparse
 import glob
 import hashlib
 import json
+import os
 import re
 import sys
 from datetime import date, datetime, timezone
@@ -27,7 +28,7 @@ TRIAGE = ROOT / "library" / "triage"
 BATCHES = TRIAGE / "batches"
 CARDS = TRIAGE / "cards"
 DIGESTS = ROOT / "docs" / "research" / "triage"
-DEFAULT_CORPUS = Path("/Users/jiyanjiang/Downloads/arxiv_delta")
+DEFAULT_CORPUS = Path(os.environ.get("TRIAGE_CORPUS", "/Users/jiyanjiang/Loom_Projects/loomsciformal_data/arxiv_delta"))
 
 CATEGORIES = (
     "cond-mat.str-el",
@@ -179,7 +180,7 @@ def fetch_rows(corpus: Path, since: str, seen: set[str], limit: int) -> tuple[li
     try:
         import duckdb
     except ImportError as exc:
-        raise SystemExit("duckdb is required for daily triage; run with a Python environment that has duckdb (e.g. sci365/.venv)") from exc
+        raise SystemExit("duckdb is required for daily triage; run with a Python environment that has duckdb (e.g. loomsciformal_data/.venv)") from exc
     files = sorted(glob.glob(str(corpus / "dt=*" / "part-0000.parquet")))
     if not files:
         raise SystemExit(f"no parquet shards found under {corpus}")

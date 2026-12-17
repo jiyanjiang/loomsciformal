@@ -11,18 +11,19 @@ plist: ~/Library/LaunchAgents/com.loomsci.daily-triage.plist
 repo template: ops/launchd/com.loomsci.daily-triage.plist
 schedule: daily 00:30 local time
 wrapper: scripts/run_daily_triage.sh
-python: /Users/jiyanjiang/Downloads/sci365/.venv/bin/python (via env override SCI365_PYTHON)
+python: /Users/jiyanjiang/Loom_Projects/loomsciformal_data/.venv/bin/python (via env override TRIAGE_PYTHON / SCI365_PYTHON)
 ```
 
 ## Manual trigger / dry-run
 
 ```bash
-cd /Users/jiyanjiang/Downloads/Loom_Projects/loomsciformal
+cd /Users/jiyanjiang/Loom_Projects/loomsciformal
 TRIAGE_DRY_RUN=1 scripts/run_daily_triage.sh   # selection only, no files written
 scripts/run_daily_triage.sh                    # real daily batch for today
 ```
 
-Optional env overrides: `TRIAGE_LIMIT` (3-5), `TRIAGE_DATE` (YYYY-MM-DD).
+Optional env overrides: `TRIAGE_LIMIT` (3-5), `TRIAGE_DATE` (YYYY-MM-DD), `TRIAGE_CORPUS`
+(default `/Users/jiyanjiang/Loom_Projects/loomsciformal_data/arxiv_delta`).
 
 ## Logs and state
 
@@ -53,3 +54,19 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.loomsci.daily-triage
   missing overlay falls back to `中文译文待补`;
 - feedback remains local CLI `scripts/triage_feedback.py`;
 - public C1 pages must not show personal hardware details (`本地可行性` only).
+
+## Path migration (2026-12-17)
+
+The launchd agent previously failed with `Operation not permitted` because macOS
+TCC blocked launchd-spawned `/bin/zsh` and `/bin/bash` from reading files under
+`~/Downloads`. The runtime was migrated out of the protected folder:
+
+```text
+repo:     /Users/jiyanjiang/Loom_Projects/loomsciformal
+python:   /Users/jiyanjiang/Loom_Projects/loomsciformal_data/.venv/bin/python
+corpus:   /Users/jiyanjiang/Loom_Projects/loomsciformal_data/arxiv_delta
+backups:  /Users/jiyanjiang/Loom_Projects/loomsciformal_backups
+```
+
+The installed plist `~/Library/LaunchAgents/com.loomsci.daily-triage.plist`
+points to the new path; reload it with bootout/bootstrap after any path change.

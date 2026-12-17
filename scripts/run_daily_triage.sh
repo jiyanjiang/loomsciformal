@@ -1,12 +1,12 @@
 #!/bin/bash
 set -uo pipefail
-ROOT="/Users/jiyanjiang/Downloads/Loom_Projects/loomsciformal"
+ROOT="/Users/jiyanjiang/Loom_Projects/loomsciformal"
 LOG_DIR="$ROOT/var/logs"
 LOCK_DIR="$ROOT/var/locks/daily_triage.lockdir"
 mkdir -p "$LOG_DIR" "$ROOT/var/locks"
 LOG_FILE="$LOG_DIR/daily_triage.log"
 STATE_FILE="$LOG_DIR/last_run.json"
-PY="${SCI365_PYTHON:-/Users/jiyanjiang/Downloads/sci365/.venv/bin/python}"
+PY="${TRIAGE_PYTHON:-${SCI365_PYTHON:-/Users/jiyanjiang/Loom_Projects/loomsciformal_data/.venv/bin/python}}"
 if [ ! -x "$PY" ]; then
   PY="$(command -v python3)"
 fi

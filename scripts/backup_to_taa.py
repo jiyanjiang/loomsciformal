@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TAA = Path(
-    "/Users/jiyanjiang/Downloads/share/web_backend/reading/reports/taa_backup"
+    "/Users/jiyanjiang/Loom_Projects/loomsciformal_backups"
 )
 SNAPSHOTS = ROOT / "db" / "snapshots"
 BACKUPS = ROOT / "var" / "backups"

@@ -1,7 +1,7 @@
 # LoomSci Formal — TAA backup SOP v1.0
 
 Date: 2026-12-14
-Destination: `/Users/jiyanjiang/Downloads/share/web_backend/reading/reports/taa_backup`
+Destination: `/Users/jiyanjiang/Loom_Projects/loomsciformal_backups` (migrated 2026-12-17; previously `reading/reports/taa_backup`)
 
 ## 1. What is backed up
 
@@ -30,7 +30,7 @@ The live SQLite database is not served publicly and is not committed to git.
 ## 3. Procedure
 
 ```bash
-cd /Users/jiyanjiang/Downloads/Loom_Projects/loomsciformal
+cd /Users/jiyanjiang/Loom_Projects/loomsciformal
 
 python3 scripts/fact_db.py validate
 python3 scripts/fact_db.py snapshot
@@ -41,8 +41,8 @@ python3 scripts/backup_to_taa.py
 The script writes:
 
 ```text
-reports/taa_backup/LoomSci_Formal_Backup_<UTC timestamp>.zip
-reports/taa_backup/LoomSci_Formal_Backup_<UTC timestamp>.zip.sha256
+/Users/jiyanjiang/Loom_Projects/loomsciformal_backups/LoomSci_Formal_Backup_<UTC timestamp>.zip
+/Users/jiyanjiang/Loom_Projects/loomsciformal_backups/LoomSci_Formal_Backup_<UTC timestamp>.zip.sha256
 ```
 
 ## 4. Verification
