@@ -1,0 +1,47 @@
+{
+  "abstract_excerpt": "Exact nonperturbative solutions to matrix models and string theories are obtained in closed-form via a discrete-Fourier/Zak-transform representation of their partition-function resurgent-transseries. Examples include all hermitian one-matrix models (paired with their topological string duals) alongside all their multicritical and minimal-string double-scaling limits. The resulting structure is resonant, necessarily including both eigenvalues (D-branes) and anti-eigenvalues (negative-tension-branes).",
+  "arxiv_id": "2611.23366",
+  "authors": [],
+  "batch_id": "triage-2026-12-17-01",
+  "categories": "hep-th cond-mat.stat-mech math-ph math.MP nlin.SI",
+  "compute_feasibility_32gb": "high",
+  "confidence": "low",
+  "datestamp": "2026-11-19",
+  "deep_read_status": "pending",
+  "gate_recommendation": "footnote",
+  "key_target_or_equation_figure": "pending deep read",
+  "keyword_hits": {
+    "analytic": {
+      "analytic": 3,
+      "analytical": 3,
+      "closed-form": 5,
+      "exact": 2,
+      "exact solution": 5,
+      "exact solutions": 5,
+      "scaling": 3,
+      "topological": 1
+    },
+    "dmrg": {},
+    "domain_penalty": -4,
+    "heavy": {},
+    "lean": {},
+    "title": {
+      "exact": 3
+    }
+  },
+  "main_claim": "Exact nonperturbative solutions to matrix models and string theories are obtained in closed-form via a discrete-Fourier/Zak-transform representation of their partition-function resurgent-transseries. Examples include all hermitian one-matrix models (paired with their topological string duals) alongside all their multicritical and minimal-string double-scaling limits.",
+  "missing_standard_cards": [],
+  "model_or_method": "metadata/abstract-only triage; deep read pending",
+  "notes": "D0 metadata/abstract-only triage. PDF fetch and LLM deep reading are separate follow-up steps.",
+  "one_sentence_problem": "Exact nonperturbative solutions to matrix models and string theories are obtained in closed-form via a discrete-Fourier/Zak-transform representation of their partition-function resurgent-transseries.",
+  "pdf_status": "not_fetched",
+  "recommended_lane": "analytic",
+  "reviewer_id": "daily-triage-heuristic",
+  "reviewer_runtime": "D0-heuristic-v0.1",
+  "reviewer_type": "agent",
+  "schema": "loomsci.triage.card.v1",
+  "score": 26,
+  "submission_date": "2026-11-17",
+  "title": "Exact Solutions to Matrix Models and String Theories: The Global Construction",
+  "triage_id": "triage-2026-12-17-01-2611.23366"
+}

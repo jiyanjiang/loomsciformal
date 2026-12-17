@@ -1,0 +1,48 @@
+{
+  "abstract_excerpt": "We compute the second Chern number of a four-dimensional lattice Chern insulator in a manifestly quantized manner using the higher three-form Berry curvature of a family of one-dimensional ground states represented by infinite matrix product states (iMPS). We calculate the topological phase diagram of the associated Dixmier--Douady--Kapustin--Spodyneiko (DDKS) number as a function of the model's mass term, and show that it is exactly congruent to the phase diagram in terms of the second Chern number, the analytic expression of which is known for this particular model. This agreement demonstrates that higher Berry curvature can be used to compute second Chern numbers in a manifestly quantize…",
+  "arxiv_id": "2606.26096",
+  "authors": [],
+  "batch_id": "triage-2026-12-17-01",
+  "categories": "cond-mat.str-el quant-ph",
+  "compute_feasibility_32gb": "high",
+  "confidence": "low",
+  "datestamp": "2026-12-04",
+  "deep_read_status": "pending",
+  "gate_recommendation": "footnote",
+  "key_target_or_equation_figure": "pending deep read",
+  "keyword_hits": {
+    "analytic": {
+      "analytic": 3,
+      "berry": 3,
+      "chern": 3,
+      "exact": 2,
+      "ising": 2,
+      "topological": 1
+    },
+    "dmrg": {
+      "matrix product state": 4,
+      "matrix product states": 4,
+      "mps": 4
+    },
+    "heavy": {},
+    "lean": {},
+    "title": {
+      "chern": 2
+    }
+  },
+  "main_claim": "We compute the second Chern number of a four-dimensional lattice Chern insulator in a manifestly quantized manner using the higher three-form Berry curvature of a family of one-dimensional ground states represented by infinite matrix product states (iMPS). We calculate the topological phase diagram of the associated Dixmier--Douady--Kapustin--Spodyneiko (DDKS) number as a function of the model's mass term, and show that it is exactly congruent to the phase diagram in terms of the second Chern number, the analytic…",
+  "missing_standard_cards": [],
+  "model_or_method": "metadata/abstract-only triage; deep read pending",
+  "notes": "D0 metadata/abstract-only triage. PDF fetch and LLM deep reading are separate follow-up steps.",
+  "one_sentence_problem": "We compute the second Chern number of a four-dimensional lattice Chern insulator in a manifestly quantized manner using the higher three-form Berry curvature of a family of one-dimensional ground states represented by infinite matrix product states (iMPS).",
+  "pdf_status": "not_fetched",
+  "recommended_lane": "analytic",
+  "reviewer_id": "daily-triage-heuristic",
+  "reviewer_runtime": "D0-heuristic-v0.1",
+  "reviewer_type": "agent",
+  "schema": "loomsci.triage.card.v1",
+  "score": 28,
+  "submission_date": "2026-12-02",
+  "title": "Higher Berry curvature, second Chern numbers and magnetoelectric coupling in crystalline insulators",
+  "triage_id": "triage-2026-12-17-01-2606.26096"
+}

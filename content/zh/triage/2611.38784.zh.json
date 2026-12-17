@@ -1,0 +1,12 @@
+{
+  "schema": "loomsci.triage.translation.v1",
+  "arxiv_id": "2611.38784",
+  "title_zh": "解析 Rouse 理论揭示环状结构如何塑造柔性聚合物的结构与动力学",
+  "one_sentence_problem_zh": "染色质中 cohesin 等形成的结构环会约束生物聚合物的构象与动力学；本文研究链上任意位置存在一个环时柔性聚合物的 Rouse 动力学。",
+  "main_claim_zh": "现有 Rouse 模型精确解只适用于对称结构，不能处理环位于链上任意位置的情形；作者给出含单个任意位置环的柔性聚合物的解析 Rouse 理论，从而揭示环结构如何改变聚合物的构象与动力学模式。",
+  "translator_type": "agent",
+  "translator_id": "DeepSeek V4.1 Flash",
+  "translator_runtime": "D1.1-translation-v0.1",
+  "translation_status": "agent-draft",
+  "translated_at": "2026-12-17"
+}

@@ -1,0 +1,268 @@
+{
+  "batch_id": "triage-2026-12-17-01",
+  "corpus_snapshot": {
+    "corpus": "/Users/jiyanjiang/Loom_Projects/loomsciformal_data/arxiv_delta",
+    "corpus_rows": 502118,
+    "eligible_rows_after_category_and_since": 6645,
+    "max_datestamp": "2026-12-11",
+    "max_submission_date": "2026-12-10",
+    "parquet_shards": 12,
+    "seen_excluded": 14,
+    "since": "2026-10-15"
+  },
+  "created_at": "2026-12-17T02:54:36.423602+00:00",
+  "items": [
+    {
+      "abstract_excerpt": "We compute the second Chern number of a four-dimensional lattice Chern insulator in a manifestly quantized manner using the higher three-form Berry curvature of a family of one-dimensional ground states represented by infinite matrix product states (iMPS). We calculate the topological phase diagram of the associated Dixmier--Douady--Kapustin--Spodyneiko (DDKS) number as a function of the model's mass term, and show that it is exactly congruent to the phase diagram in terms of the second Chern number, the analytic expression of which is known for this particular model. This agreement demonstrates that higher Berry curvature can be used to compute second Chern numbers in a manifestly quantize…",
+      "arxiv_id": "2606.26096",
+      "authors": [],
+      "batch_id": "triage-2026-12-17-01",
+      "categories": "cond-mat.str-el quant-ph",
+      "compute_feasibility_32gb": "high",
+      "confidence": "low",
+      "datestamp": "2026-12-04",
+      "deep_read_status": "pending",
+      "gate_recommendation": "footnote",
+      "key_target_or_equation_figure": "pending deep read",
+      "keyword_hits": {
+        "analytic": {
+          "analytic": 3,
+          "berry": 3,
+          "chern": 3,
+          "exact": 2,
+          "ising": 2,
+          "topological": 1
+        },
+        "dmrg": {
+          "matrix product state": 4,
+          "matrix product states": 4,
+          "mps": 4
+        },
+        "heavy": {},
+        "lean": {},
+        "title": {
+          "chern": 2
+        }
+      },
+      "main_claim": "We compute the second Chern number of a four-dimensional lattice Chern insulator in a manifestly quantized manner using the higher three-form Berry curvature of a family of one-dimensional ground states represented by infinite matrix product states (iMPS). We calculate the topological phase diagram of the associated Dixmier--Douady--Kapustin--Spodyneiko (DDKS) number as a function of the model's mass term, and show that it is exactly congruent to the phase diagram in terms of the second Chern number, the analytic…",
+      "missing_standard_cards": [],
+      "model_or_method": "metadata/abstract-only triage; deep read pending",
+      "notes": "D0 metadata/abstract-only triage. PDF fetch and LLM deep reading are separate follow-up steps.",
+      "one_sentence_problem": "We compute the second Chern number of a four-dimensional lattice Chern insulator in a manifestly quantized manner using the higher three-form Berry curvature of a family of one-dimensional ground states represented by infinite matrix product states (iMPS).",
+      "pdf_status": "not_fetched",
+      "recommended_lane": "analytic",
+      "reviewer_id": "daily-triage-heuristic",
+      "reviewer_runtime": "D0-heuristic-v0.1",
+      "reviewer_type": "agent",
+      "schema": "loomsci.triage.card.v1",
+      "score": 28,
+      "submission_date": "2026-12-02",
+      "title": "Higher Berry curvature, second Chern numbers and magnetoelectric coupling in crystalline insulators",
+      "triage_id": "triage-2026-12-17-01-2606.26096"
+    },
+    {
+      "abstract_excerpt": "Architectural loops, such as those formed by cohesin in chromatin, constrain the conformations and dynamics of biopolymers. The Rouse model of a flexible polymer is widely used to describe such dynamics, but exact solutions are available only for symmetric architectures and not for a loop at an arbitrary position along a chain. Here, we develop an analytical Rouse theory for a flexible polymer with a single loop of arbitrary size and position.",
+      "arxiv_id": "2611.38784",
+      "authors": [],
+      "batch_id": "triage-2026-12-17-01",
+      "categories": "cond-mat.soft cond-mat.stat-mech",
+      "compute_feasibility_32gb": "high",
+      "confidence": "low",
+      "datestamp": "2026-12-01",
+      "deep_read_status": "pending",
+      "gate_recommendation": "footnote",
+      "key_target_or_equation_figure": "pending deep read",
+      "keyword_hits": {
+        "analytic": {
+          "analytic": 3,
+          "analytical": 3,
+          "closed-form": 5,
+          "exact": 2,
+          "exact solution": 5,
+          "exact solutions": 5
+        },
+        "dmrg": {},
+        "heavy": {
+          "polymer": 6
+        },
+        "lean": {
+          "closed-form expression": 4
+        },
+        "title": {
+          "analytic": 3,
+          "analytical": 3
+        }
+      },
+      "main_claim": "Architectural loops, such as those formed by cohesin in chromatin, constrain the conformations and dynamics of biopolymers. The Rouse model of a flexible polymer is widely used to describe such dynamics, but exact solutions are available only for symmetric architectures and not for a loop at an arbitrary position along a chain.",
+      "missing_standard_cards": [],
+      "model_or_method": "metadata/abstract-only triage; deep read pending",
+      "notes": "D0 metadata/abstract-only triage. PDF fetch and LLM deep reading are separate follow-up steps.",
+      "one_sentence_problem": "Architectural loops, such as those formed by cohesin in chromatin, constrain the conformations and dynamics of biopolymers.",
+      "pdf_status": "not_fetched",
+      "recommended_lane": "analytic",
+      "reviewer_id": "daily-triage-heuristic",
+      "reviewer_runtime": "D0-heuristic-v0.1",
+      "reviewer_type": "agent",
+      "schema": "loomsci.triage.card.v1",
+      "score": 27,
+      "submission_date": "2026-11-28",
+      "title": "Analytical Rouse theory reveals how a loop shapes the structure and dynamics of a flexible polymer",
+      "triage_id": "triage-2026-12-17-01-2611.38784"
+    },
+    {
+      "abstract_excerpt": "Transport measurements on lithographically patterned graphene nanoribbons suggest that the gap depends primarily on ribbon width rather than on crystallographic edge orientation, in contrast to predictions of ideal tight-binding models. To address this, we develop a transfer-matrix approach, based on the theory of finite periodic systems, in which each carbon atom of the honeycomb lattice is represented by an individual $δ$-scatterer with interaction strength $γ^{}_δ$ and the nanoribbon is treated as a confined multichannel finite periodic system. We derive the unit-cell transfer matrix for both arm-chair and zig-zag edge configurations and obtain the transmission and channel-coupling coeff…",
+      "arxiv_id": "2610.32901",
+      "authors": [],
+      "batch_id": "triage-2026-12-17-01",
+      "categories": "cond-mat.mes-hall cond-mat.other",
+      "compute_feasibility_32gb": "high",
+      "confidence": "low",
+      "datestamp": "2026-10-26",
+      "deep_read_status": "pending",
+      "gate_recommendation": "footnote",
+      "key_target_or_equation_figure": "pending deep read",
+      "keyword_hits": {
+        "analytic": {
+          "analytic": 3,
+          "analytical": 3,
+          "closed form": 5,
+          "exact": 2,
+          "tight-binding": 4,
+          "transfer matrix": 5,
+          "transfer-matrix": 5
+        },
+        "dmrg": {},
+        "heavy": {},
+        "lean": {},
+        "title": {}
+      },
+      "main_claim": "Transport measurements on lithographically patterned graphene nanoribbons suggest that the gap depends primarily on ribbon width rather than on crystallographic edge orientation, in contrast to predictions of ideal tight-binding models. To address this, we develop a transfer-matrix approach, based on the theory of finite periodic systems, in which each carbon atom of the honeycomb lattice is represented by an individual $δ$-scatterer with interaction strength $γ^{}_δ$ and the nanoribbon is treated as a confined mu…",
+      "missing_standard_cards": [],
+      "model_or_method": "metadata/abstract-only triage; deep read pending",
+      "notes": "D0 metadata/abstract-only triage. PDF fetch and LLM deep reading are separate follow-up steps.",
+      "one_sentence_problem": "Transport measurements on lithographically patterned graphene nanoribbons suggest that the gap depends primarily on ribbon width rather than on crystallographic edge orientation, in contrast to predictions of ideal tight-binding models.",
+      "pdf_status": "not_fetched",
+      "recommended_lane": "analytic",
+      "reviewer_id": "daily-triage-heuristic",
+      "reviewer_runtime": "D0-heuristic-v0.1",
+      "reviewer_type": "agent",
+      "schema": "loomsci.triage.card.v1",
+      "score": 27,
+      "submission_date": "2026-10-23",
+      "title": "Configuration-Independent Low-Energy Gaps in Graphene Nanoribbons: A $δ$-Scatterer Transfer-Matrix Approach",
+      "triage_id": "triage-2026-12-17-01-2610.32901"
+    },
+    {
+      "abstract_excerpt": "We construct a two-dimensional 2-band tight-binding model with two-body interactions and without magnetic lattice translation, in which both the hopping and interaction are exponentially local (with Gaussian decay) in real space. The interaction is built from pair annihilation operators whose coefficients are hopping amplitudes divided by positive powers of relative distance. Without any band projection, the ground states at $1/3$ filling are exactly fractional Chern insulator (FCI) states (and thus have nonzero gap) for any finite lattice size with any periodic/twist boundary conditions.",
+      "arxiv_id": "2611.23409",
+      "authors": [],
+      "batch_id": "triage-2026-12-17-01",
+      "categories": "cond-mat.str-el cond-mat.mes-hall cond-mat.mtrl-sci",
+      "compute_feasibility_32gb": "high",
+      "confidence": "low",
+      "datestamp": "2026-11-19",
+      "deep_read_status": "pending",
+      "gate_recommendation": "footnote",
+      "key_target_or_equation_figure": "pending deep read",
+      "keyword_hits": {
+        "analytic": {
+          "analytic": 3,
+          "analytical": 3,
+          "chern": 3,
+          "exact": 2,
+          "tight-binding": 4,
+          "zero-energy": 3
+        },
+        "dmrg": {},
+        "heavy": {},
+        "lean": {},
+        "title": {
+          "analytic": 3,
+          "analytical": 3,
+          "chern": 2
+        }
+      },
+      "main_claim": "We construct a two-dimensional 2-band tight-binding model with two-body interactions and without magnetic lattice translation, in which both the hopping and interaction are exponentially local (with Gaussian decay) in real space. The interaction is built from pair annihilation operators whose coefficients are hopping amplitudes divided by positive powers of relative distance.",
+      "missing_standard_cards": [],
+      "model_or_method": "metadata/abstract-only triage; deep read pending",
+      "notes": "D0 metadata/abstract-only triage. PDF fetch and LLM deep reading are separate follow-up steps.",
+      "one_sentence_problem": "We construct a two-dimensional 2-band tight-binding model with two-body interactions and without magnetic lattice translation, in which both the hopping and interaction are exponentially local (with Gaussian decay) in real space.",
+      "pdf_status": "not_fetched",
+      "recommended_lane": "analytic",
+      "reviewer_id": "daily-triage-heuristic",
+      "reviewer_runtime": "D0-heuristic-v0.1",
+      "reviewer_type": "agent",
+      "schema": "loomsci.triage.card.v1",
+      "score": 26,
+      "submission_date": "2026-11-17",
+      "title": "Analytical Interacting Tight-binding Model for Fractional Chern Insulators",
+      "triage_id": "triage-2026-12-17-01-2611.23409"
+    },
+    {
+      "abstract_excerpt": "Exact nonperturbative solutions to matrix models and string theories are obtained in closed-form via a discrete-Fourier/Zak-transform representation of their partition-function resurgent-transseries. Examples include all hermitian one-matrix models (paired with their topological string duals) alongside all their multicritical and minimal-string double-scaling limits. The resulting structure is resonant, necessarily including both eigenvalues (D-branes) and anti-eigenvalues (negative-tension-branes).",
+      "arxiv_id": "2611.23366",
+      "authors": [],
+      "batch_id": "triage-2026-12-17-01",
+      "categories": "hep-th cond-mat.stat-mech math-ph math.MP nlin.SI",
+      "compute_feasibility_32gb": "high",
+      "confidence": "low",
+      "datestamp": "2026-11-19",
+      "deep_read_status": "pending",
+      "gate_recommendation": "footnote",
+      "key_target_or_equation_figure": "pending deep read",
+      "keyword_hits": {
+        "analytic": {
+          "analytic": 3,
+          "analytical": 3,
+          "closed-form": 5,
+          "exact": 2,
+          "exact solution": 5,
+          "exact solutions": 5,
+          "scaling": 3,
+          "topological": 1
+        },
+        "dmrg": {},
+        "domain_penalty": -4,
+        "heavy": {},
+        "lean": {},
+        "title": {
+          "exact": 3
+        }
+      },
+      "main_claim": "Exact nonperturbative solutions to matrix models and string theories are obtained in closed-form via a discrete-Fourier/Zak-transform representation of their partition-function resurgent-transseries. Examples include all hermitian one-matrix models (paired with their topological string duals) alongside all their multicritical and minimal-string double-scaling limits.",
+      "missing_standard_cards": [],
+      "model_or_method": "metadata/abstract-only triage; deep read pending",
+      "notes": "D0 metadata/abstract-only triage. PDF fetch and LLM deep reading are separate follow-up steps.",
+      "one_sentence_problem": "Exact nonperturbative solutions to matrix models and string theories are obtained in closed-form via a discrete-Fourier/Zak-transform representation of their partition-function resurgent-transseries.",
+      "pdf_status": "not_fetched",
+      "recommended_lane": "analytic",
+      "reviewer_id": "daily-triage-heuristic",
+      "reviewer_runtime": "D0-heuristic-v0.1",
+      "reviewer_type": "agent",
+      "schema": "loomsci.triage.card.v1",
+      "score": 26,
+      "submission_date": "2026-11-17",
+      "title": "Exact Solutions to Matrix Models and String Theories: The Global Construction",
+      "triage_id": "triage-2026-12-17-01-2611.23366"
+    }
+  ],
+  "promotion_rule": "at most 1 top pick may be promoted to the reproduction queue; no automatic reproduction is launched",
+  "query": {
+    "categories": [
+      "cond-mat.str-el",
+      "cond-mat.stat-mech",
+      "cond-mat.mes-hall",
+      "cond-mat.supr-con",
+      "cond-mat.mtrl-sci"
+    ],
+    "limit": 5,
+    "record_kind": "new",
+    "selection": "score desc, submission_date desc, arxiv_id desc",
+    "since": "2026-10-15"
+  },
+  "reviewer_id": "daily-triage-heuristic",
+  "reviewer_runtime": "D0-heuristic-v0.1",
+  "reviewer_type": "agent",
+  "schema": "loomsci.triage.batch.v1",
+  "top_pick": "2606.26096"
+}

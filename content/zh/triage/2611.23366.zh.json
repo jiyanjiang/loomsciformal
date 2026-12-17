@@ -1,0 +1,12 @@
+{
+  "schema": "loomsci.triage.translation.v1",
+  "arxiv_id": "2611.23366",
+  "title_zh": "矩阵模型与弦理论的精确解：全局构造",
+  "one_sentence_problem_zh": "利用配分函数 resurgent-transseries 的离散 Fourier/Zak 变换表示，构造矩阵模型与弦理论的精确非微扰解。",
+  "main_claim_zh": "作者通过配分函数 resurgent-transseries 的离散 Fourier/Zak 变换表示，得到矩阵模型与弦理论的闭式精确非微扰解；例子覆盖所有 Hermitian 单矩阵模型（及其拓扑弦对偶），以及它们的多临界与最小弦双标度极限。",
+  "translator_type": "agent",
+  "translator_id": "DeepSeek V4.1 Flash",
+  "translator_runtime": "D1.1-translation-v0.1",
+  "translation_status": "agent-draft",
+  "translated_at": "2026-12-17"
+}

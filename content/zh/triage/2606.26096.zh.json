@@ -1,0 +1,12 @@
+{
+  "schema": "loomsci.triage.translation.v1",
+  "arxiv_id": "2606.26096",
+  "title_zh": "晶体绝缘体中的高阶 Berry 曲率、第二 Chern 数与磁电耦合",
+  "one_sentence_problem_zh": "利用由无限矩阵乘积态（iMPS）表示的一维基态族的三形式高阶 Berry 曲率，以显式量子化方式计算四维晶格 Chern 绝缘体的第二 Chern 数。",
+  "main_claim_zh": "作者用 iMPS 构造高阶 Berry 曲率并计算四维晶格 Chern 绝缘体的第二 Chern 数，同时计算相关的 Dixmier–Douady–Kapustin–Spodyneiko（DDKS）数随质量项变化的拓扑相图，证明其与第二 Chern 数相图完全一致，并讨论其与磁电耦合的关系。",
+  "translator_type": "agent",
+  "translator_id": "DeepSeek V4.1 Flash",
+  "translator_runtime": "D1.1-translation-v0.1",
+  "translation_status": "agent-draft",
+  "translated_at": "2026-12-17"
+}

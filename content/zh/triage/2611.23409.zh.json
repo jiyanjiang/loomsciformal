@@ -1,0 +1,12 @@
+{
+  "schema": "loomsci.triage.translation.v1",
+  "arxiv_id": "2611.23409",
+  "title_zh": "分数 Chern 绝缘体的解析相互作用紧束缚模型",
+  "one_sentence_problem_zh": "构造一个不含磁平移对称性、带两体相互作用且跃迁与相互作用都在实空间指数局域（高斯衰减）的二维两带紧束缚模型。",
+  "main_claim_zh": "作者构造二维两带紧束缚模型，其两体相互作用由对湮灭算符组成，系数为跃迁振幅除以相对距离的正幂次；该模型在无磁平移结构下实现分数 Chern 绝缘体，并提供可解析处理的相互作用机制。",
+  "translator_type": "agent",
+  "translator_id": "DeepSeek V4.1 Flash",
+  "translator_runtime": "D1.1-translation-v0.1",
+  "translation_status": "agent-draft",
+  "translated_at": "2026-12-17"
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "loomsci.triage.translation.v1",
+  "arxiv_id": "2610.32901",
+  "title_zh": "石墨烯纳米带中与构型无关的低能隙：δ-散射体转移矩阵方法",
+  "one_sentence_problem_zh": "光刻石墨烯纳米带的输运测量表明能隙主要取决于带宽而非晶格边缘取向，这与理想紧束缚模型的预测相反。",
+  "main_claim_zh": "作者基于有限周期系统理论建立转移矩阵方法，把蜂窝晶格中的每个碳原子视为单个 δ-散射体（相互作用强度 $\\gamma_\\delta$），将纳米带作为受限多散射体系统处理，以解释实验中低能隙主要依赖带宽、与边缘取向无关的现象。",
+  "translator_type": "agent",
+  "translator_id": "DeepSeek V4.1 Flash",
+  "translator_runtime": "D1.1-translation-v0.1",
+  "translation_status": "agent-draft",
+  "translated_at": "2026-12-17"
+}

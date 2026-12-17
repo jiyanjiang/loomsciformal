@@ -1,7 +1,8 @@
 {
   "batches": [
-    "library/triage/batches/triage-2026-12-15-01.json"
+    "library/triage/batches/triage-2026-12-15-01.json",
+    "library/triage/batches/triage-2026-12-17-01.json"
   ],
   "schema": "loomsci.triage.index.v1",
-  "updated_at": "2026-12-15T08:34:37.644088+00:00"
+  "updated_at": "2026-12-17T02:54:36.424159+00:00"
 }

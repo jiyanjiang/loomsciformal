@@ -1,0 +1,43 @@
+{
+  "abstract_excerpt": "Transport measurements on lithographically patterned graphene nanoribbons suggest that the gap depends primarily on ribbon width rather than on crystallographic edge orientation, in contrast to predictions of ideal tight-binding models. To address this, we develop a transfer-matrix approach, based on the theory of finite periodic systems, in which each carbon atom of the honeycomb lattice is represented by an individual $δ$-scatterer with interaction strength $γ^{}_δ$ and the nanoribbon is treated as a confined multichannel finite periodic system. We derive the unit-cell transfer matrix for both arm-chair and zig-zag edge configurations and obtain the transmission and channel-coupling coeff…",
+  "arxiv_id": "2610.32901",
+  "authors": [],
+  "batch_id": "triage-2026-12-17-01",
+  "categories": "cond-mat.mes-hall cond-mat.other",
+  "compute_feasibility_32gb": "high",
+  "confidence": "low",
+  "datestamp": "2026-10-26",
+  "deep_read_status": "pending",
+  "gate_recommendation": "footnote",
+  "key_target_or_equation_figure": "pending deep read",
+  "keyword_hits": {
+    "analytic": {
+      "analytic": 3,
+      "analytical": 3,
+      "closed form": 5,
+      "exact": 2,
+      "tight-binding": 4,
+      "transfer matrix": 5,
+      "transfer-matrix": 5
+    },
+    "dmrg": {},
+    "heavy": {},
+    "lean": {},
+    "title": {}
+  },
+  "main_claim": "Transport measurements on lithographically patterned graphene nanoribbons suggest that the gap depends primarily on ribbon width rather than on crystallographic edge orientation, in contrast to predictions of ideal tight-binding models. To address this, we develop a transfer-matrix approach, based on the theory of finite periodic systems, in which each carbon atom of the honeycomb lattice is represented by an individual $δ$-scatterer with interaction strength $γ^{}_δ$ and the nanoribbon is treated as a confined mu…",
+  "missing_standard_cards": [],
+  "model_or_method": "metadata/abstract-only triage; deep read pending",
+  "notes": "D0 metadata/abstract-only triage. PDF fetch and LLM deep reading are separate follow-up steps.",
+  "one_sentence_problem": "Transport measurements on lithographically patterned graphene nanoribbons suggest that the gap depends primarily on ribbon width rather than on crystallographic edge orientation, in contrast to predictions of ideal tight-binding models.",
+  "pdf_status": "not_fetched",
+  "recommended_lane": "analytic",
+  "reviewer_id": "daily-triage-heuristic",
+  "reviewer_runtime": "D0-heuristic-v0.1",
+  "reviewer_type": "agent",
+  "schema": "loomsci.triage.card.v1",
+  "score": 27,
+  "submission_date": "2026-10-23",
+  "title": "Configuration-Independent Low-Energy Gaps in Graphene Nanoribbons: A $δ$-Scatterer Transfer-Matrix Approach",
+  "triage_id": "triage-2026-12-17-01-2610.32901"
+}

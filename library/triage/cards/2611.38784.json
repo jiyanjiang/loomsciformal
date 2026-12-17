@@ -1,0 +1,49 @@
+{
+  "abstract_excerpt": "Architectural loops, such as those formed by cohesin in chromatin, constrain the conformations and dynamics of biopolymers. The Rouse model of a flexible polymer is widely used to describe such dynamics, but exact solutions are available only for symmetric architectures and not for a loop at an arbitrary position along a chain. Here, we develop an analytical Rouse theory for a flexible polymer with a single loop of arbitrary size and position.",
+  "arxiv_id": "2611.38784",
+  "authors": [],
+  "batch_id": "triage-2026-12-17-01",
+  "categories": "cond-mat.soft cond-mat.stat-mech",
+  "compute_feasibility_32gb": "high",
+  "confidence": "low",
+  "datestamp": "2026-12-01",
+  "deep_read_status": "pending",
+  "gate_recommendation": "footnote",
+  "key_target_or_equation_figure": "pending deep read",
+  "keyword_hits": {
+    "analytic": {
+      "analytic": 3,
+      "analytical": 3,
+      "closed-form": 5,
+      "exact": 2,
+      "exact solution": 5,
+      "exact solutions": 5
+    },
+    "dmrg": {},
+    "heavy": {
+      "polymer": 6
+    },
+    "lean": {
+      "closed-form expression": 4
+    },
+    "title": {
+      "analytic": 3,
+      "analytical": 3
+    }
+  },
+  "main_claim": "Architectural loops, such as those formed by cohesin in chromatin, constrain the conformations and dynamics of biopolymers. The Rouse model of a flexible polymer is widely used to describe such dynamics, but exact solutions are available only for symmetric architectures and not for a loop at an arbitrary position along a chain.",
+  "missing_standard_cards": [],
+  "model_or_method": "metadata/abstract-only triage; deep read pending",
+  "notes": "D0 metadata/abstract-only triage. PDF fetch and LLM deep reading are separate follow-up steps.",
+  "one_sentence_problem": "Architectural loops, such as those formed by cohesin in chromatin, constrain the conformations and dynamics of biopolymers.",
+  "pdf_status": "not_fetched",
+  "recommended_lane": "analytic",
+  "reviewer_id": "daily-triage-heuristic",
+  "reviewer_runtime": "D0-heuristic-v0.1",
+  "reviewer_type": "agent",
+  "schema": "loomsci.triage.card.v1",
+  "score": 27,
+  "submission_date": "2026-11-28",
+  "title": "Analytical Rouse theory reveals how a loop shapes the structure and dynamics of a flexible polymer",
+  "triage_id": "triage-2026-12-17-01-2611.38784"
+}
